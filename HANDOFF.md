@@ -23,7 +23,7 @@
   - **Phase 1 Verified**: IndexedDB + localStorage data layer, `assets/subtests.json` (7 subtests), 7 `assets/questions/*.json` files (35 original sample questions across `pilihan_ganda`, `pilihan_majemuk_kompleks`, `isian_singkat`), `quizEngine.js`, Latihan mode, silent per-question telemetry (`timeSpentMs`, `answerChangedCount`, `isFlagged`, `isCorrect`), reload/process-death recovery via `activeQuiz`, Bedah Sesi Layer A, Review Kesalahan, Statistik, Dark/Light theme toggle.
   - **Phase 2 Verified**: `assets/materi.json` (14 placeholder topics), Materi tab & `#materi/<id>` YouTube iframe embed + `"Buka di YouTube"` fallback + inline Video ID editor + status (`Belum`/`Sedang`/`Selesai`) + persistent notes + `"Latihan Topik Ini"`, and 7-subtest sequential Tryout mode with per-subtest timers from `subtests.json`, hidden pembahasan until end, and per-subtest score breakdown.
   - **Phase 3 Verified**: Daily streak + automatic 7-day Streak Freeze, 16-week tappable activity heatmap, daily goal SVG progress ring, `"Hari Ini vs Kemarin"` card, XP & levels, 6 badges, SVG weekly study & session score trend charts, topic strength/weakness bars, UTBK countdown, contextual microcopy, smart `"Lanjutkan Belajar"` CTA, and optional daily reminder (Notifications API + in-app banner).
-  - **Phase 4 Verified**: AI Coach Layer B (`js/services/geminiCoach.js` with `GEMINI_MODEL = 'gemini-2.5-flash'`, cached offline debrief in IndexedDB, Settings API key + show/hide + `"Tes Koneksi"` + Google AI Studio guide), JSON Import/Export (`Impor Soal`, `Impor Materi`, `Ekspor Progress`, `Impor Progress` with schema validation error lists and ID-based merge), PWA icons + `manifest.json` + `sw.js` (`snbt-kebut-cache-v5`), `README.md` with JSON schemas & GitHub Pages `DEPLOY` guide.
+  - **Phase 4 Verified**: AI Coach Layer B (`js/services/geminiCoach.js` with `GEMINI_MODEL = 'gemini-3.5-flash-lite'`, cached offline debrief in IndexedDB, Settings API key + show/hide + `"Tes Koneksi"` + Google AI Studio guide), JSON Import/Export (`Impor Soal`, `Impor Materi`, `Ekspor Progress`, `Impor Progress` with schema validation error lists and ID-based merge), PWA icons + `manifest.json` + `sw.js` (`snbt-kebut-cache-v5`), `README.md` with JSON schemas & GitHub Pages `DEPLOY` guide.
 - **IN PROGRESS**: None.
 - **NOT STARTED**: None.
 
@@ -43,7 +43,7 @@
   - `js/db/idb.js`, `js/db/database.js` (IndexedDB `snbt-kebut-db` v1)
   - `js/state/settings.js` (`localStorage` `snbt_kebut_settings_v1`)
   - `js/domain/quizEngine.js`, `js/domain/motivation.js`
-  - `js/services/geminiCoach.js` (`GEMINI_MODEL = 'gemini-2.5-flash'`), `js/services/backup.js`, `js/services/reminder.js`, `js/services/haptics.js`
+  - `js/services/geminiCoach.js` (`GEMINI_MODEL = 'gemini-3.5-flash-lite'`), `js/services/backup.js`, `js/services/reminder.js`, `js/services/haptics.js`
   - `js/ui/*.js` (`components.js`, `homeView.js`, `belajarView.js`, `quizView.js`, `debriefView.js`, `materiPlayerView.js`, `statistikView.js`, `pengaturanView.js`)
 - **Relative Paths for GitHub Pages**: All links, imports, manifest paths, and Service Worker precache paths use `./` relative paths so deploying to `https://<user>.github.io/<repo>/` works without rewriting base paths.
 - **Cache Busting**: Whenever static files or JSON assets are modified in future updates, increment `CACHE_NAME` in `sw.js` (currently `snbt-kebut-cache-v5`).
