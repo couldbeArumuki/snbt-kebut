@@ -1,0 +1,95 @@
+[
+  {
+    "id": "pu-001",
+    "subtest": "penalaran_umum",
+    "topik": "Silogisme & Penalaran Deduktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Semua siswa yang mengikuti klub robotika di SMA Nusantara wajib membuat satu proyek sensor otomatis. Sebagian anggota tim olimpiade fisika mengikuti klub robotika.",
+    "soal": "Manakah simpulan yang paling tepat berdasarkan informasi di atas?",
+    "opsi": [
+      "Sebagian anggota tim olimpiade fisika wajib membuat satu proyek sensor otomatis.",
+      "Semua anggota tim olimpiade fisika wajib membuat satu proyek sensor otomatis.",
+      "Semua pembuat proyek sensor otomatis adalah anggota tim olimpiade fisika.",
+      "Tidak ada anggota tim olimpiade fisika yang mengikuti klub robotika.",
+      "Sebagian siswa klub robotika bukan siswa SMA Nusantara."
+    ],
+    "jawaban_benar": "Sebagian anggota tim olimpiade fisika wajib membuat satu proyek sensor otomatis.",
+    "pembahasan": "Langkah 1: Premis 1 menyatakan semua anggota klub robotika wajib membuat proyek sensor otomatis. Langkah 2: Premis 2 menyatakan sebagian anggota tim olimpiade fisika masuk klub robotika. Kesimpulan deduktif yang sah adalah sebagian anggota tim olimpiade fisika tersebut ikut terkena kewajiban membuat satu proyek sensor otomatis.",
+    "tingkat": "mudah",
+    "contoh": true
+  },
+  {
+    "id": "pu-002",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Induktif & Kausalitas",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Dalam tiga bulan terakhir, koperasi sekolah mencatat penurunan penjualan minuman kemasan manis sebesar 35%, bertepatan dengan pemasangan tiga dispenser air minum isi ulang gratis di koridor utama dan kampanye membawa botol minum sendiri.",
+    "soal": "Pernyataan mana yang PALING MEMPERLEMAH dugaan bahwa penurunan penjualan minuman manis disebabkan oleh tersedianya dispenser air gratis?",
+    "opsi": [
+      "Kantin sekolah di sebelah koperasi mulai menjual jus buah segar dengan harga promo di periode yang sama.",
+      "Siswa lebih menyukai botol minum berwarna netral dibanding botol plastik sekali pakai.",
+      "Biaya perawatan dispenser air isi ulang ditanggung oleh kas OSIS setiap akhir bulan.",
+      "Penjualan alat tulis di koperasi tetap stabil sepanjang tiga bulan tersebut.",
+      "Sebagian besar siswa kelas XII mulai mengikuti bimbingan belajar sore di luar sekolah."
+    ],
+    "jawaban_benar": "Kantin sekolah di sebelah koperasi mulai menjual jus buah segar dengan harga promo di periode yang sama.",
+    "pembahasan": "Untuk memperlemah hubungan sebab-akibat, cari faktor alternatif yang juga dapat menjelaskan turunnya penjualan minuman manis. Adanya pesaing langsung (kantin menjual jus buah harga promo di waktu yang sama) menawarkan penyebab alternatif yang kuat.",
+    "tingkat": "sedang",
+    "contoh": true
+  },
+  {
+    "id": "pu-003",
+    "subtest": "penalaran_umum",
+    "topik": "Logika Proposisi & Ekuivalensi",
+    "tipe": "pilihan_majemuk_kompleks",
+    "teks_stimulus": "Aturan peminjaman ruang studio musik sekolah: Jika ruangan dipesan setelah pukul 15.00, peminjam harus didampingi guru pembina dan mengisi buku log alat.",
+    "soal": "Pilih SEMUA pernyataan yang secara logis sesuai dengan aturan tersebut (bisa lebih dari satu).",
+    "opsi": [
+      "Raka meminjam studio pukul 15.30 tanpa didampingi guru pembina, berarti ia melanggar aturan.",
+      "Jika peminjam tidak mengisi buku log alat, maka ia tidak boleh meminjam studio setelah pukul 15.00.",
+      "Sinta meminjam studio pukul 13.00 tanpa guru pembina, berarti ia melanggar aturan.",
+      "Jika peminjam didampingi guru pembina, maka pasti ia meminjam setelah pukul 15.00.",
+      "Nadia mengisi buku log dan didampingi guru pembina saat meminjam pukul 16.00, berarti ia memenuhi aturan."
+    ],
+    "jawaban_benar": [
+      "Raka meminjam studio pukul 15.30 tanpa didampingi guru pembina, berarti ia melanggar aturan.",
+      "Jika peminjam tidak mengisi buku log alat, maka ia tidak boleh meminjam studio setelah pukul 15.00.",
+      "Nadia mengisi buku log dan didampingi guru pembina saat meminjam pukul 16.00, berarti ia memenuhi aturan."
+    ],
+    "pembahasan": "Bentuk implikasi: P -> (Q dan R), dengan P = pinjam setelah 15.00, Q = didampingi guru, R = isi buku log. Kontraposisinya: (tidak Q atau tidak R) -> tidak P. Maka tidak mengisi buku log berarti tidak boleh pinjam setelah 15.00. Kasus pukul 13.00 tidak diatur oleh syarat setelah 15.00, dan didampingi guru saja tidak otomatis berarti waktunya setelah 15.00 (sesat pikir konversi).",
+    "tingkat": "sulit",
+    "contoh": true
+  },
+  {
+    "id": "pu-004",
+    "subtest": "penalaran_umum",
+    "topik": "Pola Bilangan",
+    "tipe": "isian_singkat",
+    "teks_stimulus": "Perhatikan barisan bilangan berikut: 4, 7, 13, 25, 49, ...",
+    "soal": "Tuliskan nilai suku berikutnya setelah 49.",
+    "opsi": [],
+    "jawaban_benar": "97",
+    "pembahasan": "Selisih antarsuku berturut-turut: 7 - 4 = 3, 13 - 7 = 6, 25 - 13 = 12, 49 - 25 = 24. Selisihnya selalu dikali 2. Maka selisih berikutnya adalah 24 x 2 = 48. Suku berikutnya = 49 + 48 = 97. (Atau pola n_baru = 2*n_lama - 1, sehingga 2*49 - 1 = 97).",
+    "tingkat": "mudah",
+    "contoh": true
+  },
+  {
+    "id": "pu-005",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif Dasar",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Lima siswa (Ayu, Bima, Citra, Dito, dan Eka) mencatat jumlah halaman buku yang dibaca dalam seminggu. Bima membaca lebih banyak daripada Ayu, tetapi lebih sedikit daripada Dito. Citra membaca lebih banyak daripada Eka, namun lebih sedikit daripada Ayu.",
+    "soal": "Siapa yang membaca halaman buku paling sedikit?",
+    "opsi": [
+      "Eka",
+      "Citra",
+      "Ayu",
+      "Bima",
+      "Dito"
+    ],
+    "jawaban_benar": "Eka",
+    "pembahasan": "Susun pertidaksamaan dari yang paling banyak ke paling sedikit: dari kalimat pertama diperoleh Dito > Bima > Ayu. Dari kalimat kedua diperoleh Ayu > Citra > Eka. Menggabungkan keduanya: Dito > Bima > Ayu > Citra > Eka. Jadi pembaca paling sedikit adalah Eka.",
+    "tingkat": "mudah",
+    "contoh": true
+  }
+]

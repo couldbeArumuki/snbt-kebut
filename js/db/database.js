@@ -1,0 +1,291 @@
+import {
+  openDB,
+  getRecord,
+  getAllRecords,
+  getByIndex,
+  putRecord,
+  putManyRecords,
+  deleteRecord,
+  clearStore
+} from './idb.js';
+
+const DB_NAME = 'snbt-kebut-db';
+const DB_VERSION = 1;
+
+export const STORES = {
+  SUBTESTS: 'subtests',
+  QUESTIONS: 'questions',
+  MATERI: 'materi',
+  SESSIONS: 'sessions',
+  ATTEMPTS: 'attempts',
+  DAILY_ACTIVITY: 'dailyActivity',
+  PROFILE: 'profile',
+  ACTIVE_QUIZ: 'activeQuiz'
+};
+
+let dbPromise = null;
+
+export function getDB() {
+  if (!dbPromise) {
+    dbPromise = openDB(DB_NAME, DB_VERSION, (db) => {
+      if (!db.objectStoreNames.contains(STORES.SUBTESTS)) {
+        db.createObjectStore(STORES.SUBTESTS, { keyPath: 'id' });
+      }
+      if (!db.objectStoreNames.contains(STORES.QUESTIONS)) {
+        const qStore = db.createObjectStore(STORES.QUESTIONS, { keyPath: 'id' });
+        qStore.createIndex('subtest', 'subtest', { unique: false });
+        qStore.createIndex('topik', 'topik', { unique: false });
+        qStore.createIndex('tingkat', 'tingkat', { unique: false });
+      }
+      if (!db.objectStoreNames.contains(STORES.MATERI)) {
+        const mStore = db.createObjectStore(STORES.MATERI, { keyPath: 'id' });
+        mStore.createIndex('subtest', 'subtest', { unique: false });
+      }
+      if (!db.objectStoreNames.contains(STORES.SESSIONS)) {
+        const sStore = db.createObjectStore(STORES.SESSIONS, { keyPath: 'id' });
+        sStore.createIndex('startedAt', 'startedAt', { unique: false });
+        sStore.createIndex('mode', 'mode', { unique: false });
+      }
+      if (!db.objectStoreNames.contains(STORES.ATTEMPTS)) {
+        const aStore = db.createObjectStore(STORES.ATTEMPTS, { keyPath: 'id' });
+        aStore.createIndex('sessionId', 'sessionId', { unique: false });
+        aStore.createIndex('questionId', 'questionId', { unique: false });
+      }
+      if (!db.objectStoreNames.contains(STORES.DAILY_ACTIVITY)) {
+        db.createObjectStore(STORES.DAILY_ACTIVITY, { keyPath: 'date' });
+      }
+      if (!db.objectStoreNames.contains(STORES.PROFILE)) {
+        db.createObjectStore(STORES.PROFILE, { keyPath: 'id' });
+      }
+      if (!db.objectStoreNames.contains(STORES.ACTIVE_QUIZ)) {
+        db.createObjectStore(STORES.ACTIVE_QUIZ, { keyPath: 'id' });
+      }
+    });
+  }
+  return dbPromise;
+}
+
+export function getLocalDateString(date = new Date()) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+export async function ensureSeeded() {
+  const db = await getDB();
+
+  const existingProfile = await getRecord(db, STORES.PROFILE, 'main');
+  if (!existingProfile) {
+    await putRecord(db, STORES.PROFILE, {
+      id: 'main',
+      xp: 0,
+      level: 1,
+      currentStreak: 0,
+      longestStreak: 0,
+      streakFreezes: 0,
+      lastGoalMetDate: '',
+      lastFreezeAwardedStreak: 0,
+      unlockedBadges: [],
+      lastTopicId: '',
+      lastSubtestId: ''
+    });
+  }
+
+  let subtests = await getAllRecords(db, STORES.SUBTESTS);
+  if (subtests.length === 0) {
+    const res = await fetch('./assets/subtests.json');
+    if (!res.ok) throw new Error('Gagal memuat konfigurasi subtest (assets/subtests.json)');
+    const rawSubtests = await res.json();
+    subtests = rawSubtests.map((item, idx) => ({ ...item, order: idx }));
+    await putManyRecords(db, STORES.SUBTESTS, subtests);
+  }
+
+  const existingQuestions = await getAllRecords(db, STORES.QUESTIONS);
+  if (existingQuestions.length === 0) {
+    const allSeedQuestions = [];
+    for (const subtest of subtests) {
+      try {
+        const res = await fetch(`./assets/questions/${subtest.id}.json`);
+        if (res.ok) {
+          const list = await res.json();
+          for (const q of list) {
+            allSeedQuestions.push({ ...q, source: 'seed' });
+          }
+        }
+      } catch (err) {
+        console.warn(`Lewati seed pertanyaan ${subtest.id}:`, err);
+      }
+    }
+    if (allSeedQuestions.length > 0) {
+      await putManyRecords(db, STORES.QUESTIONS, allSeedQuestions);
+    }
+  }
+
+  const existingMateri = await getAllRecords(db, STORES.MATERI);
+  if (existingMateri.length === 0) {
+    try {
+      const mRes = await fetch('./assets/materi.json');
+      if (mRes.ok) {
+        const materiList = await mRes.json();
+        const normalizedMateri = materiList.map((m, idx) => ({
+          status: 'belum',
+          catatan: '',
+          youtube_video_id: '',
+          linked_question_ids: [],
+          ...m,
+          order: idx
+        }));
+        await putManyRecords(db, STORES.MATERI, normalizedMateri);
+      }
+    } catch (err) {
+      console.warn('Gagal seed materi.json:', err);
+    }
+  }
+
+  return { subtests };
+}
+
+export async function getSubtests() {
+  const db = await getDB();
+  const list = await getAllRecords(db, STORES.SUBTESTS);
+  return list.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+}
+
+export async function getAllQuestions() {
+  const db = await getDB();
+  return getAllRecords(db, STORES.QUESTIONS);
+}
+
+export async function getQuestionsBySubtest(subtestId) {
+  const db = await getDB();
+  return getByIndex(db, STORES.QUESTIONS, 'subtest', subtestId);
+}
+
+export async function upsertQuestions(questions) {
+  const db = await getDB();
+  await putManyRecords(db, STORES.QUESTIONS, questions);
+}
+
+export async function saveActiveQuiz(quizState) {
+  const db = await getDB();
+  await putRecord(db, STORES.ACTIVE_QUIZ, { id: 'current', ...quizState, updatedAt: Date.now() });
+}
+
+export async function getActiveQuiz() {
+  const db = await getDB();
+  return getRecord(db, STORES.ACTIVE_QUIZ, 'current');
+}
+
+export async function clearActiveQuiz() {
+  const db = await getDB();
+  await deleteRecord(db, STORES.ACTIVE_QUIZ, 'current');
+}
+
+export async function saveCompletedSession(session, attempts) {
+  const db = await getDB();
+  await putRecord(db, STORES.SESSIONS, session);
+  await putManyRecords(db, STORES.ATTEMPTS, attempts);
+}
+
+export async function updateSession(session) {
+  const db = await getDB();
+  await putRecord(db, STORES.SESSIONS, session);
+}
+
+export async function getSessionById(id) {
+  const db = await getDB();
+  return getRecord(db, STORES.SESSIONS, id);
+}
+
+export async function getAllSessions() {
+  const db = await getDB();
+  const list = await getAllRecords(db, STORES.SESSIONS);
+  return list.sort((a, b) => b.startedAt - a.startedAt);
+}
+
+export async function getAttemptsBySession(sessionId) {
+  const db = await getDB();
+  return getByIndex(db, STORES.ATTEMPTS, 'sessionId', sessionId);
+}
+
+export async function getAllAttempts() {
+  const db = await getDB();
+  return getAllRecords(db, STORES.ATTEMPTS);
+}
+
+export async function getWrongOrFlaggedQuestionIds() {
+  const attempts = await getAllAttempts();
+  // Kumpulkan status terbaru tiap soal; soal masuk daftar review jika pernah salah & belum dibenarkan di percobaan terbaru, atau ditandai ragu-ragu
+  const latestByQuestion = new Map();
+  const sorted = [...attempts].sort((a, b) => a.timestamp - b.timestamp);
+  for (const att of sorted) {
+    const prev = latestByQuestion.get(att.questionId);
+    latestByQuestion.set(att.questionId, {
+      latestCorrect: att.isCorrect,
+      everWrong: (prev?.everWrong || false) || !att.isCorrect,
+      latestFlagged: att.isFlagged
+    });
+  }
+  const ids = [];
+  for (const [qId, status] of latestByQuestion.entries()) {
+    if (!status.latestCorrect || status.latestFlagged) {
+      ids.push(qId);
+    }
+  }
+  return ids;
+}
+
+export async function getProfile() {
+  const db = await getDB();
+  return getRecord(db, STORES.PROFILE, 'main');
+}
+
+export async function saveProfile(profile) {
+  const db = await getDB();
+  return putRecord(db, STORES.PROFILE, { ...profile, id: 'main' });
+}
+
+export async function getDailyActivity(dateStr) {
+  const db = await getDB();
+  return getRecord(db, STORES.DAILY_ACTIVITY, dateStr);
+}
+
+export async function saveDailyActivity(record) {
+  const db = await getDB();
+  return putRecord(db, STORES.DAILY_ACTIVITY, record);
+}
+
+export async function getAllDailyActivity() {
+  const db = await getDB();
+  return getAllRecords(db, STORES.DAILY_ACTIVITY);
+}
+
+export async function getAllMateri() {
+  const db = await getDB();
+  const list = await getAllRecords(db, STORES.MATERI);
+  return list.sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+}
+
+export async function getMateriById(id) {
+  const db = await getDB();
+  return getRecord(db, STORES.MATERI, id);
+}
+
+export async function updateMateri(item) {
+  const db = await getDB();
+  return putRecord(db, STORES.MATERI, item);
+}
+
+export async function upsertMateri(items) {
+  const db = await getDB();
+  await putManyRecords(db, STORES.MATERI, items);
+}
+
+export async function clearUserProgressStores() {
+  const db = await getDB();
+  await clearStore(db, STORES.SESSIONS);
+  await clearStore(db, STORES.ATTEMPTS);
+  await clearStore(db, STORES.DAILY_ACTIVITY);
+  await clearStore(db, STORES.ACTIVE_QUIZ);
+}

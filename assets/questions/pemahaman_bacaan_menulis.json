@@ -1,0 +1,95 @@
+[
+  {
+    "id": "pbm-001",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Ejaan & Tanda Baca (EYD V)",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Perhatikan kalimat berikut: 'Di samping itu, peserta ujian diwajibkan membawa kartu identitas, alat tulis dan papan jalan.'",
+    "soal": "Perbaikan tanda baca yang paling tepat untuk kalimat tersebut sesuai kaidah EYD V adalah...",
+    "opsi": [
+      "Di samping itu, peserta ujian diwajibkan membawa kartu identitas, alat tulis, dan papan jalan.",
+      "Di samping itu peserta ujian diwajibkan membawa kartu identitas, alat tulis dan papan jalan.",
+      "Di samping itu, peserta ujian diwajibkan membawa: kartu identitas, alat tulis, dan papan jalan.",
+      "Di samping itu; peserta ujian diwajibkan membawa kartu identitas, alat tulis, dan papan jalan.",
+      "Di samping itu, peserta ujian, diwajibkan membawa kartu identitas, alat tulis, dan papan jalan."
+    ],
+    "jawaban_benar": "Di samping itu, peserta ujian diwajibkan membawa kartu identitas, alat tulis, dan papan jalan.",
+    "pembahasan": "Perincian lebih dari dua unsur menggunakan tanda koma sebelum kata 'dan' (koma serial/Oxford comma dalam EYD V). Tidak boleh ada tanda titik dua setelah verba transitif 'membawa' sebelum perincian langsung.",
+    "tingkat": "mudah",
+    "contoh": true
+  },
+  {
+    "id": "pbm-002",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Kalimat Efektif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Kalimat: 'Bagi semua para siswa-siswi yang berminat mengikuti lomba karya ilmiah harap segera mendaftarkan diri ke ruang OSIS.'",
+    "soal": "Manakah bentuk perbaikan agar kalimat tersebut menjadi efektif dan baku?",
+    "opsi": [
+      "Siswa yang berminat mengikuti lomba karya ilmiah harap segera mendaftarkan diri di ruang OSIS.",
+      "Bagi semua siswa-siswi yang berminat mengikuti lomba karya ilmiah harap segera mendaftar ke ruang OSIS.",
+      "Para seluruh siswa yang berminat mengikuti lomba karya ilmiah agar segera mendaftarkan diri ke ruang OSIS.",
+      "Semua para siswa yang berminat mengikuti lomba karya ilmiah harap mendaftarkan diri ke ruang OSIS.",
+      "Bagi siswa-siswi yang berminat mengikuti lomba karya ilmiah diharapkan untuk segera mendaftar."
+    ],
+    "jawaban_benar": "Siswa yang berminat mengikuti lomba karya ilmiah harap segera mendaftarkan diri di ruang OSIS.",
+    "pembahasan": "Kesalahan kalimat awal: (1) kata depan 'Bagi' menghilangkan fungsi subjek, (2) pleonasme/berlebihan 'semua para siswa-siswi', dan (3) 'ke ruang OSIS' kurang tepat karena pendaftaran dilakukan di tempat ('di ruang OSIS'). Bentuk yang ringkas dan baku memakai subjek langsung 'Siswa yang berminat...'.",
+    "tingkat": "sedang",
+    "contoh": true
+  },
+  {
+    "id": "pbm-003",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Penulisan Kata Baku",
+    "tipe": "pilihan_majemuk_kompleks",
+    "teks_stimulus": "Cermati daftar kata berikut yang sering keliru ditulis dalam esai akademik.",
+    "soal": "Pilih SEMUA kata yang penulisannya SUDAH BAKU sesuai KBBI.",
+    "opsi": [
+      "analisis",
+      "risiko",
+      "praktik",
+      "apotik",
+      "kwalitas"
+    ],
+    "jawaban_benar": [
+      "analisis",
+      "risiko",
+      "praktik"
+    ],
+    "pembahasan": "Kata baku menurut KBBI: analisis (bukan analisa), risiko (bukan resiko), dan praktik (bukan praktek). Adapun 'apotik' tidak baku (bakunya apotek) dan 'kwalitas' tidak baku (bakunya kualitas).",
+    "tingkat": "mudah",
+    "contoh": true
+  },
+  {
+    "id": "pbm-004",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Konjungsi Antarkalimat",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Tim peneliti sudah menguji prototipe panel surya lipat di laboratorium selama dua bulan. ..., mereka masih perlu mengujinya di lapangan terbuka untuk melihat ketahanannya terhadap hujan dan debu.",
+    "soal": "Konjungsi antarkalimat yang paling tepat untuk melengkapi bagian rumpang adalah...",
+    "opsi": [
+      "Meskipun demikian",
+      "Oleh karena itu",
+      "Selain itu",
+      "Dengan demikian",
+      "Akibatnya"
+    ],
+    "jawaban_benar": "Meskipun demikian",
+    "pembahasan": "Kalimat pertama menyatakan hal yang sudah berhasil dilakukan di lab, sedangkan kalimat kedua menyatakan hal yang masih kurang/perlu diuji di lapangan. Hubungan pertentangan lunak antarkalimat tepat dihubungkan dengan 'Meskipun demikian'.",
+    "tingkat": "mudah",
+    "contoh": true
+  },
+  {
+    "id": "pbm-005",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Penulisan Kata Depan vs Awalan",
+    "tipe": "isian_singkat",
+    "teks_stimulus": "Perhatikan kalimat: 'Buku catatan praktikum itu diletakkan diatas meja laboratorium oleh Dinda.'",
+    "soal": "Tuliskan perbaikan penulisan kata yang salah pada kalimat di atas.",
+    "opsi": [],
+    "jawaban_benar": "di atas",
+    "pembahasan": "'Di' sebagai kata depan (preposisi) yang menunjukkan tempat atau posisi harus ditulis terpisah dari kata yang mengikutinya: 'di atas'. Berbeda dengan 'diletakkan' yang merupakan awalan verba pasif sehingga ditulis serangkai.",
+    "tingkat": "mudah",
+    "contoh": true
+  }
+]

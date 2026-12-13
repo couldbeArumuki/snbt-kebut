@@ -1,0 +1,44 @@
+[
+  {
+    "id": "penalaran_umum",
+    "nama": "Penalaran Umum",
+    "jumlah_soal_default": 30,
+    "durasi_menit_default": 30
+  },
+  {
+    "id": "pengetahuan_pemahaman_umum",
+    "nama": "Pengetahuan dan Pemahaman Umum",
+    "jumlah_soal_default": 20,
+    "durasi_menit_default": 15
+  },
+  {
+    "id": "pemahaman_bacaan_menulis",
+    "nama": "Pemahaman Bacaan dan Menulis",
+    "jumlah_soal_default": 20,
+    "durasi_menit_default": 25
+  },
+  {
+    "id": "pengetahuan_kuantitatif",
+    "nama": "Pengetahuan Kuantitatif",
+    "jumlah_soal_default": 20,
+    "durasi_menit_default": 20
+  },
+  {
+    "id": "literasi_bahasa_indonesia",
+    "nama": "Literasi Bahasa Indonesia",
+    "jumlah_soal_default": 30,
+    "durasi_menit_default": 42
+  },
+  {
+    "id": "literasi_bahasa_inggris",
+    "nama": "Literasi Bahasa Inggris",
+    "jumlah_soal_default": 20,
+    "durasi_menit_default": 20
+  },
+  {
+    "id": "penalaran_matematika",
+    "nama": "Penalaran Matematika",
+    "jumlah_soal_default": 20,
+    "durasi_menit_default": 42
+  }
+]

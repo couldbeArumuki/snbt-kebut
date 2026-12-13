@@ -1,0 +1,89 @@
+[
+  {
+    "id": "pm-001",
+    "subtest": "penalaran_matematika",
+    "topik": "Statistika",
+    "tipe": "isian_singkat",
+    "teks_stimulus": "Rata-rata nilai ulangan harian Matematika dari 10 siswa di kelas XII-A adalah 76. Kemudian ada 2 siswa yang mengikuti ujian susulan sehingga rata-rata nilai seluruh 12 siswa menjadi 78.",
+    "soal": "Berapakah rata-rata nilai dari 2 siswa yang mengikuti ujian susulan tersebut?",
+    "opsi": [],
+    "jawaban_benar": "88",
+    "pembahasan": "Jumlah nilai 10 siswa awal = 10 x 76 = 760. Jumlah nilai 12 siswa setelah susulan = 12 x 78 = 936. Selisihnya merupakan jumlah nilai 2 siswa susulan = 936 - 760 = 176. Rata-rata 2 siswa susulan = 176 / 2 = 88.",
+    "tingkat": "mudah",
+    "contoh": true
+  },
+  {
+    "id": "pm-002",
+    "subtest": "penalaran_matematika",
+    "topik": "Aritmetika Sosial & Diskon Bertingkat",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Sebuah toko buku memberikan diskon 25% untuk buku persiapan UTBK yang harga awalnya Rp80.000. Pembeli yang membayar menggunakan kartu pelajar mendapat potongan tambahan 10% dari harga setelah diskon pertama.",
+    "soal": "Berapa harga akhir yang harus dibayar oleh siswa yang memakai kartu pelajar?",
+    "opsi": [
+      "Rp54.000",
+      "Rp52.000",
+      "Rp56.000",
+      "Rp60.000",
+      "Rp48.000"
+    ],
+    "jawaban_benar": "Rp54.000",
+    "pembahasan": "Harga setelah diskon 25% = 80.000 x (1 - 0,25) = Rp60.000. Diskon tambahan 10% dihitung dari Rp60.000, yaitu potongan Rp6.000. Harga akhir = 60.000 - 6.000 = Rp54.000.",
+    "tingkat": "mudah",
+    "contoh": true
+  },
+  {
+    "id": "pm-003",
+    "subtest": "penalaran_matematika",
+    "topik": "KPK & Jadwal Terapan",
+    "tipe": "pilihan_majemuk_kompleks",
+    "teks_stimulus": "Di terminal kota, bus rute A berangkat setiap 15 menit sekali, sedangkan bus rute B berangkat setiap 20 menit sekali. Kedua bus berangkat bersama-sama pertama kali pada pukul 06.00 pagi.",
+    "soal": "Pilih SEMUA pernyataan yang benar mengenai jadwal keberangkatan kedua bus tersebut.",
+    "opsi": [
+      "Kedua bus berangkat bersama lagi untuk kedua kalinya pada pukul 07.00.",
+      "Antara pukul 06.00 hingga 09.00 (inklusif), kedua bus berangkat bersama sebanyak 4 kali.",
+      "Pada pukul 07.30, bus rute A berangkat tetapi bus rute B tidak berangkat.",
+      "Kedua bus berangkat bersama pada pukul 06.45.",
+      "Antara pukul 06.00 hingga 07.00, bus rute A berangkat lebih jarang daripada bus rute B."
+    ],
+    "jawaban_benar": [
+      "Kedua bus berangkat bersama lagi untuk kedua kalinya pada pukul 07.00.",
+      "Antara pukul 06.00 hingga 09.00 (inklusif), kedua bus berangkat bersama sebanyak 4 kali.",
+      "Pada pukul 07.30, bus rute A berangkat tetapi bus rute B tidak berangkat."
+    ],
+    "pembahasan": "KPK dari 15 dan 20 menit adalah 60 menit (1 jam). Jadi kedua bus berangkat bersama setiap jam: pukul 06.00, 07.00, 08.00, dan 09.00 (4 kali). Pada 07.30 (90 menit setelah 06.00), 90 habis dibagi 15 (bus A berangkat), tetapi 90 tidak habis dibagi 20 (bus B tidak berangkat).",
+    "tingkat": "sedang",
+    "contoh": true
+  },
+  {
+    "id": "pm-004",
+    "subtest": "penalaran_matematika",
+    "topik": "Geometri & Debit Air",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Sebuah bak penampungan air berbentuk balok memiliki panjang 5 meter, lebar 3 meter, dan akan diisi air hingga ketinggian 1,2 meter menggunakan pompa berdebit 60 liter per menit. (1 meter kubik = 1.000 liter).",
+    "soal": "Berapa lama waktu yang dibutuhkan untuk mengisi bak tersebut hingga ketinggian 1,2 meter?",
+    "opsi": [
+      "5 jam",
+      "4 jam",
+      "6 jam",
+      "3 jam",
+      "4,5 jam"
+    ],
+    "jawaban_benar": "5 jam",
+    "pembahasan": "Volume air yang dibutuhkan = 5 x 3 x 1,2 = 18 meter kubik = 18.000 liter. Waktu pengisian = Volume / Debit = 18.000 / 60 = 300 menit. Konversi ke jam = 300 / 60 = 5 jam.",
+    "tingkat": "sedang",
+    "contoh": true
+  },
+  {
+    "id": "pm-005",
+    "subtest": "penalaran_matematika",
+    "topik": "Perbandingan & Proporsi",
+    "tipe": "isian_singkat",
+    "teks_stimulus": "Perbandingan tabungan Rina dan Sinta adalah 3 : 5. Selisih tabungan mereka berdua adalah Rp36.000.",
+    "soal": "Berapakah jumlah tabungan mereka berdua dalam satuan rupiah? (Tuliskan angka saja tanpa titik atau Rp).",
+    "opsi": [],
+    "jawaban_benar": "144000",
+    "pembahasan": "Selisih rasio = 5 - 3 = 2 bagian, yang bernilai Rp36.000. Maka 1 bagian = 36.000 / 2 = Rp18.000. Jumlah rasio = 3 + 5 = 8 bagian, sehingga total tabungan = 8 x 18.000 = 144.000.",
+    "tingkat": "sulit",
+    "contoh": true
+  }
+]

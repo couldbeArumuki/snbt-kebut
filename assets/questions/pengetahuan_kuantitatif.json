@@ -1,0 +1,89 @@
+[
+  {
+    "id": "pk-001",
+    "subtest": "pengetahuan_kuantitatif",
+    "topik": "Sistem Persamaan Linear",
+    "tipe": "isian_singkat",
+    "teks_stimulus": "Diketahui sistem persamaan linear dua variabel: 3x - 2y = 13 dan x + 4y = 9.",
+    "soal": "Tentukan nilai dari 2x + y.",
+    "opsi": [],
+    "jawaban_benar": "11",
+    "pembahasan": "Kalikan persamaan pertama dengan 2 sehingga menjadi 6x - 4y = 26. Jumlahkan dengan persamaan kedua (x + 4y = 9) untuk mengeliminasi y: 7x = 35, diperoleh x = 5. Substitusi x = 5 ke x + 4y = 9 menghasilkan 4y = 4, sehingga y = 1. Maka 2x + y = 2(5) + 1 = 11.",
+    "tingkat": "mudah",
+    "contoh": true
+  },
+  {
+    "id": "pk-002",
+    "subtest": "pengetahuan_kuantitatif",
+    "topik": "Geometri Datar",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Sebuah segitiga siku-siku memiliki panjang sisi miring 13 cm dan panjang salah satu sisi siku-sikunya 5 cm.",
+    "soal": "Berapakah luas segitiga tersebut?",
+    "opsi": [
+      "30 cm persegi",
+      "32,5 cm persegi",
+      "60 cm persegi",
+      "65 cm persegi",
+      "24 cm persegi"
+    ],
+    "jawaban_benar": "30 cm persegi",
+    "pembahasan": "Gunakan teorema Pythagoras untuk mencari sisi siku-siku kedua: akar(13^2 - 5^2) = akar(169 - 25) = akar(144) = 12 cm. Luas segitiga = 1/2 x alas x tinggi = 1/2 x 5 x 12 = 30 cm persegi.",
+    "tingkat": "mudah",
+    "contoh": true
+  },
+  {
+    "id": "pk-003",
+    "subtest": "pengetahuan_kuantitatif",
+    "topik": "Fungsi Kuadrat",
+    "tipe": "pilihan_majemuk_kompleks",
+    "teks_stimulus": "Diberikan fungsi kuadrat f(x) = x^2 - 6x + 5.",
+    "soal": "Pilih SEMUA pernyataan yang benar mengenai grafik fungsi f(x).",
+    "opsi": [
+      "Grafik memotong sumbu X di titik (1, 0) dan (5, 0).",
+      "Nilai minimum fungsi adalah -4 pada saat x = 3.",
+      "Grafik memotong sumbu Y di titik (0, 5).",
+      "Parabola terbuka ke bawah karena koefisien x negatif.",
+      "Sumbu simetri grafik berada pada garis x = -3."
+    ],
+    "jawaban_benar": [
+      "Grafik memotong sumbu X di titik (1, 0) dan (5, 0).",
+      "Nilai minimum fungsi adalah -4 pada saat x = 3.",
+      "Grafik memotong sumbu Y di titik (0, 5)."
+    ],
+    "pembahasan": "Faktorkan f(x) = (x - 1)(x - 5), jadi titik potong sumbu X adalah (1, 0) dan (5, 0). Karena koefisien x^2 adalah +1 (> 0), parabola terbuka ke atas. Sumbu simetri x = -(-6)/(2*1) = 3, dengan nilai minimum f(3) = 9 - 18 + 5 = -4. Saat x = 0, f(0) = 5.",
+    "tingkat": "sedang",
+    "contoh": true
+  },
+  {
+    "id": "pk-004",
+    "subtest": "pengetahuan_kuantitatif",
+    "topik": "Peluang & Kombinatorika",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Di dalam sebuah kotak terdapat 4 bola merah dan 6 bola biru yang identik selain warnanya.",
+    "soal": "Jika diambil 2 bola sekaligus secara acak, berapakah peluang terambilnya kedua bola berwarna merah?",
+    "opsi": [
+      "2/15",
+      "4/15",
+      "1/6",
+      "4/25",
+      "2/45"
+    ],
+    "jawaban_benar": "2/15",
+    "pembahasan": "Total cara mengambil 2 bola dari 10 bola adalah C(10, 2) = (10 x 9) / 2 = 45. Banyak cara mengambil 2 bola merah dari 4 bola merah adalah C(4, 2) = (4 x 3) / 2 = 6. Peluang = 6/45 = 2/15.",
+    "tingkat": "sedang",
+    "contoh": true
+  },
+  {
+    "id": "pk-005",
+    "subtest": "pengetahuan_kuantitatif",
+    "topik": "Aljabar & Identitas Kuadrat",
+    "tipe": "isian_singkat",
+    "teks_stimulus": "Diketahui a dan b adalah dua bilangan positif dengan a x b = 24 dan a + b = 11.",
+    "soal": "Hitung nilai dari a^2 + b^2.",
+    "opsi": [],
+    "jawaban_benar": "73",
+    "pembahasan": "Gunakan identitas aljabar: (a + b)^2 = a^2 + 2ab + b^2. Maka a^2 + b^2 = (a + b)^2 - 2ab = 11^2 - 2(24) = 121 - 48 = 73.",
+    "tingkat": "sulit",
+    "contoh": true
+  }
+]

@@ -1,0 +1,414 @@
+import {
+  getSubtests,
+  getAllQuestions,
+  getAllMateri,
+  getWrongOrFlaggedQuestionIds,
+  getActiveQuiz,
+  saveActiveQuiz,
+  clearActiveQuiz
+} from '../db/database.js';
+import { buildQuizSessionPayload, buildTryoutSessionPayload, shuffleArray } from '../domain/quizEngine.js';
+import { escapeHtml, renderEmptyState, renderErrorState, renderLoadingSkeleton, showToast } from './components.js';
+
+export async function renderBelajarView(container, navigate) {
+  container.innerHTML = renderLoadingSkeleton();
+
+  try {
+    const [subtests, allQuestions, allMateri, reviewIds, activeQuiz] = await Promise.all([
+      getSubtests(),
+      getAllQuestions(),
+      getAllMateri(),
+      getWrongOrFlaggedQuestionIds(),
+      getActiveQuiz()
+    ]);
+
+    if (subtests.length === 0 || allQuestions.length === 0) {
+      container.innerHTML = renderEmptyState({
+        title: 'Bank soal masih kosong',
+        description: 'Belum ada subtest atau soal yang termuat di penyimpanan lokal.',
+        actionLabel: 'Muat Ulang',
+        actionId: 'reload-belajar-btn'
+      });
+      container.querySelector('#reload-belajar-btn')?.addEventListener('click', () => renderBelajarView(container, navigate));
+      return;
+    }
+
+    const subtestNameMap = new Map(subtests.map((s) => [s.id, s.nama]));
+    let activeTab = sessionStorage.getItem('snbt_belajar_tab') || 'latihan';
+    if (!['latihan', 'tryout', 'materi'].includes(activeTab)) activeTab = 'latihan';
+
+    const renderScreen = () => {
+      container.innerHTML = `
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">Belajar</h1>
+            <p class="page-subtitle">Latihan fokus, simulasi tryout, dan materi video.</p>
+          </div>
+        </header>
+
+        ${activeQuiz ? `
+          <section class="card" style="border-color: var(--flame); margin-bottom: 12px;">
+            <div class="row-between">
+              <div>
+                <span class="chip chip-flame">Sesi belum selesai</span>
+                <h2 style="margin:6px 0 2px;font-size:17px;">${escapeHtml(activeQuiz.title)}</h2>
+                <p class="page-subtitle" style="margin:0;">Soal ${activeQuiz.currentIndex + 1} dari ${activeQuiz.items.length}</p>
+              </div>
+              <div class="row-wrap">
+                <button type="button" class="btn btn-primary" id="resume-quiz-btn">Lanjutkan</button>
+                <button type="button" class="btn btn-ghost" id="discard-quiz-btn">Buang</button>
+              </div>
+            </div>
+          </section>
+        ` : ''}
+
+        <div class="segmented" role="tablist" aria-label="Mode belajar" style="margin-bottom:14px;">
+          <button type="button" role="tab" aria-selected="${activeTab === 'latihan'}" class="segmented-btn ${activeTab === 'latihan' ? 'active' : ''}" data-tab="latihan">Latihan</button>
+          <button type="button" role="tab" aria-selected="${activeTab === 'tryout'}" class="segmented-btn ${activeTab === 'tryout' ? 'active' : ''}" data-tab="tryout">Tryout</button>
+          <button type="button" role="tab" aria-selected="${activeTab === 'materi'}" class="segmented-btn ${activeTab === 'materi' ? 'active' : ''}" data-tab="materi">Materi</button>
+        </div>
+
+        <div id="belajar-tab-content"></div>
+      `;
+
+      container.querySelector('#resume-quiz-btn')?.addEventListener('click', () => navigate('#quiz'));
+      container.querySelector('#discard-quiz-btn')?.addEventListener('click', async () => {
+        await clearActiveQuiz();
+        showToast('Sesi tertunda dihapus.');
+        renderBelajarView(container, navigate);
+      });
+
+      container.querySelectorAll('[data-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTab = btn.dataset.tab;
+          sessionStorage.setItem('snbt_belajar_tab', activeTab);
+          renderScreen();
+        });
+      });
+
+      const tabRoot = container.querySelector('#belajar-tab-content');
+      if (activeTab === 'latihan') {
+        renderLatihanTab(tabRoot, subtests, allQuestions, reviewIds, subtestNameMap, navigate);
+      } else if (activeTab === 'tryout') {
+        renderTryoutTab(tabRoot, subtests, allQuestions, navigate);
+      } else {
+        renderMateriTab(tabRoot, subtests, allMateri, subtestNameMap, navigate);
+      }
+    };
+
+    renderScreen();
+  } catch (err) {
+    container.innerHTML = renderErrorState({
+      title: 'Gagal memuat halaman Belajar',
+      message: err.message || 'Coba muat ulang halaman ini.',
+      retryId: 'retry-belajar-btn'
+    });
+    container.querySelector('#retry-belajar-btn')?.addEventListener('click', () => renderBelajarView(container, navigate));
+  }
+}
+
+function renderLatihanTab(tabRoot, subtests, allQuestions, reviewIds, subtestNameMap, navigate) {
+  tabRoot.innerHTML = `
+    <section class="card stack-md" aria-labelledby="latihan-heading">
+      <div class="row-between">
+        <div>
+          <h2 id="latihan-heading" style="margin:0;font-size:18px;">Latihan Fokus</h2>
+          <p class="page-subtitle" style="margin:2px 0 0;">Satu soal per layar, opsi diacak setiap sesi.</p>
+        </div>
+        <span class="chip chip-primary tabular-nums" id="available-count-chip">0 soal tersedia</span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="latihan-subtest">Subtest</label>
+        <select id="latihan-subtest" class="select">
+          <option value="all">Semua Subtest (Campuran)</option>
+          ${subtests.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.nama)}</option>`).join('')}
+        </select>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label" for="latihan-topik">Topik (opsional)</label>
+          <select id="latihan-topik" class="select">
+            <option value="all">Semua Topik</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="latihan-tingkat">Tingkat</label>
+          <select id="latihan-tingkat" class="select">
+            <option value="all">Semua Tingkat</option>
+            <option value="mudah">Mudah</option>
+            <option value="sedang">Sedang</option>
+            <option value="sulit">Sulit</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label" for="latihan-jumlah">Jumlah Soal</label>
+          <select id="latihan-jumlah" class="select">
+            <option value="5">5 soal</option>
+            <option value="10" selected>10 soal</option>
+            <option value="15">15 soal</option>
+            <option value="20">20 soal</option>
+            <option value="999">Semua yang cocok</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="latihan-timer">Timer (opsional)</label>
+          <select id="latihan-timer" class="select">
+            <option value="0">Tanpa batas waktu</option>
+            <option value="5">5 menit</option>
+            <option value="10">10 menit</option>
+            <option value="15">15 menit</option>
+            <option value="25">25 menit</option>
+            <option value="42">42 menit</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-full" id="start-latihan-btn">Mulai Latihan</button>
+    </section>
+
+    <section class="card stack-sm" aria-labelledby="review-heading" style="margin-top:12px;">
+      <div class="row-between">
+        <div>
+          <h2 id="review-heading" style="margin:0;font-size:18px;">Review Kesalahan</h2>
+          <p class="page-subtitle" style="margin:2px 0 0;">Latihan ulang soal yang pernah salah atau kamu tandai ragu-ragu.</p>
+        </div>
+        <span class="chip ${reviewIds.length > 0 ? 'chip-flame' : ''} tabular-nums">${reviewIds.length} soal</span>
+      </div>
+      ${reviewIds.length > 0
+        ? `<button type="button" class="btn btn-flame btn-full" id="start-review-btn">Mulai Review Kesalahan (${reviewIds.length} soal)</button>`
+        : `<p class="form-hint" style="margin:4px 0 0;">Belum ada soal salah atau ragu-ragu. Selesaikan latihan dulu untuk mengumpulkan soal review.</p>`
+      }
+    </section>
+  `;
+
+  const subtestSelect = tabRoot.querySelector('#latihan-subtest');
+  const topikSelect = tabRoot.querySelector('#latihan-topik');
+  const tingkatSelect = tabRoot.querySelector('#latihan-tingkat');
+  const jumlahSelect = tabRoot.querySelector('#latihan-jumlah');
+  const timerSelect = tabRoot.querySelector('#latihan-timer');
+  const countChip = tabRoot.querySelector('#available-count-chip');
+  const startBtn = tabRoot.querySelector('#start-latihan-btn');
+
+  const getFilteredQuestions = () => {
+    const subVal = subtestSelect.value;
+    const topVal = topikSelect.value;
+    const lvlVal = tingkatSelect.value;
+    return allQuestions.filter((q) => {
+      if (subVal !== 'all' && q.subtest !== subVal) return false;
+      if (topVal !== 'all' && q.topik !== topVal) return false;
+      if (lvlVal !== 'all' && q.tingkat !== lvlVal) return false;
+      return true;
+    });
+  };
+
+  const populateTopics = () => {
+    const subVal = subtestSelect.value;
+    const pool = subVal === 'all' ? allQuestions : allQuestions.filter((q) => q.subtest === subVal);
+    const topics = [...new Set(pool.map((q) => q.topik).filter(Boolean))].sort();
+    const prev = topikSelect.value;
+    topikSelect.innerHTML = `<option value="all">Semua Topik</option>` +
+      topics.map((t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+    if (topics.includes(prev)) topikSelect.value = prev;
+  };
+
+  const refreshCount = () => {
+    const filtered = getFilteredQuestions();
+    countChip.textContent = `${filtered.length} soal tersedia`;
+    startBtn.disabled = filtered.length === 0;
+  };
+
+  subtestSelect.addEventListener('change', () => {
+    populateTopics();
+    refreshCount();
+  });
+  topikSelect.addEventListener('change', refreshCount);
+  tingkatSelect.addEventListener('change', refreshCount);
+  populateTopics();
+  refreshCount();
+
+  startBtn.addEventListener('click', async () => {
+    const pool = getFilteredQuestions();
+    if (pool.length === 0) {
+      showToast('Tidak ada soal yang cocok dengan filter.');
+      return;
+    }
+    const requested = Number(jumlahSelect.value);
+    const picked = shuffleArray(pool).slice(0, Math.min(requested, pool.length));
+    const subVal = subtestSelect.value;
+    const title = subVal === 'all' ? 'Latihan Campuran' : `Latihan ${subtestNameMap.get(subVal) || subVal}`;
+    const payload = buildQuizSessionPayload({
+      mode: 'latihan',
+      title,
+      questions: picked,
+      timerMinutes: Number(timerSelect.value),
+      subtestId: subVal
+    });
+    await saveActiveQuiz(payload);
+    navigate('#quiz');
+  });
+
+  tabRoot.querySelector('#start-review-btn')?.addEventListener('click', async () => {
+    const idSet = new Set(reviewIds);
+    const pool = allQuestions.filter((q) => idSet.has(q.id));
+    if (pool.length === 0) {
+      showToast('Soal review tidak ditemukan.');
+      return;
+    }
+    const payload = buildQuizSessionPayload({
+      mode: 'review',
+      title: 'Review Kesalahan & Ragu-ragu',
+      questions: shuffleArray(pool),
+      timerMinutes: 0,
+      subtestId: 'review'
+    });
+    await saveActiveQuiz(payload);
+    navigate('#quiz');
+  });
+}
+
+function renderTryoutTab(tabRoot, subtests, allQuestions, navigate) {
+  const stageInfos = subtests.map((s) => {
+    const available = allQuestions.filter((q) => q.subtest === s.id).length;
+    const used = Math.min(s.jumlah_soal_default || available, available);
+    return { ...s, available, used };
+  }).filter((s) => s.used > 0);
+
+  const totalUsed = stageInfos.reduce((sum, s) => sum + s.used, 0);
+  const totalMins = stageInfos.reduce((sum, s) => sum + (s.durasi_menit_default || 15), 0);
+
+  tabRoot.innerHTML = `
+    <section class="card stack-md">
+      <div>
+        <span class="chip chip-primary">Simulasi Ujian Penuh</span>
+        <h2 style="margin:8px 0 4px;font-size:19px;">Tryout UTBK-SNBT</h2>
+        <p class="page-subtitle" style="margin:0;">
+          Subtest dikerjakan berurutan dengan timer terpisah per subtest. Pembahasan baru terbuka setelah seluruh subtest selesai.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-muted">
+          <div class="stat-label">Total Subtest</div>
+          <div class="stat-value tabular-nums">${stageInfos.length}</div>
+          <div class="form-hint tabular-nums">${totalUsed} soal tersedia</div>
+        </div>
+        <div class="card-muted">
+          <div class="stat-label">Total Durasi</div>
+          <div class="stat-value tabular-nums">${totalMins} mnt</div>
+          <div class="form-hint">Sesuai subtests.json</div>
+        </div>
+      </div>
+
+      <div class="stack-sm">
+        <strong style="font-size:14px;">Urutan Subtest:</strong>
+        ${stageInfos.map((s, idx) => `
+          <div class="card-muted row-between">
+            <div>
+              <strong>${idx + 1}. ${escapeHtml(s.nama)}</strong>
+              <div class="form-hint tabular-nums">${s.used} soal (target default ${s.jumlah_soal_default})</div>
+            </div>
+            <span class="chip tabular-nums">${s.durasi_menit_default} menit</span>
+          </div>
+        `).join('')}
+      </div>
+
+      <button type="button" class="btn btn-primary btn-full" id="start-tryout-btn" ${totalUsed === 0 ? 'disabled' : ''}>
+        Mulai Tryout Sekarang
+      </button>
+    </section>
+  `;
+
+  tabRoot.querySelector('#start-tryout-btn')?.addEventListener('click', async () => {
+    const payload = buildTryoutSessionPayload({ subtests, allQuestions });
+    if (!payload.items.length) {
+      showToast('Belum ada soal untuk memulai Tryout.');
+      return;
+    }
+    await saveActiveQuiz(payload);
+    navigate('#quiz');
+  });
+}
+
+function renderMateriTab(tabRoot, subtests, allMateri, subtestNameMap, navigate) {
+  if (allMateri.length === 0) {
+    tabRoot.innerHTML = renderEmptyState({
+      title: 'Belum ada daftar materi',
+      description: 'Tambahkan topik di assets/materi.json atau impor lewat menu Pengaturan.'
+    });
+    return;
+  }
+
+  let selectedSubtest = 'all';
+
+  const drawList = () => {
+    const filtered = selectedSubtest === 'all'
+      ? allMateri
+      : allMateri.filter((m) => m.subtest === selectedSubtest);
+
+    const selesaiCount = allMateri.filter((m) => m.status === 'selesai').length;
+
+    tabRoot.innerHTML = `
+      <section class="stack-md">
+        <div class="card stack-sm">
+          <div class="row-between">
+            <div>
+              <h2 style="margin:0;font-size:18px;">Jalur Materi Video</h2>
+              <p class="page-subtitle" style="margin:2px 0 0;">Tonton video penjelasan, tulis catatan, lalu latihan soal terkait.</p>
+            </div>
+            <span class="chip chip-correct tabular-nums">${selesaiCount}/${allMateri.length} selesai</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="materi-filter-subtest">Filter Subtest</label>
+            <select id="materi-filter-subtest" class="select">
+              <option value="all">Semua Subtest (${allMateri.length})</option>
+              ${subtests.map((s) => `<option value="${escapeHtml(s.id)}" ${selectedSubtest === s.id ? 'selected' : ''}>${escapeHtml(s.nama)}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+
+        <div class="stack-sm">
+          ${filtered.map((m) => {
+            const hasVideo = Boolean((m.youtube_video_id || '').trim());
+            const statusClass = m.status === 'selesai' ? 'chip-correct' : m.status === 'sedang' ? 'chip-flame' : '';
+            const statusLabel = m.status === 'selesai' ? 'Selesai' : m.status === 'sedang' ? 'Sedang' : 'Belum';
+            return `
+              <button type="button" class="card stack-sm" data-materi-id="${escapeHtml(m.id)}" style="text-align:left;cursor:pointer;width:100%;">
+                <div class="row-between">
+                  <span class="chip chip-primary">${escapeHtml(subtestNameMap.get(m.subtest) || m.subtest)}</span>
+                  <span class="chip ${statusClass}">${statusLabel}</span>
+                </div>
+                <strong style="font-size:16px;">${escapeHtml(m.judul)}</strong>
+                <div class="row-wrap">
+                  <span class="form-hint">${hasVideo ? `Video ID: ${escapeHtml(m.youtube_video_id)}` : 'Video belum diisi (isi video ID)'}</span>
+                  <span class="form-hint tabular-nums">(${(m.linked_question_ids || []).length} soal tertaut)</span>
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </section>
+    `;
+
+    tabRoot.querySelector('#materi-filter-subtest').addEventListener('change', (e) => {
+      selectedSubtest = e.target.value;
+      drawList();
+    });
+
+    tabRoot.querySelectorAll('[data-materi-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sessionStorage.setItem('snbt_belajar_tab', 'materi');
+        navigate(`#materi/${btn.dataset.materiId}`);
+      });
+    });
+  };
+
+  drawList();
+}
