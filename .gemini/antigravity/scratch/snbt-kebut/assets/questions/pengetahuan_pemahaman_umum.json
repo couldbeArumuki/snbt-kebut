@@ -1,0 +1,95 @@
+[
+  {
+    "id": "ppu-001",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Makna Kata & Imbuhan",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Pemerintah kota mulai menata jalur pedestrian di kawasan pasar lama agar arus pejalan kaki tidak bercampur dengan kendaraan bermotor. Langkah ini diharapkan menghidupkan kembali aktivitas ekonomi warga setempat.",
+    "soal": "Makna kata 'pedestrian' pada paragraf tersebut adalah...",
+    "opsi": [
+      "jalur khusus yang diperuntukkan bagi pejalan kaki",
+      "kawasan parkir sementara untuk kendaraan roda dua",
+      "pusat perdagangan tradisional di tepi jalan raya",
+      "penghubung antarkecamatan yang dilalui angkutan umum",
+      "taman terbuka hijau di tengah pemukiman padat"
+    ],
+    "jawaban_benar": "jalur khusus yang diperuntukkan bagi pejalan kaki",
+    "pembahasan": "Dalam KBBI dan konteks kalimat ('agar arus pejalan kaki tidak bercampur dengan kendaraan bermotor'), kata pedestrian merujuk pada pejalan kaki atau jalur/trotoar bagi pejalan kaki.",
+    "tingkat": "mudah",
+    "contoh": true
+  },
+  {
+    "id": "ppu-002",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Hubungan Semantik & Sinonim Kontekstual",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Penelitian awal menunjukkan bahwa teknik irigasi tetes mampu menghemat penggunaan air hingga setengahnya pada lahan berpasir yang mudah kering.",
+    "soal": "Kata 'mampu' pada kalimat di atas paling tepat berasosiasi makna dengan kata...",
+    "opsi": [
+      "sanggup",
+      "harus",
+      "sempat",
+      "wajib",
+      "berani"
+    ],
+    "jawaban_benar": "sanggup",
+    "pembahasan": "'Mampu' dalam konteks kemampuan teknis sistem irigasi memiliki arti dapat atau sanggup menjalankan suatu fungsi. Pilihan lain menunjukkan keharusan, kesempatan, atau sifat keberanian.",
+    "tingkat": "mudah",
+    "contoh": true
+  },
+  {
+    "id": "ppu-003",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Fungsi Kalimat dalam Paragraf",
+    "tipe": "pilihan_majemuk_kompleks",
+    "teks_stimulus": "(1) Penggunaan baterai berkapasitas besar pada sepeda listrik memerlukan pengelolaan limbah yang ketat. (2) Di dalam sel baterai bekas terdapat logam berat seperti nikel dan kobalt yang dapat mencemari air tanah jika dibuang sembarangan. (3) Oleh karena itu, beberapa produsen kini menyediakan titik pengumpulan baterai bekas di bengkel resmi. (4) Sayangnya, kesadaran pengguna untuk mengembalikan baterai rusak masih rendah.",
+    "soal": "Pilih SEMUA pernyataan yang benar mengenai struktur gagasan paragraf di atas.",
+    "opsi": [
+      "Kalimat (2) menjelaskan alasan mengapa pengelolaan limbah pada kalimat (1) diperlukan.",
+      "Kalimat (3) memuat solusi yang ditawarkan sebagai tindak lanjut masalah pada kalimat (1) dan (2).",
+      "Kalimat (4) menyatakan hambatan dalam pelaksanaan solusi pada kalimat (3).",
+      "Kalimat (1) merupakan kesimpulan akhir dari seluruh paragraf.",
+      "Kalimat (3) bertentangan secara langsung dengan isi kalimat (2)."
+    ],
+    "jawaban_benar": [
+      "Kalimat (2) menjelaskan alasan mengapa pengelolaan limbah pada kalimat (1) diperlukan.",
+      "Kalimat (3) memuat solusi yang ditawarkan sebagai tindak lanjut masalah pada kalimat (1) dan (2).",
+      "Kalimat (4) menyatakan hambatan dalam pelaksanaan solusi pada kalimat (3)."
+    ],
+    "pembahasan": "Kalimat (1) adalah gagasan utama. Kalimat (2) memberi penjelasan sebab/risiko pencemaran. Kalimat (3) memberi solusi ('Oleh karena itu...'). Kalimat (4) memberi kendala nyata ('Sayangnya...').",
+    "tingkat": "sedang",
+    "contoh": true
+  },
+  {
+    "id": "ppu-004",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Bentuk Kata & Morfologi",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Kelompok relawan itu menggalang dana untuk memulihkan ekosistem terumbu karang yang rusak akibat penangkapan ikan ilegal.",
+    "soal": "Imbuhan meN-kan pada kata 'memulihkan' bermakna sama dengan imbuhan meN-kan pada kalimat...",
+    "opsi": [
+      "Petugas dinas membersihkan saluran air di sekitar terminal.",
+      "Ayah membelikan adik sebuah tas ransel baru.",
+      "Sari membacakan puisi karya penyair favoritnya di panggung.",
+      "Mereka menanyakan jadwal keberangkatan kereta malam.",
+      "Pak Budi memarkirkan sepedanya di halaman depan."
+    ],
+    "jawaban_benar": "Petugas dinas membersihkan saluran air di sekitar terminal.",
+    "pembahasan": "Pada kata 'memulihkan' (dari dasar 'pulih', kata sifat), meN-kan bermakna kausatif: 'membuat menjadi pulih'. Pola yang sama muncul pada 'membersihkan' (membuat menjadi bersih). Pada 'membelikan' dan 'membacakan', imbuhan bermakna benefaktif (untuk orang lain).",
+    "tingkat": "sulit",
+    "contoh": true
+  },
+  {
+    "id": "ppu-005",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Gagasan Pokok & Rujukan Kata",
+    "tipe": "isian_singkat",
+    "teks_stimulus": "Perpustakaan keliling yang beroperasi setiap akhir pekan di alun-alun kota menarik minat anak-anak usia sekolah dasar. Layanan tersebut menyediakan lebih dari empat ratus judul buku cerita bergambar dan ensiklopedia ringan.",
+    "soal": "Tuliskan dua kata yang dirujuk oleh frasa 'Layanan tersebut' pada kalimat kedua.",
+    "opsi": [],
+    "jawaban_benar": "perpustakaan keliling",
+    "pembahasan": "Frasa 'Layanan tersebut' merujuk kembali pada subjek yang diperkenalkan di kalimat pertama, yaitu 'Perpustakaan keliling'.",
+    "tingkat": "mudah",
+    "contoh": true
+  }
+]

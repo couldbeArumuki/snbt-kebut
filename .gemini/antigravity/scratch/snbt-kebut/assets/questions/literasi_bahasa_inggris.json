@@ -1,0 +1,95 @@
+[
+  {
+    "id": "lbe-001",
+    "subtest": "literasi_bahasa_inggris",
+    "topik": "Main Idea & Purpose",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Urban community gardens do more than supply fresh herbs and vegetables to nearby residents. Researchers studying twelve neighborhood plots found that participants who spent at least two hours a week gardening reported lower perceived stress and stronger ties with neighbors of different age groups compared with non-gardening residents in the same blocks.",
+    "soal": "What is the primary purpose of the passage?",
+    "opsi": [
+      "To highlight the mental health and social benefits of urban community gardens beyond food production.",
+      "To argue that commercial farms should be replaced by small neighborhood gardens.",
+      "To explain step-by-step techniques for growing vegetables in dense cities.",
+      "To compare soil quality across twelve different city neighborhoods.",
+      "To criticize residents who spend fewer than two hours a week outdoors."
+    ],
+    "jawaban_benar": "To highlight the mental health and social benefits of urban community gardens beyond food production.",
+    "pembahasan": "Kalimat pertama ('do more than supply fresh herbs and vegetables') membuka pembahasan tentang manfaat tambahan kebun komunitas, yaitu menurunkan stres yang dirasakan dan mempererat hubungan antarwarga lintas usia.",
+    "tingkat": "mudah",
+    "contoh": true
+  },
+  {
+    "id": "lbe-002",
+    "subtest": "literasi_bahasa_inggris",
+    "topik": "Vocabulary in Context",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Because archival photographs are fragile, the museum digitizes them at high resolution so historians can examine tiny details without repeatedly handling the original prints.",
+    "soal": "The word 'fragile' in the sentence is closest in meaning to...",
+    "opsi": [
+      "delicate",
+      "expensive",
+      "outdated",
+      "massive",
+      "secretive"
+    ],
+    "jawaban_benar": "delicate",
+    "pembahasan": "'Fragile' berarti rapuh atau mudah rusak jika sering disentuh ('without repeatedly handling the original prints'). Padanan kata terdekat dalam bahasa Inggris adalah 'delicate'.",
+    "tingkat": "mudah",
+    "contoh": true
+  },
+  {
+    "id": "lbe-003",
+    "subtest": "literasi_bahasa_inggris",
+    "topik": "Inference & Detail",
+    "tipe": "pilihan_majemuk_kompleks",
+    "teks_stimulus": "A regional library network introduced a seven-day automatic renewal policy for borrowed books unless another reader has placed a hold on the title. Within six months, late-return fees dropped by 60 percent, while total book circulation rose slightly because readers felt less anxious about missing strict due dates.",
+    "soal": "Select ALL statements that can be inferred from the passage.",
+    "opsi": [
+      "Books with active holds from other readers are not automatically renewed.",
+      "Fear of late penalties previously discouraged some people from borrowing books.",
+      "Automatic renewals did not reduce overall book borrowing activity.",
+      "All late-return fees were completely eliminated under the new policy.",
+      "Readers are now allowed to keep reserved books indefinitely."
+    ],
+    "jawaban_benar": [
+      "Books with active holds from other readers are not automatically renewed.",
+      "Fear of late penalties previously discouraged some people from borrowing books.",
+      "Automatic renewals did not reduce overall book borrowing activity."
+    ],
+    "pembahasan": "Frasa 'unless another reader has placed a hold' menunjukkan buku yang dipesan pembaca lain tidak diperpanjang otomatis. Penurunan denda 60% bukan berarti 100% hilang. Kenaikan sirkulasi karena berkurangnya kecemasan terhadap batas waktu menyiratkan ketakutan denda sebelumnya menahan sebagian peminjam.",
+    "tingkat": "sedang",
+    "contoh": true
+  },
+  {
+    "id": "lbe-004",
+    "subtest": "literasi_bahasa_inggris",
+    "topik": "Author's Tone & Attitude",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "While short-form video summaries can spark initial curiosity about a scientific topic, relying solely on sixty-second clips leaves learners with fragmented facts and little grasp of how evidence is actually tested.",
+    "soal": "Which word best describes the author's tone toward sixty-second science clips?",
+    "opsi": [
+      "Cautiously skeptical",
+      "Unconditionally enthusiastic",
+      "Openly hostile",
+      "Amused and indifferent",
+      "Nostalgic"
+    ],
+    "jawaban_benar": "Cautiously skeptical",
+    "pembahasan": "Penulis mengakui sisi positifnya ('can spark initial curiosity'), namun memperingatkan risikonya jika dijadikan satu-satunya sumber ('fragmented facts'). Ini menunjukkan nada skeptis secara hati-hati dan berimbang ('cautiously skeptical').",
+    "tingkat": "sedang",
+    "contoh": true
+  },
+  {
+    "id": "lbe-005",
+    "subtest": "literasi_bahasa_inggris",
+    "topik": "Pronoun Reference",
+    "tipe": "isian_singkat",
+    "teks_stimulus": "Migratory shorebirds rely on coastal mudflats to refuel during long journeys. When coastal development shrinks these feeding grounds, the birds arrive at their breeding sites with lower energy reserves.",
+    "soal": "Write the two-word noun phrase in the first sentence that 'these feeding grounds' refers to.",
+    "opsi": [],
+    "jawaban_benar": "coastal mudflats",
+    "pembahasan": "Frasa 'these feeding grounds' pada kalimat kedua merujuk kembali pada tempat burung mencari makan ('refuel') di kalimat pertama, yaitu 'coastal mudflats'.",
+    "tingkat": "sulit",
+    "contoh": true
+  }
+]

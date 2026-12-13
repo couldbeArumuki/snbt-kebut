@@ -1,0 +1,95 @@
+[
+  {
+    "id": "lbi-001",
+    "subtest": "literasi_bahasa_indonesia",
+    "topik": "Ide Pokok & Pemahaman Bacaan",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Perubahan pola hujan yang makin sulit diprediksi membuat petani padi di wilayah pantura perlu menyesuaikan jadwal tanam. Selama puluhan tahun, mereka mengandalkan kalender musim tradisional untuk menentukan awal pengolahan lahan. Kini, beberapa kelompok tani mulai memadukan pengalaman lokal tersebut dengan prakiraan cuaca harian berbasis satelit dari stasiun meteorologi daerah agar risiko gagal panen akibat kekeringan dini dapat ditekan.",
+    "soal": "Gagasan utama yang paling tepat mewakili isi teks di atas adalah...",
+    "opsi": [
+      "Petani pantura memadukan pengetahuan lokal dengan prakiraan cuaca berbasis satelit untuk menyesuaikan jadwal tanam.",
+      "Kalender musim tradisional sudah tidak lagi dipakai sama sekali oleh seluruh petani di Indonesia.",
+      "Stasiun meteorologi daerah menggantikan peran kelompok tani dalam menentukan jenis tanaman.",
+      "Kekeringan dini hanya terjadi di wilayah pantura akibat perubahan pola angin laut.",
+      "Hasil panen padi meningkat dua kali lipat setelah penggunaan satelit cuaca."
+    ],
+    "jawaban_benar": "Petani pantura memadukan pengetahuan lokal dengan prakiraan cuaca berbasis satelit untuk menyesuaikan jadwal tanam.",
+    "pembahasan": "Paragraf berfokus pada adaptasi petani pantura yang menggabungkan pengalaman kalender tradisional dengan informasi prakiraan cuaca berbasis satelit untuk menekan risiko gagal panen. Opsi lain melampaui fakta teks ('tidak lagi dipakai sama sekali', 'meningkat dua kali lipat').",
+    "tingkat": "mudah",
+    "contoh": true
+  },
+  {
+    "id": "lbi-002",
+    "subtest": "literasi_bahasa_indonesia",
+    "topik": "Inferensi & Fakta Eksplisit",
+    "tipe": "pilihan_majemuk_kompleks",
+    "teks_stimulus": "Program taman baca masyarakat (TBM) di Kecamatan Harapan mencatat peningkatan pengunjung remaja sebesar 40% sepanjang tahun lalu setelah jam buka diperpanjang hingga pukul 20.00 dan ditambahkan sudut diskusi kelompok. Namun, rasio peminjaman buku untuk dibawa pulang justru turun tipis karena sebagian besar pengunjung memilih membaca dan mengerjakan tugas langsung di tempat.",
+    "soal": "Pilih SEMUA kesimpulan yang didukung langsung oleh data bacaan.",
+    "opsi": [
+      "Perpanjangan jam buka hingga malam membantu menjangkau lebih banyak pengunjung remaja.",
+      "Penurunan peminjaman buku dibawa pulang tidak berarti minat membaca di TBM menurun.",
+      "Banyak pengunjung remaja memanfaatkan ruang TBM untuk belajar di lokasi.",
+      "Koleksi buku di TBM Kecamatan Harapan semuanya tidak boleh dipinjam pulang.",
+      "Jumlah pengunjung anak-anak usia dini juga dipastikan naik 40%."
+    ],
+    "jawaban_benar": [
+      "Perpanjangan jam buka hingga malam membantu menjangkau lebih banyak pengunjung remaja.",
+      "Penurunan peminjaman buku dibawa pulang tidak berarti minat membaca di TBM menurun.",
+      "Banyak pengunjung remaja memanfaatkan ruang TBM untuk belajar di lokasi."
+    ],
+    "pembahasan": "Teks menyebut pengunjung remaja naik 40% setelah jam buka diperpanjang dan sudut diskusi ditambah, dan banyak yang memilih membaca serta mengerjakan tugas di tempat sehingga pinjaman bawa pulang turun tipis. Teks tidak menyebut pelarangan total pinjam pulang maupun data anak usia dini.",
+    "tingkat": "sedang",
+    "contoh": true
+  },
+  {
+    "id": "lbi-003",
+    "subtest": "literasi_bahasa_indonesia",
+    "topik": "Sikap Penulis & Nada Teks",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Meski kendaraan listrik kerap dipromosikan sebagai solusi tunggal polusi udara perkotaan, peralihan tanpa pembenahan jaringan transportasi umum hanya akan memindahkan kemacetan dari kendaraan berbahan bakar fosil ke kendaraan listrik. Kota yang layak huni tetap membutuhkan trotoar aman dan angkutan massal yang tepat waktu.",
+    "soal": "Bagaimana sikap penulis terhadap promosi kendaraan listrik sebagai solusi tunggal polusi kota?",
+    "opsi": [
+      "Kritis, karena menilai kendaraan listrik saja tidak cukup tanpa perbaikan angkutan umum.",
+      "Menolak sepenuhnya penggunaan kendaraan listrik di seluruh kota besar.",
+      "Antusias tanpa syarat terhadap penggantian seluruh mobil bensin dengan mobil listrik.",
+      "Apatis dan tidak memihak antara transportasi pribadi maupun angkutan massal.",
+      "Pesimis bahwa trotoar yang aman dapat dibangun di kawasan perkotaan."
+    ],
+    "jawaban_benar": "Kritis, karena menilai kendaraan listrik saja tidak cukup tanpa perbaikan angkutan umum.",
+    "pembahasan": "Penulis tidak menolak kendaraan listrik, melainkan mengkritisi klaim bahwa kendaraan listrik adalah solusi tunggal. Penulis menekankan perlunya transportasi umum tepat waktu dan trotoar yang aman.",
+    "tingkat": "sedang",
+    "contoh": true
+  },
+  {
+    "id": "lbi-004",
+    "subtest": "literasi_bahasa_indonesia",
+    "topik": "Evaluasi Argumen",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Sebuah artikel berpendapat bahwa belajar dengan mendengarkan musik instrumental selalu meningkatkan nilai ujian matematika semua siswa, dengan bukti seorang juara olimpiade sekolah yang terbiasa belajar sambil memutar musik klasik.",
+    "soal": "Kelemahan logis utama dari argumen artikel tersebut adalah...",
+    "opsi": [
+      "Menggeneralisasi pengalaman satu orang untuk berlaku bagi seluruh siswa.",
+      "Mengabaikan perbedaan antara musik instrumental dan musik tradisional.",
+      "Tidak menyebutkan durasi belajar harian siswa pada hari libur sekolah.",
+      "Menganggap matematika sebagai satu-satunya mata pelajaran yang diujikan.",
+      "Tidak mencantumkan judul lagu klasik yang didengarkan oleh siswa tersebut."
+    ],
+    "jawaban_benar": "Menggeneralisasi pengalaman satu orang untuk berlaku bagi seluruh siswa.",
+    "pembahasan": "Mengambil kesimpulan universal ('selalu meningkatkan nilai semua siswa') hanya dari satu contoh anekdot (satu juara olimpiade) adalah sesat pikir generalisasi tergesa-gesa (hasty generalization).",
+    "tingkat": "mudah",
+    "contoh": true
+  },
+  {
+    "id": "lbi-005",
+    "subtest": "literasi_bahasa_indonesia",
+    "topik": "Pemahaman Informasi Teks",
+    "tipe": "isian_singkat",
+    "teks_stimulus": "Dalam laporan pengelolaan sampah sekolah, tim Adiwiyata memilah tiga kategori utama: sampah organik sisa daun untuk kompos, kertas bekas untuk didaur ulang, dan plastik bersih untuk disetor ke bank sampah. Pada bulan Oktober, total sampah kertas yang terkumpul mencapai 42 kilogram, lebih berat 14 kilogram dibandingkan bulan September.",
+    "soal": "Berapa kilogram sampah kertas yang terkumpul pada bulan September? (Tuliskan angka saja).",
+    "opsi": [],
+    "jawaban_benar": "28",
+    "pembahasan": "Sampah kertas bulan Oktober adalah 42 kg dan lebih berat 14 kg dari bulan September. Jadi jumlah pada bulan September = 42 - 14 = 28 kg.",
+    "tingkat": "mudah",
+    "contoh": true
+  }
+]

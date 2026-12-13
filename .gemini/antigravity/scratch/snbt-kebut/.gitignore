@@ -1,0 +1,9 @@
+# Local secrets / environment files
+.env
+.env.*
+*.local
+.DS_Store
+Thumbs.db
+node_modules/
+dist/
+*.log

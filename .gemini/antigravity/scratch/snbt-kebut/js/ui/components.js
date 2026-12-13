@@ -1,0 +1,125 @@
+export function escapeHtml(str) {
+  if (str == null) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+export function formatDuration(seconds) {
+  const s = Math.max(0, Math.floor(seconds));
+  const hrs = Math.floor(s / 3600);
+  const mins = Math.floor((s % 3600) / 60);
+  const secs = s % 60;
+  if (hrs > 0) {
+    return `${hrs}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  }
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
+export function showToast(message, durationMs = 2600) {
+  const root = document.getElementById('toast-root');
+  if (!root) return;
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = message;
+  root.appendChild(el);
+  setTimeout(() => {
+    el.remove();
+  }, durationMs);
+}
+
+export function openModal({ title, bodyHtml, actions = [], onMount }) {
+  const root = document.getElementById('modal-root');
+  if (!root) return () => {};
+  const previousFocus = document.activeElement;
+
+  const close = () => {
+    document.removeEventListener('keydown', onKeyDown);
+    root.innerHTML = '';
+    if (previousFocus && typeof previousFocus.focus === 'function') {
+      previousFocus.focus();
+    }
+  };
+
+  const onKeyDown = (e) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      close();
+    }
+  };
+  document.addEventListener('keydown', onKeyDown);
+
+  root.innerHTML = `
+    <div class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-panel stack-md">
+        <div class="row-between">
+          <h2 id="modal-title" style="margin:0;font-size:18px;">${escapeHtml(title)}</h2>
+          <button type="button" class="btn btn-ghost" id="modal-close-btn" aria-label="Tutup dialog" style="padding:6px 10px;">Tutup</button>
+        </div>
+        <div id="modal-body">${bodyHtml}</div>
+        <div id="modal-actions" class="row-wrap" style="justify-content:flex-end;"></div>
+      </div>
+    </div>
+  `;
+
+  root.querySelector('#modal-close-btn').addEventListener('click', close);
+  root.querySelector('.modal-backdrop').addEventListener('click', (e) => {
+    if (e.target.classList.contains('modal-backdrop')) close();
+  });
+
+  const actionsContainer = root.querySelector('#modal-actions');
+  for (const act of actions) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `btn ${act.variant || 'btn-secondary'}`;
+    btn.textContent = act.label;
+    btn.addEventListener('click', () => act.onClick(close));
+    actionsContainer.appendChild(btn);
+  }
+
+  if (onMount) {
+    onMount(root.querySelector('#modal-body'), close);
+  }
+
+  root.querySelector('#modal-close-btn').focus();
+  return close;
+}
+
+export function renderLoadingSkeleton() {
+  return `
+    <div class="skeleton-page" aria-busy="true" aria-label="Memuat data">
+      <div class="skeleton skeleton-title"></div>
+      <div class="skeleton skeleton-card"></div>
+      <div class="skeleton skeleton-card"></div>
+    </div>
+  `;
+}
+
+export function renderEmptyState({ title, description, actionLabel = '', actionId = '' }) {
+  return `
+    <div class="empty-state stack-sm">
+      <svg class="empty-state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+      </svg>
+      <h3 style="margin:0;font-size:17px;">${escapeHtml(title)}</h3>
+      <p class="page-subtitle" style="margin:0;">${escapeHtml(description)}</p>
+      ${actionLabel ? `<div style="margin-top:8px;"><button type="button" class="btn btn-primary" id="${escapeHtml(actionId)}">${escapeHtml(actionLabel)}</button></div>` : ''}
+    </div>
+  `;
+}
+
+export function renderErrorState({ title = 'Terjadi kesalahan', message, retryId = 'retry-btn' }) {
+  return `
+    <div class="error-state stack-sm" role="alert">
+      <h3 style="margin:0;font-size:17px;color:var(--wrong);">${escapeHtml(title)}</h3>
+      <p class="page-subtitle" style="margin:0;">${escapeHtml(message)}</p>
+      <div style="margin-top:8px;">
+        <button type="button" class="btn btn-primary" id="${escapeHtml(retryId)}">Coba Lagi</button>
+      </div>
+    </div>
+  `;
+}
