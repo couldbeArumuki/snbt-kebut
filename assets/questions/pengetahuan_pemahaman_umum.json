@@ -91,5 +91,311 @@
     "pembahasan": "Frasa 'Layanan tersebut' merujuk kembali pada subjek yang diperkenalkan di kalimat pertama, yaitu 'Perpustakaan keliling'.",
     "tingkat": "mudah",
     "contoh": true
+  },
+  {
+    "id": "ppu-drive-to1403-32",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pola Frasa",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "(2) Indonesia dapat berada di ambang epidemi apabila tidak ada kebijakan dan kontrol khusus untuk penyakit tidak menular (PTM).",
+    "soal": "Frasa yang sebentuk dengan 'pertemuan khusus' adalah...",
+    "opsi": [
+      "peringkat dua.",
+      "masih bersifat.",
+      "penyakit kronis.",
+      "masa mendatang.",
+      "pemerintah pusat."
+    ],
+    "jawaban_benar": "penyakit kronis.",
+    "pembahasan": "Frasa 'pertemuan khusus' berpola Nomina (kata benda: pertemuan) + Adjektiva (kata sifat: khusus). Pola yang sama terdapat pada 'penyakit kronis' (Nomina: penyakit + Adjektiva: kronis).",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "ppu-drive-to1403-33",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Morfologi & Imbuhan",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "(6) Namun, sebagian besar dari program yang sudah ada belum menyeluruh dan pelaksanaannya sering kali masih bersifat sektoral.",
+    "soal": "Imbuhan me- yang sebentuk seperti pada kata 'menyeluruh' di kalimat (6) adalah...",
+    "opsi": [
+      "memesona.",
+      "mengkritik.",
+      "memproses.",
+      "merangkum.",
+      "mentransfer."
+    ],
+    "jawaban_benar": "memesona.",
+    "pembahasan": "'Menyeluruh' berasal dari meN- + seluruh (huruf awal s luluh menjadi meny-, bentuk adjektiva/sifat). Proses peluluhan KTSP yang sama terjadi pada 'memesona' (meN- + pesona -> memesona).",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "ppu-drive-to1403-34",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Sinonim Kontekstual",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "(5) Selama dekade terakhir ini, pemerintah berfokus pada tujuh bidang strategis yang meliputi peraturan, pengawasan, deteksi dini faktor risiko, informasi, pendidikan dan komunikasi, peningkatan manajemen kasus, peningkatan partisipasi masyarakat, serta replika program PTM.",
+    "soal": "Sinonim kata 'replika' berdasarkan bacaan tersebut, KECUALI...",
+    "opsi": [
+      "tiruan.",
+      "salinan.",
+      "gambar.",
+      "jiplakan.",
+      "duplikat."
+    ],
+    "jawaban_benar": "gambar.",
+    "pembahasan": "Dalam KBBI, replika bersinonim dengan duplikat, tiruan, salinan, atau jiplakan (model tiruan). Kata 'gambar' tidak sepadan maknanya dengan replika.",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "ppu-drive-to1403-35",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Makna Imbuhan me-kan",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "(6) Kematian akibat polusi udara terjadi setelah racun-racun yang terbawa udara kita hirup lalu mengendap di dalam tubuh kita dan memunculkan berbagai penyakit...",
+    "soal": "Makna imbuhan me-kan pada kata 'memunculkan' kalimat (6) sama dengan makna imbuhan me-kan pada kata...",
+    "opsi": [
+      "Memaafkan kesalahan orang lain dapat membantu menghilangkan stres.",
+      "Dialah yang memendamkan senjata itu di belakang rumah.",
+      "Pengawas memastikan peserta ujian membawa persyaratan yang sudah ditentukan.",
+      "Pemerintah membuat program literasi untuk meningkatkan minat membaca siswa.",
+      "Selain harga bawang, harga cabai juga memperlihatkan tren kenaikan."
+    ],
+    "jawaban_benar": "Pemerintah membuat program literasi untuk meningkatkan minat membaca siswa.",
+    "pembahasan": "'Memunculkan' bermakna kausatif: menyebabkan/membuat jadi muncul. Makna yang sama terdapat pada 'meningkatkan' (membuat menjadi meningkat).",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "ppu-drive-to1403-36",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Kelengkapan Frasa",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "(2) Orang tua yang terkena polusi udara mengakibatkan risiko serangan jantung dan strok.",
+    "soal": "Kata yang tepat untuk melengkapi '... otak' yang berkaitan dengan kata 'strok' pada kalimat (2) adalah...",
+    "opsi": [
+      "aliran.",
+      "serangan.",
+      "pembuluh.",
+      "penyakit.",
+      "dorongan."
+    ],
+    "jawaban_benar": "pembuluh.",
+    "pembahasan": "Strok terjadi akibat terganggunya atau pecahnya pembuluh darah di otak ('pembuluh otak').",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "ppu-drive-to1403-37",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pemahaman Isi Teks",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "(10) Ini juga akan meningkatkan daya saing Indonesia di pasar global, selain mempunyai peran penting dalam menyerap pasar tenaga kerja, khususnya generasi muda, kata Bamsoet.",
+    "soal": "Berdasarkan teks tersebut, pernyataan yang paling tepat adalah...",
+    "opsi": [
+      "Kementerian BUMN (Badan Usaha Milik Negara) berencana mendirikan Indonesia Battery Corporation (IBC) agar harga kendaraan listrik dapat berkurang.",
+      "Kendaraan listrik menggunakan satu pertiga komponen inti sehingga membuat harga kendaraan tersebut menjadi sangat mahal.",
+      "Selain mempunyai peran penting dalam menyerap pasar tenaga kerja, adanya pabrik baterai di Indonesia akan meningkatkan daya saing Indonesia di pasar global.",
+      "Ketua DPR RI, Bambang Soesatyo (Bamsoet), menyebut satu di antara komponen penting yang membuat harga kendaraan listrik mahal adalah baterai.",
+      "Seluruh masyarakat, pada awalnya, enggan beralih ke kendaraan listrik karena harga kendaraan listrik yang terhitung mahal."
+    ],
+    "jawaban_benar": "Selain mempunyai peran penting dalam menyerap pasar tenaga kerja, adanya pabrik baterai di Indonesia akan meningkatkan daya saing Indonesia di pasar global.",
+    "pembahasan": "Pernyataan tersebut sesuai dengan isi kalimat (9) dan (10). Opsi lain keliru pada fakta jabatan (Ketua MPR, bukan DPR), persentase harga baterai (1/3 harga jual, bukan 1/3 komponen), atau generalisasi ('Seluruh masyarakat').",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "ppu-drive-to1403-38",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pola Kalimat",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "(1) Ketua MPR RI, Bamsoet (Bambang Soesatyo), menyebutkan bahwa satu di antara komponen penting yang membuat harga kendaraan listrik mahal adalah baterai. (8) Holding yang dibentuk empat BUMN tersebut akan mengelola industri baterai yang terintegrasi dari hulu sampai ke hilir.",
+    "soal": "Kalimat yang sepola dalam teks tersebut adalah...",
+    "opsi": [
+      "kalimat (1) dan (3).",
+      "kalimat (1) dan (8).",
+      "kalimat (2) dan (5).",
+      "kalimat (3) dan (7).",
+      "kalimat (8) dan (10)."
+    ],
+    "jawaban_benar": "kalimat (1) dan (8).",
+    "pembahasan": "Baik kalimat (1) maupun kalimat (8) memiliki pola dasar kalimat aktif transitif S - P - O (Subjek perluasan diikuti verba aktif transitif + Objek).",
+    "tingkat": "sulit"
+  },
+  {
+    "id": "ppu-drive-to1403-39",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Makna Kelompok Kata",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "(6) Bahkan, dalam laporan itu diungkapkan pola konsumsi gim secara keseluruhan meningkat 75% di Amerika Serikat.",
+    "soal": "Makna kelompok kata 'pola konsumsi gim' pada kalimat (6) teks tersebut adalah...",
+    "opsi": [
+      "pola pemakaian hasil dalam negeri.",
+      "pola pemakaian barang hasil produksi.",
+      "pola tentang cara, usaha, dan sistem permainan.",
+      "pola yang langsung dipenuhi keperluan hidup kita.",
+      "pola informasi yang berkaitan dengan sejenis permainan."
+    ],
+    "jawaban_benar": "pola pemakaian barang hasil produksi.",
+    "pembahasan": "Menurut KBBI, kata 'konsumsi' bermakna pemakaian barang hasil produksi (pakaian, makanan, produk hiburan seperti gim, dsb.).",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "ppu-drive-to1403-40",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Sinonim",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "(4) Bersama Bahlil, Presiden juga melantik Nadiem Makarim sebagai Menteri Pendidikan, Kebudayaan, Riset, dan Teknologi.",
+    "soal": "Sinonim kata 'melantik' pada kalimat (4) teks tersebut adalah...",
+    "opsi": [
+      "menyetujui.",
+      "mendukung.",
+      "meresmikan.",
+      "mengucapkan.",
+      "memperkenalkan."
+    ],
+    "jawaban_benar": "meresmikan.",
+    "pembahasan": "Dalam konteks pengangkatan pejabat negara, 'melantik' berarti meresmikan pengangkatan seseorang ke dalam jabatan tertentu.",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "ppu-drive-to1403-41",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Melengkapi Paragraf",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "(1) Indonesia merupakan negara kepulauan yang memiliki keanekaragaman hayati yang sangat tinggi, baik keanekaragaman ekosistem, jenis, maupun genetik. (2) ... (3) Beberapa dari jenis flora dan fauna tersebut merupakan jenis endemik atau hanya tersebar pada areal tertentu.",
+    "soal": "Kalimat pasif yang tepat melengkapi paragraf rumpang tersebut adalah...",
+    "opsi": [
+      "Kerusakan tersebut dimulai dari penebangan hutan yang terjadi di mana-mana yang dialihkan menjadi perkebunan, penebangan pohon secara liar, ataupun menjadi tempat pembangunan kawasan perumahan serta penggundulan hutan secara ekstrem.",
+      "Ketika musim penghujan, bencana banjir pun tidak dapat dihindari karena pepohonan sudah tidak mampu lagi menyerap debit air hujan yang banyak karena pepohonan sudah banyak yang ditebangi sehingga air pun menggenangi pemukiman penduduk.",
+      "Menurut data Kementerian Perencanaan Nasional/BAPPENAS, tercatat 720 jenis mamalia (13% dari jumlah jenis dunia), 1.605 jenis burung (16% dari jumlah jenis dunia), 1.900 jenis kupu-kupu (10% dari jumlah jenis dunia), dan 91.251 jenis tumbuhan berspora (6% dari jumlah jenis dunia).",
+      "Selain itu, kerusakan hutan tentu saja berdampak juga pada kerusakan flora dan fauna karena hutan sebagai habitat asli mereka tumbuh dan berkembang.",
+      "Kita sebagai manusia yang diberi akal dan pikiran lebih mampu menjaga titipan Tuhan Yang Maha Esa."
+    ],
+    "jawaban_benar": "Menurut data Kementerian Perencanaan Nasional/BAPPENAS, tercatat 720 jenis mamalia (13% dari jumlah jenis dunia), 1.605 jenis burung (16% dari jumlah jenis dunia), 1.900 jenis kupu-kupu (10% dari jumlah jenis dunia), dan 91.251 jenis tumbuhan berspora (6% dari jumlah jenis dunia).",
+    "pembahasan": "Kalimat (3) merujuk kembali pada 'jenis flora dan fauna tersebut'. Kalimat yang mengandung verba pasif 'tercatat' sekaligus merinci jenis fauna dan flora adalah opsi data BAPPENAS tersebut.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "ppu-drive-to1403-42",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Kesamaan Makna Kalimat",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Sekitar 20 tahun yang lalu, penyakit ini banyak menyerang masyarakat kota besar dengan pola makan yang salah dan umur di atas 45 tahun.",
+    "soal": "Makna kalimat 'Kini, penyakit ini sudah semakin merata bukan hanya masyarakat di kota besar, melainkan juga banyak masyarakat daerah yang terserang penyakit ini dengan rentang umur yang lebih muda.' adalah...",
+    "opsi": [
+      "Pada penyakit ini sudah semakin merata bukan hanya masyarakat di kota besar, melainkan juga banyak masyarakat daerah yang terserang penyakit ini dengan rentang umur yang lebih muda.",
+      "Masa ini penyakit ini sudah semakin meluas bukan hanya masyarakat di kota besar, melainkan juga banyak masyarakat daerah yang terserang penyakit ini dengan rentang umur yang lebih muda.",
+      "Saat penyakit ini sudah semakin meluas bukan hanya masyarakat di kota besar, melainkan juga banyak masyarakat daerah yang terserang penyakit ini dengan rentang umur yang lebih muda.",
+      "Terkini penyakit ini sudah semakin seimbang bukan hanya masyarakat di kota besar, melainkan juga banyak masyarakat daerah yang terserang penyakit ini dengan rentang umur yang lebih muda.",
+      "Saat ini, penyakit ini sudah semakin seimbang bukan hanya masyarakat di kota besar, melainkan juga banyak masyarakat daerah yang terserang penyakit ini dengan batas jangkauan umur yang lebih muda."
+    ],
+    "jawaban_benar": "Masa ini penyakit ini sudah semakin meluas bukan hanya masyarakat di kota besar, melainkan juga banyak masyarakat daerah yang terserang penyakit ini dengan rentang umur yang lebih muda.",
+    "pembahasan": "'Kini' bermakna 'Masa ini', dan 'merata' dalam konteks penyebaran penyakit ke daerah lain bermakna 'meluas' (bukan 'seimbang').",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "ppu-drive-to1403-43",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Kesesuaian Pernyataan",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "(4) Sebagai gambaran, realisasi kunjungan wisatawan mancanegara selama 2019 mencapai 16,3 juta dari target 18 juta. (5) Dari total kunjungan itu, sebanyak 12% wisatawan berasal dari China atau setara dengan 1,95 juta orang.",
+    "soal": "Berdasarkan teks tersebut, pernyataan yang TIDAK SESUAI adalah...",
+    "opsi": [
+      "Dari total kunjungan wisatawan mancanegara tahun 2019, sebanyak 12% wisatawan berasal dari China, yaitu 16,3 juta orang.",
+      "Pada masa pandemi corona, untuk mengantisipasi penurunan kinerja pariwisata, pemerintah menyiapkan tiga strategi.",
+      "Kunjungan wisatawan China mengalami penurunan, baik sektor pariwisata, investasi, maupun perdagangan.",
+      "Virus corona memberi pengaruh pada industri pariwisata Indonesia.",
+      "Nilai investasi China terus meningkat dan menjadi kedua terbesar pada tahun 2019."
+    ],
+    "jawaban_benar": "Dari total kunjungan wisatawan mancanegara tahun 2019, sebanyak 12% wisatawan berasal dari China, yaitu 16,3 juta orang.",
+    "pembahasan": "Pada kalimat (4) dan (5), angka 16,3 juta adalah total seluruh wisatawan mancanegara, sedangkan 12% wisatawan asal China berjumlah 1,95 juta orang.",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "ppu-drive-to1403-44",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Penulisan Kata Berimbuhan",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Cermati penulisan kata berimbuhan me-kan pada kalimat-kalimat berikut.",
+    "soal": "Penulisan kata berimbuhan me-kan yang TIDAK TEPAT terdapat pada kalimat...",
+    "opsi": [
+      "Mematahkan leher saat pegal memang akan membuat sensasi ringan pada daerah sekitar leher dan pundak, tetapi sangat berbahaya.",
+      "Generasi muda harus mampu melahirkan inovasi yang bermanfaat, bukan hanya untuk dirinya, melainkan juga negara.",
+      "Pilot mengambil keputusan yang benar dengan kembali dan mendaratkan pesawat di bandara.",
+      "Setiap hari Jumat, Rendra membuatkan tetangganya makanan.",
+      "Semua pihak harus turut serta memromosikan penerapan pola hidup sehat dan mematuhi prokes."
+    ],
+    "jawaban_benar": "Semua pihak harus turut serta memromosikan penerapan pola hidup sehat dan mematuhi prokes.",
+    "pembahasan": "Kata dasar 'promosi' diawali gugus konsonan 'pr'. Menurut kaidah EYD, kata dasar berawalan gugus konsonan (pr, tr, kr, st) tidak luluh saat diberi awalan meN-, sehingga bentuk bakunya adalah 'mempromosikan', bukan 'memromosikan'.",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "ppu-drive-to1403-45",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Makna Kalimat",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "(2) Sebagai orang tua ataupun pendidik harus memiliki peran yang maksimal untuk mendukung proses pertumbuhan dan perkembangan anak.",
+    "soal": "Makna kalimat yang bercetak miring pada bacaan tersebut adalah...",
+    "opsi": [
+      "Hanya orang tua dan pendidik yang mampu mendukung proses pertumbuhan dan perkembangan anak.",
+      "Pendidik mengharapkan orang tua memiliki peran secara maksimal dalam mendukung proses pertumbuhan dan perkembangan anak.",
+      "Proses pertumbuhan atau perkembangan anak dapat mendukung oleh peran yang maksimal dari orang tua atau pendidik.",
+      "Orang tua akan mendukung proses pertumbuhan dan perkembangan anak jika mendapat peran yang maksimal dari pendidik.",
+      "Proses pertumbuhan dan perkembangan anak dapat didukung oleh peran yang maksimal dari orang tua atau pendidik."
+    ],
+    "jawaban_benar": "Proses pertumbuhan dan perkembangan anak dapat didukung oleh peran yang maksimal dari orang tua atau pendidik.",
+    "pembahasan": "Bentuk pasif yang tepat dan sepadan maknanya dengan kalimat aktif tersebut adalah 'Proses pertumbuhan dan perkembangan anak dapat didukung oleh peran yang maksimal dari orang tua atau pendidik.'",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "ppu-drive-to1403-46",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pemecahan Paragraf",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "(1)-(3) membahas definisi perkembangan anak dan peran fondasi keluarga. (4) Kedudukan keluarga sangat penting. (5) Perkembangan anak usia dini dicapai bertahap. (6) Peran orang tua saat ini kurang maksimal. (7) Orang tua memprioritaskan pekerjaan. (8) Partisipasi orang tua membuat anak berkembang maksimal.",
+    "soal": "Paragraf tersebut dapat dibuat dua paragraf. Penguraian paragraf yang tepat adalah...",
+    "opsi": [
+      "{1, 2} dan {3, 4, 5, 6, 7, 8}.",
+      "{1, 2, 3} dan {4, 5, 6, 7, 8}.",
+      "{1, 2, 3, 4} dan {5, 6, 7, 8}.",
+      "{1, 2, 3, 4, 5} dan {6, 7, 8}.",
+      "{1, 2, 3, 4, 5, 6} dan {7, 8}."
+    ],
+    "jawaban_benar": "{1, 2, 3, 4, 5} dan {6, 7, 8}.",
+    "pembahasan": "Kalimat (1)-(5) membahas konsep ideal perkembangan anak dan pentingnya keluarga, sedangkan mulai kalimat (6)-(8) bergeser ke kondisi aktual bahwa peran orang tua saat ini kurang maksimal karena kesibukan kerja.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "ppu-drive-to1403-47",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Kalimat Pembuka Paragraf",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "(1) ... (2) Meskipun penuh dengan keragaman budaya dan lain sebagainya, Indonesia tetap satu sesuai dengan semboyan bangsa Indonesia, yaitu Bhineka Tunggal Ika yang artinya 'meskipun berbeda-beda, tetap satu jua'.",
+    "soal": "Kalimat yang tepat untuk melengkapi kalimat pertama paragraf tersebut adalah...",
+    "opsi": [
+      "Berkembangnya agama-agama di Indonesia turut membantu perkembangan kebudayaan di Indonesia sehingga tercipta kebudayaan-kebudayaan agama yang berbeda.",
+      "Indonesia merupakan negara kepulauan yang penuh dengan kekayaan dan keragaman budaya, ras, bahasa daerah, suku bangsa, agama dan kepercayaan, serta masih banyak lainnya.",
+      "Bisa dikatakan bahwa Indonesia adalah negara dengan tingkat keanekaragaman yang tinggi, yang dikenal dengan heterogenitas tinggi.",
+      "Keanekaragaman yang ada bukan hanya berasal dari keanekaragaman budaya dari suku bangsa atau kelompok masyarakat saja, melainkan juga berasal dari peradaban tradisional dan modern serta kewilayahan.",
+      "Sebagaimana diketahui bahwa Indonesia begitu unggul bila dibandingkan dengan negara-negara lain yang juga memiliki budaya yang penuh beraneka ragam."
+    ],
+    "jawaban_benar": "Indonesia merupakan negara kepulauan yang penuh dengan kekayaan dan keragaman budaya, ras, bahasa daerah, suku bangsa, agama dan kepercayaan, serta masih banyak lainnya.",
+    "pembahasan": "Kalimat pembuka ini memperkenalkan kekayaan keragaman Indonesia secara umum sebelum kalimat (2) menyambung dengan 'Meskipun penuh dengan keragaman budaya dan lain sebagainya, Indonesia tetap satu...'.",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "ppu-drive-to1403-48",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Makna Frasa",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "(1) Pengamat pendidikan, Mohammad Abduhzen, menilai pendidikan di Indonesia terlalu kaku, birokratis, dan seperti hampa makna.",
+    "soal": "Frasa yang semakna dengan 'hampa makna' pada kalimat (1) adalah...",
+    "opsi": [
+      "tidak berisi.",
+      "bulan pertama.",
+      "akan dibangun.",
+      "tanaman perdu.",
+      "hak dan kewajiban."
+    ],
+    "jawaban_benar": "tidak berisi.",
+    "pembahasan": "'Hampa makna' berarti kosong dari isi atau makna ('tidak berisi').",
+    "tingkat": "mudah"
   }
 ]

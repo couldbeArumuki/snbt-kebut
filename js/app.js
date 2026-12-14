@@ -37,6 +37,12 @@ function updateBottomNav(routeName) {
   });
 }
 
+function triggerViewTransition() {
+  mainContent.classList.remove('page-enter');
+  void mainContent.offsetWidth;
+  mainContent.classList.add('page-enter');
+}
+
 async function handleRoute() {
   if (!isReady) return;
   const rawHash = window.location.hash || '#home';
@@ -67,6 +73,7 @@ async function handleRoute() {
     updateBottomNav('home');
     await renderHomeView(mainContent, navigate);
   }
+  triggerViewTransition();
 }
 
 async function initApp() {

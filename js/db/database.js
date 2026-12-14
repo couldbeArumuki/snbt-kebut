@@ -11,6 +11,8 @@ import {
 
 const DB_NAME = 'snbt-kebut-db';
 const DB_VERSION = 1;
+const SEED_BANK_VERSION = '2026-12-14-drive-v2';
+const SEED_BANK_KEY = 'snbt_kebut_seed_bank_ver';
 
 export const STORES = {
   SUBTESTS: 'subtests',
@@ -102,7 +104,9 @@ export async function ensureSeeded() {
   }
 
   const existingQuestions = await getAllRecords(db, STORES.QUESTIONS);
-  if (existingQuestions.length === 0) {
+  const loadedSeedVer = localStorage.getItem(SEED_BANK_KEY);
+  if (existingQuestions.length === 0 || loadedSeedVer !== SEED_BANK_VERSION) {
+    const existingIds = new Set(existingQuestions.map((q) => q.id));
     const allSeedQuestions = [];
     for (const subtest of subtests) {
       try {
@@ -110,7 +114,9 @@ export async function ensureSeeded() {
         if (res.ok) {
           const list = await res.json();
           for (const q of list) {
-            allSeedQuestions.push({ ...q, source: 'seed' });
+            if (!existingIds.has(q.id) || q.source === 'seed') {
+              allSeedQuestions.push({ ...q, source: 'seed' });
+            }
           }
         }
       } catch (err) {
@@ -119,6 +125,11 @@ export async function ensureSeeded() {
     }
     if (allSeedQuestions.length > 0) {
       await putManyRecords(db, STORES.QUESTIONS, allSeedQuestions);
+    }
+    try {
+      localStorage.setItem(SEED_BANK_KEY, SEED_BANK_VERSION);
+    } catch {
+      // Abaikan
     }
   }
 

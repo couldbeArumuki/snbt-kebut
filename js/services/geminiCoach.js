@@ -1,4 +1,4 @@
-export const GEMINI_MODEL = 'gemini-3.5-flash-lite';
+export const GEMINI_MODEL = 'gemini-3.5-flash';
 const REQUEST_TIMEOUT_MS = 25000;
 
 function getEndpoint(apiKey) {

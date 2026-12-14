@@ -111,4 +111,4 @@ Semua aset menggunakan path relatif (`./`), sehingga siap di-host gratis di GitH
 4. Pada bagian **Build and deployment**, pilih **Deploy from a branch**, branch `main`, folder `/ (root)`, lalu klik **Save**.
 5. Tunggu 1-2 menit, lalu buka URL `https://<username>.github.io/snbt-kebut/`. GitHub Pages menyediakan HTTPS otomatis sehingga Service Worker offline dan fitur "Install App / Add to Home Screen" di HP langsung aktif.
 
-Catatan: Jika kamu menambah atau mengubah file setelah deploy, naikkan versi `CACHE_NAME` di `sw.js` (saat ini `v6`) agar browser mengambil pembaruan aset. Setelah deploy, muat ulang aplikasi agar Service Worker baru aktif.
+Catatan: Jika kamu menambah atau mengubah file setelah deploy, naikkan versi `CACHE_NAME` di `sw.js` (misal dari `v4` ke `v5`) agar browser mengambil pembaruan aset.

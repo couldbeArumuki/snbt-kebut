@@ -85,5 +85,122 @@
     "pembahasan": "Selisih rasio = 5 - 3 = 2 bagian, yang bernilai Rp36.000. Maka 1 bagian = 36.000 / 2 = Rp18.000. Jumlah rasio = 3 + 5 = 8 bagian, sehingga total tabungan = 8 x 18.000 = 144.000.",
     "tingkat": "sulit",
     "contoh": true
+  },
+  {
+    "id": "pm-drive-24-01",
+    "subtest": "penalaran_matematika",
+    "topik": "Aritmetika Sosial",
+    "tipe": "isian_singkat",
+    "teks_stimulus": "Suatu konter handphone menawarkan handphone A seharga Rp10.000.000,00 dengan diskon 20%. Pembelian secara angsuran mewajibkan uang muka 10% dari harga setelah diskon. Konter itu juga menjual casing Rp90.000,00 dan pelindung layar Rp150.000,00.",
+    "soal": "Jika kamu punya uang Rp1.500.000,00 untuk membayar uang muka ditambah casing dan pelindung layar, lalu kembaliannya untuk pulsa, berapa rupiah biaya untuk pulsa? (Angka saja).",
+    "opsi": [],
+    "jawaban_benar": "460000",
+    "pembahasan": "Harga setelah diskon 20% = 80% x 10.000.000 = 8.000.000. Uang muka 10% = 800.000. Total belanja = 800.000 + 90.000 + 150.000 = 1.040.000. Sisa untuk pulsa = 1.500.000 - 1.040.000 = 460.000.",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "pm-drive-24-02",
+    "subtest": "penalaran_matematika",
+    "topik": "Fungsi & Pemodelan",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Sebuah kolam berbentuk persegi dengan panjang sisi 4 m. Sebuah batu dilemparkan tepat di tengah kolam sehingga timbul riak gelombang berbentuk lingkaran yang melebar 10 cm tiap detik.",
+    "soal": "Jika R(t) menyatakan jari-jari riak gelombang setelah t detik, maka R(t) dapat dinyatakan dengan persamaan (dalam cm)...",
+    "opsi": [
+      "R(t) = 10t",
+      "R(t) = 5t",
+      "R(t) = 2,5t",
+      "R(t) = 10t - 4",
+      "R(t) = 5t - 4"
+    ],
+    "jawaban_benar": "R(t) = 10t",
+    "pembahasan": "Karena jari-jari riak melebar sebesar 10 cm setiap 1 detik dari titik awal 0 cm, maka setelah t detik jari-jarinya adalah R(t) = 10t.",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "pm-drive-24-03",
+    "subtest": "penalaran_matematika",
+    "topik": "Pertidaksamaan & Pemodelan",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Sebuah balon berbentuk bulat sempurna ditiup sehingga jari-jarinya bertambah 1,5 cm/detik. Jika jari-jari balon melebihi 24 cm maka balon akan meledak.",
+    "soal": "Jika D(t) adalah himpunan waktu t (dalam detik) saat balon belum meledak, maka D(t) adalah...",
+    "opsi": [
+      "{t | 0 <= t <= 16, t elemen R}",
+      "{t | 0 <= t <= 24, t elemen R}",
+      "{t | 1,5 <= t <= 24, t elemen R}",
+      "{t | 1,5 <= t <= 16, t elemen R}",
+      "{t | 0 <= t <= 1,5, t elemen R}"
+    ],
+    "jawaban_benar": "{t | 0 <= t <= 16, t elemen R}",
+    "pembahasan": "Balon belum meledak selama jari-jari 1,5t <= 24, yaitu t <= 24 / 1,5 = 16 detik, dengan t >= 0.",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "pm-drive-24-04",
+    "subtest": "penalaran_matematika",
+    "topik": "Geometri Lingkaran (Taman Bermain)",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Pada taman bermain terdapat 6 wahana (H, J, B, L, A, P) mengelilingi lapangan rumput hijau berbentuk lingkaran.",
+    "gambar": "./assets/question-images/pkpm24_taman.jpg",
+    "soal": "Jika lapangan rumput hijau tersebut berdiameter 30 m, maka luasnya adalah...",
+    "opsi": [
+      "225π",
+      "400π",
+      "625π",
+      "600π",
+      "1000π"
+    ],
+    "jawaban_benar": "225π",
+    "pembahasan": "Diameter = 30 m berarti jari-jari r = 15 m. Luas lingkaran = π r^2 = π (15^2) = 225π.",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "pm-drive-24-05",
+    "subtest": "penalaran_matematika",
+    "topik": "Geometri Lingkaran (Taman Bermain)",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Jarak antar wahana bersebelahan adalah 50 m, kecuali jarak antara L dan B serta antara A dan L yang keduanya berjarak 80 m. Jalur memutar J-B dan A-L berbentuk setengah lingkaran.",
+    "gambar": "./assets/question-images/pkpm24_taman.jpg",
+    "soal": "Andi ingin pergi dari wahana H menuju wahana L melalui jalur memutar setengah lingkaran. Jarak terpendek Andi adalah...",
+    "opsi": [
+      "180 meter",
+      "230 meter",
+      "100 + 40π meter",
+      "130 + 25π meter",
+      "100 + 130π meter"
+    ],
+    "jawaban_benar": "130 + 25π meter",
+    "pembahasan": "Rute memutar terpendek dari H ke L adalah H -> J (50 m), busur setengah lingkaran J -> B (diameter 50 m, panjang busur = 1/2 x π x 50 = 25π m), lalu B -> L (80 m). Total = 50 + 80 + 25π = 130 + 25π meter.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "pm-drive-24-06",
+    "subtest": "penalaran_matematika",
+    "topik": "Jarak & Waktu (Taman Bermain)",
+    "tipe": "isian_singkat",
+    "teks_stimulus": "Jarak antar wahana bersebelahan 50 m, kecuali B-L dan A-L masing-masing 80 m. Andi berjalan 10 meter setiap 20 detik.",
+    "gambar": "./assets/question-images/pkpm24_taman.jpg",
+    "soal": "Jika Andi berjalan menuju wahana L dari wahana J dan melalui wahana A, berapa detik waktu tersingkat yang dapat ditempuh Andi?",
+    "opsi": [],
+    "jawaban_benar": "360",
+    "pembahasan": "Rute tersingkat J -> B -> A -> L: J-B = 50 m, B-A = 50 m, A-L = 80 m. Total jarak = 50 + 50 + 80 = 180 m. Kecepatan = 10 m / 20 dtk = 0,5 m/dtk. Waktu = 180 / 0,5 = 360 detik.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "pm-drive-24-07",
+    "subtest": "penalaran_matematika",
+    "topik": "Aritmetika Sosial (Bunga Tunggal)",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Pak Yudit menabung di bank sebesar Rp5.000.000,00 dan dikenakan bunga tunggal sebesar 10% per tahun. Besar tabungan Pak Yudit setelah 3 tahun adalah...",
+    "opsi": [
+      "Rp8.500.000,00",
+      "Rp7.500.000,00",
+      "Rp6.500.000,00",
+      "Rp5.750.000,00",
+      "Rp5.500.000,00"
+    ],
+    "jawaban_benar": "Rp6.500.000,00",
+    "pembahasan": "Bunga 3 tahun = 3 x 10% x 5.000.000 = 1.500.000. Total tabungan = 5.000.000 + 1.500.000 = Rp6.500.000,00.",
+    "tingkat": "mudah"
   }
 ]
