@@ -162,6 +162,7 @@ export async function renderQuizView(container, navigate) {
         tipe: item.tipe,
         soal: item.soal,
         teks_stimulus: item.teks_stimulus,
+        gambar: item.gambar || '',
         userAnswer,
         correctAnswer: item.jawaban_benar,
         pembahasan: item.pembahasan,
@@ -490,6 +491,8 @@ export async function renderQuizView(container, navigate) {
         </div>
 
         ${item.teks_stimulus ? `<div class="stimulus-box">${escapeHtml(item.teks_stimulus)}</div>` : ''}
+
+        ${item.gambar ? `<div class="question-image-wrap"><img src="${escapeHtml(item.gambar)}" alt="Ilustrasi soal" class="question-image" loading="lazy"></div>` : ''}
 
         <p class="question-text">${escapeHtml(item.soal)}</p>
 

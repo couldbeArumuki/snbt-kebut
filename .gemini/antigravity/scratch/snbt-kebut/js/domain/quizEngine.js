@@ -62,6 +62,7 @@ export function prepareQuizItem(question) {
     topik: question.topik,
     tipe: question.tipe,
     teks_stimulus: question.teks_stimulus || '',
+    gambar: question.gambar || '',
     soal: question.soal,
     shuffledOptions: hasOptions ? shuffleArray(question.opsi) : [],
     jawaban_benar: question.jawaban_benar,

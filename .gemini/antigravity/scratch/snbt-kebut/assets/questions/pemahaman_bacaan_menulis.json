@@ -91,5 +91,275 @@
     "pembahasan": "'Di' sebagai kata depan (preposisi) yang menunjukkan tempat atau posisi harus ditulis terpisah dari kata yang mengikutinya: 'di atas'. Berbeda dengan 'diletakkan' yang merupakan awalan verba pasif sehingga ditulis serangkai.",
     "tingkat": "mudah",
     "contoh": true
+  },
+  {
+    "id": "pbm-drive-to1403-49",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Rujukan Kata",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "(6) Bahkan, K-Drama yang diproduksi di Korea dan menyebar di berbagai negara menjadi bagian diskursus penting yang menjadi identitas negara tersebut. (7) Hal ini juga menjadi jalan sebagai diplomasi lunak ke berbagai negara dan secara tidak langsung menerima produk-produk dari Korea tanpa ada resistensi.",
+    "soal": "Kata 'ini' pada kalimat (7) merujuk pada...",
+    "opsi": [
+      "K-Drama yang menyebar di berbagai negara.",
+      "bagian diskursus penting sebagai identitas.",
+      "K-Drama yang diproduksi di Korea.",
+      "studi K-Drama yang semakin komersial.",
+      "K-Drama yang diproduksi sebagai identitas negara."
+    ],
+    "jawaban_benar": "K-Drama yang diproduksi sebagai identitas negara.",
+    "pembahasan": "Frasa 'Hal ini' pada kalimat (7) merujuk pada gagasan kalimat (6) sebelumnya, yakni fenomena K-Drama yang diproduksi Korea dan menjadi identitas negara tersebut sehingga berperan sebagai diplomasi lunak.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "pbm-drive-to1403-50",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Penggabungan Kalimat & Konjungsi",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "(9) Media sosial juga sangat memengaruhi budaya pop di Indonesia. (10) Budaya pop menjanjikan individualisme dalam kebebasan berkreasi hingga terkenal dan menjadi makroselebritas.",
+    "soal": "Kalimat manakah yang paling tepat sebagai penggabungan kalimat (9) dan (10)?",
+    "opsi": [
+      "Media sosial juga sangat memengaruhi budaya pop di Indonesia sehingga budaya pop menjanjikan individualisme dalam kebebasan berkreasi hingga terkenal dan menjadi makroselebritas.",
+      "Media sosial juga sangat memengaruhi budaya pop di Indonesia apabila budaya pop menjanjikan individualisme dalam kebebasan berkreasi hingga terkenal dan menjadi makroselebritas.",
+      "Media sosial juga sangat memengaruhi budaya pop di Indonesia karena budaya pop menjanjikan individualisme dalam kebebasan berkreasi hingga terkenal dan menjadi makroselebritas.",
+      "Budaya pop menjanjikan individualisme dalam kebebasan berkreasi hingga terkenal dan menjadi makroselebritas jadi media sosial juga sangat memengaruhi budaya pop di Indonesia.",
+      "Budaya pop menjanjikan individualisme dalam kebebasan berkreasi hingga terkenal dan menjadi makroselebritas karena itu media sosial juga sangat memengaruhi budaya pop di Indonesia."
+    ],
+    "jawaban_benar": "Media sosial juga sangat memengaruhi budaya pop di Indonesia karena budaya pop menjanjikan individualisme dalam kebebasan berkreasi hingga terkenal dan menjadi makroselebritas.",
+    "pembahasan": "Hubungan antara pengaruh media sosial terhadap budaya pop (kalimat 9) dan daya tarik kebebasan berkreasi individu (kalimat 10) tepat dihubungkan secara kausal dengan konjungsi 'karena'.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "pbm-drive-to1403-51",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Kesamaan Makna Kalimat",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Kalimat (5): Korean Drama (K-Drama), awalnya sekitar tahun 2000-an di Indonesia, dianggap hanya sebuah hiburan, tetapi kalau dilihat perkembangannya, ternyata studinya semakin komersial.",
+    "soal": "Kalimat yang semakna dengan kalimat (5) pada teks tersebut adalah...",
+    "opsi": [
+      "Korean Drama (K-Drama) dianggap sebuah hiburan saja, tetapi kalau dilihat perkembangannya, ternyata studinya semakin komersial di awal sekitar tahun 2000-an di Indonesia.",
+      "Pada awalnya, sekitar tahun 2000-an, Korean Drama (K-Drama) dianggap hanya sebuah hiburan oleh masyarakat Indonesia, tetapi dalam perkembangannya, studi mengenai K-Drama ternyata semakin komersial.",
+      "Korean Drama (K-Drama) dianggap hanya sebuah hiburan, tetapi kalau dilihat perkembangannya di awal sekitar tahun 2000-an di Indonesia, ternyata studinya semakin komersial.",
+      "Pada awal perkembangannya sekitar tahun 2000-an di Indonesia, Korean Drama (K-Drama) dianggap hanya sebuah hiburan, tetapi jika makin dilihat, ternyata studinya semakin komersial.",
+      "Korean Drama (K-Drama) dianggap hanya sebuah hiburan pada awal perkembangannya sekitar tahun 2000-an di Indonesia, tetapi ternyata studi komersial mengenai K-Drama ini semakin terlihat."
+    ],
+    "jawaban_benar": "Pada awalnya, sekitar tahun 2000-an, Korean Drama (K-Drama) dianggap hanya sebuah hiburan oleh masyarakat Indonesia, tetapi dalam perkembangannya, studi mengenai K-Drama ternyata semakin komersial.",
+    "pembahasan": "Kalimat tersebut mempertahankan proposisi waktu ('awalnya sekitar tahun 2000-an'), tempat ('masyarakat Indonesia'), serta pertentangan ('dianggap hanya hiburan' vs 'dalam perkembangannya studi mengenai K-Drama semakin komersial') dengan struktur efektif.",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "pbm-drive-to1403-52",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Inti Bacaan",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "(1) Tumpeng merupakan hidangan khas Indonesia yang biasanya disajikan dengan meletakkan nasi berbentuk kerucut di bagian tengah kemudian dikelilingi lauk-pauk dan sayuran untuk merayakan hari spesial. (2) Namun, jika dipahami lebih jauh, tumpeng ternyata memiliki filosofi yang mendalam. ... (11) Secara garis besar, tumpeng merupakan wujud dari nilai toleransi dan kekaguman atas kebesaran Tuhan Yang Maha Esa.",
+    "soal": "Apa inti bacaan pada teks tersebut?",
+    "opsi": [
+      "Tumpeng adalah hidangan khas Indonesia yang menggambarkan kondisi geografis Indonesia yang dipenuhi gunung berapi.",
+      "Tumpeng merupakan hidangan khas Indonesia yang merupakan wujud dari toleransi dan kekaguman atas kebesaran Tuhan.",
+      "Tumpeng bermakna agar kita senantiasa keluar dengan sungguh-sungguh dan selalu memohon pertolongan pada Tuhan.",
+      "Tumpeng memiliki filosofi mendalam yang merupakan wujud dari nilai toleransi dan kekaguman atas kebesaran Tuhan.",
+      "Tumpeng sengaja dibentuk kerucut sebagai perwujudan gunung berapi tempat bersemayam para Hyang atau arwah leluhur."
+    ],
+    "jawaban_benar": "Tumpeng memiliki filosofi mendalam yang merupakan wujud dari nilai toleransi dan kekaguman atas kebesaran Tuhan.",
+    "pembahasan": "Inti bacaan merangkum gagasan pokok paragraf pertama (kalimat 2: tumpeng memiliki filosofi mendalam) dan kesimpulan paragraf kedua (kalimat 11: wujud nilai toleransi dan kekaguman atas kebesaran Tuhan).",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "pbm-drive-to1403-53",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Diksi & Sinonim",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Namun, jika dipahami lebih jauh, tumpeng ternyata memiliki filosofi yang mendalam.",
+    "soal": "Kata yang paling tepat menggantikan kata 'filosofi' dalam kalimat (2) adalah...",
+    "opsi": [
+      "definisi.",
+      "hakikat.",
+      "konsep.",
+      "batasan.",
+      "makna."
+    ],
+    "jawaban_benar": "makna.",
+    "pembahasan": "Dalam konteks kalimat bahwa tumpeng melambangkan nilai-nilai dan pesan kehidupan yang mendalam, kata yang paling tepat menggantikan 'filosofi' adalah 'makna'.",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "pbm-drive-to1403-54",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Koherensi Paragraf",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "(8) Kerucut nasi yang menjulang tinggi berkembang menjadi lambang dari keagungan Tuhan Sang Maha Pencipta. (9) Lauk-pauk dan sayuran di sekeliling nasi menjadi simbol isi alam.",
+    "soal": "Kalimat 'Selain itu, warna putih pada nasi tumpeng melambangkan kesucian, sedangkan kuning melambangkan kekayaan dan moral yang luhur.' paling tepat ditempatkan setelah kalimat...",
+    "opsi": [
+      "(11).",
+      "(10).",
+      "(9).",
+      "(8).",
+      "(7)."
+    ],
+    "jawaban_benar": "(8).",
+    "pembahasan": "Kalimat (8) membahas simbol dari kerucut nasi, sementara kalimat (9) berpindah membahas lauk-pauk dan sayuran. Penjelasan tentang warna nasi paling koheren ditempatkan tepat setelah kalimat (8).",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "pbm-drive-to1403-55",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Kepaduan Paragraf",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "(7) Ruit memulai pekerjaannya pada 1984 sewaktu operasi katarak masih dilakukan dengan mengangkat seluruh katarak yang keruh dan memberikan pasien kacamata tebal. (8) Katarak adalah gangguan penglihatan yang diakibatkan munculnya selaput putih yang menutupi lensa mata. (9) Dia menemukan bahwa kebanyakan orang tidak akan memakai kacamata itu dan operasi tersebut bisa menimbulkan komplikasi parah. (10) Ia kemudian yang memelopori teknik sederhana dengan menghilangkan katarak tanpa jahitan...",
+    "soal": "Kalimat yang tidak berkaitan dengan gagasan utama bacaan adalah...",
+    "opsi": [
+      "(6).",
+      "(7).",
+      "(8).",
+      "(9).",
+      "(10)."
+    ],
+    "jawaban_benar": "(8).",
+    "pembahasan": "Gagasan utama teks adalah kiprah dan inovasi operasi katarak oleh dr. Sanduk Ruit. Kalimat (8) berisi definisi umum penyakit katarak yang memutus alur cerita antara kalimat (7) dan (9).",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "pbm-drive-to1403-56",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Kehematan Kalimat",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Kalimat (7): Ruit memulai pekerjaannya pada 1984 sewaktu operasi katarak masih dilakukan dengan mengangkat seluruh katarak yang keruh dan memberikan pasien kacamata tebal.",
+    "soal": "Kata yang dapat dihilangkan tanpa mengubah makna secara keseluruhan pada kalimat (7) adalah...",
+    "opsi": [
+      "pada.",
+      "masih.",
+      "dengan.",
+      "yang.",
+      "pasien."
+    ],
+    "jawaban_benar": "yang.",
+    "pembahasan": "Menghilangkan kata penghubung 'yang' pada frasa 'katarak yang keruh' menjadi 'katarak keruh' tetap mempertahankan makna keseluruhan kalimat.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "pbm-drive-to1403-57",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Kalimat Efektif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Kalimat (10): Ia kemudian yang memelopori teknik sederhana dengan menghilangkan katarak tanpa jahitan, tetapi melalui sayatan kecil dan menggantinya dengan lensa buatan berbiaya rendah.",
+    "soal": "Kalimat (10) perlu disempurnakan dengan cara...",
+    "opsi": [
+      "menghilangkan kata yang.",
+      "menghilangkan kemudian.",
+      "menghilangkan kata dengan.",
+      "menambahkan yang sebelum kecil.",
+      "mengganti dan menjadi kata atau."
+    ],
+    "jawaban_benar": "menghilangkan kata yang.",
+    "pembahasan": "Kata 'yang' setelah 'Ia kemudian' membuat kalimat kehilangan predikat utama (semua verba masuk ke dalam klausa perluasan subjek). Menghilangkan 'yang' menjadikan 'memelopori' sebagai predikat aktif yang jelas.",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "pbm-drive-to1403-58",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Tanda Baca",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "(1) Deputi Bidang Koordinasi Ekonomi Makro dan Keuangan Kemenko Perekonomian, Iskandar Simorangkir, mengungkap rencana subsidi e-commerce... (6) Menteri Pariwisata dan Ekonomi Kreatif (Menparekraf), Sandiaga Uno pun sempat memastikan aturan subsidi ongkir akan terbit dua pekan sebelum Lebaran...",
+    "soal": "Kalimat yang memiliki kesalahan tanda baca adalah...",
+    "opsi": [
+      "kalimat (1).",
+      "kalimat (5).",
+      "kalimat (6).",
+      "kalimat (11).",
+      "kalimat (12)."
+    ],
+    "jawaban_benar": "kalimat (6).",
+    "pembahasan": "Pada kalimat (6), aposisi/keterangan jabatan 'Menteri Pariwisata dan Ekonomi Kreatif (Menparekraf)' tidak memerlukan tanda koma tunggal sebelum nama pejabat jika tidak diapit dua koma (atau seharusnya tanpa koma).",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "pbm-drive-to1403-59",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Konjungsi Antarkalimat",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "(1) Deputi Bidang Koordinasi Ekonomi Makro dan Keuangan Kemenko Perekonomian, Iskandar Simorangkir, mengungkap rencana subsidi e-commerce dari pemerintah tetap berjalan. (2) ..., dia menuturkan bahwa pihak Kementerian Perdagangan yang akan memberikan rincian lebih lanjut soal ini.",
+    "soal": "Kata sambung yang paling tepat melengkapi kalimat (2) adalah...",
+    "opsi": [
+      "Jadi.",
+      "Bahkan.",
+      "Oleh karena itu.",
+      "Dengan demikian.",
+      "Meskipun demikian."
+    ],
+    "jawaban_benar": "Meskipun demikian.",
+    "pembahasan": "Kalimat (1) menjelaskan bahwa program tetap berjalan dari Kemenko Perekonomian, sedangkan kalimat (2) memberi keterangan kontras ringan bahwa rincian teknisnya berada di pihak Kementerian Perdagangan, sehingga tepat memakai 'Meskipun demikian'.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "pbm-drive-to1403-60",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Simpulan Teks",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Pemerintah memastikan rencana subsidi ongkir belanja daring tetap berjalan dengan anggaran Rp500 miliar untuk mengompensasi larangan mudik dan meringankan beban ongkos kirim produk sektor ekonomi kreatif.",
+    "soal": "Simpulan yang tepat atas teks tersebut adalah...",
+    "opsi": [
+      "Rencana subsidi ongkir dari pemerintah bagi e-commerce akan diterbitkan dua minggu sebelum Lebaran.",
+      "Pemerintah menyiapkan Rp500 miliar untuk subsidi ongkos kirim belanja secara daring untuk meringankan beban ekonomi masyarakat.",
+      "Subsidi ongkir sebesar Rp500 miliar dari pemerintah akan tetap berjalan untuk mendukung program di rumah saja.",
+      "Rencana subsidi ongkir e-commerce pemerintah tetap berjalan dan diharapkan dapat mengurangi beban sektor ekonomi kreatif.",
+      "Rencana subsidi ongkos kirim untuk belanja secara daring pada e-commerce tetap berjalan demi berlangsungnya hari belanja online."
+    ],
+    "jawaban_benar": "Rencana subsidi ongkir e-commerce pemerintah tetap berjalan dan diharapkan dapat mengurangi beban sektor ekonomi kreatif.",
+    "pembahasan": "Simpulan mencakup gagasan utama paragraf 1 (rencana subsidi ongkir tetap berjalan) dan penegasan tujuan pada paragraf 2 (mengurangi beban ongkir sektor ekonomi kreatif).",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "pbm-drive-to1403-61",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Kata Baku",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "(2) Intensitas hujan membuat sungai meluap. (3) Tim kebencanaan JQR... (4) pendistribusian dukungan logistik... (5) warga yang peduli. (6) Hal ini membuat akselerasi respon lebih cepat bagi laporan yang bersifat darurat di lapangan.",
+    "soal": "Penulisan kata bercetak tebal pada teks tersebut yang tidak baku terdapat pada kalimat...",
+    "opsi": [
+      "(2).",
+      "(3).",
+      "(4).",
+      "(5).",
+      "(6)."
+    ],
+    "jawaban_benar": "(6).",
+    "pembahasan": "Pada kalimat (6) tertulis kata 'respon', padahal bentuk baku menurut KBBI adalah 'respons' (berakhiran huruf s).",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "pbm-drive-to1403-62",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Perluasan Kalimat & Kepaduan",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "(1) Selama sepekan, terhitung dari 7-14 Februari 2021, Jabar Quick Response (JQR) menanggapi kejadian banjir di empat kota dan kabupaten yang ada di Jawa Barat. (2) Intensitas hujan membuat sungai meluap.",
+    "soal": "Kalimat manakah yang paling tepat sebagai perluasan kalimat (2) agar padu dengan kalimat yang lain?",
+    "opsi": [
+      "Akan tetapi, intensitas hujan yang membuat sungai-sungai besar meluap ternyata berakibat pada terendamnya permukiman warga di sekitar lokasi sungai.",
+      "Sungai-sungai yang meluap disebabkan oleh intensitas hujan yang tinggi dan berakibat juga pada terendamnya permukiman warga di sekitar lokasi sungai.",
+      "Intensitas hujan yang tinggi beberapa hari terakhir membuat sungai-sungai besar di kota/kabupaten tersebut meluap dan merendam pemukiman warga di sekitar lokasi sungai.",
+      "Meskipun demikian, intensitas hujan beberapa hari terakhir yang membuat sungai-sungai besar di Indonesia menjadi meluap dan merendam permukiman warga di sekitar sungai.",
+      "Intensitas hujan beberapa hari terakhir yang menjadikan sungai-sungai meluap merendam permukiman warga di sekitar lokasi banjir."
+    ],
+    "jawaban_benar": "Intensitas hujan yang tinggi beberapa hari terakhir membuat sungai-sungai besar di kota/kabupaten tersebut meluap dan merendam pemukiman warga di sekitar lokasi sungai.",
+    "pembahasan": "Perluasan ini mempertahankan subjek awal ('Intensitas hujan...'), mengacu kembali ke 'kota/kabupaten tersebut' pada kalimat (1), serta menjelaskan akibat banjir secara langsung tanpa konjungsi pertentangan yang keliru.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "pbm-drive-to1403-63",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Urutan Kalimat Paragraf",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "(7) Menurut Fayzal, beberapa tantangan di lapangan adalah warga enggan meninggalkan rumah saat dievakuasi. (8) Selain membantu proses evakuasi, tim JQR turut mendistribusikan bantuan. (9) Banyak warga yang tidak memahami tujuan evakuasi. (10) Bantuan berasal dari berbagai lembaga mitra. (11) Tentu saja itu menjadi tantangan berkomunikasi agar warga mau dievakuasi. (12) Berbagai bantuan seperti sembako dan alat kebersihan didistribusikan.",
+    "soal": "Urutan kalimat acak yang tepat untuk paragraf 2 teks tersebut adalah...",
+    "opsi": [
+      "7-9-12-8-11-10.",
+      "7-9-11-8-12-10.",
+      "7-9-11-12-8-10.",
+      "9-7-12-8-10-11.",
+      "9-7-10-8-12-11."
+    ],
+    "jawaban_benar": "7-9-11-8-12-10.",
+    "pembahasan": "Alur yang runtut: tantangan evakuasi (7) -> alasan warga enggan (9) -> tantangan komunikasi tim (11) -> transisi 'Selain membantu evakuasi, distribusi bantuan' (8) -> jenis bantuan (12) -> daftar penyumbang bantuan (10).",
+    "tingkat": "sedang"
   }
 ]

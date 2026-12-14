@@ -91,5 +91,149 @@
     "pembahasan": "Susun pertidaksamaan dari yang paling banyak ke paling sedikit: dari kalimat pertama diperoleh Dito > Bima > Ayu. Dari kalimat kedua diperoleh Ayu > Citra > Eka. Menggabungkan keduanya: Dito > Bima > Ayu > Citra > Eka. Jadi pembaca paling sedikit adalah Eka.",
     "tingkat": "mudah",
     "contoh": true
+  },
+  {
+    "id": "pu-drive-pt-01",
+    "subtest": "penalaran_umum",
+    "topik": "Modus Ponens, Tollens, & Silogisme",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Jika seseorang menjadi pionir, selalu melakukan inovasi, mengatasi secara kreatif, dan hasil pekerjaannya dapat menjadi terobosan baru. Jika orang itu malas melakukan inovasi, mengatasi masalah dengan cara tidak kreatif, dan tidak menyukai keunikan.",
+    "soal": "Manakah kesimpulan yang BENAR?",
+    "opsi": [
+      "Orang itu malas melakukan terobosan.",
+      "Orang itu bukan seorang reformis.",
+      "Orang itu bukan seorang pionir.",
+      "Orang itu tidak pernah melakukan inovasi.",
+      "Orang itu tidak melakukan pembaharuan."
+    ],
+    "jawaban_benar": "Orang itu bukan seorang pionir.",
+    "pembahasan": "Bentuk implikasi: P -> Q, dengan P = menjadi pionir, Q = selalu berinovasi, kreatif, dan menghasilkan terobosan baru. Kondisi kedua menunjukkan ~Q (malas berinovasi dan tidak kreatif). Berdasarkan Modus Tollens (P -> Q, ~Q => ~P), kesimpulannya adalah orang itu bukan seorang pionir.",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "pu-drive-pt-02",
+    "subtest": "penalaran_umum",
+    "topik": "Modus Ponens, Tollens, & Silogisme",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Jika Om Duta makan maka ia kenyang. Om Duta tidak makan.",
+    "soal": "Kesimpulannya adalah ....",
+    "opsi": [
+      "Om Duta kenyang",
+      "Om Duta tidak kenyang",
+      "Om Duta sudah kenyang",
+      "Om Duta diet.",
+      "Tidak dapat disimpulkan."
+    ],
+    "jawaban_benar": "Tidak dapat disimpulkan.",
+    "pembahasan": "Premis berbentuk P -> Q (jika makan maka kenyang) dan ~P (tidak makan). Dalam logika deduktif, mengingkari anteseden (~P) tidak menghasilkan kesimpulan pasti tentang Q (bisa saja sudah kenyang sebelumnya, bisa juga belum). Jadi kesimpulannya tidak dapat disimpulkan.",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "pu-drive-pt-03",
+    "subtest": "penalaran_umum",
+    "topik": "Modus Ponens, Tollens, & Silogisme",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Jika Figo rajin belajar maka dia akan memperoleh Nilai yang baik. Figo tidak rajin belajar.",
+    "soal": "Kesimpulannya adalah ....",
+    "opsi": [
+      "Figo memperoleh Nilai yang baik",
+      "Figo memperoleh Nilai yang baik walaupun tidak rajin belajar",
+      "Figo adalah anak yang pintar",
+      "Figo tidak mendapat Nilai yang baik",
+      "Tidak dapat disimpulkan."
+    ],
+    "jawaban_benar": "Tidak dapat disimpulkan.",
+    "pembahasan": "Premis berbentuk P -> Q dan ~P. Mengingkari syarat awal (~P) merupakan kesesatan logika jika langsung menyimpulkan ~Q. Nilai baik bisa saja diperoleh lewat faktor lain atau tidak, sehingga tidak dapat disimpulkan.",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "pu-drive-pt-04",
+    "subtest": "penalaran_umum",
+    "topik": "Modus Ponens, Tollens, & Silogisme",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Premis 1 : Jika Hayyan kehujanan, maka Hayyan sakit. Premis 2 : Jika Hayyan sakit, maka ia demam.",
+    "soal": "Kesimpulan dari kedua premis tersebut adalah ....",
+    "opsi": [
+      "Jika Hayyan sakit maka ia kehujanan.",
+      "Hayyan kehujanan dan ia demam.",
+      "Jika Hayyan kehujanan maka ia demam.",
+      "Hayyan demam karena kehujanan.",
+      "Hayyan kehujanan dan ia sakit."
+    ],
+    "jawaban_benar": "Jika Hayyan kehujanan maka ia demam.",
+    "pembahasan": "Gunakan aturan Silogisme: dari P -> Q (kehujanan -> sakit) dan Q -> R (sakit -> demam), maka simpulan yang sah adalah P -> R, yaitu jika Hayyan kehujanan maka ia demam.",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "pu-drive-pt-05",
+    "subtest": "penalaran_umum",
+    "topik": "Modus Ponens, Tollens, & Silogisme",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Premis 1 : Jika harga BBM naik, maka harga bahan pokok naik. Premis 2 : Jika harga bahan pokok naik maka semua orang tidak senang.",
+    "soal": "Kesimpulan yang sah adalah ...",
+    "opsi": [
+      "Jika harga BBM tidak naik, maka semua orang tidak senang.",
+      "Semua orang tidak senang, apabila harga BBM naik",
+      "Semua orang senang, apabila harga BBM naik",
+      "Jika harga BBM tidak naik, maka semua orang senang",
+      "Semua orang senang, apabila harga BBM tidak naik"
+    ],
+    "jawaban_benar": "Semua orang tidak senang, apabila harga BBM naik",
+    "pembahasan": "Dengan Silogisme (P -> Q dan Q -> R), diperoleh P -> R: jika harga BBM naik, maka semua orang tidak senang. Urutan klausa sebab dan akibat boleh dibalik memakai kata hubung 'apabila', menjadi 'Semua orang tidak senang, apabila harga BBM naik'.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "pu-drive-pt-06",
+    "subtest": "penalaran_umum",
+    "topik": "Modus Ponens, Tollens, & Silogisme",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Premis 1 : Jika siswa rajin belajar maka siswa akan mendapat nilai yang baik. Premis 2 : Jika siswa mendapat nilai yang baik maka siswa tidak mengikuti remidial. Premis 3 : Siswa rajin belajar.",
+    "soal": "Kesimpulan dari ketiga premis tersebut adalah ....",
+    "opsi": [
+      "Siswa tidak mengikuti remidial.",
+      "Siswa mengikuti remidial.",
+      "Siswa mendapat nilai yang baik",
+      "Siswa tidak mendapat nilai yang baik",
+      "Siswa rajin belajar dan tidak mengikuti remidial."
+    ],
+    "jawaban_benar": "Siswa tidak mengikuti remidial.",
+    "pembahasan": "Langkah 1 (Silogisme premis 1 & 2): P -> Q dan Q -> R menghasilkan P -> R (jika rajin belajar maka tidak mengikuti remidial). Langkah 2 (Modus Ponens dengan premis 3 = P): karena siswa rajin belajar, kesimpulannya siswa tidak mengikuti remidial.",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "pu-drive-pt-07",
+    "subtest": "penalaran_umum",
+    "topik": "Modus Ponens, Tollens, & Silogisme",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Premis 1 : Jika semua pejabat negara kuat imannya, maka korupsi tidak merajalela. Premis 2 : Jika Korupsi tidak merajalela maka rakyat bahagia. Premis 3 : Rakyat tidak bahagia.",
+    "soal": "Kesimpulan yang sah dari premis-premis tersebut adalah ...",
+    "opsi": [
+      "Semua pejabat negara kuat imannya",
+      "Semua pejabat negara tidak kuat imannya",
+      "Beberapa pejabat negara tidak kuat imannya",
+      "Semua pejabat negara korupsi",
+      "Korupsi tidak merajalela"
+    ],
+    "jawaban_benar": "Semua pejabat negara tidak kuat imannya",
+    "pembahasan": "Silogisme premis 1 & 2 menghasilkan P -> R. Dengan premis 3 (~R, rakyat tidak bahagia), Modus Tollens menghasilkan ~P. Catatan logika: pada kunci PDF sumber ditandai 'Semua pejabat negara tidak kuat imannya', meskipun secara logika kuantor ketat negasi 'semua' adalah 'beberapa/ada'.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "pu-drive-pt-08",
+    "subtest": "penalaran_umum",
+    "topik": "Modus Ponens, Tollens, & Silogisme",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Jika merasa bingung, maka harus berdiri. Jika berdiri, maka perlu mengangkat tangan.",
+    "soal": "Manakah kesimpulan yang tepat berdasarkan pernyataan di atas?",
+    "opsi": [
+      "Sebagian yang berdiri merasa bingung.",
+      "Semua yang mengangkat tangan tidak berdiri.",
+      "Semua yang merasa bingung mengangkat tangan.",
+      "Semua yang mengangkat tangan tentu berbingung.",
+      "Sebagian yang merasa bingung mengangkat tangan"
+    ],
+    "jawaban_benar": "Semua yang merasa bingung mengangkat tangan.",
+    "pembahasan": "Dari P -> Q (bingung -> berdiri) dan Q -> R (berdiri -> mengangkat tangan), Silogisme menyimpulkan P -> R: siapa pun (semua) yang merasa bingung perlu mengangkat tangan.",
+    "tingkat": "mudah"
   }
 ]

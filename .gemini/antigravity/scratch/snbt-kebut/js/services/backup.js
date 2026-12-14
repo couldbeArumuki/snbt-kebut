@@ -76,6 +76,7 @@ export function validateQuestionsPayload(data) {
         topik: item.topik.trim(),
         tipe: item.tipe,
         teks_stimulus: typeof item.teks_stimulus === 'string' ? item.teks_stimulus : '',
+        gambar: typeof item.gambar === 'string' ? item.gambar.trim() : '',
         soal: item.soal.trim(),
         opsi: Array.isArray(item.opsi) ? item.opsi.map((o) => String(o)) : [],
         jawaban_benar: item.jawaban_benar,

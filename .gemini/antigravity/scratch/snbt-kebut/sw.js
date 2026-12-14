@@ -1,4 +1,4 @@
-const CACHE_NAME = 'snbt-kebut-cache-v5';
+const CACHE_NAME = 'snbt-kebut-cache-v9';
 
 const PRECACHE_URLS = [
   './',
@@ -26,6 +26,12 @@ const PRECACHE_URLS = [
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
   './assets/icons/icon.svg',
+  './assets/question-images/pkpm24_flowchart.jpg',
+  './assets/question-images/pkpm24_trapesium.jpg',
+  './assets/question-images/pkpm24_grafik_garis.jpg',
+  './assets/question-images/pkpm24_jajaran_genjang.jpg',
+  './assets/question-images/pkpm24_algoritma.jpg',
+  './assets/question-images/pkpm24_taman.jpg',
   './assets/subtests.json',
   './assets/materi.json',
   './assets/questions/penalaran_umum.json',

@@ -91,5 +91,275 @@
     "pembahasan": "Frasa 'these feeding grounds' pada kalimat kedua merujuk kembali pada tempat burung mencari makan ('refuel') di kalimat pertama, yaitu 'coastal mudflats'.",
     "tingkat": "sulit",
     "contoh": true
+  },
+  {
+    "id": "lbe-drive-to1403-64",
+    "subtest": "literasi_bahasa_inggris",
+    "topik": "Grammar (Conditional Sentence)",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Adapted from Teaching a Passion: A good teacher inspires. She teaches from the heart, not from the book.",
+    "soal": "If teachers ... teach with heart and head, they wouldn't give their students inspiration to do something better.",
+    "opsi": [
+      "wouldn't",
+      "didn't",
+      "haven't",
+      "don't",
+      "aren't"
+    ],
+    "jawaban_benar": "didn't",
+    "pembahasan": "Kalimat menggunakan Conditional Sentence Type 2 (klausa utama memakai 'wouldn't + V1'). Maka klausa 'if' membutuhkan Simple Past Tense, yaitu 'didn't' diikuti verb dasar 'teach'.",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "lbe-drive-to1403-65",
+    "subtest": "literasi_bahasa_inggris",
+    "topik": "Grammar (Modals)",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "A teacher is capable of dispelling the clouds of ignorance from the minds of students and lighting the spark of knowledge in them.",
+    "soal": "A teacher ... clear out the ignorance in students' mind and settle their knowledge.",
+    "opsi": [
+      "can",
+      "will",
+      "should",
+      "must",
+      "may"
+    ],
+    "jawaban_benar": "can",
+    "pembahasan": "Dalam teks disebutkan 'A teacher is capable of dispelling...', yang menyatakan kemampuan ('ability'). Modal yang sepadan dengan 'is capable of' adalah 'can'.",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "lbe-drive-to1403-66",
+    "subtest": "literasi_bahasa_inggris",
+    "topik": "Vocabulary in Context",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "The mediocre teacher tells. The good teacher explains. The superior teacher demonstrates. The great teacher inspires.",
+    "soal": "The word 'mediocre' in paragraph 1 means...",
+    "opsi": [
+      "head.",
+      "main.",
+      "ordinary.",
+      "plain.",
+      "exceptional."
+    ],
+    "jawaban_benar": "ordinary.",
+    "pembahasan": "'Mediocre' berarti biasa-biasa saja atau rata-rata (berada di bawah good, superior, dan great). Padanan kata yang paling tepat adalah 'ordinary'.",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "lbe-drive-to1403-67",
+    "subtest": "literasi_bahasa_inggris",
+    "topik": "Title & Main Idea",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teaching is a chance to touch someone's life in a positive way. A good teacher inspires. She teaches from the heart, not from the book. Good teachers learn by reflecting on their experience of the teachers who inspired them.",
+    "soal": "What is the most appropriate title for the passage?",
+    "opsi": [
+      "How The Best Teacher Educates His Students",
+      "How To Be A Good Teacher",
+      "How A Good Teacher Inspires His Students",
+      "Teaching As The Best Method of Educating Students",
+      "The Difference between A Good Teacher and An Inspiring Teacher"
+    ],
+    "jawaban_benar": "How To Be A Good Teacher",
+    "pembahasan": "Teks membahas karakteristik, kualitas (kreativitas, passion, hati dan pikiran), serta cara guru yang baik belajar dari refleksi untuk memberi dampak positif bagi murid. Judul yang paling menyeluruh adalah 'How To Be A Good Teacher'.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "lbe-drive-to1403-68",
+    "subtest": "literasi_bahasa_inggris",
+    "topik": "Paragraph Transition",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Good teachers learn by reflecting on their experience of the teachers who inspired them, and by watching inspiring teachers in the schools to which they are attached. Making a significant contribution to someone's life is something money can never buy. Teaching allows teachers to make a positive difference in the lives of the children in their care.",
+    "soal": "The paragraph following the passage most likely discusses about...",
+    "opsi": [
+      "The difference between a good and great teacher in transferring knowledge.",
+      "The role of knowledge in improving people status from low to middle class.",
+      "How passion impacts on the teachers ability to transfer knowledge excellently.",
+      "The importance of positive vibes in alleviating discrepancy between teachers and students.",
+      "How positive divergence contributes to students' lives in their learning."
+    ],
+    "jawaban_benar": "The importance of positive vibes in alleviating discrepancy between teachers and students.",
+    "pembahasan": "Kalimat penutup teks menyoroti kontribusi positif guru ('make a positive difference in the lives of the children in their care'). Paragraf lanjutannya paling logis membahas dampak atmosfer/energi positif dalam hubungan guru dan murid.",
+    "tingkat": "sulit"
+  },
+  {
+    "id": "lbe-drive-to1403-69",
+    "subtest": "literasi_bahasa_inggris",
+    "topik": "Main Idea & Topic",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "GeNose C19 or Gadjah Mada Electronic Nose is the newest medical device innovation designed by UGM to detect Covid-19 symptoms only using people's breath rapidly. The tool developed by prof. Dr. Eng. Kuwat Triyana, M.Sc., and the team are currently proceeding to the diagnostic test phase before being mass-produced at the end of the year.",
+    "soal": "With what idea does the author primarily concern?",
+    "opsi": [
+      "The using of GeNose in nine hospitals in Indonesia approved by government.",
+      "The development of new device in detecting corona virus.",
+      "The implementation of GeNose in halting the spread of Covid-19.",
+      "The finding of device called GeNose for detecting Covid-19.",
+      "The effectiveness of GeNose to unveil the cause of Covid-19."
+    ],
+    "jawaban_benar": "The development of new device in detecting corona virus.",
+    "pembahasan": "Sepanjang teks, penulis membahas pengembangan GeNose C19 oleh tim UGM mulai dari inovasi awal, uji diagnostik di 9 rumah sakit, uji akurasi >95%, hingga rencana produksi massal.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "lbe-drive-to1403-70",
+    "subtest": "literasi_bahasa_inggris",
+    "topik": "Author's Purpose",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "GeNose C19 is the first innovation in Indonesia to detect Covid-19 by breath sample that is next proceeded to the cloud computing system to obtain real-time diagnosis results. GeNose C19 had undergone a profiling test with a system accuracy of more than 95 percent.",
+    "soal": "What is the purpose of the passage?",
+    "opsi": [
+      "To describe the methodology in detecting Covid-19 using GeNose",
+      "To prove the effectiveness of GeNose in stopping the spread of Covid-19",
+      "To inform the invention of new device for detecting covid-19 through breath.",
+      "To explain the process of detecting Covid-19 by using a device called GeNose.",
+      "To present a new method of spreading Covid-19 that could affect someone's breath."
+    ],
+    "jawaban_benar": "To inform the invention of new device for detecting covid-19 through breath.",
+    "pembahasan": "Teks berbentuk berita/informasi ilmiah populer yang tujuannya menginformasikan penemuan dan perkembangan uji alat deteksi Covid-19 berbasis napas (GeNose C19).",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "lbe-drive-to1403-71",
+    "subtest": "literasi_bahasa_inggris",
+    "topik": "Target Audience",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "GeNose C19 or Gadjah Mada Electronic Nose is the newest medical device innovation designed by UGM to detect Covid-19 symptoms only using people's breath rapidly.",
+    "soal": "To whom is the text likely intended?",
+    "opsi": [
+      "Oncologists.",
+      "General readers.",
+      "Biologists.",
+      "Clerks.",
+      "Psychologists."
+    ],
+    "jawaban_benar": "General readers.",
+    "pembahasan": "Artikel berasal dari portal berita universitas dengan bahasa informatif umum tanpa istilah medis yang terlalu teknis khusus satu bidang, sehingga ditujukan bagi pembaca umum ('General readers').",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "lbe-drive-to1403-72",
+    "subtest": "literasi_bahasa_inggris",
+    "topik": "Author's Motive",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "GeNose C19 is the newest medical device innovation designed by UGM to detect Covid-19 symptoms only using people's breath rapidly. In its implementation, GeNose C19 is expected to stop the Covid-19 transmission with the advantage of a lower cost per test.",
+    "soal": "What is the author's motive in writing the passage?",
+    "opsi": [
+      "People have sufficient information about the role of GeNose in halting the widespread of Covid-19.",
+      "People lack of information about the new device for detecting Covid-19.",
+      "Indonesian government makes less effort in reducing the number of Covid-19 patients.",
+      "The abundant information is given to public in detecting the Covid-19 spread.",
+      "The involvement of UGM students in reducing the number of Covid-19 suspects is significant."
+    ],
+    "jawaban_benar": "People lack of information about the new device for detecting Covid-19.",
+    "pembahasan": "Penulis memaparkan latar belakang, cara kerja, uji klinis, dan manfaat GeNose C19 karena masyarakat membutuhkan informasi mengenai alat deteksi baru ini.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "lbe-drive-to1403-73",
+    "subtest": "literasi_bahasa_inggris",
+    "topik": "Inference & Detail",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "GeNose C19 had undergone a profiling test at the Bhayangkara Polda Yogyakarta Hospital and the Bambanglipuro Covid-19 Special Field Hospital, Bantul, with a system accuracy of more than 95 percent.",
+    "soal": "It can be inferred from the passage that...",
+    "opsi": [
+      "The GeNose will be further applied by mid-low societies because of its cost.",
+      "The demanding for GeNose absolutely will exchange the use of SWAB test.",
+      "People have already applied GeNose for its accuracy, sensitivity, and specificity.",
+      "GeNose C19 has undergone a profiling test with a system accuracy of more than 95 percent.",
+      "GeNose is the most sophisticated tool produced by Indonesian to combat Covid-19."
+    ],
+    "jawaban_benar": "GeNose C19 has undergone a profiling test with a system accuracy of more than 95 percent.",
+    "pembahasan": "Pernyataan tersebut didukung secara langsung pada paragraf keempat teks ('had undergone a profiling test... with a system accuracy of more than 95 percent').",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "lbe-drive-to1403-74",
+    "subtest": "literasi_bahasa_inggris",
+    "topik": "Detail Information",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "In areas where the number of COVID-19 cases is large, the focus of recovery policies can be directed at the agricultural sector and industrial activities that process agricultural products. Meanwhile, in areas where the number of COVID-19 cases is small, the focus of recovery can also be directed at trade, construction and information-communication.",
+    "soal": "In what field should the recovery policies be applied in the area with large cases of Covid-19?",
+    "opsi": [
+      "Agriculture.",
+      "Transportation.",
+      "Telecommunication.",
+      "Manufacturing.",
+      "Food and beverages."
+    ],
+    "jawaban_benar": "Agriculture.",
+    "pembahasan": "Paragraf terakhir secara eksplisit menyatakan bahwa di wilayah dengan jumlah kasus COVID-19 besar, fokus kebijakan pemulihan dapat diarahkan ke sektor pertanian ('the agricultural sector').",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "lbe-drive-to1403-75",
+    "subtest": "literasi_bahasa_inggris",
+    "topik": "Paraphrase / Restatement",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Understanding the regional impact of COVID-19 can help to guide national economic recovery policies to be more effective.",
+    "soal": "'Apart from social assistance and other fiscal stimuli, the government can intervene in activities that stimulate the economic sector.' The sentence could best be restated as...",
+    "opsi": [
+      "the government can avoid activities that encourage the economic sector, so that social aid and other economic stimuli can be aparted.",
+      "the government's intervention to activities that encourage the economic field is apart from social aid and other economic encouragement.",
+      "regardless the social aid and other economic encouragements, the government is able to support activities that stimulate economic field.",
+      "in order to get social aid and economic encouragement, the government need to ignore activities that stimulate economic field.",
+      "although the government intervene activities that stimulate the economic sector, social aid and economic encouragement keep rising."
+    ],
+    "jawaban_benar": "the government's intervention to activities that encourage the economic field is apart from social aid and other economic encouragement.",
+    "pembahasan": "Frasa 'Apart from X, the government can intervene in activities that stimulate...' berarti intervensi pemerintah tersebut berjalan terpisah/di luar bantuan sosial dan stimulus fiskal lainnya.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "lbe-drive-to1403-76",
+    "subtest": "literasi_bahasa_inggris",
+    "topik": "Paragraph Organization",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Paragraph 1 discusses economic contraction (-5.32% yoy). Paragraph 2 states: There are several sectors that recorded positive growth: information and communication (10.88 percent), water supply (4.56 percent), health services (3.71 percent), real estate (2.30 percent), and agriculture (2.19 percent).",
+    "soal": "In which paragraph does the author mention about several sectors recording positive development in spite of Covid-19 case?",
+    "opsi": [
+      "Paragraph 1.",
+      "Paragraph 2.",
+      "Paragraph 3.",
+      "Paragraph 4.",
+      "Paragraph 5."
+    ],
+    "jawaban_benar": "Paragraph 2.",
+    "pembahasan": "Daftar sektor yang mencatat pertumbuhan positif di tengah pandemi dipaparkan pada paragraf ke-2.",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "lbe-drive-to1403-77",
+    "subtest": "literasi_bahasa_inggris",
+    "topik": "True / False Statement",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "There are several sectors that recorded positive growth: information and communication (10.88 percent), water supply (4.56 percent), health services (3.71 percent), real estate (2.30 percent), and agriculture (2.19 percent).",
+    "soal": "Which of the following statements is NOT TRUE based on the passage?",
+    "opsi": [
+      "The information and communication sector grow higher than agricultural sector.",
+      "Understanding the regional impact of Covid-19 can help guide national economic recovery policies more effective.",
+      "The growth of water supply sector gains the same rate as the health service sector.",
+      "Further impacts of the Covid-19 on the economy can be seen from growth between the first and second quarter of 2020.",
+      "The agricultural sector in West Java could grow higher on both a yoy and quarter-to-quarter basis."
+    ],
+    "jawaban_benar": "The growth of water supply sector gains the same rate as the health service sector.",
+    "pembahasan": "Berdasarkan paragraf 2, sektor air bersih (water supply) tumbuh 4,56%, sedangkan layanan kesehatan (health services) tumbuh 3,71%. Jadi tingkat pertumbuhannya tidak sama.",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "lbe-drive-to1403-78",
+    "subtest": "literasi_bahasa_inggris",
+    "topik": "Inference",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "In areas where the number of COVID-19 cases is large, the focus of recovery policies can be directed at the agricultural sector... Meanwhile, in areas where the number of COVID-19 cases is small, the focus of recovery can also be directed at trade, construction and information-communication.",
+    "soal": "It can be inferred from the passage that...",
+    "opsi": [
+      "Covid-19 merely gives the negative impact for the economic sector in Indonesia.",
+      "further impacts of the Covid-19 pandemic on the economy can be seen from growth between the first quarter of 2020 and the second quarter of 2020",
+      "understanding the global impact of Covid-19 can help to guide national economic recovery policies to be more effective.",
+      "the economic recovery policies regarding the impact of Covid-19 can variously depend on the area and case level.",
+      "the government should prioritise telecommunication sector to stimulate the economic growth."
+    ],
+    "jawaban_benar": "the economic recovery policies regarding the impact of Covid-19 can variously depend on the area and case level.",
+    "pembahasan": "Paragraf 5 menunjukkan bahwa fokus kebijakan pemulihan ekonomi berbeda antara daerah dengan kasus COVID-19 besar (pertanian) dan daerah dengan kasus kecil (perdagangan, konstruksi, infokom).",
+    "tingkat": "sedang"
   }
 ]

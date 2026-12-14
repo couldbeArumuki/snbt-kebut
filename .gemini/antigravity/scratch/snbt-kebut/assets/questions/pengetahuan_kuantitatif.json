@@ -85,5 +85,208 @@
     "pembahasan": "Gunakan identitas aljabar: (a + b)^2 = a^2 + 2ab + b^2. Maka a^2 + b^2 = (a + b)^2 - 2ab = 11^2 - 2(24) = 121 - 48 = 73.",
     "tingkat": "sulit",
     "contoh": true
+  },
+  {
+    "id": "pk-drive-24-01",
+    "subtest": "pengetahuan_kuantitatif",
+    "topik": "Algoritma & Flowchart",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Perhatikan diagram flowchart berikut. Diberikan input x = 7.",
+    "gambar": "./assets/question-images/pkpm24_flowchart.jpg",
+    "soal": "Manakah pernyataan berikut yang benar dengan menjalankan prosedur yang disajikan diagram? (1) z lebih besar daripada 50. (2) z habis dibagi 5. (3) x + y + z bilangan ganjil. (4) x * y bilangan ganjil.",
+    "opsi": [
+      "(1), (2), dan (3)",
+      "(1) dan (3)",
+      "(2) dan (4)",
+      "(4)",
+      "(1), (2), (3), dan (4)"
+    ],
+    "jawaban_benar": "(1), (2), (3), dan (4)",
+    "pembahasan": "x = 7 bukan kelipatan 2, jadi y = 2(7) - 1 = 13. Karena y = 13 tidak genap, z = 5(13) - 10 = 55. Cek: (1) 55 > 50 (benar), (2) 55 habis dibagi 5 (benar), (3) 7 + 13 + 55 = 75 ganjil (benar), (4) 7 * 13 = 91 ganjil (benar). Semua pernyataan (1)-(4) benar.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "pk-drive-24-02",
+    "subtest": "pengetahuan_kuantitatif",
+    "topik": "Bilangan & Pecahan",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Urutan pecahan terkecil ke pecahan terbesar dari 0,45; 0,85; 7/8; dan 78% adalah...",
+    "opsi": [
+      "0,45; 78%; 7/8; 0,85",
+      "0,45; 78%; 0,85; 7/8",
+      "0,85; 7/8; 78%; 0,45",
+      "7/8; 0,85; 78%; 0,45"
+    ],
+    "jawaban_benar": "0,45; 78%; 0,85; 7/8",
+    "pembahasan": "Ubah ke desimal: 0,45; 78% = 0,78; 0,85; 7/8 = 0,875. Urutan dari terkecil ke terbesar adalah 0,45; 78%; 0,85; 7/8.",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "pk-drive-24-03",
+    "subtest": "pengetahuan_kuantitatif",
+    "topik": "Barisan Rekursif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Barisan bilangan real a1, a2, ... memenuhi persamaan a(n+1) = 2 - 5*a(n) untuk setiap bilangan asli n dan a4 = -8.",
+    "soal": "Berapakah banyaknya dari empat pernyataan berikut yang bernilai BENAR? (1) a3 merupakan bilangan bulat. (2) a5 = -38. (3) a2024 merupakan bilangan negatif. (4) a43 - a30 merupakan kelipatan 5.",
+    "opsi": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "jawaban_benar": "3",
+    "pembahasan": "(1) a4 = 2 - 5*a3 => -8 = 2 - 5*a3 => a3 = 2 (bulat, benar). (2) a5 = 2 - 5(-8) = 42 (salah, bukan -38). (3) Suku ganjil (n>=3) bernilai positif, suku genap bernilai negatif, sehingga a2024 negatif (benar). (4) Untuk n>=2 semua suku bersisa 2 jika dibagi 5, maka selisihnya kelipatan 5 (benar). Jadi ada 3 pernyataan benar.",
+    "tingkat": "sulit"
+  },
+  {
+    "id": "pk-drive-24-04",
+    "subtest": "pengetahuan_kuantitatif",
+    "topik": "Keterbagian Bilangan",
+    "tipe": "isian_singkat",
+    "teks_stimulus": "Terdapat sebuah bilangan 1415a161 yang habis dibagi oleh 9.",
+    "soal": "Tentukan nilai a jika a merupakan bilangan satu digit nonnegatif.",
+    "opsi": [],
+    "jawaban_benar": "8",
+    "pembahasan": "Syarat bilangan habis dibagi 9 adalah jumlah digitnya habis dibagi 9. Jumlah digit = 1 + 4 + 1 + 5 + a + 1 + 6 + 1 = 19 + a. Kelipatan 9 terdekat >= 19 adalah 27, sehingga 19 + a = 27 dan a = 8.",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "pk-drive-24-05",
+    "subtest": "pengetahuan_kuantitatif",
+    "topik": "Kombinatorika & Kaidah Pencacahan",
+    "tipe": "isian_singkat",
+    "teks_stimulus": "",
+    "soal": "Banyaknya susunan lima angka berbeda dari angka 0, 1, 2, 3, dan 4, dari kiri ke kanan, dengan angka pertamanya BUKAN 0 dan angka terakhir 1 atau 3 adalah...",
+    "opsi": [],
+    "jawaban_benar": "36",
+    "pembahasan": "Posisi terakhir (satuan): 2 pilihan (1 atau 3). Posisi pertama: bukan 0 dan bukan angka yang sudah dipakai di belakang, jadi 5 - 2 = 3 pilihan. Tiga posisi tengah bebas dari sisa 3 angka: 3 x 2 x 1 = 6 cara. Total = 2 x 3 x 6 = 36.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "pk-drive-24-06",
+    "subtest": "pengetahuan_kuantitatif",
+    "topik": "Persamaan Kuadrat",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Misalkan alfa dan beta adalah akar-akar dari persamaan x^2 + 2(k - 3)x + 9 = 0 dengan alfa != beta.",
+    "soal": "Himpunan semua bilangan k sehingga -6 < alfa < 1 dan -6 < beta < 1 adalah...",
+    "opsi": [
+      "{k elemen R | 6 < k < 6,75}",
+      "{k elemen R | 1 < k < 6,75}",
+      "{k elemen R | 6 < k < 9}",
+      "{k elemen R | 6,75 < k < 9}",
+      "{k elemen R | 6 < k < tak hingga}"
+    ],
+    "jawaban_benar": "{k elemen R | 6 < k < 6,75}",
+    "pembahasan": "Syarat dua akar berbeda: D > 0 => 4(k-3)^2 - 36 > 0 => k < 0 atau k > 6. Syarat kedua akar dalam (-6, 1): f(-6) > 0 => 36 - 12(k-3) + 9 > 0 => k < 6,75; f(1) > 0 => 2k + 4 > 0 => k > -2; sumbu simetri -(k-3) di (-6, 1) => 2 < k < 9. Irisannya adalah 6 < k < 6,75.",
+    "tingkat": "sulit"
+  },
+  {
+    "id": "pk-drive-24-07",
+    "subtest": "pengetahuan_kuantitatif",
+    "topik": "Geometri Koordinat (Trapesium)",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Garis k melalui titik C di trapesium sama kaki ABCD dan sejajar ruas garis AD, dengan A(1,1), B(5,1), dan D(0,5).",
+    "gambar": "./assets/question-images/pkpm24_trapesium.jpg",
+    "soal": "Jika C(m, n) maka nilai 2m + n = ...",
+    "opsi": [
+      "14",
+      "15",
+      "16",
+      "17",
+      "18"
+    ],
+    "jawaban_benar": "17",
+    "pembahasan": "Karena ABCD trapesium sama kaki dengan alas AB sejajar DC, tinggi ordinat C sama dengan D yaitu n = 5. Pergeseran horizontal dari A(1,1) ke D(0,5) adalah -1, maka dari B(5,1) ke C adalah +1 sehingga m = 5 + 1 = 6. Koordinat C(6, 5), jadi 2m + n = 2(6) + 5 = 17.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "pk-drive-24-08",
+    "subtest": "pengetahuan_kuantitatif",
+    "topik": "Geometri Koordinat (Trapesium)",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Garis k melalui titik C di trapesium sama kaki ABCD dengan A(1,1), B(5,1), D(0,5), dan C(6,5).",
+    "gambar": "./assets/question-images/pkpm24_trapesium.jpg",
+    "soal": "Luas trapesium ABCD adalah...",
+    "opsi": [
+      "8",
+      "16",
+      "18",
+      "20",
+      "24"
+    ],
+    "jawaban_benar": "20",
+    "pembahasan": "Panjang sisi sejajar: AB = 5 - 1 = 4, dan DC = 6 - 0 = 6. Tinggi trapesium = 5 - 1 = 4. Luas = 1/2 x (4 + 6) x 4 = 20.",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "pk-drive-24-09",
+    "subtest": "pengetahuan_kuantitatif",
+    "topik": "Algoritma & Flowchart",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Bilangan bulat positif k dan m dengan k < 10 memenuhi: input p = 5 menghasilkan x = 20, dan input p = 2 menghasilkan x = 7 (tidak dipakai di cabang ini). Perhatikan diagram algoritma berikut.",
+    "gambar": "./assets/question-images/pkpm24_algoritma.jpg",
+    "soal": "Jika diinput p = 2, maka nilai z = ...",
+    "opsi": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "jawaban_benar": "1",
+    "pembahasan": "Untuk p = 2: y = 2 + 5 = 7 (ganjil, cabang 'ya'). Diperoleh w = (2 x 7) + k = 14 + k, lalu z = FPB(14 + k, 7). Karena 7 bilangan prima dan k < 10 adalah bilangan bulat positif (bukan kelipatan 7 agar z ada di opsi 1..5), maka FPB(14 + k, 7) = 1.",
+    "tingkat": "sulit"
+  },
+  {
+    "id": "pk-drive-24-10",
+    "subtest": "pengetahuan_kuantitatif",
+    "topik": "Persamaan Garis & Jarak Vertikal",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Jarak vertikal sembarang titik (x0, y0) ke garis l : y = ax + b didefinisikan sebagai |y0 - (ax0 + b)|.",
+    "gambar": "./assets/question-images/pkpm24_grafik_garis.jpg",
+    "soal": "Rata-rata jarak vertikal titik (0, -4), (1, 3), dan (2, 4) ke garis m : y = 2x - 1 adalah...",
+    "opsi": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "6"
+    ],
+    "jawaban_benar": "2",
+    "pembahasan": "Hitung jarak masing-masing ke y = 2x - 1: untuk (0,-4): |-4 - (-1)| = 3; untuk (1,3): |3 - (2-1)| = 2; untuk (2,4): |4 - (4-1)| = 1. Rata-rata = (3 + 2 + 1) / 3 = 2.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "pk-drive-24-11",
+    "subtest": "pengetahuan_kuantitatif",
+    "topik": "Geometri Koordinat (Jajaran Genjang)",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Jajaran genjang PQRS memiliki luas 20. Titik T terletak pada QR sehingga ST tegak lurus terhadap QR, dengan Q(0,0), T(3,0), dan R(4,0).",
+    "gambar": "./assets/question-images/pkpm24_jajaran_genjang.jpg",
+    "soal": "Jika (a, b) adalah koordinat S, nilai 2a + b adalah...",
+    "opsi": [
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "jawaban_benar": "11",
+    "pembahasan": "Alas QR = 4 - 0 = 4. Karena luas = 20, tinggi ST = 20 / 4 = 5. Karena ST tegak lurus sumbu X di T(3,0) dan S di kuadran I, maka koordinat S adalah (3, 5), sehingga a = 3, b = 5, dan 2a + b = 2(3) + 5 = 11.",
+    "tingkat": "mudah"
+  },
+  {
+    "id": "pk-drive-24-12",
+    "subtest": "pengetahuan_kuantitatif",
+    "topik": "Operasi Aljabar",
+    "tipe": "isian_singkat",
+    "teks_stimulus": "",
+    "soal": "Diketahui 6 + akar(16) : 2 + y = 11. Berapa nilai y?",
+    "opsi": [],
+    "jawaban_benar": "3",
+    "pembahasan": "akar(16) = 4. Dahulukan pembagian: 4 : 2 = 2. Maka 6 + 2 + y = 11 => 8 + y = 11 => y = 3.",
+    "tingkat": "mudah"
   }
 ]

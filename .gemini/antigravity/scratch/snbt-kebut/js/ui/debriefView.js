@@ -255,6 +255,7 @@ function renderAttemptCard(att, indexNum) {
         <span class="form-hint tabular-nums">${sec} dtk</span>
       </div>
       ${att.teks_stimulus ? `<div class="stimulus-box" style="margin-bottom:4px;">${escapeHtml(att.teks_stimulus)}</div>` : ''}
+      ${att.gambar ? `<div class="question-image-wrap"><img src="${escapeHtml(att.gambar)}" alt="Ilustrasi soal" class="question-image" loading="lazy"></div>` : ''}
       <p style="margin:0;font-weight:600;">${indexNum}. ${escapeHtml(att.soal)}</p>
       <div class="card-muted stack-sm" style="font-size:14px;">
         <div><strong>Jawabanmu:</strong> <span style="color:${att.isCorrect ? 'var(--correct)' : 'var(--wrong)'};">${escapeHtml(formatAnswerForDisplay(att.userAnswer))}</span></div>
