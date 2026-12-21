@@ -18,8 +18,9 @@ import {
 } from '../domain/motivation.js';
 import { buildQuizSessionPayload, shuffleArray } from '../domain/quizEngine.js';
 import { checkDailyReminder } from '../services/reminder.js';
+import { fetchLeaderboard } from '../services/firebaseClient.js';
 import { loadSettings } from '../state/settings.js';
-import { escapeHtml, renderErrorState, renderLoadingSkeleton } from './components.js';
+import { escapeHtml, renderAvatarHtml, renderErrorState, renderLoadingSkeleton } from './components.js';
 import { getIconSvg, getSubtestMeta } from './icons.js';
 
 export async function renderHomeView(container, navigate) {
@@ -89,11 +90,7 @@ export async function renderHomeView(container, navigate) {
     const radius = 28;
     const circumference = 2 * Math.PI * radius;
     const strokeOffset = circumference * (1 - comparison.goalPercent / 100);
-    const lastSession = sessions[0] || null;
     const nickname = (settings.profileName || '').trim();
-    const initials = nickname
-      ? nickname.split(/\s+/).slice(0, 2).map((w) => w[0].toUpperCase()).join('')
-      : 'SK';
 
     const qCountBySub = new Map();
     for (const q of allQuestions) {
@@ -108,7 +105,7 @@ export async function renderHomeView(container, navigate) {
     container.innerHTML = `
       <header class="page-header">
         <div class="row-wrap" style="gap:12px;flex-wrap:nowrap;min-width:0;">
-          <div class="avatar-pill" aria-hidden="true">${escapeHtml(initials)}</div>
+          ${renderAvatarHtml({ name: nickname || 'SNBT Kebut', photoUrl: settings.profilePhotoUrl, className: 'avatar-pill' })}
           <div style="min-width:0;">
             <h1 class="page-title">${nickname ? `Halo, ${escapeHtml(nickname)}` : 'SNBT Kebut'}</h1>
             <p class="page-subtitle" style="margin:2px 0 0;font-size:13px;">${settings.profileTarget ? escapeHtml(settings.profileTarget) : 'Persiapan UTBK-SNBT 2027'}</p>
@@ -245,18 +242,21 @@ export async function renderHomeView(container, navigate) {
         </div>
       </section>
 
-      ${lastSession ? `
-        <section class="card breakdown-row" style="margin-top:12px;">
-          <div class="row-wrap" style="gap:10px;flex-wrap:nowrap;min-width:0;flex:1;">
-            <span class="tile-icon-box tone-emerald">${getIconSvg('checkCircle', 19)}</span>
-            <div class="breakdown-info">
-              <strong style="font-size:14px;">${escapeHtml(lastSession.title)}</strong>
-              <div class="form-hint tabular-nums">${lastSession.correctCount}/${lastSession.totalQuestions} benar (${lastSession.accuracyPercent}%)</div>
-            </div>
+      <section class="card stack-md" style="margin-top:14px;" id="home-lb-preview-section" aria-labelledby="home-lb-heading">
+        <div class="row-between" style="flex-wrap:wrap;gap:8px;">
+          <div>
+            <h2 id="home-lb-heading" style="margin:0;font-size:17.5px;">Leaderboard Teratas</h2>
+            <p class="page-subtitle" style="margin:2px 0 0;font-size:12.5px;">Peringkat sementara Level, XP & Streak pejuang SNBT.</p>
           </div>
-          <button type="button" class="btn btn-secondary" id="open-last-debrief" style="min-height:40px;padding:6px 12px;font-size:13px;">Bedah</button>
-        </section>
-      ` : ''}
+          <button type="button" class="btn btn-ghost" id="home-open-online-btn" style="min-height:36px;padding:6px 10px;font-size:12.5px;">
+            <span>Lihat Semua</span>
+            ${getIconSvg('chevronRight', 15)}
+          </button>
+        </div>
+        <div id="home-lb-preview-body">
+          <div class="skeleton" style="height:56px;width:100%;"></div>
+        </div>
+      </section>
     `;
 
     container.querySelectorAll('[data-quick-subtest]').forEach((btn) => {
@@ -322,9 +322,12 @@ export async function renderHomeView(container, navigate) {
       }
     });
 
-    container.querySelector('#open-last-debrief')?.addEventListener('click', () => {
-      if (lastSession) navigate(`#debrief/${lastSession.id}`);
+    container.querySelector('#home-open-online-btn')?.addEventListener('click', () => {
+      navigate('#online');
     });
+
+    // Muat preview leaderboard secara async agar Home tetap instan & offline-first
+    loadHomeLeaderboardPreview(container, navigate);
   } catch (err) {
     container.innerHTML = renderErrorState({
       title: 'Gagal memuat Home',
@@ -334,3 +337,92 @@ export async function renderHomeView(container, navigate) {
     container.querySelector('#retry-home-btn')?.addEventListener('click', () => renderHomeView(container, navigate));
   }
 }
+
+async function loadHomeLeaderboardPreview(container, navigate) {
+  const bodyEl = container.querySelector('#home-lb-preview-body');
+  if (!bodyEl) return;
+
+  try {
+    const entries = await Promise.race([
+      fetchLeaderboard({ limitCount: 25 }),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 8000))
+    ]);
+
+    // Pastikan user masih berada di halaman Home
+    const currentBody = container.querySelector('#home-lb-preview-body');
+    if (!currentBody) return;
+
+    const list = Array.isArray(entries) ? entries : [];
+    if (list.length === 0) {
+      currentBody.innerHTML = `
+        <div class="card-muted stack-sm" style="text-align:center;">
+          <p class="form-hint" style="margin:0;">Belum ada pelajar di leaderboard. Masuk di menu Online untuk jadi yang pertama!</p>
+          <div>
+            <button type="button" class="btn btn-secondary" id="home-lb-join-btn" style="min-height:38px;padding:6px 14px;font-size:13px;">Buka Leaderboard</button>
+          </div>
+        </div>
+      `;
+      currentBody.querySelector('#home-lb-join-btn')?.addEventListener('click', () => navigate('#online'));
+      return;
+    }
+
+    const byLevelXp = [...list].sort((a, b) => (b.level || 1) - (a.level || 1) || (b.xp || 0) - (a.xp || 0));
+    const byStreak = [...list].sort((a, b) => (b.longestStreak || 0) - (a.longestStreak || 0) || (b.currentStreak || 0) - (a.currentStreak || 0));
+    const topXp = byLevelXp[0];
+    const topStreak = byStreak[0];
+    const top5 = byLevelXp.slice(0, 5);
+
+    currentBody.innerHTML = `
+      <div class="stack-sm">
+        <div class="grid-2">
+          <div class="card-muted" style="padding:10px 12px;">
+            <div class="stat-label" style="font-size:11px;">Level Tertinggi</div>
+            <div style="font-weight:800;font-size:14.5px;margin-top:2px;overflow-wrap:anywhere;">${escapeHtml(topXp.displayName || 'Pelajar SNBT')}</div>
+            <div class="form-hint tabular-nums" style="font-size:11.5px;">Lv ${topXp.level || 1} · ${topXp.xp || 0} XP</div>
+          </div>
+          <div class="card-muted" style="padding:10px 12px;">
+            <div class="stat-label" style="font-size:11px;">Streak Terpanjang</div>
+            <div style="font-weight:800;font-size:14.5px;margin-top:2px;overflow-wrap:anywhere;">${escapeHtml(topStreak.displayName || 'Pelajar SNBT')}</div>
+            <div class="form-hint tabular-nums" style="font-size:11.5px;">${topStreak.longestStreak || 0} hari · aktif ${topStreak.currentStreak || 0} hr</div>
+          </div>
+        </div>
+
+        <div class="lb-list">
+          ${top5.map((item, idx) => {
+            const rank = idx + 1;
+            const rankCls = rank === 1 ? 'rank-1' : rank === 2 ? 'rank-2' : rank === 3 ? 'rank-3' : '';
+            return `
+              <button type="button" class="lb-row ${rankCls}" data-home-lb-go="online">
+                <span class="lb-rank tabular-nums">${rank}</span>
+                ${renderAvatarHtml({ name: item.displayName || 'SNBT', photoUrl: item.photoURL, className: 'lb-avatar' })}
+                <div class="lb-info">
+                  <div class="lb-name-line">
+                    <strong class="lb-name">${escapeHtml(item.displayName || 'Pelajar SNBT')}</strong>
+                  </div>
+                  <span class="lb-sub">${escapeHtml(item.targetPtn || `Streak ${item.longestStreak || 0} hr`)}</span>
+                </div>
+                <div class="lb-metric tabular-nums">
+                  <strong>Lv ${item.level || 1}</strong>
+                  <span>${item.xp || 0} XP</span>
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+
+    currentBody.querySelectorAll('[data-home-lb-go]').forEach((btn) => {
+      btn.addEventListener('click', () => navigate('#online'));
+    });
+  } catch {
+    const currentBody = container.querySelector('#home-lb-preview-body');
+    if (!currentBody) return;
+    currentBody.innerHTML = `
+      <div class="card-muted" style="font-size:13px;">
+        Mode offline — preview leaderboard akan muncul otomatis saat terhubung ke internet.
+      </div>
+    `;
+  }
+}
+

@@ -14,18 +14,34 @@ import {
 } from '../services/backup.js';
 import { GEMINI_MODEL, testGeminiConnection } from '../services/geminiCoach.js';
 import { isNotificationSupported, requestNotificationPermission } from '../services/reminder.js';
+import { getInstallState, onInstallStateChange, promptPwaInstall } from '../services/pwaInstall.js';
 import { playComplete } from '../services/sound.js';
 import { loadSettings, resetSettings, saveSettings } from '../state/settings.js';
-import { escapeHtml, openModal, showToast } from './components.js';
+import { escapeHtml, openModal, renderAvatarHtml, showToast } from './components.js';
 import { getIconSvg } from './icons.js';
+
+function syncThemeColorMeta() {
+  const meta = document.getElementById('meta-theme-color');
+  if (!meta) return;
+  const resolvedTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  const resolvedStyle = document.documentElement.getAttribute('data-style') === 'ringan' ? 'ringan' : 'glass';
+  if (resolvedStyle === 'ringan') {
+    meta.setAttribute('content', resolvedTheme === 'light' ? '#F3F6FA' : '#0E141D');
+  } else {
+    meta.setAttribute('content', resolvedTheme === 'light' ? '#EAF0F7' : '#0A111B');
+  }
+}
 
 export function applyTheme(theme) {
   const resolved = theme === 'light' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', resolved);
-  const meta = document.getElementById('meta-theme-color');
-  if (meta) {
-    meta.setAttribute('content', resolved === 'light' ? '#EAF0F7' : '#0A111B');
-  }
+  syncThemeColorMeta();
+}
+
+export function applyUiStyle(uiStyle) {
+  const resolved = uiStyle === 'ringan' ? 'ringan' : 'glass';
+  document.documentElement.setAttribute('data-style', resolved);
+  syncThemeColorMeta();
 }
 
 function getInitials(name) {
@@ -54,7 +70,7 @@ function formatCountdownBadge(dateStr) {
   return { value: 'Selesai', label: 'Jadwal lewat' };
 }
 
-export async function renderPengaturanView(container) {
+export async function renderPengaturanView(container, _navigate, focusSection = '') {
   const settings = loadSettings();
   const notifSupported = isNotificationSupported();
   const notifPerm = notifSupported ? Notification.permission : 'unsupported';
@@ -89,6 +105,17 @@ export async function renderPengaturanView(container) {
         ? 'In-app saja'
         : 'Banner in-app';
   const goalPresets = [5, 10, 15, 20];
+  const installState = getInstallState();
+  const installStatusText = installState.installed
+    ? 'Sudah terpasang'
+    : installState.canPrompt
+      ? 'Siap dipasang'
+      : 'Panduan instal';
+  const installDescText = installState.installed
+    ? 'Berjalan layar penuh sebagai aplikasi terpasang di perangkat ini.'
+    : installState.canPrompt
+      ? 'Pasang langsung ke layar utama Android — jalan penuh tanpa browser & offline.'
+      : 'Tambahkan ke layar utama HP agar tampil layar penuh seperti aplikasi.';
 
   container.innerHTML = `
     <header class="page-header">
@@ -102,7 +129,7 @@ export async function renderPengaturanView(container) {
     <section class="settings-list">
       <div class="settings-row settings-profile-card">
         <div class="row-wrap" style="gap:12px;flex-wrap:nowrap;min-width:0;flex:1;">
-          <div class="settings-avatar-lg" id="settings-avatar-preview" aria-hidden="true">${escapeHtml(initials)}</div>
+          ${renderAvatarHtml({ name: settings.profileName, photoUrl: settings.profilePhotoUrl, className: 'settings-avatar-lg', id: 'settings-avatar-preview' })}
           <div class="settings-row-copy">
             <strong style="font-size:17px;letter-spacing:-0.02em;overflow-wrap:break-word;" id="settings-name-preview">${escapeHtml(displayName)}</strong>
             <span class="settings-row-desc" id="settings-target-preview">${escapeHtml(displayTarget)}</span>
@@ -142,10 +169,21 @@ export async function renderPengaturanView(container) {
       <section class="settings-list">
         <div class="settings-row settings-row-wrap">
           <div class="settings-row-copy">
-            <span class="settings-row-title">Tema Tampilan</span>
-            <span class="settings-row-desc">Daylight glass atau obsidian aurora.</span>
+            <span class="settings-row-title">Gaya Tema</span>
+            <span class="settings-row-desc">${settings.uiStyle === 'ringan' ? 'Ringan aktif — tanpa blur agar mulus & hemat baterai.' : 'Glassmorphism aktif — efek kaca frosted (default).'}</span>
           </div>
-          <div class="segmented" style="width:min(100%, 168px);flex-shrink:0;" role="group" aria-label="Pilih tema tampilan">
+          <div class="segmented" style="width:min(100%, 168px);flex-shrink:0;" role="group" aria-label="Pilih gaya tema">
+            <button type="button" class="segmented-btn ${settings.uiStyle !== 'ringan' ? 'active' : ''}" data-style-val="glass">Glass</button>
+            <button type="button" class="segmented-btn ${settings.uiStyle === 'ringan' ? 'active' : ''}" data-style-val="ringan">Ringan</button>
+          </div>
+        </div>
+
+        <div class="settings-row settings-row-wrap">
+          <div class="settings-row-copy">
+            <span class="settings-row-title">Mode Warna</span>
+            <span class="settings-row-desc">Pilih tampilan terang atau gelap.</span>
+          </div>
+          <div class="segmented" style="width:min(100%, 168px);flex-shrink:0;" role="group" aria-label="Pilih mode warna">
             <button type="button" class="segmented-btn ${settings.theme === 'dark' ? 'active' : ''}" data-theme-val="dark">Gelap</button>
             <button type="button" class="segmented-btn ${settings.theme === 'light' ? 'active' : ''}" data-theme-val="light">Terang</button>
           </div>
@@ -336,6 +374,33 @@ export async function renderPengaturanView(container) {
       <div id="backup-feedback" aria-live="polite" style="margin-top:4px;"></div>
     </div>
 
+    <!-- Android / PWA Install Section -->
+    <div class="settings-group" id="pwa-install-group">
+      <span class="settings-group-label">Aplikasi Android</span>
+      <section class="settings-list">
+        ${installState.installed ? `
+          <div class="settings-row">
+            <div class="settings-row-copy">
+              <span class="settings-row-title">SNBT Kebut Terpasang</span>
+              <span class="settings-row-desc">${escapeHtml(installDescText)}</span>
+            </div>
+            <span class="settings-row-value is-good">Aktif</span>
+          </div>
+        ` : `
+          <button type="button" class="settings-row settings-action-row" id="install-pwa-btn">
+            <div class="settings-row-copy">
+              <span class="settings-row-title" style="color:var(--primary);">${installState.canPrompt ? 'Pasang Aplikasi Sekarang' : 'Pasang di HP (Android / iOS)'}</span>
+              <span class="settings-row-desc">${escapeHtml(installDescText)}</span>
+            </div>
+            <div class="settings-row-end">
+              <span class="settings-row-value ${installState.canPrompt ? 'is-accent' : ''}">${escapeHtml(installStatusText)}</span>
+              <span class="disclosure-chevron">${getIconSvg('chevronRight', 17)}</span>
+            </div>
+          </button>
+        `}
+      </section>
+    </div>
+
     <!-- About & Safe Reset -->
     <div class="settings-group">
       <span class="settings-group-label">Tentang</span>
@@ -364,11 +429,32 @@ export async function renderPengaturanView(container) {
     const profileName = container.querySelector('#profile-name-input').value.trim();
     const profileTarget = container.querySelector('#profile-target-input').value.trim();
     saveSettings({ profileName, profileTarget });
-    container.querySelector('#settings-avatar-preview').textContent = getInitials(profileName);
+    const latest = loadSettings();
+    const avatarEl = container.querySelector('#settings-avatar-preview');
+    if (avatarEl) {
+      const initialsSpan = avatarEl.querySelector('.avatar-initials');
+      if (initialsSpan) initialsSpan.textContent = getInitials(profileName);
+      else avatarEl.textContent = getInitials(profileName);
+    }
     container.querySelector('#settings-name-preview').textContent = profileName || 'Pelajar SNBT';
     container.querySelector('#settings-target-preview').textContent = profileTarget || 'Atur target PTN & jurusanmu';
     container.querySelector('#profile-disclosure').open = false;
-    showToast('Profil lokal tersimpan.');
+    if (latest.profilePhotoUrl) {
+      showToast('Profil lokal tersimpan (foto otomatis mengikuti akun Google).');
+    } else {
+      showToast('Profil lokal tersimpan.');
+    }
+  });
+
+  // UI Style segmented control (Glassmorphism vs Ringan)
+  container.querySelectorAll('[data-style-val]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextStyle = btn.dataset.styleVal === 'ringan' ? 'ringan' : 'glass';
+      saveSettings({ uiStyle: nextStyle });
+      applyUiStyle(nextStyle);
+      showToast(nextStyle === 'ringan' ? 'Gaya Ringan aktif (lebih enteng & cepat).' : 'Gaya Glassmorphism aktif.');
+      renderPengaturanView(container);
+    });
   });
 
   // Theme segmented control
@@ -377,7 +463,7 @@ export async function renderPengaturanView(container) {
       const nextTheme = btn.dataset.themeVal;
       saveSettings({ theme: nextTheme });
       applyTheme(nextTheme);
-      showToast(`Tema diubah ke mode ${nextTheme === 'light' ? 'terang' : 'gelap'}.`);
+      showToast(`Mode warna diubah ke ${nextTheme === 'light' ? 'terang' : 'gelap'}.`);
       renderPengaturanView(container);
     });
   });
@@ -551,10 +637,65 @@ export async function renderPengaturanView(container) {
     } else {
       const latest = loadSettings();
       applyTheme(latest.theme);
+      applyUiStyle(latest.uiStyle);
       showImportSuccess(`Progress dipulihkan: ${res.sessionsCount} sesi, ${res.attemptsCount} riwayat jawaban, ${res.daysCount} hari aktivitas.`);
       showToast('Progress berhasil dipulihkan.');
     }
     e.target.value = '';
+  });
+
+  // Install Android / PWA handler
+  const installBtn = container.querySelector('#install-pwa-btn');
+  if (installBtn) {
+    installBtn.addEventListener('click', async () => {
+      const latestState = getInstallState();
+      if (latestState.canPrompt) {
+        const res = await promptPwaInstall();
+        if (res.outcome === 'accepted') {
+          showToast('SNBT Kebut sedang dipasang ke layar utama...');
+          renderPengaturanView(container);
+        }
+        return;
+      }
+
+      const guideHtml = latestState.isIOS
+        ? `
+          <ol style="margin:0;padding-left:18px;line-height:1.6;font-size:14px;">
+            <li>Buka situs ini lewat <strong>Safari</strong> di iPhone/iPad.</li>
+            <li>Ketuk ikon <strong>Bagikan</strong> (kotak dengan panah ke atas).</li>
+            <li>Pilih <strong>Tambahkan ke Layar Utama</strong> lalu tekan <strong>Tambah</strong>.</li>
+          </ol>
+        `
+        : `
+          <ol style="margin:0;padding-left:18px;line-height:1.6;font-size:14px;">
+            <li>Buka alamat web aplikasi ini lewat <strong>Google Chrome</strong> di HP Android.</li>
+            <li>Ketuk menu titik tiga (<strong>⋮</strong>) di pojok kanan atas.</li>
+            <li>Pilih <strong>Instal aplikasi</strong> atau <strong>Tambahkan ke layar utama</strong>.</li>
+          </ol>
+          <p class="form-hint" style="margin:10px 0 0;">
+            Setelah terpasang, ikon <strong>SNBT Kebut</strong> muncul di layar HP, tampil layar penuh, dan semua soal berjalan 100% offline. Jika ingin file <strong>.apk / .aab</strong> terpisah, kamu bisa bungkus URL HTTPS-nya lewat <strong>PWABuilder</strong>.
+          </p>
+        `;
+
+      openModal({
+        title: latestState.isIOS ? 'Pasang di iPhone / iPad' : 'Pasang sebagai Aplikasi Android',
+        bodyHtml: guideHtml,
+        actions: [{ label: 'Mengerti', variant: 'btn-primary', onClick: (close) => close() }]
+      });
+    });
+  }
+
+  // Re-render only when install readiness changes while user is still on Pengaturan
+  if (window._snbtInstallUnsub) {
+    window._snbtInstallUnsub();
+  }
+  window._snbtInstallUnsub = onInstallStateChange(() => {
+    if (container.querySelector('#pwa-install-group')) {
+      const next = getInstallState();
+      if (next.installed || next.canPrompt !== installState.canPrompt) {
+        renderPengaturanView(container);
+      }
+    }
   });
 
   // Safe preference reset with confirmation modal
@@ -574,6 +715,7 @@ export async function renderPengaturanView(container) {
           onClick: (close) => {
             const next = resetSettings();
             applyTheme(next.theme);
+            applyUiStyle(next.uiStyle);
             close();
             showToast('Pengaturan dikembalikan ke default.');
             renderPengaturanView(container);
@@ -582,4 +724,16 @@ export async function renderPengaturanView(container) {
       ]
     });
   });
+
+  if (focusSection === 'apikey') {
+    const aiDisc = container.querySelector('#ai-coach-disclosure');
+    const aiInput = container.querySelector('#gemini-key-input');
+    if (aiDisc) {
+      aiDisc.open = true;
+      setTimeout(() => {
+        aiDisc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        aiInput?.focus();
+      }, 120);
+    }
+  }
 }

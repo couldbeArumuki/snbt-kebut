@@ -18,6 +18,11 @@ app.get('/manifest.json', (_req, res) => {
   res.sendFile(path.join(__dirname, 'manifest.json'));
 });
 
+app.get('/firebase-applet-config.json', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-cache');
+  res.sendFile(path.join(__dirname, 'firebase-applet-config.json'));
+});
+
 app.get('/sw.js', (_req, res) => {
   res.setHeader('Cache-Control', 'no-cache');
   res.sendFile(path.join(__dirname, 'sw.js'));

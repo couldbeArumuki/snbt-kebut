@@ -1,14 +1,16 @@
 import { ensureSeeded } from './db/database.js';
 import { loadSettings } from './state/settings.js';
-import { renderErrorState, renderLoadingSkeleton } from './ui/components.js';
+import { renderErrorState, renderLoadingSkeleton, showToast } from './ui/components.js';
 import { renderHomeView } from './ui/homeView.js';
 import { renderBelajarView } from './ui/belajarView.js';
 import { renderQuizView } from './ui/quizView.js';
 import { renderDebriefView } from './ui/debriefView.js';
 import { renderStatistikView } from './ui/statistikView.js';
-import { applyTheme, renderPengaturanView } from './ui/pengaturanView.js';
+import { applyTheme, applyUiStyle, renderPengaturanView } from './ui/pengaturanView.js';
 import { renderMateriPlayerView } from './ui/materiPlayerView.js';
+import { renderOnlineView } from './ui/onlineView.js';
 import { initClickSfx } from './services/sound.js';
+import { initPwaInstall } from './services/pwaInstall.js';
 
 const appShell = document.getElementById('app');
 const mainContent = document.getElementById('main-content');
@@ -64,12 +66,15 @@ async function handleRoute() {
   } else if (route === 'belajar') {
     updateBottomNav('belajar');
     await renderBelajarView(mainContent, navigate);
+  } else if (route === 'online') {
+    updateBottomNav('online');
+    await renderOnlineView(mainContent, navigate);
   } else if (route === 'statistik') {
     updateBottomNav('statistik');
     await renderStatistikView(mainContent, navigate);
   } else if (route === 'pengaturan') {
     updateBottomNav('pengaturan');
-    await renderPengaturanView(mainContent, navigate);
+    await renderPengaturanView(mainContent, navigate, param);
   } else {
     updateBottomNav('home');
     await renderHomeView(mainContent, navigate);
@@ -80,6 +85,7 @@ async function handleRoute() {
 async function initApp() {
   const settings = loadSettings();
   applyTheme(settings.theme);
+  applyUiStyle(settings.uiStyle);
   mainContent.innerHTML = renderLoadingSkeleton();
 
   try {
@@ -108,5 +114,8 @@ async function registerServiceWorker() {
 
 window.addEventListener('hashchange', handleRoute);
 initClickSfx();
+initPwaInstall({
+  onInstalled: () => showToast('SNBT Kebut berhasil dipasang di perangkatmu!')
+});
 registerServiceWorker();
 initApp();

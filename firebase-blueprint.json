@@ -1,0 +1,229 @@
+{
+  "entities": {
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public, non-PII community profile and leaderboard ranking stats for an opted-in learner.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Public nickname shown on leaderboard."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional public HTTPS Google avatar URL synced from Google Sign-In."
+        },
+        "targetPtn": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Target university or major."
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Short study motto or status."
+        },
+        "xp": {
+          "type": "integer",
+          "description": "Total earned XP (0 to 5000000)."
+        },
+        "level": {
+          "type": "integer",
+          "description": "Current level derived from XP (1 to 50000)."
+        },
+        "currentStreak": {
+          "type": "integer",
+          "description": "Active daily streak count (0 to 5000)."
+        },
+        "longestStreak": {
+          "type": "integer",
+          "description": "Best recorded streak count (0 to 5000)."
+        },
+        "totalQuestions": {
+          "type": "integer",
+          "description": "Total questions answered (0 to 1000000)."
+        },
+        "totalCorrect": {
+          "type": "integer",
+          "description": "Total correct answers (0 to totalQuestions)."
+        },
+        "accuracyPercent": {
+          "type": "integer",
+          "description": "Overall accuracy percentage (0 to 100)."
+        },
+        "materiDoneCount": {
+          "type": "integer",
+          "description": "Number of completed learning topics (0 to 500)."
+        },
+        "badgeCount": {
+          "type": "integer",
+          "description": "Number of unlocked achievement badges (0 to 50)."
+        },
+        "highestTier": {
+          "type": "string",
+          "enum": ["none", "perunggu", "perak", "emas", "berlian"],
+          "description": "Highest earned medal tier."
+        },
+        "showOnLeaderboard": {
+          "type": "boolean",
+          "description": "Whether the learner opts in to public leaderboard listings."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "targetPtn",
+        "bio",
+        "xp",
+        "level",
+        "currentStreak",
+        "longestStreak",
+        "totalQuestions",
+        "totalCorrect",
+        "accuracyPercent",
+        "materiDoneCount",
+        "badgeCount",
+        "highestTier",
+        "showOnLeaderboard",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserBackup": {
+      "title": "UserBackup",
+      "description": "Private owner-only cloud save snapshot for cross-device sync (excludes secrets/API keys).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "xp": { "type": "integer" },
+        "level": { "type": "integer" },
+        "currentStreak": { "type": "integer" },
+        "longestStreak": { "type": "integer" },
+        "streakFreezes": { "type": "integer" },
+        "lastGoalMetDate": { "type": "string", "maxLength": 10 },
+        "unlockedBadges": { "type": "array" },
+        "dailyGoalQuestions": { "type": "integer" },
+        "dailyGoalMateri": { "type": "integer" },
+        "utbkDate": { "type": "string", "maxLength": 10 },
+        "profileName": { "type": "string", "maxLength": 40 },
+        "profileTarget": { "type": "string", "maxLength": 80 },
+        "materiDoneIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "xp",
+        "level",
+        "currentStreak",
+        "longestStreak",
+        "streakFreezes",
+        "lastGoalMetDate",
+        "unlockedBadges",
+        "dailyGoalQuestions",
+        "dailyGoalMateri",
+        "utbkDate",
+        "profileName",
+        "profileTarget",
+        "materiDoneIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Isolated owner-only PII record storing authenticated email.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "createdAt", "updatedAt"]
+    },
+    "Cheer": {
+      "title": "Cheer",
+      "description": "Encouragement note sent from one learner to another on the leaderboard.",
+      "type": "object",
+      "properties": {
+        "fromUserId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fromName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "toUserId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromUserId", "fromName", "toUserId", "message", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public non-PII leaderboard entries; list allowed only when showOnLeaderboard == true."
+    },
+    "/userBackups/{userId}": {
+      "schema": { "$ref": "#/entities/UserBackup" },
+      "description": "Private owner-only cross-device cloud save snapshot."
+    },
+    "/userPrivate/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private owner-only PII document storing user email separately from public profile."
+    },
+    "/cheers/{cheerId}": {
+      "schema": { "$ref": "#/entities/Cheer" },
+      "description": "Community encouragement messages visible only to sender and recipient."
+    }
+  }
+}

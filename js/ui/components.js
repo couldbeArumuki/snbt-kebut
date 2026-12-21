@@ -123,3 +123,23 @@ export function renderErrorState({ title = 'Terjadi kesalahan', message, retryId
     </div>
   `;
 }
+
+export function getNameInitials(name) {
+  const cleaned = String(name || '').trim();
+  if (!cleaned) return 'SK';
+  const parts = cleaned.split(/\s+/).filter(Boolean);
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+}
+
+export function renderAvatarHtml({ name = '', photoUrl = '', className = 'avatar-pill', id = '' } = {}) {
+  const initials = getNameInitials(name);
+  const raw = String(photoUrl || '').trim();
+  const safeUrl = /^https:\/\/[a-zA-Z0-9._~:/?#@!$&'()*+,;=%-]+$/.test(raw) ? raw : '';
+  const idAttr = id ? ` id="${escapeHtml(id)}"` : '';
+  const imgHtml = safeUrl
+    ? `<img src="${escapeHtml(safeUrl)}" alt="${escapeHtml(name || 'Foto profil')}" class="avatar-img" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove();">`
+    : '';
+  return `<div${idAttr} class="${escapeHtml(className)} avatar-wrap" aria-hidden="true"><span class="avatar-initials">${escapeHtml(initials)}</span>${imgHtml}</div>`;
+}
+

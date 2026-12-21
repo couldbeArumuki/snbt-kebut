@@ -270,7 +270,7 @@ export async function renderDebriefView(container, sessionId, navigate) {
 
       container.querySelector('#run-ai-btn')?.addEventListener('click', triggerAi);
       container.querySelector('#refresh-ai-btn')?.addEventListener('click', triggerAi);
-      container.querySelector('#goto-settings-key-btn')?.addEventListener('click', () => navigate('#pengaturan'));
+      container.querySelector('#goto-settings-key-btn')?.addEventListener('click', () => navigate('#pengaturan/apikey'));
       container.querySelector('#debrief-back-belajar')?.addEventListener('click', () => navigate('#belajar'));
       container.querySelector('#top-back-belajar-btn')?.addEventListener('click', () => navigate('#belajar'));
       container.querySelector('#back-to-belajar-btn').addEventListener('click', () => navigate('#belajar'));

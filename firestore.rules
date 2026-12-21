@@ -1,0 +1,271 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isBoundedInt(val, minVal, maxVal) {
+      return val is int && val >= minVal && val <= maxVal;
+    }
+
+    function isSafeStringList(val, maxLen) {
+      return val is list
+        && val.size() <= maxLen
+        && (val.size() == 0 || (val[0] is string && val[0].size() <= 80));
+    }
+
+    function isSafePhotoUrl(val) {
+      return val is string
+        && val.size() <= 500
+        && (val == '' || val.matches('^https://[a-zA-Z0-9._~:/?#@!$&\'()*+,;=%-]+$'));
+    }
+
+    // --- Validation Blueprints (no resource/diff calls inside!) ---
+    function isValidLeaderboardEntry(data) {
+      return data.keys().hasAll([
+          'userId', 'displayName', 'targetPtn', 'bio',
+          'xp', 'level', 'currentStreak', 'longestStreak',
+          'totalQuestions', 'totalCorrect', 'accuracyPercent',
+          'materiDoneCount', 'badgeCount', 'highestTier',
+          'showOnLeaderboard', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'displayName', 'photoURL', 'targetPtn', 'bio',
+          'xp', 'level', 'currentStreak', 'longestStreak',
+          'totalQuestions', 'totalCorrect', 'accuracyPercent',
+          'materiDoneCount', 'badgeCount', 'highestTier',
+          'showOnLeaderboard', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && isBoundedString(data.displayName, 1, 40)
+        && (!('photoURL' in data) || isSafePhotoUrl(data.photoURL))
+        && isBoundedString(data.targetPtn, 0, 80)
+        && isBoundedString(data.bio, 0, 120)
+        && isBoundedInt(data.xp, 0, 5000000)
+        && isBoundedInt(data.level, 1, 50000)
+        && isBoundedInt(data.currentStreak, 0, 5000)
+        && isBoundedInt(data.longestStreak, 0, 5000)
+        && isBoundedInt(data.totalQuestions, 0, 1000000)
+        && isBoundedInt(data.totalCorrect, 0, 1000000)
+        && data.totalCorrect <= data.totalQuestions
+        && isBoundedInt(data.accuracyPercent, 0, 100)
+        && isBoundedInt(data.materiDoneCount, 0, 500)
+        && isBoundedInt(data.badgeCount, 0, 50)
+        && data.highestTier in ['none', 'perunggu', 'perak', 'emas', 'berlian']
+        && data.showOnLeaderboard is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserBackup(data) {
+      return data.keys().hasAll([
+          'userId', 'xp', 'level', 'currentStreak', 'longestStreak',
+          'streakFreezes', 'lastGoalMetDate', 'unlockedBadges',
+          'dailyGoalQuestions', 'dailyGoalMateri', 'utbkDate',
+          'profileName', 'profileTarget', 'materiDoneIds',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'xp', 'level', 'currentStreak', 'longestStreak',
+          'streakFreezes', 'lastGoalMetDate', 'unlockedBadges',
+          'dailyGoalQuestions', 'dailyGoalMateri', 'utbkDate',
+          'profileName', 'profileTarget', 'materiDoneIds',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && isBoundedInt(data.xp, 0, 5000000)
+        && isBoundedInt(data.level, 1, 50000)
+        && isBoundedInt(data.currentStreak, 0, 5000)
+        && isBoundedInt(data.longestStreak, 0, 5000)
+        && isBoundedInt(data.streakFreezes, 0, 1000)
+        && isBoundedString(data.lastGoalMetDate, 0, 10)
+        && isSafeStringList(data.unlockedBadges, 30)
+        && isBoundedInt(data.dailyGoalQuestions, 1, 200)
+        && isBoundedInt(data.dailyGoalMateri, 1, 20)
+        && isBoundedString(data.utbkDate, 0, 10)
+        && isBoundedString(data.profileName, 0, 40)
+        && isBoundedString(data.profileTarget, 0, 80)
+        && isSafeStringList(data.materiDoneIds, 120)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivate(data) {
+      return data.keys().hasAll(['userId', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'email', 'createdAt', 'updatedAt'])
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && isBoundedString(data.email, 0, 160)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCheer(data) {
+      return data.keys().hasAll(['fromUserId', 'fromName', 'toUserId', 'message', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['fromUserId', 'fromName', 'toUserId', 'message', 'createdAt', 'updatedAt'])
+        && isValidId(data.fromUserId)
+        && data.fromUserId == request.auth.uid
+        && isBoundedString(data.fromName, 1, 40)
+        && isValidId(data.toUserId)
+        && data.toUserId != request.auth.uid
+        && isBoundedString(data.message, 1, 80)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // --- 1. Public Non-PII Leaderboard ---
+    match /leaderboard/{userId} {
+      allow get: if isValidId(userId)
+        && (
+          (isSignedIn() && userId == request.auth.uid)
+          || (resource != null && existing().showOnLeaderboard == true)
+        );
+      allow list: if resource.data.showOnLeaderboard == true;
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && userId == request.auth.uid
+        && isValidLeaderboardEntry(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && userId == request.auth.uid
+        && isValidLeaderboardEntry(incoming())
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'photoURL', 'targetPtn', 'bio',
+          'xp', 'level', 'currentStreak', 'longestStreak',
+          'totalQuestions', 'totalCorrect', 'accuracyPercent',
+          'materiDoneCount', 'badgeCount', 'highestTier',
+          'showOnLeaderboard', 'updatedAt'
+        ]);
+
+      allow delete: if isVerifiedUser()
+        && isValidId(userId)
+        && userId == request.auth.uid;
+    }
+
+    // --- 2. Private Owner-Only Cloud Save Snapshot ---
+    match /userBackups/{userId} {
+      allow get: if isVerifiedUser() && isValidId(userId) && userId == request.auth.uid;
+      allow list: if false;
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && userId == request.auth.uid
+        && isValidUserBackup(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && userId == request.auth.uid
+        && isValidUserBackup(incoming())
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'xp', 'level', 'currentStreak', 'longestStreak',
+          'streakFreezes', 'lastGoalMetDate', 'unlockedBadges',
+          'dailyGoalQuestions', 'dailyGoalMateri', 'utbkDate',
+          'profileName', 'profileTarget', 'materiDoneIds', 'updatedAt'
+        ]);
+
+      allow delete: if isVerifiedUser()
+        && isValidId(userId)
+        && userId == request.auth.uid;
+    }
+
+    // --- 3. Isolated Private PII Document (Email) ---
+    match /userPrivate/{userId} {
+      allow get: if isVerifiedUser() && isValidId(userId) && userId == request.auth.uid;
+      allow list: if false;
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && userId == request.auth.uid
+        && isValidUserPrivate(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && userId == request.auth.uid
+        && isValidUserPrivate(incoming())
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'updatedAt']);
+
+      allow delete: if isVerifiedUser()
+        && isValidId(userId)
+        && userId == request.auth.uid;
+    }
+
+    // --- 4. Community Cheers / Semangat ---
+    match /cheers/{cheerId} {
+      allow get: if isVerifiedUser()
+        && isValidId(cheerId)
+        && resource != null
+        && (existing().fromUserId == request.auth.uid || existing().toUserId == request.auth.uid);
+
+      allow list: if isVerifiedUser()
+        && (resource.data.toUserId == request.auth.uid || resource.data.fromUserId == request.auth.uid);
+
+      allow create: if isVerifiedUser()
+        && isValidId(cheerId)
+        && cheerId == (request.auth.uid + '_' + incoming().toUserId)
+        && isValidCheer(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/leaderboard/$(incoming().toUserId));
+
+      allow update: if isVerifiedUser()
+        && isValidId(cheerId)
+        && existing().fromUserId == request.auth.uid
+        && isValidCheer(incoming())
+        && incoming().fromUserId == existing().fromUserId
+        && incoming().toUserId == existing().toUserId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['fromName', 'message', 'updatedAt']);
+
+      allow delete: if isVerifiedUser()
+        && isValidId(cheerId)
+        && (existing().fromUserId == request.auth.uid || existing().toUserId == request.auth.uid);
+    }
+  }
+}

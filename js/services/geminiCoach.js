@@ -113,3 +113,40 @@ ${JSON.stringify(compactData)}`;
     text
   };
 }
+
+export async function requestAiExplainQuestion({ apiKey, attempt }) {
+  const payload = {
+    subtest: attempt.subtest || '',
+    topik: attempt.topik || '',
+    tipe: attempt.tipe || '',
+    stimulus: attempt.teks_stimulus || '',
+    soal: attempt.soal || '',
+    pernyataan: Array.isArray(attempt.pernyataan) ? attempt.pernyataan : undefined,
+    jawaban_kamu: attempt.userAnswer,
+    jawaban_benar: attempt.correctAnswer,
+    status: attempt.isCorrect ? 'Benar' : 'Salah',
+    waktu_detik: Math.round((attempt.timeSpentMs || 0) / 1000),
+    pembahasan_tersimpan: attempt.pembahasan || ''
+  };
+
+  const prompt = `Kamu adalah tutor UTBK-SNBT yang ramah, tajam, dan ringkas untuk siswa SMA Indonesia.
+Gunakan Bahasa Indonesia santai, jelas, langsung ke inti, tanpa em dash.
+ATURAN WAJIB KEBENARAN KUNCI: Anggap "jawaban_benar" sebagai acuan utama. Jika menurutmu kunci jawaban mungkin keliru, tuliskan secara eksplisit "kunci jawaban ini patut dicek ulang".
+
+Bedah soal ini dengan format 4 bagian bernomor:
+1. Konsep inti yang sedang diuji (1-2 kalimat).
+2. Kenapa jawabanmu ${attempt.isCorrect ? 'sudah tepat (dan jebakan apa yang berhasil kamu hindari)' : 'bisa keliru (diagnosis kesalahan logika/bacaan/hitung)'}.
+3. Langkah pengerjaan yang paling jelas sampai ketemu jawaban benar.
+4. Trik cepat / pola soal serupa untuk UTBK berikutnya (1-2 kalimat).
+
+Data soal (JSON):
+${JSON.stringify(payload)}`;
+
+  const text = await callGemini(apiKey, prompt, 1200);
+  return {
+    model: GEMINI_MODEL,
+    generatedAt: Date.now(),
+    text
+  };
+}
+

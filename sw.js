@@ -1,4 +1,4 @@
-const CACHE_NAME = 'snbt-kebut-cache-v32';
+const CACHE_NAME = 'snbt-kebut-cache-v37';
 
 const PRECACHE_URLS = [
   './',
@@ -16,10 +16,13 @@ const PRECACHE_URLS = [
   './js/services/reminder.js',
   './js/services/geminiCoach.js',
   './js/services/backup.js',
+  './js/services/pwaInstall.js',
+  './js/services/firebaseClient.js',
   './js/ui/components.js',
   './js/ui/icons.js',
   './js/ui/homeView.js',
   './js/ui/belajarView.js',
+  './js/ui/onlineView.js',
   './js/ui/quizView.js',
   './js/ui/debriefView.js',
   './js/ui/materiPlayerView.js',
@@ -27,6 +30,8 @@ const PRECACHE_URLS = [
   './js/ui/pengaturanView.js',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
+  './assets/icons/icon-maskable-512.png',
+  './assets/icons/apple-touch-icon.png',
   './assets/icons/icon.svg',
   './assets/subtests.json',
   './assets/materi.json',

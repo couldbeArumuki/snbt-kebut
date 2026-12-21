@@ -2,23 +2,37 @@ import {
   getSubtests,
   getAllQuestions,
   getAllMateri,
+  getAllAttempts,
+  getAllSessions,
   getWrongOrFlaggedQuestionIds,
   getActiveQuiz,
   saveActiveQuiz,
   clearActiveQuiz
 } from '../db/database.js';
-import { buildQuizSessionPayload, buildTryoutSessionPayload, shuffleArray } from '../domain/quizEngine.js';
-import { escapeHtml, renderEmptyState, renderErrorState, renderLoadingSkeleton, showToast } from './components.js';
+import { buildQuizSessionPayload, buildTryoutSessionPayload, formatAnswerForDisplay, shuffleArray } from '../domain/quizEngine.js';
+import { requestAiExplainQuestion } from '../services/geminiCoach.js';
+import { loadSettings } from '../state/settings.js';
+import {
+  escapeHtml,
+  formatDuration,
+  openModal,
+  renderEmptyState,
+  renderErrorState,
+  renderLoadingSkeleton,
+  showToast
+} from './components.js';
 import { getIconSvg, getSubtestMeta } from './icons.js';
 
 export async function renderBelajarView(container, navigate) {
   container.innerHTML = renderLoadingSkeleton();
 
   try {
-    const [subtests, allQuestions, allMateri, reviewIds, activeQuiz] = await Promise.all([
+    const [subtests, allQuestions, allMateri, allAttempts, allSessions, reviewIds, activeQuiz] = await Promise.all([
       getSubtests(),
       getAllQuestions(),
       getAllMateri(),
+      getAllAttempts(),
+      getAllSessions(),
       getWrongOrFlaggedQuestionIds(),
       getActiveQuiz()
     ]);
@@ -35,11 +49,13 @@ export async function renderBelajarView(container, navigate) {
     }
 
     const subtestNameMap = new Map(subtests.map((s) => [s.id, s.nama]));
-    let activeTab = sessionStorage.getItem('snbt_belajar_tab') || '';
-    if (!['latihan', 'tryout', 'materi'].includes(activeTab)) activeTab = '';
+    const uniqueAnsweredCount = new Set(allAttempts.map((a) => a.questionId)).size;
+    // Selalu mulai dari menu utama Belajar setiap kali membuka tab Belajar
+    let activeTab = '';
 
     const sectionMeta = {
       latihan: { title: 'Latihan & Belajar Santai', subtitle: 'Pilih subtest, topik, tipe soal, dan mode pembahasan.' },
+      review: { title: 'Review & Bedah Soal', subtitle: 'Tinjau soal yang sudah dikerjakan, baca pembahasan, dan bedah mendalam dengan AI.' },
       tryout: { title: 'Tryout Simulasi', subtitle: 'Simulasi berurutan dengan timer per subtest.' },
       materi: { title: 'Materi & Konsep SNBT', subtitle: 'Daftar lengkap materi tiap subtest lengkap dengan ringkasan, contoh, dan slot video.' }
     };
@@ -95,7 +111,6 @@ export async function renderBelajarView(container, navigate) {
 
       container.querySelector('#belajar-hub-back')?.addEventListener('click', () => {
         activeTab = '';
-        sessionStorage.removeItem('snbt_belajar_tab');
         renderScreen();
         animateSection();
       });
@@ -114,7 +129,23 @@ export async function renderBelajarView(container, navigate) {
                     <span class="meta-dot" aria-hidden="true">·</span>
                     <span>Belajar santai & berwaktu</span>
                   </div>
-                  <p class="hub-card-desc">Filter subtest, topik, Benar/Salah, dan review kesalahan.</p>
+                  <p class="hub-card-desc">Filter subtest, topik, Benar/Salah, dan mulai latihan fokus.</p>
+                </div>
+              </div>
+              <span class="hub-card-arrow">${getIconSvg('chevronRight', 20)}</span>
+            </button>
+
+            <button type="button" class="hub-card" data-open-section="review">
+              <div class="hub-card-left">
+                <span class="tile-icon-box tone-emerald" style="width:48px;height:48px;border-radius:15px;">${getIconSvg('checkCircle', 22)}</span>
+                <div class="hub-card-body">
+                  <strong class="hub-card-title">Review & Bedah Soal</strong>
+                  <div class="meta-line tabular-nums" style="margin-top:2px;">
+                    <span style="color:var(--correct);font-weight:600;">${uniqueAnsweredCount} dikerjakan</span>
+                    <span class="meta-dot" aria-hidden="true">·</span>
+                    <span>${allSessions.length} sesi · Bedah AI</span>
+                  </div>
+                  <p class="hub-card-desc">Tinjau soal yang sudah dikerjakan, pembahasan lengkap, dan bedah AI per soal.</p>
                 </div>
               </div>
               <span class="hub-card-arrow">${getIconSvg('chevronRight', 20)}</span>
@@ -157,13 +188,14 @@ export async function renderBelajarView(container, navigate) {
         tabRoot.querySelectorAll('[data-open-section]').forEach((btn) => {
           btn.addEventListener('click', () => {
             activeTab = btn.dataset.openSection;
-            sessionStorage.setItem('snbt_belajar_tab', activeTab);
             renderScreen();
             animateSection();
           });
         });
       } else if (activeTab === 'latihan') {
         renderLatihanTab(tabRoot, subtests, allQuestions, reviewIds, subtestNameMap, navigate);
+      } else if (activeTab === 'review') {
+        renderReviewBedahTab(tabRoot, subtests, allQuestions, allAttempts, allSessions, reviewIds, subtestNameMap, navigate);
       } else if (activeTab === 'tryout') {
         renderTryoutTab(tabRoot, subtests, allQuestions, navigate);
       } else {
@@ -702,7 +734,6 @@ function renderMateriTab(tabRoot, subtests, allMateri, subtestNameMap, navigate)
 
     listRoot.querySelectorAll('[data-materi-id]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        sessionStorage.setItem('snbt_belajar_tab', 'materi');
         navigate(`#materi/${btn.dataset.materiId}`);
       });
     });
@@ -730,3 +761,360 @@ function renderMateriTab(tabRoot, subtests, allMateri, subtestNameMap, navigate)
 
   drawList();
 }
+
+const AI_Q_CACHE_KEY = 'snbt_kebut_ai_q_cache_v1';
+
+function loadAiQuestionCache() {
+  try {
+    const raw = localStorage.getItem(AI_Q_CACHE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveAiQuestionCache(qId, entry) {
+  try {
+    const cur = loadAiQuestionCache();
+    cur[qId] = entry;
+    const keys = Object.keys(cur);
+    if (keys.length > 40) {
+      keys
+        .sort((a, b) => (cur[a]?.generatedAt || 0) - (cur[b]?.generatedAt || 0))
+        .slice(0, keys.length - 40)
+        .forEach((k) => { delete cur[k]; });
+    }
+    localStorage.setItem(AI_Q_CACHE_KEY, JSON.stringify(cur));
+  } catch {
+    // Abaikan jika localStorage penuh
+  }
+}
+
+function formatSimpleAiHtml(text) {
+  return escapeHtml(text || '')
+    .split(/\n{2,}/)
+    .map((block) => `<p style="margin:0 0 8px;line-height:1.55;">${block.replace(/\n/g, '<br>')}</p>`)
+    .join('');
+}
+
+function openApiKeyCautionModal(navigate) {
+  openModal({
+    title: 'Perlu API Key Gemini',
+    bodyHtml: `
+      <div class="stack-sm">
+        <p class="page-subtitle" style="margin:0;">
+          Fitur <strong>Bedah Soal dengan AI</strong> membutuhkan Gemini API key pribadi agar dapat menganalisis soal langkah demi langkah.
+        </p>
+        <div class="card-muted" style="font-size:13px;">
+          Kamu tetap bisa membaca <strong>pembahasan offline</strong> di setiap soal tanpa API key. API key disimpan aman hanya di perangkatmu sendiri.
+        </div>
+      </div>
+    `,
+    actions: [
+      { label: 'Nanti Saja', variant: 'btn-ghost', onClick: (close) => close() },
+      {
+        label: 'Atur API Key Sekarang',
+        variant: 'btn-primary',
+        onClick: (close) => {
+          close();
+          navigate('#pengaturan/apikey');
+        }
+      }
+    ]
+  });
+}
+
+function renderReviewBedahTab(tabRoot, subtests, allQuestions, allAttempts, allSessions, reviewIds, subtestNameMap, navigate) {
+  const settings = loadSettings();
+  const hasKey = Boolean((settings.geminiApiKey || '').trim());
+  const aiCache = loadAiQuestionCache();
+
+  // Deduplikasi per questionId dengan mengambil percobaan terbaru
+  const latestMap = new Map();
+  const sortedAttempts = [...allAttempts].sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+  for (const att of sortedAttempts) {
+    if (!latestMap.has(att.questionId)) {
+      latestMap.set(att.questionId, att);
+    }
+  }
+  const uniqueAttempts = [...latestMap.values()];
+
+  let statusFilter = 'all';
+  let subtestFilter = 'all';
+  let visibleLimit = 12;
+
+  const wrongCount = uniqueAttempts.filter((a) => !a.isCorrect).length;
+  const correctCount = uniqueAttempts.filter((a) => a.isCorrect).length;
+  const flaggedCount = uniqueAttempts.filter((a) => a.isFlagged).length;
+
+  tabRoot.innerHTML = `
+    ${!hasKey ? `
+      <section class="reminder-banner stack-sm" role="alert">
+        <div>
+          <strong>Peringatan Bedah Soal AI:</strong> Kamu belum memasang Gemini API key. Pembahasan offline tetap tersedia, atau atur API key untuk membedah soal lebih dalam dengan AI.
+        </div>
+        <div>
+          <button type="button" class="btn btn-primary" id="review-goto-apikey-btn" style="min-height:40px;padding:8px 14px;font-size:13px;">
+            Atur API Key di Pengaturan
+          </button>
+        </div>
+      </section>
+    ` : ''}
+
+    ${allSessions.length > 0 ? `
+      <section class="card stack-sm">
+        <div class="row-between" style="flex-wrap:wrap;gap:8px;">
+          <div>
+            <h2 style="margin:0;font-size:16.5px;">Bedah Riwayat Sesi</h2>
+            <p class="page-subtitle" style="margin:2px 0 0;font-size:12.5px;">Ringkasan waktu, akurasi per topik, & analisis AI per sesi.</p>
+          </div>
+          <span class="chip tabular-nums">${allSessions.length} sesi</span>
+        </div>
+        <div class="stack-sm">
+          ${allSessions.slice(0, 3).map((s) => `
+            <button type="button" class="card-muted breakdown-row" data-open-debrief="${escapeHtml(s.id)}" style="text-align:left;cursor:pointer;width:100%;">
+              <div class="breakdown-info">
+                <strong style="font-size:14px;">${escapeHtml(s.title)}</strong>
+                <div class="form-hint tabular-nums">${s.correctCount}/${s.totalQuestions} benar (${s.accuracyPercent}%) · ${formatDuration(s.durationSeconds || 0)}</div>
+              </div>
+              <span class="chip ${s.accuracyPercent >= 70 ? 'chip-correct' : 'chip-flame'}">Bedah</span>
+            </button>
+          `).join('')}
+        </div>
+      </section>
+    ` : ''}
+
+    <section class="card stack-md">
+      <div class="row-between" style="flex-wrap:wrap;gap:8px;">
+        <div>
+          <h2 style="margin:0;font-size:17.5px;">Soal yang Sudah Dikerjakan</h2>
+          <p class="page-subtitle tabular-nums" style="margin:2px 0 0;font-size:12.5px;">${uniqueAttempts.length} soal unik · ${wrongCount} salah · ${correctCount} benar</p>
+        </div>
+        ${reviewIds.length > 0 ? `
+          <button type="button" class="btn btn-flame" id="review-retry-wrong-btn" style="min-height:38px;padding:6px 12px;font-size:12.5px;">
+            ${getIconSvg('rotateCcw', 14)}
+            <span>Ulangi Salah (${reviewIds.length})</span>
+          </button>
+        ` : ''}
+      </div>
+
+      ${uniqueAttempts.length === 0 ? renderEmptyState({
+        title: 'Belum ada soal untuk direview',
+        description: 'Kerjakan beberapa soal di menu Latihan Soal dulu supaya riwayat & fitur Bedah Soal muncul di sini.'
+      }) : `
+        <div class="segmented" role="group" aria-label="Filter status soal review">
+          <button type="button" class="segmented-btn active" data-rv-status="all">Semua</button>
+          <button type="button" class="segmented-btn" data-rv-status="wrong">Salah (${wrongCount})</button>
+          <button type="button" class="segmented-btn" data-rv-status="correct">Benar (${correctCount})</button>
+          <button type="button" class="segmented-btn" data-rv-status="flagged">Ragu (${flaggedCount})</button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="review-subtest-filter">Filter Subtest</label>
+          <select id="review-subtest-filter" class="select">
+            <option value="all">Semua Subtest</option>
+            ${subtests.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.nama)}</option>`).join('')}
+          </select>
+        </div>
+      `}
+    </section>
+
+    <div id="review-list-root" class="stack-sm"></div>
+  `;
+
+  tabRoot.querySelector('#review-goto-apikey-btn')?.addEventListener('click', () => {
+    navigate('#pengaturan/apikey');
+  });
+
+  tabRoot.querySelectorAll('[data-open-debrief]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      navigate(`#debrief/${btn.dataset.openDebrief}`);
+    });
+  });
+
+  tabRoot.querySelector('#review-retry-wrong-btn')?.addEventListener('click', async () => {
+    const idSet = new Set(reviewIds);
+    const pool = allQuestions.filter((q) => idSet.has(q.id));
+    if (pool.length === 0) {
+      showToast('Soal review tidak ditemukan.');
+      return;
+    }
+    const payload = buildQuizSessionPayload({
+      mode: 'review',
+      title: 'Review Kesalahan & Ragu-ragu',
+      questions: shuffleArray(pool),
+      timerMinutes: 0,
+      subtestId: 'review',
+      instantFeedback: true
+    });
+    await saveActiveQuiz(payload);
+    navigate('#quiz');
+  });
+
+  if (uniqueAttempts.length === 0) return;
+
+  const listRoot = tabRoot.querySelector('#review-list-root');
+  const subFilterEl = tabRoot.querySelector('#review-subtest-filter');
+  const aiLoadingIds = new Set();
+  const aiErrorById = {};
+
+  const renderAttemptCards = () => {
+    const filtered = uniqueAttempts.filter((att) => {
+      if (subtestFilter !== 'all' && att.subtest !== subtestFilter) return false;
+      if (statusFilter === 'wrong') return !att.isCorrect;
+      if (statusFilter === 'correct') return att.isCorrect;
+      if (statusFilter === 'flagged') return Boolean(att.isFlagged);
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      listRoot.innerHTML = renderEmptyState({
+        title: 'Tidak ada soal pada filter ini',
+        description: 'Ubah status atau filter subtest untuk melihat soal lain.'
+      });
+      return;
+    }
+
+    const slice = filtered.slice(0, visibleLimit);
+    listRoot.innerHTML = slice.map((att, idx) => {
+      const sec = Math.round((att.timeSpentMs || 0) / 1000);
+      const meta = getSubtestMeta(att.subtest, subtestNameMap.get(att.subtest));
+      const cached = aiCache[att.questionId];
+      const isLoading = aiLoadingIds.has(att.questionId);
+      const errMsg = aiErrorById[att.questionId] || '';
+
+      return `
+        <article class="card stack-sm">
+          <div class="row-between" style="flex-wrap:wrap;gap:6px;">
+            <div class="row-wrap" style="gap:6px;">
+              <span class="chip ${att.isCorrect ? 'chip-correct' : 'chip-wrong'}">${att.isCorrect ? 'Benar' : 'Salah'}</span>
+              ${att.isFlagged ? `<span class="chip chip-flame">Ragu</span>` : ''}
+              <span class="chip">${escapeHtml(meta.code)}</span>
+              ${att.topik ? `<span class="chip">${escapeHtml(att.topik)}</span>` : ''}
+            </div>
+            <span class="form-hint tabular-nums">${sec} dtk</span>
+          </div>
+
+          ${att.teks_stimulus ? `<div class="stimulus-box" style="margin-bottom:2px;">${escapeHtml(att.teks_stimulus)}</div>` : ''}
+          ${att.gambar ? `<div class="question-image-wrap"><img src="${escapeHtml(att.gambar)}" alt="Ilustrasi soal" class="question-image" loading="lazy"></div>` : ''}
+          <p style="margin:0;font-weight:600;white-space:pre-line;overflow-wrap:anywhere;">${idx + 1}. ${escapeHtml(att.soal || '')}</p>
+
+          ${att.tipe === 'benar_salah' && Array.isArray(att.pernyataan) && att.pernyataan.length > 0 ? `
+            <div class="bs-table-wrap">
+              <table class="bs-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Pernyataan</th>
+                    <th scope="col" class="bs-col-choice">Kamu</th>
+                    <th scope="col" class="bs-col-choice">Kunci</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${att.pernyataan.map((stmt, i) => {
+                    const uVal = Array.isArray(att.userAnswer) ? (att.userAnswer[i] || '-') : '-';
+                    const kVal = Array.isArray(att.correctAnswer) ? (att.correctAnswer[i] || '-') : '-';
+                    const ok = uVal.toLowerCase() === kVal.toLowerCase();
+                    return `
+                      <tr class="${ok ? 'bs-row-ok' : 'bs-row-bad'}">
+                        <td class="bs-stmt-cell">${escapeHtml(stmt)}</td>
+                        <td class="bs-radio-cell" style="font-weight:700;color:${ok ? 'var(--correct)' : 'var(--wrong)'};">${escapeHtml(uVal)}</td>
+                        <td class="bs-radio-cell" style="font-weight:700;color:var(--correct);">${escapeHtml(kVal)}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : `
+            <div class="card-muted stack-sm" style="font-size:13.5px;">
+              <div><strong>Jawabanmu:</strong> <span style="color:${att.isCorrect ? 'var(--correct)' : 'var(--wrong)'};">${escapeHtml(formatAnswerForDisplay(att.userAnswer))}</span></div>
+              <div><strong>Kunci jawaban:</strong> <span style="color:var(--correct);">${escapeHtml(formatAnswerForDisplay(att.correctAnswer))}</span></div>
+            </div>
+          `}
+
+          <div class="pembahasan-box">
+            <strong>Pembahasan Offline:</strong><br>
+            ${escapeHtml(att.pembahasan || 'Belum ada pembahasan tersimpan.')}
+          </div>
+
+          <div class="stack-sm">
+            ${cached && cached.text ? `
+              <div class="card-muted" style="border-color:var(--primary-soft);font-size:13.5px;">
+                <div class="row-between" style="margin-bottom:6px;flex-wrap:wrap;gap:6px;">
+                  <strong style="color:var(--primary);">Bedah AI</strong>
+                  <span class="form-hint">${escapeHtml(cached.model || '')}</span>
+                </div>
+                ${formatSimpleAiHtml(cached.text)}
+              </div>
+            ` : ''}
+
+            ${errMsg ? `<div class="card-muted" style="border-color:var(--wrong-border);color:var(--wrong);font-size:13px;">${escapeHtml(errMsg)}</div>` : ''}
+
+            <button type="button" class="btn btn-secondary btn-full" data-ai-bedah-qid="${escapeHtml(att.questionId)}" ${isLoading ? 'disabled' : ''}>
+              ${isLoading ? 'Membedah soal dengan AI...' : cached?.text ? 'Bedah Ulang dengan AI' : 'Bedah Soal dengan AI'}
+            </button>
+          </div>
+        </article>
+      `;
+    }).join('') + (filtered.length > visibleLimit ? `
+      <button type="button" class="btn btn-ghost btn-full" id="review-load-more-btn">
+        Tampilkan lebih banyak (${filtered.length - visibleLimit} soal lagi)
+      </button>
+    ` : '');
+
+    listRoot.querySelector('#review-load-more-btn')?.addEventListener('click', () => {
+      visibleLimit += 12;
+      renderAttemptCards();
+    });
+
+    listRoot.querySelectorAll('[data-ai-bedah-qid]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const latestSettings = loadSettings();
+        const apiKey = (latestSettings.geminiApiKey || '').trim();
+        if (!apiKey) {
+          openApiKeyCautionModal(navigate);
+          return;
+        }
+        const qId = btn.dataset.aiBedahQid;
+        const att = uniqueAttempts.find((item) => item.questionId === qId);
+        if (!att) return;
+
+        aiLoadingIds.add(qId);
+        delete aiErrorById[qId];
+        renderAttemptCards();
+
+        try {
+          const result = await requestAiExplainQuestion({ apiKey, attempt: att });
+          aiCache[qId] = result;
+          saveAiQuestionCache(qId, result);
+          showToast('Bedah AI tersimpan untuk dibaca offline.');
+        } catch (err) {
+          aiErrorById[qId] = err.message || 'Gagal menghubungi AI. Cek koneksi atau API key di Pengaturan.';
+        } finally {
+          aiLoadingIds.delete(qId);
+          renderAttemptCards();
+        }
+      });
+    });
+  };
+
+  tabRoot.querySelectorAll('[data-rv-status]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      statusFilter = btn.dataset.rvStatus;
+      visibleLimit = 12;
+      tabRoot.querySelectorAll('[data-rv-status]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.rvStatus === statusFilter);
+      });
+      renderAttemptCards();
+    });
+  });
+
+  subFilterEl.addEventListener('change', (e) => {
+    subtestFilter = e.target.value;
+    visibleLimit = 12;
+    renderAttemptCards();
+  });
+
+  renderAttemptCards();
+}
+
