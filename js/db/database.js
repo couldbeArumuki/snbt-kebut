@@ -355,3 +355,30 @@ export async function clearUserProgressStores() {
   await clearStore(db, STORES.DAILY_ACTIVITY);
   await clearStore(db, STORES.ACTIVE_QUIZ);
 }
+
+export async function resetAllLocalUserData() {
+  const db = await getDB();
+  await clearUserProgressStores();
+  await putRecord(db, STORES.PROFILE, {
+    id: 'main',
+    xp: 0,
+    level: 1,
+    currentStreak: 0,
+    longestStreak: 0,
+    streakFreezes: 0,
+    lastGoalMetDate: '',
+    lastFreezeAwardedStreak: 0,
+    unlockedBadges: [],
+    lastTopicId: '',
+    lastSubtestId: ''
+  });
+  const allMateri = await getAllRecords(db, STORES.MATERI);
+  if (allMateri.length > 0) {
+    const resetMateri = allMateri.map((m) => ({
+      ...m,
+      status: 'belum',
+      catatan: ''
+    }));
+    await putManyRecords(db, STORES.MATERI, resetMateri);
+  }
+}

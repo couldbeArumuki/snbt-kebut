@@ -15,6 +15,7 @@ app.use('/css', express.static(path.join(__dirname, 'css')));
 app.use('/js', express.static(path.join(__dirname, 'js')));
 
 app.get('/manifest.json', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-cache');
   res.sendFile(path.join(__dirname, 'manifest.json'));
 });
 
@@ -29,16 +30,19 @@ app.get('/sw.js', (_req, res) => {
 });
 
 app.get('/index.html', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-cache');
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 app.get('/', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-cache');
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 // Return 404 for missing asset/script requests and fall back to index.html for navigation routes.
 app.use((req, res) => {
   if (req.method === 'GET' && !path.extname(req.path) && req.accepts('html')) {
+    res.setHeader('Cache-Control', 'no-cache');
     return res.sendFile(path.join(__dirname, 'index.html'));
   }
   return res.status(404).send('Not found');

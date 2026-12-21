@@ -76,7 +76,7 @@ export function openModal({ title, bodyHtml, actions = [], onMount }) {
     btn.type = 'button';
     btn.className = `btn ${act.variant || 'btn-secondary'}`;
     btn.textContent = act.label;
-    btn.addEventListener('click', () => act.onClick(close));
+    btn.addEventListener('click', () => act.onClick(close, btn));
     actionsContainer.appendChild(btn);
   }
 

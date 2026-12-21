@@ -2,7 +2,8 @@ import {
   getAllAttempts,
   getAllMateri,
   getAllQuestions,
-  getAllSessions
+  getAllSessions,
+  resetAllLocalUserData
 } from '../db/database.js';
 import {
   buildProgressExportObject,
@@ -413,6 +414,14 @@ export async function renderPengaturanView(container, _navigate, focusSection = 
           <span class="settings-row-value tabular-nums">${bankStats.questions} soal</span>
         </div>
 
+        <button type="button" class="settings-row settings-action-row is-danger" id="reset-progress-btn">
+          <div class="settings-row-copy">
+            <span class="settings-row-title">Reset Semua Progres Belajar</span>
+            <span class="settings-row-desc">Hapus streak, XP, level, lencana, riwayat sesi, dan progres materi menjadi 0.</span>
+          </div>
+          <span class="disclosure-chevron">${getIconSvg('chevronRight', 17)}</span>
+        </button>
+
         <button type="button" class="settings-row settings-action-row is-danger" id="reset-settings-btn">
           <div class="settings-row-copy">
             <span class="settings-row-title">Kembalikan Pengaturan Default</span>
@@ -715,6 +724,46 @@ export async function renderPengaturanView(container, _navigate, focusSection = 
         renderPengaturanView(container);
       }
     }
+  });
+
+  // Full local progress wipe to 0 (streak, XP, badges, sessions, attempts, materi status/notes)
+  container.querySelector('#reset-progress-btn')?.addEventListener('click', () => {
+    openModal({
+      title: 'Reset Semua Progres ke 0?',
+      bodyHtml: `
+        <p class="page-subtitle" style="margin:0;">
+          Seluruh streak, XP, level, lencana, riwayat sesi, jawaban, aktivitas harian, progres &amp; catatan materi, serta nama/target profil di perangkat ini akan dihapus menjadi 0. Bank soal tetap utuh. Untuk menghapus data cloud juga, gunakan menu <strong>Online → Hapus Semua Data</strong>.
+        </p>
+      `,
+      actions: [
+        { label: 'Batal', variant: 'btn-ghost', onClick: (close) => close() },
+        {
+          label: 'Reset ke 0',
+          variant: 'btn-danger',
+          onClick: async (close, btn) => {
+            if (btn) {
+              btn.disabled = true;
+              btn.textContent = 'Mereset...';
+            }
+            try {
+              await resetAllLocalUserData();
+              saveSettings({
+                profileName: '',
+                profileTarget: '',
+                profileBio: '',
+                lastReminderDate: ''
+              });
+              close();
+              showToast('Semua progres belajar berhasil direset ke 0.');
+              renderPengaturanView(container);
+            } catch (err) {
+              close();
+              showToast(err?.message || 'Gagal mereset progres belajar.');
+            }
+          }
+        }
+      ]
+    });
   });
 
   // Safe preference reset with confirmation modal

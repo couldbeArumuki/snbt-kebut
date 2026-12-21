@@ -11,15 +11,44 @@ function shouldShowLaunchSplash() {
   return isMobileViewport || isStandalone;
 }
 
+function restoreAppThemeColor() {
+  const meta = document.getElementById('meta-theme-color');
+  if (!meta) return;
+  const resolvedTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  const resolvedStyle = document.documentElement.getAttribute('data-style') === 'ringan' ? 'ringan' : 'glass';
+  if (resolvedStyle === 'ringan') {
+    meta.setAttribute('content', resolvedTheme === 'light' ? '#F3F6FA' : '#000000');
+  } else {
+    meta.setAttribute('content', resolvedTheme === 'light' ? '#EAF0F7' : '#000000');
+  }
+}
+
+function setSplashThemeColor() {
+  const meta = document.getElementById('meta-theme-color');
+  if (!meta) return;
+  const resolvedTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  meta.setAttribute('content', resolvedTheme === 'light' ? '#F4EBE2' : '#110B08');
+}
+
 /**
  * Plays a warm, animated welcome splash with the SNBT Kebut logo on mobile / standalone launch.
  * Returns a Promise that resolves once the splash finishes exiting.
  */
 export function playLaunchSplash() {
-  if (!shouldShowLaunchSplash()) return Promise.resolve();
-
   const root = document.getElementById('splash-root');
-  if (!root) return Promise.resolve();
+  if (!shouldShowLaunchSplash()) {
+    document.documentElement.classList.remove('is-boot-splash');
+    if (root) root.innerHTML = '';
+    restoreAppThemeColor();
+    return Promise.resolve();
+  }
+
+  if (!root) {
+    document.documentElement.classList.remove('is-boot-splash');
+    return Promise.resolve();
+  }
+
+  setSplashThemeColor();
 
   const prefersReduced = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
   const settings = loadSettings();
@@ -36,13 +65,13 @@ export function playLaunchSplash() {
       </div>
 
       <div class="splash-stage">
-        <div class="splash-mascot-wrap">
+        <div class="splash-emblem-wrap">
           <span class="splash-emblem-glow" aria-hidden="true"></span>
           <span class="splash-ring splash-ring-1" aria-hidden="true"></span>
           <span class="splash-ring splash-ring-2" aria-hidden="true"></span>
           <span class="splash-ring splash-ring-3" aria-hidden="true"></span>
-          <div class="splash-mascot" aria-hidden="true">
-            <img src="./assets/icons/icon-512.png" alt="" class="splash-mascot-img" loading="eager" decoding="sync" />
+          <div class="splash-emblem" aria-hidden="true">
+            <img src="./assets/icons/icon-512.png" alt="" class="splash-emblem-img" loading="eager" decoding="sync" />
             <span class="splash-sheen"></span>
           </div>
         </div>
@@ -71,7 +100,11 @@ export function playLaunchSplash() {
   `;
 
   const overlay = root.querySelector('.launch-splash');
-  if (!overlay) return Promise.resolve();
+  if (!overlay) {
+    document.documentElement.classList.remove('is-boot-splash');
+    restoreAppThemeColor();
+    return Promise.resolve();
+  }
 
   return new Promise((resolve) => {
     let closed = false;
@@ -82,6 +115,8 @@ export function playLaunchSplash() {
       if (closed) return;
       closed = true;
       clearTimeout(autoTimer);
+      document.documentElement.classList.remove('is-boot-splash');
+      restoreAppThemeColor();
       overlay.classList.add('is-exiting');
       setTimeout(() => {
         root.innerHTML = '';

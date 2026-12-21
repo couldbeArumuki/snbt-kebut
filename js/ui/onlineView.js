@@ -281,7 +281,7 @@ export async function renderOnlineView(container, navigate) {
               <button type="button" class="btn btn-primary btn-full" id="online-save-profile-btn">Simpan & Sinkronkan</button>
               <div class="row-between" style="flex-wrap:wrap;gap:8px;padding-top:4px;">
                 <button type="button" class="btn btn-ghost" id="online-logout-btn">Keluar Akun</button>
-                <button type="button" class="btn btn-ghost" id="online-delete-btn" style="color:var(--wrong);">Hapus Data Online</button>
+                <button type="button" class="btn btn-ghost" id="online-delete-btn" style="color:var(--wrong);">Hapus Semua Data (Online &amp; Progres)</button>
               </div>
             </div>
           </details>
@@ -500,24 +500,32 @@ export async function renderOnlineView(container, navigate) {
 
     container.querySelector('#online-delete-btn')?.addEventListener('click', () => {
       openModal({
-        title: 'Hapus Data Online?',
-        bodyHtml: `<p class="page-subtitle" style="margin:0;">Profil publik, cadangan cloud, dan email akun di server akan dihapus. Data belajarmu di HP ini tetap aman.</p>`,
+        title: 'Hapus Semua Data?',
+        bodyHtml: `<p class="page-subtitle" style="margin:0;">Tindakan ini akan menghapus <strong>semua data akunmu di server</strong> (leaderboard, cadangan cloud, email pribadi, dan pesan semangat) sekaligus <strong>mengosongkan seluruh progres di website ini menjadi 0</strong> (streak, XP, level, lencana, riwayat sesi, jawaban, progres materi, serta nama/target profil). Bank soal tetap utuh.</p>`,
         actions: [
           { label: 'Batal', variant: 'btn-ghost', onClick: (close) => close() },
           {
-            label: 'Hapus Data Online',
+            label: 'Hapus & Reset ke 0',
             variant: 'btn-danger',
-            onClick: async (close) => {
+            onClick: async (close, btn) => {
+              if (btn) {
+                btn.disabled = true;
+                btn.textContent = 'Menghapus...';
+              }
               try {
-                await deleteMyOnlineData();
+                await deleteMyOnlineData({ resetLocal: true });
                 myEntry = null;
+                cheers = [];
+                localStats = await computeLocalOnlineStats();
                 close();
-                await loadData();
+                await loadData().catch(() => {});
                 renderScreen();
-                showToast('Data online berhasil dihapus.');
+                showToast('Semua data online & progres belajar berhasil dihapus (reset ke 0).');
               } catch (err) {
+                localStats = await computeLocalOnlineStats();
                 close();
-                showToast(parseFriendlyError(err));
+                renderScreen();
+                showToast(`Data di website sudah direset ke 0, namun hapus data server gagal: ${parseFriendlyError(err)}`, 4500);
               }
             }
           }

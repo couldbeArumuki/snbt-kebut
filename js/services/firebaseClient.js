@@ -2,6 +2,7 @@ import {
   getAllAttempts,
   getAllMateri,
   getProfile,
+  resetAllLocalUserData,
   updateMateri,
   saveProfile
 } from '../db/database.js';
@@ -517,25 +518,86 @@ export async function restoreFromCloudBackup() {
   };
 }
 
-export async function deleteMyOnlineData() {
-  const { auth, db, sdk: mod } = await ensureFirebase();
-  const uid = auth.currentUser?.uid;
-  if (!uid || !isValidDocId(uid)) {
-    throw new Error('Silakan masuk terlebih dahulu.');
+async function deleteCheersMatching(db, mod, field, uid) {
+  const deletedIds = new Set();
+  for (let round = 0; round < 5; round += 1) {
+    const q = mod.query(
+      mod.collection(db, 'cheers'),
+      mod.where(field, '==', uid),
+      mod.limit(50)
+    );
+    const snap = await mod.getDocs(q);
+    if (snap.empty) break;
+    let progressed = 0;
+    for (const d of snap.docs) {
+      if (deletedIds.has(d.id)) continue;
+      deletedIds.add(d.id);
+      await mod.deleteDoc(mod.doc(db, 'cheers', d.id));
+      progressed += 1;
+    }
+    if (snap.size < 50 || progressed === 0) break;
   }
+  return deletedIds.size;
+}
+
+export async function deleteMyOnlineData({ resetLocal = true } = {}) {
+  const { auth, db, sdk: mod } = await ensureFirebase();
+  const user = auth.currentUser;
+  const uid = user?.uid;
+  if (!uid || !isValidDocId(uid)) {
+    throw new Error('Silakan masuk dengan akun Google terlebih dahulu.');
+  }
+
+  try {
+    await user.getIdToken(true);
+  } catch {
+    // Lanjut memakai token aktif jika refresh tidak tersedia
+  }
+
   const paths = [
     ['leaderboard', uid],
     ['userBackups', uid],
     ['userPrivate', uid]
   ];
+  const errors = [];
+
   for (const [col, id] of paths) {
     try {
       await mod.deleteDoc(mod.doc(db, col, id));
     } catch (error) {
-      handleFirestoreError(error, OperationType.DELETE, `${col}/${id}`);
+      errors.push({ path: `${col}/${id}`, error });
     }
   }
-  return { ok: true };
+
+  try {
+    await deleteCheersMatching(db, mod, 'toUserId', uid);
+  } catch (error) {
+    errors.push({ path: 'cheers(toUserId)', error });
+  }
+
+  try {
+    await deleteCheersMatching(db, mod, 'fromUserId', uid);
+  } catch (error) {
+    errors.push({ path: 'cheers(fromUserId)', error });
+  }
+
+  if (resetLocal) {
+    await resetAllLocalUserData();
+    saveSettings({
+      profileName: '',
+      profileTarget: '',
+      profileBio: '',
+      profilePhotoUrl: '',
+      lastReminderDate: ''
+    });
+  }
+
+  if (errors.length > 0) {
+    const first = errors[0];
+    handleFirestoreError(first.error, OperationType.DELETE, first.path);
+  }
+
+  return { ok: true, resetLocal };
 }
 
 export async function sendCheer({ toUserId, message }) {
