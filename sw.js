@@ -1,4 +1,4 @@
-const CACHE_NAME = 'snbt-kebut-cache-v48';
+const CACHE_NAME = 'snbt-kebut-cache-v52';
 
 const PRECACHE_URLS = [
   './',

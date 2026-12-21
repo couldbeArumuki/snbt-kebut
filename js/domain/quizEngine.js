@@ -7,14 +7,148 @@ export function shuffleArray(items) {
   return arr;
 }
 
+function extractBalancedNode(xml, startTag, endTag) {
+  const open = `<${startTag}>`;
+  const close = `</${endTag}>`;
+  if (!xml.startsWith(open)) return null;
+  let depth = 0;
+  let i = 0;
+  while (i < xml.length) {
+    if (xml.startsWith(open, i)) {
+      depth += 1;
+      i += open.length;
+    } else if (xml.startsWith(close, i)) {
+      depth -= 1;
+      i += close.length;
+      if (depth === 0) {
+        return { inner: xml.slice(open.length, i - close.length), rest: xml.slice(i) };
+      }
+    } else {
+      i += 1;
+    }
+  }
+  return null;
+}
+
+function readNextMathElement(xml) {
+  const s = xml.trimStart();
+  if (!s.startsWith('<')) {
+    const idx = s.indexOf('<');
+    if (idx === -1) return { node: s, rest: '' };
+    return { node: s.slice(0, idx), rest: s.slice(idx) };
+  }
+  const m = s.match(/^<([a-z]+)>/);
+  if (!m) return { node: s, rest: '' };
+  const tag = m[1];
+  const ext = extractBalancedNode(s, tag, tag);
+  if (!ext) return { node: s, rest: '' };
+  return { tag, inner: ext.inner, rest: ext.rest };
+}
+
+function convertMathNodesToText(xml) {
+  let out = '';
+  let rest = xml;
+  while (rest.length > 0) {
+    const next = readNextMathElement(rest);
+    if (!next.tag) {
+      out += next.node;
+      rest = next.rest;
+      continue;
+    }
+    if (next.tag === 'mfrac') {
+      const numEl = readNextMathElement(next.inner);
+      const denEl = readNextMathElement(numEl.rest);
+      const numTxt = numEl.tag ? convertMathNodesToText(`<${numEl.tag}>${numEl.inner}</${numEl.tag}>`) : numEl.node;
+      const denTxt = denEl.tag ? convertMathNodesToText(`<${denEl.tag}>${denEl.inner}</${denEl.tag}>`) : denEl.node;
+      const needJoinSpace = out.length > 0 && /\d$/.test(out) && /^\d/.test(numTxt);
+      out += (needJoinSpace ? ' ' : '') + `${numTxt}/${denTxt}`;
+    } else if (next.tag === 'msup') {
+      const baseEl = readNextMathElement(next.inner);
+      const expEl = readNextMathElement(baseEl.rest);
+      const baseTxt = baseEl.tag ? convertMathNodesToText(`<${baseEl.tag}>${baseEl.inner}</${baseEl.tag}>`) : baseEl.node;
+      const expTxt = expEl.tag ? convertMathNodesToText(`<${expEl.tag}>${expEl.inner}</${expEl.tag}>`) : expEl.node;
+      out += `${baseTxt}^${expTxt}`;
+    } else if (next.tag === 'msqrt') {
+      const bodyTxt = convertMathNodesToText(next.inner);
+      out += `√(${bodyTxt})`;
+    } else {
+      out += convertMathNodesToText(next.inner);
+    }
+    rest = next.rest;
+  }
+  return out;
+}
+
+export function mathmlToPlainText(raw) {
+  if (raw == null) return '';
+  const text = String(raw);
+  if (!text.includes('<math>')) return text;
+  return text.replace(/<math>([\s\S]*?)<\/math>/g, (_, inner) => convertMathNodesToText(inner));
+}
+
 export function normalizeTextAnswer(raw) {
   if (raw == null) return '';
-  let str = String(raw).trim().toLowerCase().replace(/\s+/g, ' ');
+  let str = mathmlToPlainText(raw).trim().toLowerCase().replace(/\s+/g, ' ');
   // Samakan koma dan titik pada angka murni (misal 30,5 == 30.5)
   if (/^-?\d+[,.]\d+$/.test(str)) {
     str = str.replace(',', '.');
   }
   return str;
+}
+
+export function parseNumericOrFraction(raw) {
+  const s = normalizeTextAnswer(raw).replace(/−/g, '-');
+  if (!s) return NaN;
+  const normalizedNum = s.replace(',', '.');
+  if (/^-?\d+(\.\d+)?$/.test(normalizedNum)) {
+    return Number(normalizedNum);
+  }
+  const fracMatch = s.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+  if (fracMatch) {
+    const num = Number(fracMatch[1]);
+    const den = Number(fracMatch[2]);
+    return den !== 0 ? num / den : NaN;
+  }
+  const mixedMatch = s.match(/^(-?)(\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+  if (mixedMatch) {
+    const sign = mixedMatch[1] === '-' ? -1 : 1;
+    const whole = Number(mixedMatch[2]);
+    const num = Number(mixedMatch[3]);
+    const den = Number(mixedMatch[4]);
+    return den !== 0 ? sign * (whole + num / den) : NaN;
+  }
+  return NaN;
+}
+
+export function isQuestionAnswered(item, answer) {
+  if (!item) return false;
+  if (item.tipe === 'benar_salah') {
+    const needed = Array.isArray(item.pernyataan) ? item.pernyataan.length : 0;
+    return needed > 0
+      && Array.isArray(answer)
+      && answer.length === needed
+      && answer.every((v) => v === 'Benar' || v === 'Salah');
+  }
+  if (item.tipe === 'pilihan_majemuk_kompleks') {
+    return Array.isArray(answer) && answer.length > 0;
+  }
+  return typeof answer === 'string' && answer.trim().length > 0;
+}
+
+export function isAttemptAnswered(attempt) {
+  if (!attempt) return false;
+  if (typeof attempt.isAnswered === 'boolean') return attempt.isAnswered;
+  if (attempt.tipe === 'benar_salah') {
+    const ans = attempt.userAnswer;
+    const needed = Array.isArray(attempt.pernyataan) && attempt.pernyataan.length > 0
+      ? attempt.pernyataan.length
+      : (Array.isArray(ans) ? ans.length : 0);
+    return needed > 0
+      && Array.isArray(ans)
+      && ans.length === needed
+      && ans.every((v) => v === 'Benar' || v === 'Salah');
+  }
+  return isQuestionAnswered(attempt, attempt.userAnswer);
 }
 
 export function checkAnswerCorrect(question, userAnswer) {
@@ -53,15 +187,22 @@ export function checkAnswerCorrect(question, userAnswer) {
     const actual = normalizeTextAnswer(userAnswer);
     if (!actual) return false;
     if (expected === actual) return true;
-    const expNum = Number(expected);
-    const actNum = Number(actual);
-    if (!Number.isNaN(expNum) && !Number.isNaN(actNum) && expected !== '' && actual !== '') {
+    const expNum = parseNumericOrFraction(question.jawaban_benar);
+    const actNum = parseNumericOrFraction(userAnswer);
+    if (!Number.isNaN(expNum) && !Number.isNaN(actNum)) {
       return Math.abs(expNum - actNum) < 1e-6;
     }
     return false;
   }
 
-  // pilihan_ganda: bandingkan teks penuh (tanpa label huruf)
+  // pilihan_ganda: bandingkan teks penuh (tanpa label huruf); pertahankan huruf kapital bila opsi hanya berbeda kapitalisasi
+  const opts = Array.isArray(question.opsi) ? question.opsi : [];
+  const lowerOpts = opts.map((o) => normalizeTextAnswer(o));
+  const hasCaseCollision = new Set(lowerOpts).size < lowerOpts.length;
+  if (hasCaseCollision) {
+    const clean = (s) => String(s == null ? '' : s).trim().replace(/\s+/g, ' ');
+    return clean(userAnswer) === clean(question.jawaban_benar);
+  }
   return normalizeTextAnswer(userAnswer) === normalizeTextAnswer(question.jawaban_benar);
 }
 

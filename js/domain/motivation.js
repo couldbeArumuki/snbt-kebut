@@ -10,6 +10,13 @@ import {
   saveProfile
 } from '../db/database.js';
 import { loadSettings } from '../state/settings.js';
+import { isAttemptAnswered } from './quizEngine.js';
+
+export const MIN_EFFORT_MS_PER_QUESTION = 2000;
+export const MIN_EFFORT_MS_PER_SINGLE_QUESTION = 1000;
+export const MAX_CREDIT_MS_PER_QUESTION = 120000;
+export const MATERI_FINISH_XP = 25;
+export const DAILY_GOAL_MIN_QUESTIONS = 5;
 
 export const TIER_META = {
   perunggu: { label: 'Perunggu', rank: 1, praise: 'Awal yang mantap!' },
@@ -18,15 +25,28 @@ export const TIER_META = {
   berlian: { label: 'Berlian', rank: 4, praise: 'Dedikasi kelas legenda!' }
 };
 
+function countAnsweredAttempts(attempts) {
+  if (!Array.isArray(attempts)) return 0;
+  let n = 0;
+  for (const a of attempts) {
+    if (isAttemptAnswered(a)) n += 1;
+  }
+  return n;
+}
+
+function hasSubstantialSession(s) {
+  return s && (s.answeredCount == null || s.answeredCount > 0);
+}
+
 export const BADGE_DEFINITIONS = [
   {
     id: 'first_session',
     tier: 'perunggu',
     nama: 'Langkah Pertama',
-    deskripsi: 'Selesaikan sesi latihan pertamamu.',
+    deskripsi: 'Selesaikan sesi latihan pertamamu dengan minimal 1 soal terjawab.',
     praise: 'Keren banget! Kamu sudah berani mulai—itu langkah paling penting menuju kampus impian.',
-    progress: ({ sessions }) => ({ cur: Math.min(1, sessions.length), max: 1, unit: 'sesi' }),
-    check: ({ sessions }) => sessions.length >= 1
+    progress: ({ sessions }) => ({ cur: Math.min(1, sessions.filter(hasSubstantialSession).length), max: 1, unit: 'sesi' }),
+    check: ({ sessions }) => sessions.some(hasSubstantialSession)
   },
   {
     id: 'streak_3',
@@ -52,8 +72,8 @@ export const BADGE_DEFINITIONS = [
     nama: 'Tryout Pertama',
     deskripsi: 'Selesaikan minimal 1 simulasi Tryout penuh.',
     praise: 'Luar biasa! Kamu sudah berani menghadapi simulasi penuh layaknya UTBK sesungguhnya.',
-    progress: ({ sessions }) => ({ cur: Math.min(1, sessions.filter((s) => s.mode === 'tryout').length), max: 1, unit: 'tryout' }),
-    check: ({ sessions }) => sessions.some((s) => s.mode === 'tryout')
+    progress: ({ sessions }) => ({ cur: Math.min(1, sessions.filter((s) => s.mode === 'tryout' && hasSubstantialSession(s)).length), max: 1, unit: 'tryout' }),
+    check: ({ sessions }) => sessions.some((s) => s.mode === 'tryout' && hasSubstantialSession(s))
   },
   {
     id: 'questions_50',
@@ -61,8 +81,8 @@ export const BADGE_DEFINITIONS = [
     nama: 'Pejuang 50 Soal',
     deskripsi: 'Jawab total 50 soal di mode apa saja.',
     praise: 'Salut! 50 soal sudah kamu taklukkan—kemampuan analisismu pasti makin tajam!',
-    progress: ({ attempts }) => ({ cur: Math.min(50, attempts.length), max: 50, unit: 'soal' }),
-    check: ({ attempts }) => attempts.length >= 50
+    progress: ({ attempts }) => ({ cur: Math.min(50, countAnsweredAttempts(attempts)), max: 50, unit: 'soal' }),
+    check: ({ attempts }) => countAnsweredAttempts(attempts) >= 50
   },
   {
     id: 'streak_7',
@@ -86,15 +106,15 @@ export const BADGE_DEFINITIONS = [
     id: 'sharp_shooter',
     tier: 'emas',
     nama: 'Akurasi Emas',
-    deskripsi: 'Raih akurasi minimal 85% dalam 1 sesi (minimal 10 soal).',
+    deskripsi: 'Raih akurasi minimal 85% dalam 1 sesi (minimal 10 soal terjawab).',
     praise: 'Tajam banget! Ketelitianmu benar-benar layak diapresiasi.',
     progress: ({ sessions }) => {
       const best = sessions
-        .filter((s) => (s.totalQuestions || 0) >= 10)
+        .filter((s) => (s.answeredCount ?? s.totalQuestions ?? 0) >= 10)
         .reduce((m, s) => Math.max(m, s.accuracyPercent || 0), 0);
       return { cur: Math.min(85, best), max: 85, unit: '%' };
     },
-    check: ({ sessions }) => sessions.some((s) => (s.totalQuestions || 0) >= 10 && (s.accuracyPercent || 0) >= 85)
+    check: ({ sessions }) => sessions.some((s) => (s.answeredCount ?? s.totalQuestions ?? 0) >= 10 && (s.accuracyPercent || 0) >= 85)
   },
   {
     id: 'questions_100',
@@ -102,8 +122,8 @@ export const BADGE_DEFINITIONS = [
     nama: '100 Soal Dilibas',
     deskripsi: 'Jawab total 100 soal di mode apa saja.',
     praise: 'Bangga banget! Tembus 100 soal adalah bukti nyata kerja kerasmu.',
-    progress: ({ attempts }) => ({ cur: Math.min(100, attempts.length), max: 100, unit: 'soal' }),
-    check: ({ attempts }) => attempts.length >= 100
+    progress: ({ attempts }) => ({ cur: Math.min(100, countAnsweredAttempts(attempts)), max: 100, unit: 'soal' }),
+    check: ({ attempts }) => countAnsweredAttempts(attempts) >= 100
   },
   {
     id: 'topic_master',
@@ -133,8 +153,8 @@ export const BADGE_DEFINITIONS = [
     nama: 'Master 300 Soal',
     deskripsi: 'Jawab total 300 soal di mode apa saja.',
     praise: 'Dedikasi luar biasa! 300 soal sudah jadi bekal emasmu menghadapi UTBK-SNBT.',
-    progress: ({ attempts }) => ({ cur: Math.min(300, attempts.length), max: 300, unit: 'soal' }),
-    check: ({ attempts }) => attempts.length >= 300
+    progress: ({ attempts }) => ({ cur: Math.min(300, countAnsweredAttempts(attempts)), max: 300, unit: 'soal' }),
+    check: ({ attempts }) => countAnsweredAttempts(attempts) >= 300
   }
 ];
 
@@ -163,16 +183,129 @@ export function shiftDateString(dateStr, deltaDays) {
   return getLocalDateString(dt);
 }
 
-export function isDailyGoalMet(dailyRecord, settings) {
+export function isDailyGoalMet(dailyRecord, settings, { isHistorical = false } = {}) {
   if (!dailyRecord) return false;
   if (dailyRecord.freezeUsed) return true;
-  const qGoal = Math.max(1, Number(settings.dailyGoalQuestions) || 10);
+  if (isHistorical) return Boolean(dailyRecord.goalMet);
+  const qGoal = Math.max(DAILY_GOAL_MIN_QUESTIONS, Number(settings.dailyGoalQuestions) || 10);
   const mGoal = Math.max(1, Number(settings.dailyGoalMateri) || 1);
   return (dailyRecord.questionsAnswered || 0) >= qGoal || (dailyRecord.materiFinished || 0) >= mGoal;
 }
 
+export function computeQuizXpBreakdown({
+  mode = 'latihan',
+  attempts = [],
+  rewardedQuestionIdsToday = [],
+  priorAttempts = []
+} = {}) {
+  const answeredAttempts = Array.isArray(attempts) ? attempts.filter(isAttemptAnswered) : [];
+  const answeredCount = answeredAttempts.length;
+  const correctAnsweredCount = answeredAttempts.filter((a) => Boolean(a.isCorrect)).length;
+
+  if (answeredCount === 0) {
+    return {
+      xpEarned: 0,
+      answeredCount: 0,
+      correctAnsweredCount: 0,
+      eligibleForXpCount: 0,
+      newlyRewardedQuestionIds: [],
+      repeatedTodayCount: 0,
+      fixedInSession: 0,
+      antiExploitReason: 'unanswered'
+    };
+  }
+
+  const effectiveTimeMs = answeredAttempts.reduce(
+    (sum, a) => sum + Math.min(MAX_CREDIT_MS_PER_QUESTION, Math.max(0, Number(a.timeSpentMs) || 0)),
+    0
+  );
+  const avgMs = effectiveTimeMs / answeredCount;
+  if (avgMs < MIN_EFFORT_MS_PER_QUESTION) {
+    return {
+      xpEarned: 0,
+      answeredCount,
+      correctAnsweredCount,
+      eligibleForXpCount: 0,
+      newlyRewardedQuestionIds: [],
+      repeatedTodayCount: 0,
+      fixedInSession: 0,
+      antiExploitReason: 'too_fast'
+    };
+  }
+
+  const wrongPriorIds = new Set();
+  const fixedPriorIds = new Set();
+  const sortedPrior = [...(priorAttempts || [])]
+    .filter(isAttemptAnswered)
+    .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+  for (const p of sortedPrior) {
+    if (!p.isCorrect) wrongPriorIds.add(p.questionId);
+    else if (wrongPriorIds.has(p.questionId)) fixedPriorIds.add(p.questionId);
+  }
+
+  const alreadyRewardedTodaySet = new Set(rewardedQuestionIdsToday || []);
+  const seenInSession = new Set();
+  const newlyRewardedQuestionIds = [];
+  let xpEarned = 0;
+  let eligibleForXpCount = 0;
+  let repeatedTodayCount = 0;
+  let fixedInSession = 0;
+
+  for (const att of answeredAttempts) {
+    const qTimeMs = Math.max(0, Number(att.timeSpentMs) || 0);
+    if (qTimeMs < MIN_EFFORT_MS_PER_SINGLE_QUESTION) {
+      continue;
+    }
+
+    if (alreadyRewardedTodaySet.has(att.questionId) || seenInSession.has(att.questionId)) {
+      repeatedTodayCount += 1;
+    } else {
+      seenInSession.add(att.questionId);
+      newlyRewardedQuestionIds.push(att.questionId);
+      eligibleForXpCount += 1;
+      xpEarned += 10 + (att.isCorrect ? 15 : 0);
+      if (mode === 'review' && att.isCorrect) {
+        xpEarned += 5;
+      }
+    }
+
+    if (att.isCorrect && wrongPriorIds.has(att.questionId) && !fixedPriorIds.has(att.questionId)) {
+      fixedPriorIds.add(att.questionId);
+      fixedInSession += 1;
+      xpEarned += 10;
+    }
+  }
+
+  if (mode === 'tryout' && attempts.length > 0) {
+    const minTryoutAnswered = Math.ceil(attempts.length * 0.5);
+    if (answeredCount >= minTryoutAnswered && newlyRewardedQuestionIds.length > 0) {
+      xpEarned += 50;
+    }
+  }
+
+  let antiExploitReason = null;
+  if (xpEarned === 0) {
+    antiExploitReason = repeatedTodayCount > 0 && eligibleForXpCount === 0
+      ? 'already_rewarded_today'
+      : 'too_fast';
+  }
+
+  return {
+    xpEarned,
+    answeredCount,
+    correctAnsweredCount,
+    eligibleForXpCount,
+    newlyRewardedQuestionIds,
+    repeatedTodayCount,
+    fixedInSession,
+    antiExploitReason
+  };
+}
+
 export function countFixedQuestions(attempts) {
-  const sorted = [...attempts].sort((a, b) => a.timestamp - b.timestamp);
+  const sorted = [...(attempts || [])]
+    .filter(isAttemptAnswered)
+    .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
   const sawWrong = new Set();
   const fixed = new Set();
   for (const att of sorted) {
@@ -187,7 +320,8 @@ export function countFixedQuestions(attempts) {
 
 export function computeTopicStats(attempts) {
   const map = new Map();
-  for (const att of attempts) {
+  for (const att of (attempts || [])) {
+    if (!isAttemptAnswered(att)) continue;
     const key = att.topik || 'Umum';
     const cur = map.get(key) || { topik: key, subtest: att.subtest, total: 0, correct: 0 };
     cur.total += 1;
@@ -237,7 +371,7 @@ export async function reconcileMotivationState({ extraXp = 0 } = {}) {
     let cursor = shiftDateString(profile.lastGoalMetDate, 1);
     while (cursor <= yesterdayStr) {
       const rec = dailyMap.get(cursor);
-      if (!isDailyGoalMet(rec, settings)) {
+      if (!isDailyGoalMet(rec, settings, { isHistorical: cursor < todayStr })) {
         if (freezes > 0) {
           freezes -= 1;
           freezeJustUsed = true;
@@ -248,6 +382,7 @@ export async function reconcileMotivationState({ extraXp = 0 } = {}) {
             materiFinished: rec?.materiFinished || 0,
             studySeconds: rec?.studySeconds || 0,
             xpEarned: rec?.xpEarned || 0,
+            rewardedQuestionIds: Array.isArray(rec?.rewardedQuestionIds) ? rec.rewardedQuestionIds : [],
             goalMet: true,
             freezeUsed: true
           };
@@ -263,7 +398,7 @@ export async function reconcileMotivationState({ extraXp = 0 } = {}) {
 
   // Perbarui status goalMet hari ini jika target terpenuhi
   const todayRec = dailyMap.get(todayStr);
-  if (todayRec && !todayRec.goalMet && isDailyGoalMet(todayRec, settings)) {
+  if (todayRec && !todayRec.goalMet && isDailyGoalMet(todayRec, settings, { isHistorical: false })) {
     const updatedToday = { ...todayRec, goalMet: true };
     await saveDailyActivity(updatedToday);
     dailyMap.set(todayStr, updatedToday);
@@ -271,9 +406,9 @@ export async function reconcileMotivationState({ extraXp = 0 } = {}) {
 
   // Hitung currentStreak berjalan mundur dari hari ini (jika hari ini goalMet) atau dari kemarin
   let streakCount = 0;
-  const todayMet = isDailyGoalMet(dailyMap.get(todayStr), settings);
+  const todayMet = isDailyGoalMet(dailyMap.get(todayStr), settings, { isHistorical: false });
   let walkDate = todayMet ? todayStr : yesterdayStr;
-  while (isDailyGoalMet(dailyMap.get(walkDate), settings)) {
+  while (isDailyGoalMet(dailyMap.get(walkDate), settings, { isHistorical: walkDate < todayStr })) {
     streakCount += 1;
     walkDate = shiftDateString(walkDate, -1);
   }
@@ -281,7 +416,9 @@ export async function reconcileMotivationState({ extraXp = 0 } = {}) {
   let longestStreak = Math.max(profile.longestStreak || 0, streakCount);
   let lastFreezeMilestone = profile.lastFreezeAwardedStreak || 0;
   const currentMilestone = Math.floor(streakCount / 7);
-  if (currentMilestone > lastFreezeMilestone) {
+  if (streakCount === 0 || currentMilestone < lastFreezeMilestone) {
+    lastFreezeMilestone = currentMilestone;
+  } else if (currentMilestone > lastFreezeMilestone) {
     freezes += (currentMilestone - lastFreezeMilestone);
     lastFreezeMilestone = currentMilestone;
   }
@@ -297,8 +434,9 @@ export async function reconcileMotivationState({ extraXp = 0 } = {}) {
     currentStreak: streakCount,
     longestStreak,
     streakFreezes: freezes,
-    lastGoalMetDate: todayMet ? todayStr : (isDailyGoalMet(dailyMap.get(yesterdayStr), settings) ? yesterdayStr : profile.lastGoalMetDate),
-    lastFreezeAwardedStreak: lastFreezeMilestone
+    lastGoalMetDate: todayMet ? todayStr : (isDailyGoalMet(dailyMap.get(yesterdayStr), settings, { isHistorical: true }) ? yesterdayStr : profile.lastGoalMetDate),
+    lastFreezeAwardedStreak: lastFreezeMilestone,
+    rewardedMateriIds: Array.isArray(profile.rewardedMateriIds) ? profile.rewardedMateriIds : []
   };
 
   const fixedQuestionsCount = countFixedQuestions(attempts);
@@ -360,7 +498,7 @@ export function buildTodayVsYesterday(dailyList, settings) {
     summaryText = `Baru ${today.questionsAnswered} soal (kemarin ${yesterday.questionsAnswered} soal). Sempatkan 1 set latihan singkat lagi.`;
   }
 
-  const qGoal = Math.max(1, Number(settings.dailyGoalQuestions) || 10);
+  const qGoal = Math.max(DAILY_GOAL_MIN_QUESTIONS, Number(settings.dailyGoalQuestions) || 10);
   const mGoal = Math.max(1, Number(settings.dailyGoalMateri) || 1);
   const qRatio = Math.min(1, (today.questionsAnswered || 0) / qGoal);
   const mRatio = Math.min(1, (today.materiFinished || 0) / mGoal);
@@ -372,7 +510,7 @@ export function buildTodayVsYesterday(dailyList, settings) {
     diffQ,
     summaryText,
     goalPercent,
-    goalMet: isDailyGoalMet(today, settings)
+    goalMet: isDailyGoalMet(today, settings, { isHistorical: false })
   };
 }
 

@@ -11,10 +11,10 @@ import {
   updateMateri
 } from '../db/database.js';
 import { buildQuizSessionPayload, shuffleArray } from '../domain/quizEngine.js';
-import { reconcileMotivationState } from '../domain/motivation.js';
+import { MATERI_FINISH_XP, reconcileMotivationState } from '../domain/motivation.js';
 import { vibrateTap, vibrateSuccess } from '../services/haptics.js';
 import { playComplete } from '../services/sound.js';
-import { escapeHtml, renderEmptyState, renderErrorState, renderLoadingSkeleton, showToast } from './components.js';
+import { escapeHtml, renderEmptyState, renderErrorState, renderLoadingSkeleton, renderMathTextHtml, showToast } from './components.js';
 import { getIconSvg } from './icons.js';
 
 export function extractYouTubeId(input) {
@@ -24,19 +24,22 @@ export function extractYouTubeId(input) {
   try {
     const url = new URL(raw);
     if (url.hostname.includes('youtu.be')) {
-      return url.pathname.replace(/^\//, '').slice(0, 11);
+      const id = url.pathname.replace(/^\//, '').slice(0, 11);
+      return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : '';
     }
     const vParam = url.searchParams.get('v');
     if (vParam && /^[a-zA-Z0-9_-]{11}$/.test(vParam)) return vParam;
     const parts = url.pathname.split('/').filter(Boolean);
-    const embedIdx = parts.indexOf('embed');
-    if (embedIdx >= 0 && parts[embedIdx + 1]) {
-      return parts[embedIdx + 1].slice(0, 11);
+    for (const seg of ['embed', 'shorts', 'live']) {
+      const idx = parts.indexOf(seg);
+      if (idx >= 0 && parts[idx + 1] && /^[a-zA-Z0-9_-]{11}$/.test(parts[idx + 1].slice(0, 11))) {
+        return parts[idx + 1].slice(0, 11);
+      }
     }
   } catch {
     // Bukan URL valid
   }
-  return raw;
+  return '';
 }
 
 export async function renderMateriPlayerView(container, topicId, navigate) {
@@ -103,14 +106,14 @@ export async function renderMateriPlayerView(container, topicId, navigate) {
           <section class="card stack-md">
             <div>
               <h2 style="margin:0;font-size:17px;">Ringkasan Konsep</h2>
-              <p class="page-subtitle" style="margin:4px 0 0;color:var(--text);font-size:14.5px;line-height:1.6;">${escapeHtml(topic.ringkasan)}</p>
+              <p class="page-subtitle" style="margin:4px 0 0;color:var(--text);font-size:14.5px;line-height:1.6;">${renderMathTextHtml(topic.ringkasan)}</p>
             </div>
 
             ${poinKunci.length > 0 ? `
               <div class="card-muted stack-sm">
                 <strong style="font-size:14px;">Poin Kunci & Rumus Cepat</strong>
                 <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.6;display:flex;flex-direction:column;gap:5px;">
-                  ${poinKunci.map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}
+                  ${poinKunci.map((pt) => `<li>${renderMathTextHtml(pt)}</li>`).join('')}
                 </ul>
               </div>
             ` : ''}
@@ -118,8 +121,8 @@ export async function renderMateriPlayerView(container, topicId, navigate) {
             ${contohKasus ? `
               <div class="card-muted stack-sm" style="border-color:rgba(0,102,204,0.22);">
                 <strong style="font-size:14px;color:var(--primary);">Contoh & Pembahasan Singkat</strong>
-                <p style="margin:0;font-size:14px;line-height:1.55;"><strong>Soal:</strong> ${escapeHtml(contohKasus.soal)}</p>
-                <p style="margin:0;font-size:14px;line-height:1.55;color:var(--text-muted);"><strong>Pembahasan:</strong> ${escapeHtml(contohKasus.pembahasan)}</p>
+                <p style="margin:0;font-size:14px;line-height:1.55;"><strong>Soal:</strong> ${renderMathTextHtml(contohKasus.soal)}</p>
+                <p style="margin:0;font-size:14px;line-height:1.55;color:var(--text-muted);"><strong>Pembahasan:</strong> ${renderMathTextHtml(contohKasus.pembahasan)}</p>
               </div>
             ` : ''}
           </section>
@@ -209,7 +212,7 @@ export async function renderMateriPlayerView(container, topicId, navigate) {
         <section class="card stack-md" style="margin-top:12px;">
           <div>
             <h2 style="margin:0;font-size:17px;">Status Belajar</h2>
-            <p class="page-subtitle" style="margin:2px 0 0;">Tandai progres topik ini (+25 XP saat Selesai).</p>
+            <p class="page-subtitle" style="margin:2px 0 0;">${topic.xpRewarded ? 'Bonus +25 XP untuk topik ini sudah diklaim.' : 'Tandai progres topik ini (+25 XP sekali saat Selesai pertama kali).'}</p>
           </div>
           <div class="segmented" role="group" aria-label="Status topik materi">
             <button type="button" class="segmented-btn ${topic.status === 'belum' ? 'active' : ''}" data-status-val="belum">Belum</button>
@@ -259,42 +262,63 @@ export async function renderMateriPlayerView(container, topicId, navigate) {
         renderView();
       });
 
+      let isUpdatingStatus = false;
       container.querySelectorAll('[data-status-val]').forEach((btn) => {
         btn.addEventListener('click', async () => {
+          if (isUpdatingStatus) return;
           const nextStatus = btn.dataset.statusVal;
-          const prevStatus = topic.status;
-          topic.status = nextStatus;
-          await updateMateri(topic);
-          vibrateTap();
+          if (nextStatus === topic.status) return;
+          isUpdatingStatus = true;
 
-          if (nextStatus === 'selesai' && prevStatus !== 'selesai') {
-            const todayStr = getLocalDateString();
-            const prevDaily = (await getDailyActivity(todayStr)) || {
-              date: todayStr,
-              questionsAnswered: 0,
-              correctCount: 0,
-              materiFinished: 0,
-              studySeconds: 0,
-              goalMet: false,
-              xpEarned: 0
-            };
-            await saveDailyActivity({
-              ...prevDaily,
-              materiFinished: (prevDaily.materiFinished || 0) + 1,
-              xpEarned: (prevDaily.xpEarned || 0) + 25
-            });
-            const motRes = await reconcileMotivationState({ extraXp: 25 });
-            vibrateSuccess();
-            playComplete();
-            if (motRes?.leveledUp) {
-              showToast(`Topik selesai! Naik ke Level ${motRes.newLevel}!`);
-            } else {
-              showToast('Topik selesai! +25 XP');
+          try {
+            const latestProfile = await getProfile();
+            const rewardedSet = new Set(latestProfile?.rewardedMateriIds || []);
+            const alreadyRewarded = Boolean(topic.xpRewarded) || rewardedSet.has(topic.id);
+            const grantXp = nextStatus === 'selesai' && !alreadyRewarded;
+
+            topic.status = nextStatus;
+            if (grantXp) {
+              topic.xpRewarded = true;
             }
-          } else {
-            showToast('Status materi diperbarui.');
+            await updateMateri(topic);
+            vibrateTap();
+
+            if (grantXp) {
+              if (latestProfile) {
+                rewardedSet.add(topic.id);
+                await saveProfile({ ...latestProfile, rewardedMateriIds: [...rewardedSet] });
+              }
+              const todayStr = getLocalDateString();
+              const prevDaily = (await getDailyActivity(todayStr)) || {
+                date: todayStr,
+                questionsAnswered: 0,
+                correctCount: 0,
+                materiFinished: 0,
+                studySeconds: 0,
+                rewardedQuestionIds: [],
+                goalMet: false,
+                xpEarned: 0
+              };
+              await saveDailyActivity({
+                ...prevDaily,
+                materiFinished: (prevDaily.materiFinished || 0) + 1,
+                xpEarned: (prevDaily.xpEarned || 0) + MATERI_FINISH_XP
+              });
+              const motRes = await reconcileMotivationState({ extraXp: MATERI_FINISH_XP });
+              vibrateSuccess();
+              playComplete();
+              if (motRes?.leveledUp) {
+                showToast(`Topik selesai! Naik ke Level ${motRes.newLevel}! (+${MATERI_FINISH_XP} XP)`);
+              } else {
+                showToast(`Topik selesai! +${MATERI_FINISH_XP} XP`);
+              }
+            } else {
+              showToast('Status materi diperbarui.');
+            }
+            renderView();
+          } finally {
+            isUpdatingStatus = false;
           }
-          renderView();
         });
       });
 

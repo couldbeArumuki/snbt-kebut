@@ -14,6 +14,7 @@ import {
   computeTopicStats,
   countFixedQuestions
 } from '../domain/motivation.js';
+import { isAttemptAnswered } from '../domain/quizEngine.js';
 import { escapeHtml, formatDuration, renderEmptyState, renderErrorState, renderLoadingSkeleton } from './components.js';
 import { getIconSvg } from './icons.js';
 
@@ -177,28 +178,29 @@ export async function renderStatistikView(container, navigate) {
       return;
     }
 
-    const totalAnswered = attempts.length;
-    const totalCorrect = attempts.filter((a) => a.isCorrect).length;
+    const answeredAttempts = attempts.filter(isAttemptAnswered);
+    const totalAnswered = answeredAttempts.length;
+    const totalCorrect = answeredAttempts.filter((a) => a.isCorrect).length;
     const overallAccuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
     const totalStudySec = sessions.reduce((sum, s) => sum + (s.durationSeconds || 0), 0);
     const longestStreak = profile?.longestStreak || 0;
     const currentStreak = profile?.currentStreak || 0;
-    const fixedQuestionsCount = countFixedQuestions(attempts);
+    const fixedQuestionsCount = countFixedQuestions(answeredAttempts);
 
     const subtestMap = new Map(subtests.map((s) => [s.id, s.nama]));
     const bySubtest = new Map();
-    for (const att of attempts) {
+    for (const att of answeredAttempts) {
       const cur = bySubtest.get(att.subtest) || { total: 0, correct: 0 };
       cur.total += 1;
       if (att.isCorrect) cur.correct += 1;
       bySubtest.set(att.subtest, cur);
     }
 
-    const topicStats = computeTopicStats(attempts).sort((a, b) => a.accuracy - b.accuracy);
+    const topicStats = computeTopicStats(answeredAttempts).sort((a, b) => a.accuracy - b.accuracy);
     const badgeCtx = {
       profile: profile || { longestStreak: 0, currentStreak: 0 },
       sessions,
-      attempts,
+      attempts: answeredAttempts,
       fixedQuestionsCount,
       topicStats,
       materiDoneCount

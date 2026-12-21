@@ -71,12 +71,16 @@ service cloud.firestore {
         && isBoundedString(data.bio, 0, 120)
         && isBoundedInt(data.xp, 0, 5000000)
         && isBoundedInt(data.level, 1, 50000)
+        && data.xp >= (data.level - 1) * 150
+        && data.xp < data.level * 150
         && isBoundedInt(data.currentStreak, 0, 5000)
         && isBoundedInt(data.longestStreak, 0, 5000)
+        && data.longestStreak >= data.currentStreak
         && isBoundedInt(data.totalQuestions, 0, 1000000)
         && isBoundedInt(data.totalCorrect, 0, 1000000)
         && data.totalCorrect <= data.totalQuestions
         && isBoundedInt(data.accuracyPercent, 0, 100)
+        && (data.totalQuestions > 0 || data.accuracyPercent == 0)
         && isBoundedInt(data.materiDoneCount, 0, 500)
         && isBoundedInt(data.badgeCount, 0, 50)
         && data.highestTier in ['none', 'perunggu', 'perak', 'emas', 'berlian']
@@ -104,12 +108,15 @@ service cloud.firestore {
         && data.userId == request.auth.uid
         && isBoundedInt(data.xp, 0, 5000000)
         && isBoundedInt(data.level, 1, 50000)
+        && data.xp >= (data.level - 1) * 150
+        && data.xp < data.level * 150
         && isBoundedInt(data.currentStreak, 0, 5000)
         && isBoundedInt(data.longestStreak, 0, 5000)
+        && data.longestStreak >= data.currentStreak
         && isBoundedInt(data.streakFreezes, 0, 1000)
         && isBoundedString(data.lastGoalMetDate, 0, 10)
         && isSafeStringList(data.unlockedBadges, 30)
-        && isBoundedInt(data.dailyGoalQuestions, 1, 200)
+        && isBoundedInt(data.dailyGoalQuestions, 5, 200)
         && isBoundedInt(data.dailyGoalMateri, 1, 20)
         && isBoundedString(data.utbkDate, 0, 10)
         && isBoundedString(data.profileName, 0, 40)

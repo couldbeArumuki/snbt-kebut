@@ -7,6 +7,7 @@ import {
   saveProfile
 } from '../db/database.js';
 import { BADGE_DEFINITIONS, levelFromXp, TIER_META } from '../domain/motivation.js';
+import { isAttemptAnswered } from '../domain/quizEngine.js';
 import { loadSettings, saveSettings } from '../state/settings.js';
 
 const FIREBASE_CDN = 'https://www.gstatic.com/firebasejs/11.4.0';
@@ -258,19 +259,22 @@ export async function computeLocalOnlineStats() {
     unlockedBadges: []
   };
 
-  const totalQuestions = clampInt(attempts.length, 0, 1000000);
-  const totalCorrect = clampInt(attempts.filter((a) => a.isCorrect).length, 0, totalQuestions);
+  const answeredAttempts = attempts.filter(isAttemptAnswered);
+  const totalQuestions = clampInt(answeredAttempts.length, 0, 1000000);
+  const totalCorrect = clampInt(answeredAttempts.filter((a) => a.isCorrect).length, 0, totalQuestions);
   const accuracyPercent = totalQuestions > 0 ? clampInt(Math.round((totalCorrect / totalQuestions) * 100), 0, 100) : 0;
   const materiDoneIds = allMateri.filter((m) => m.status === 'selesai').map((m) => safeTrim(m.id, 80)).slice(0, 120);
   const unlockedBadges = (profile.unlockedBadges || []).map((id) => safeTrim(id, 80)).slice(0, 30);
   const xp = clampInt(profile.xp, 0, 5000000);
   const level = clampInt(levelFromXp(xp), 1, 50000);
+  const currentStreak = clampInt(profile.currentStreak, 0, 5000);
+  const longestStreak = Math.max(currentStreak, clampInt(profile.longestStreak, 0, 5000));
 
   return {
     xp,
     level,
-    currentStreak: clampInt(profile.currentStreak, 0, 5000),
-    longestStreak: clampInt(profile.longestStreak, 0, 5000),
+    currentStreak,
+    longestStreak,
     streakFreezes: clampInt(profile.streakFreezes, 0, 1000),
     lastGoalMetDate: safeTrim(profile.lastGoalMetDate, 10),
     totalQuestions,
@@ -414,7 +418,7 @@ export async function publishOnlineProfileAndSync({
     streakFreezes: stats.streakFreezes,
     lastGoalMetDate: stats.lastGoalMetDate,
     unlockedBadges: stats.unlockedBadges,
-    dailyGoalQuestions: clampInt(stats.settings.dailyGoalQuestions, 1, 200),
+    dailyGoalQuestions: clampInt(stats.settings.dailyGoalQuestions, 5, 200),
     dailyGoalMateri: clampInt(stats.settings.dailyGoalMateri, 1, 20),
     utbkDate: safeTrim(stats.settings.utbkDate, 10),
     profileName: cleanName,
@@ -475,18 +479,25 @@ export async function restoreFromCloudBackup() {
 
   const mergedXp = Math.max(localProfile.xp || 0, Number(data.xp) || 0);
   const mergedBadges = [...new Set([...(localProfile.unlockedBadges || []), ...(Array.isArray(data.unlockedBadges) ? data.unlockedBadges : [])])];
+  const mergedRewardedMateri = [...new Set([
+    ...(Array.isArray(localProfile.rewardedMateriIds) ? localProfile.rewardedMateriIds : []),
+    ...(Array.isArray(data.materiDoneIds) ? data.materiDoneIds : [])
+  ])];
+  const restoredCurrentStreak = Math.max(localProfile.currentStreak || 0, Number(data.currentStreak) || 0);
+  const restoredLongestStreak = Math.max(restoredCurrentStreak, localProfile.longestStreak || 0, Number(data.longestStreak) || 0);
 
   await saveProfile({
     ...localProfile,
     xp: mergedXp,
     level: levelFromXp(mergedXp),
-    currentStreak: Math.max(localProfile.currentStreak || 0, Number(data.currentStreak) || 0),
-    longestStreak: Math.max(localProfile.longestStreak || 0, Number(data.longestStreak) || 0),
+    currentStreak: restoredCurrentStreak,
+    longestStreak: restoredLongestStreak,
     streakFreezes: Math.max(localProfile.streakFreezes || 0, Number(data.streakFreezes) || 0),
     lastGoalMetDate: (data.lastGoalMetDate || '') > (localProfile.lastGoalMetDate || '')
       ? data.lastGoalMetDate
       : (localProfile.lastGoalMetDate || ''),
-    unlockedBadges: mergedBadges
+    unlockedBadges: mergedBadges,
+    rewardedMateriIds: mergedRewardedMateri
   });
 
   if (Array.isArray(data.materiDoneIds) && data.materiDoneIds.length > 0) {
@@ -494,8 +505,8 @@ export async function restoreFromCloudBackup() {
     const allMateri = await getAllMateri();
     let updatedMateri = 0;
     for (const m of allMateri) {
-      if (doneSet.has(m.id) && m.status !== 'selesai') {
-        await updateMateri({ ...m, status: 'selesai' });
+      if (doneSet.has(m.id) && (m.status !== 'selesai' || !m.xpRewarded)) {
+        await updateMateri({ ...m, status: 'selesai', xpRewarded: true });
         updatedMateri += 1;
       }
     }
@@ -503,7 +514,7 @@ export async function restoreFromCloudBackup() {
   }
 
   saveSettings({
-    dailyGoalQuestions: clampInt(data.dailyGoalQuestions, 1, 200),
+    dailyGoalQuestions: clampInt(data.dailyGoalQuestions, 5, 200),
     dailyGoalMateri: clampInt(data.dailyGoalMateri, 1, 20),
     utbkDate: safeTrim(data.utbkDate, 10) || '2027-05-15',
     ...(data.profileName ? { profileName: safeTrim(data.profileName, 40) } : {}),

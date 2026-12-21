@@ -8,6 +8,31 @@ export function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+const SAFE_MATHML_TAG_RE = /^<\/?(?:math|mfrac|mn|mi|mo|mrow|msup|msub|msqrt|mspace)>$/;
+
+export function renderMathTextHtml(str) {
+  if (str == null) return '';
+  const text = String(str);
+  if (!text.includes('<math>')) return escapeHtml(text);
+
+  let out = '';
+  let lastIndex = 0;
+  const re = /<math>[\s\S]*?<\/math>/g;
+  let match;
+  while ((match = re.exec(text)) !== null) {
+    out += escapeHtml(text.slice(lastIndex, match.index));
+    const fragment = match[0];
+    const tags = fragment.match(/<[^>]*>/g) || [];
+    const stripped = fragment.replace(/<[^>]*>/g, '');
+    const allSafeTags = tags.length >= 2 && tags.every((t) => SAFE_MATHML_TAG_RE.test(t));
+    const hasStrayBrackets = /[<>]/.test(stripped);
+    out += (allSafeTags && !hasStrayBrackets) ? fragment : escapeHtml(fragment);
+    lastIndex = re.lastIndex;
+  }
+  out += escapeHtml(text.slice(lastIndex));
+  return out;
+}
+
 export function formatDuration(seconds) {
   const s = Math.max(0, Math.floor(seconds));
   const hrs = Math.floor(s / 3600);

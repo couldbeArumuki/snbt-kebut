@@ -8,12 +8,13 @@ import {
   getAllAttempts,
   getLocalDateString
 } from '../db/database.js';
-import { checkAnswerCorrect, formatAnswerForDisplay } from '../domain/quizEngine.js';
-import { reconcileMotivationState } from '../domain/motivation.js';
+import { checkAnswerCorrect, formatAnswerForDisplay, isQuestionAnswered, normalizeTextAnswer } from '../domain/quizEngine.js';
+import { computeQuizXpBreakdown, reconcileMotivationState } from '../domain/motivation.js';
 import { vibrateTap, vibrateSuccess } from '../services/haptics.js';
 import { playTap, playCorrect, playWrong, playComplete } from '../services/sound.js';
 import {
   escapeHtml,
+  renderMathTextHtml,
   formatDuration,
   openModal,
   renderEmptyState,
@@ -23,18 +24,14 @@ import {
 } from './components.js';
 import { getIconSvg } from './icons.js';
 
-function isQuestionAnswered(item, answer) {
-  if (item.tipe === 'benar_salah') {
-    const needed = Array.isArray(item.pernyataan) ? item.pernyataan.length : 0;
-    return needed > 0 && Array.isArray(answer) && answer.length === needed && answer.every((v) => v === 'Benar' || v === 'Salah');
-  }
-  if (item.tipe === 'pilihan_majemuk_kompleks') {
-    return Array.isArray(answer) && answer.length > 0;
-  }
-  return typeof answer === 'string' && answer.trim().length > 0;
-}
+let activeQuizCleanup = null;
 
 export async function renderQuizView(container, navigate) {
+  if (activeQuizCleanup) {
+    activeQuizCleanup();
+    activeQuizCleanup = null;
+  }
+
   container.innerHTML = renderLoadingSkeleton();
 
   let state;
@@ -64,9 +61,12 @@ export async function renderQuizView(container, navigate) {
   const isTryout = state.mode === 'tryout' && Array.isArray(state.subtestStages) && state.subtestStages.length > 0;
   const isInstant = Boolean(state.instantFeedback);
   if (!state.revealed) state.revealed = {};
+  state.currentIndex = Math.max(0, Math.min(state.items.length - 1, Number(state.currentIndex) || 0));
   let activeLastTick = Date.now();
   let timerIntervalId = null;
   let isFinishing = false;
+  let isAdvancingStage = false;
+  let tickCount = 0;
 
   const getStageBounds = () => {
     if (!isTryout) {
@@ -131,9 +131,10 @@ export async function renderQuizView(container, navigate) {
       e.preventDefault();
       container.querySelector('#flag-btn')?.click();
     } else if (/^[1-5]$/.test(e.key) && (item.tipe === 'pilihan_ganda' || item.tipe === 'pilihan_majemuk_kompleks')) {
+      if (isInstant && state.revealed[item.questionId]) return;
       const idx = Number(e.key) - 1;
       const optBtn = container.querySelector(`[data-opt-idx="${idx}"]`);
-      if (optBtn) {
+      if (optBtn && !optBtn.disabled) {
         e.preventDefault();
         optBtn.click();
       }
@@ -154,7 +155,11 @@ export async function renderQuizView(container, navigate) {
     document.removeEventListener('visibilitychange', onVisibilityChange);
     document.removeEventListener('keydown', onKeyDown);
     window.removeEventListener('hashchange', cleanup);
+    if (activeQuizCleanup === cleanup) {
+      activeQuizCleanup = null;
+    }
   };
+  activeQuizCleanup = cleanup;
 
   const onVisibilityChange = () => {
     if (document.hidden) {
@@ -170,24 +175,30 @@ export async function renderQuizView(container, navigate) {
   window.addEventListener('hashchange', cleanup, { once: true });
 
   const advanceToNextTryoutStage = async (autoTimeout = false) => {
-    commitElapsedTime();
-    const curStage = state.subtestStages[state.currentStageIndex];
-    if (curStage) {
-      curStage.completed = true;
-      curStage.autoTimeout = autoTimeout;
+    if (isAdvancingStage || isFinishing) return;
+    isAdvancingStage = true;
+    try {
+      commitElapsedTime();
+      const curStage = state.subtestStages[state.currentStageIndex];
+      if (curStage) {
+        curStage.completed = true;
+        curStage.autoTimeout = autoTimeout;
+      }
+      state.currentStageIndex += 1;
+      const nextStage = state.subtestStages[state.currentStageIndex];
+      state.currentIndex = nextStage.startIndex;
+      state.totalDurationSeconds = nextStage.durationSeconds;
+      state.remainingSeconds = nextStage.durationSeconds;
+      await persistState();
+      vibrateSuccess();
+      showToast(autoTimeout
+        ? `Waktu subtest habis! Lanjut ke ${nextStage.nama}.`
+        : `Lanjut ke subtest: ${nextStage.nama}.`
+      );
+      renderQuestion();
+    } finally {
+      isAdvancingStage = false;
     }
-    state.currentStageIndex += 1;
-    const nextStage = state.subtestStages[state.currentStageIndex];
-    state.currentIndex = nextStage.startIndex;
-    state.totalDurationSeconds = nextStage.durationSeconds;
-    state.remainingSeconds = nextStage.durationSeconds;
-    await persistState();
-    vibrateSuccess();
-    showToast(autoTimeout
-      ? `Waktu subtest habis! Lanjut ke ${nextStage.nama}.`
-      : `Lanjut ke subtest: ${nextStage.nama}.`
-    );
-    renderQuestion();
   };
 
   const finishSession = async (autoTimeout = false) => {
@@ -199,7 +210,8 @@ export async function renderQuizView(container, navigate) {
     const now = Date.now();
     const attempts = state.items.map((item) => {
       const userAnswer = state.answers[item.questionId];
-      const isCorrect = checkAnswerCorrect(item, userAnswer);
+      const isAnswered = isQuestionAnswered(item, userAnswer);
+      const isCorrect = isAnswered && checkAnswerCorrect(item, userAnswer);
       return {
         id: `att_${state.sessionId}_${item.questionId}`,
         sessionId: state.sessionId,
@@ -214,6 +226,7 @@ export async function renderQuizView(container, navigate) {
         userAnswer,
         correctAnswer: item.jawaban_benar,
         pembahasan: item.pembahasan,
+        isAnswered,
         isCorrect,
         isFlagged: Boolean(state.flagged[item.questionId]),
         timeSpentMs: Math.round(state.timeSpentMs[item.questionId] || 0),
@@ -223,40 +236,51 @@ export async function renderQuizView(container, navigate) {
       };
     });
 
-    const correctCount = attempts.filter((a) => a.isCorrect).length;
     const totalQuestions = attempts.length;
     const totalTimeSec = Math.max(
       1,
       Math.round(attempts.reduce((sum, a) => sum + a.timeSpentMs, 0) / 1000)
     );
 
-    let xpEarned = totalQuestions * 10 + correctCount * 15;
-    // Bonus XP untuk setiap soal yang sebelumnya pernah salah dan kini dijawab benar
-    let fixedInSession = 0;
+    const todayStr = getLocalDateString();
+    let prevDaily = null;
+    let priorAttempts = [];
     try {
-      const priorAttempts = await getAllAttempts();
-      const wrongPriorIds = new Set(priorAttempts.filter((a) => !a.isCorrect).map((a) => a.questionId));
-      const fixedPriorIds = new Set();
-      const sortedPrior = [...priorAttempts].sort((a, b) => a.timestamp - b.timestamp);
-      const sawWrong = new Set();
-      for (const p of sortedPrior) {
-        if (!p.isCorrect) sawWrong.add(p.questionId);
-        else if (sawWrong.has(p.questionId)) fixedPriorIds.add(p.questionId);
-      }
-      for (const att of attempts) {
-        if (att.isCorrect && wrongPriorIds.has(att.questionId) && !fixedPriorIds.has(att.questionId)) {
-          fixedInSession += 1;
-        }
-      }
+      [prevDaily, priorAttempts] = await Promise.all([
+        getDailyActivity(todayStr),
+        getAllAttempts()
+      ]);
     } catch {
       // Abaikan jika gagal membaca riwayat
     }
-    xpEarned += fixedInSession * 10;
-    if (state.mode === 'review') {
-      xpEarned += correctCount * 5;
-    } else if (isTryout) {
-      xpEarned += 50;
-    }
+
+    const dailyRecord = prevDaily || {
+      date: todayStr,
+      questionsAnswered: 0,
+      correctCount: 0,
+      materiFinished: 0,
+      studySeconds: 0,
+      rewardedQuestionIds: [],
+      goalMet: false,
+      xpEarned: 0
+    };
+
+    const xpResult = computeQuizXpBreakdown({
+      mode: state.mode,
+      attempts,
+      rewardedQuestionIdsToday: dailyRecord.rewardedQuestionIds || [],
+      priorAttempts
+    });
+
+    const answeredCount = xpResult.answeredCount;
+    const correctCount = xpResult.correctAnsweredCount;
+    const xpEarned = xpResult.xpEarned;
+    const xpNoteMap = {
+      unanswered: 'Belum ada soal yang dijawab (+0 XP).',
+      too_fast: 'Pengerjaan terlalu cepat (< 2 dtk/soal), XP tidak dihitung.',
+      already_rewarded_today: 'Soal yang sama sudah memberi XP hari ini (+0 XP).'
+    };
+    const xpNote = xpResult.antiExploitReason ? (xpNoteMap[xpResult.antiExploitReason] || '') : '';
 
     let subtestBreakdown = null;
     if (isTryout) {
@@ -284,10 +308,12 @@ export async function renderQuizView(container, navigate) {
       startedAt: state.startedAt,
       finishedAt: now,
       totalQuestions,
+      answeredCount,
       correctCount,
       accuracyPercent: totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0,
       durationSeconds: totalTimeSec,
       xpEarned,
+      xpNote,
       autoTimeout,
       subtestBreakdown,
       aiDebrief: null
@@ -296,22 +322,17 @@ export async function renderQuizView(container, navigate) {
     try {
       await saveCompletedSession(sessionRecord, attempts);
 
-      const todayStr = getLocalDateString();
-      const prevDaily = (await getDailyActivity(todayStr)) || {
-        date: todayStr,
-        questionsAnswered: 0,
-        correctCount: 0,
-        materiFinished: 0,
-        studySeconds: 0,
-        goalMet: false,
-        xpEarned: 0
-      };
+      const mergedRewardedIds = [...new Set([
+        ...(Array.isArray(dailyRecord.rewardedQuestionIds) ? dailyRecord.rewardedQuestionIds : []),
+        ...xpResult.newlyRewardedQuestionIds
+      ])];
       await saveDailyActivity({
-        ...prevDaily,
-        questionsAnswered: prevDaily.questionsAnswered + totalQuestions,
-        correctCount: prevDaily.correctCount + correctCount,
-        studySeconds: prevDaily.studySeconds + totalTimeSec,
-        xpEarned: prevDaily.xpEarned + xpEarned
+        ...dailyRecord,
+        questionsAnswered: (dailyRecord.questionsAnswered || 0) + answeredCount,
+        correctCount: (dailyRecord.correctCount || 0) + correctCount,
+        studySeconds: (dailyRecord.studySeconds || 0) + totalTimeSec,
+        xpEarned: (dailyRecord.xpEarned || 0) + xpEarned,
+        rewardedQuestionIds: mergedRewardedIds
       });
 
       const motRes = await reconcileMotivationState({ extraXp: xpEarned });
@@ -324,7 +345,9 @@ export async function renderQuizView(container, navigate) {
       vibrateSuccess();
       playComplete();
       if (autoTimeout) {
-        showToast('Waktu habis! Sesi otomatis diselesaikan.');
+        showToast(`Waktu habis! Sesi otomatis diselesaikan (${xpEarned > 0 ? `+${xpEarned} XP` : '+0 XP'}).`);
+      } else if (xpNote) {
+        showToast(xpNote);
       } else if (motRes?.leveledUp) {
         showToast(`Naik ke Level ${motRes.newLevel}! (+${xpEarned} XP)`);
       } else if (motRes?.newlyUnlockedBadges?.length > 0) {
@@ -474,9 +497,10 @@ export async function renderQuizView(container, navigate) {
                 role="radio"
                 aria-checked="${isSelected}"
                 data-opt-idx="${idx}"
+                ${isRevealed ? 'disabled' : ''}
               >
                 <span class="option-indicator" aria-hidden="true"></span>
-                <span>${escapeHtml(opt)}</span>
+                <span>${renderMathTextHtml(opt)}</span>
               </button>
             `;
           }).join('')}
@@ -506,7 +530,7 @@ export async function renderQuizView(container, navigate) {
                 const rowCls = rowRight ? 'bs-row-ok' : (rowWrong ? 'bs-row-bad' : '');
                 return `
                   <tr class="${rowCls}">
-                    <td class="bs-stmt-cell">${escapeHtml(stmt)}</td>
+                    <td class="bs-stmt-cell">${renderMathTextHtml(stmt)}</td>
                     <td class="bs-radio-cell">
                       <label class="bs-radio-hit ${picked === 'Benar' ? 'selected' : ''} ${isRevealed && expected === 'Benar' ? 'key-match' : ''}" aria-label="Pernyataan ${rowIdx + 1} Benar">
                         <input
@@ -515,6 +539,7 @@ export async function renderQuizView(container, navigate) {
                           value="Benar"
                           data-bs-row="${rowIdx}"
                           ${picked === 'Benar' ? 'checked' : ''}
+                          ${isRevealed ? 'disabled' : ''}
                         >
                         <span class="bs-radio-dot" aria-hidden="true"></span>
                       </label>
@@ -527,6 +552,7 @@ export async function renderQuizView(container, navigate) {
                           value="Salah"
                           data-bs-row="${rowIdx}"
                           ${picked === 'Salah' ? 'checked' : ''}
+                          ${isRevealed ? 'disabled' : ''}
                         >
                         <span class="bs-radio-dot" aria-hidden="true"></span>
                       </label>
@@ -540,21 +566,34 @@ export async function renderQuizView(container, navigate) {
       `;
     } else if (item.tipe === 'pilihan_majemuk_kompleks') {
       const selectedArr = Array.isArray(currentAnswer) ? currentAnswer : [];
+      const expectedNormSet = new Set(
+        (Array.isArray(item.jawaban_benar) ? item.jawaban_benar : [item.jawaban_benar]).map(normalizeTextAnswer)
+      );
       answerInputHtml = `
         <p class="form-hint" style="margin:0 0 10px;">Pilih semua pernyataan yang benar (bisa lebih dari satu).</p>
         <div class="option-list" role="group" aria-label="Pilihan majemuk kompleks">
           ${item.shuffledOptions.map((opt, idx) => {
             const isSelected = selectedArr.includes(opt);
+            const isRightOpt = isRevealed && expectedNormSet.has(normalizeTextAnswer(opt));
+            const isWrongPick = isRevealed && isSelected && !expectedNormSet.has(normalizeTextAnswer(opt));
+            const cls = [
+              'option-btn',
+              'multi',
+              isSelected && (!isRevealed || isRightOpt) ? 'selected' : '',
+              isRightOpt ? 'is-correct' : '',
+              isWrongPick ? 'is-wrong' : ''
+            ].filter(Boolean).join(' ');
             return `
               <button
                 type="button"
-                class="option-btn multi ${isSelected ? 'selected' : ''}"
+                class="${cls}"
                 role="checkbox"
                 aria-checked="${isSelected}"
                 data-opt-idx="${idx}"
+                ${isRevealed ? 'disabled' : ''}
               >
                 <span class="option-indicator" aria-hidden="true"></span>
-                <span>${escapeHtml(opt)}</span>
+                <span>${renderMathTextHtml(opt)}</span>
               </button>
             `;
           }).join('')}
@@ -571,6 +610,7 @@ export async function renderQuizView(container, navigate) {
             autocomplete="off"
             placeholder="Ketik jawabanmu di sini..."
             value="${escapeHtml(currentAnswer || '')}"
+            ${isRevealed ? 'disabled' : ''}
           >
           <span class="form-hint">Ketik angka atau kata sesuai perintah soal.</span>
         </div>
@@ -581,12 +621,14 @@ export async function renderQuizView(container, navigate) {
     const bsPickedRows = Array.isArray(currentAnswer)
       ? currentAnswer.filter((v) => v === 'Benar' || v === 'Salah').length
       : 0;
-    const bsAllPicked = item.tipe !== 'benar_salah' || isQuestionAnswered(item, currentAnswer);
-    const checkBtnLabel = item.tipe === 'benar_salah' && !bsAllPicked
-      ? `Pilih semua pernyataan (${bsPickedRows}/${bsTotalRows})`
+    const curAnswered = isQuestionAnswered(item, currentAnswer);
+    const checkBtnLabel = !curAnswered
+      ? (item.tipe === 'benar_salah'
+          ? `Pilih semua pernyataan (${bsPickedRows}/${bsTotalRows})`
+          : (item.tipe === 'pilihan_majemuk_kompleks' ? 'Pilih minimal 1 jawaban' : 'Isi jawaban terlebih dahulu'))
       : 'Cek Jawaban & Pembahasan';
     const instantCheckBtn = (isInstant && !isRevealed && item.tipe !== 'pilihan_ganda')
-      ? `<button type="button" class="btn btn-primary btn-full" id="check-instant-btn" style="margin-top:12px;" ${!bsAllPicked && item.tipe === 'benar_salah' ? 'disabled' : ''}>${checkBtnLabel}</button>`
+      ? `<button type="button" class="btn btn-primary btn-full" id="check-instant-btn" style="margin-top:12px;" ${!curAnswered ? 'disabled' : ''}>${checkBtnLabel}</button>`
       : '';
 
     const instantFeedbackHtml = isRevealed ? `
@@ -595,8 +637,8 @@ export async function renderQuizView(container, navigate) {
           <strong style="display:inline-flex;align-items:center;gap:6px;">${getIconSvg(isCurCorrect ? 'checkCircle' : 'alertCircle', 16)} ${isCurCorrect ? 'Benar!' : 'Kurang tepat'}</strong>
           <span class="meta-line" style="font-weight:700;color:${isCurCorrect ? 'var(--correct)' : 'var(--wrong)'};">${isCurCorrect ? 'Tepat' : 'Cek pembahasan'}</span>
         </div>
-        <div style="margin-bottom:6px;"><strong>Kunci jawaban:</strong> ${escapeHtml(formatAnswerForDisplay(item.jawaban_benar))}</div>
-        <div style="white-space:pre-line;"><strong>Pembahasan:</strong>\n${escapeHtml(item.pembahasan || 'Belum ada pembahasan.')}</div>
+        <div style="margin-bottom:6px;"><strong>Kunci jawaban:</strong> ${renderMathTextHtml(formatAnswerForDisplay(item.jawaban_benar))}</div>
+        <div style="white-space:pre-line;"><strong>Pembahasan:</strong>\n${renderMathTextHtml(item.pembahasan || 'Belum ada pembahasan.')}</div>
       </div>
     ` : '';
 
@@ -640,11 +682,11 @@ export async function renderQuizView(container, navigate) {
           ${item.contoh ? `<span class="meta-dot" aria-hidden="true">·</span><span style="color:var(--flame);font-weight:600;">Soal contoh</span>` : ''}
         </div>
 
-        ${item.teks_stimulus ? `<div class="stimulus-box">${escapeHtml(item.teks_stimulus)}</div>` : ''}
+        ${item.teks_stimulus ? `<div class="stimulus-box">${renderMathTextHtml(item.teks_stimulus)}</div>` : ''}
 
         ${item.gambar ? `<div class="question-image-wrap"><img src="${escapeHtml(item.gambar)}" alt="Ilustrasi soal" class="question-image" loading="lazy"></div>` : ''}
 
-        <p class="question-text">${escapeHtml(item.soal)}</p>
+        <p class="question-text">${renderMathTextHtml(item.soal)}</p>
 
         ${answerInputHtml}
         ${instantCheckBtn}
@@ -682,6 +724,7 @@ export async function renderQuizView(container, navigate) {
     if (item.tipe === 'pilihan_ganda') {
       container.querySelectorAll('[data-opt-idx]').forEach((btn) => {
         btn.addEventListener('click', async () => {
+          if (isInstant && state.revealed[item.questionId]) return;
           const chosen = item.shuffledOptions[Number(btn.dataset.optIdx)];
           const prev = state.answers[item.questionId];
           if (prev && prev !== chosen) {
@@ -703,6 +746,7 @@ export async function renderQuizView(container, navigate) {
     } else if (item.tipe === 'benar_salah') {
       container.querySelectorAll('[data-bs-row]').forEach((radio) => {
         radio.addEventListener('change', async () => {
+          if (isInstant && state.revealed[item.questionId]) return;
           const rowIdx = Number(radio.dataset.bsRow);
           const nextVal = radio.value;
           const totalRows = Array.isArray(item.pernyataan) ? item.pernyataan.length : 0;
@@ -723,13 +767,12 @@ export async function renderQuizView(container, navigate) {
     } else if (item.tipe === 'pilihan_majemuk_kompleks') {
       container.querySelectorAll('[data-opt-idx]').forEach((btn) => {
         btn.addEventListener('click', async () => {
+          if (isInstant && state.revealed[item.questionId]) return;
           const chosen = item.shuffledOptions[Number(btn.dataset.optIdx)];
           const prevArr = Array.isArray(state.answers[item.questionId]) ? [...state.answers[item.questionId]] : [];
-          if (prevArr.length > 0) {
-            state.answerChangedCount[item.questionId] = (state.answerChangedCount[item.questionId] || 0) + 1;
-          }
           const idx = prevArr.indexOf(chosen);
           if (idx >= 0) {
+            state.answerChangedCount[item.questionId] = (state.answerChangedCount[item.questionId] || 0) + 1;
             prevArr.splice(idx, 1);
           } else {
             prevArr.push(chosen);
@@ -743,11 +786,22 @@ export async function renderQuizView(container, navigate) {
     } else {
       const input = container.querySelector('#isian-singkat-input');
       let hadNonEmpty = Boolean((state.answers[item.questionId] || '').trim());
-      input.addEventListener('input', async (e) => {
+      input.addEventListener('input', (e) => {
+        if (isInstant && state.revealed[item.questionId]) {
+          e.target.value = state.answers[item.questionId] || '';
+          return;
+        }
         state.answers[item.questionId] = e.target.value;
-        await persistState();
+        const checkBtn = container.querySelector('#check-instant-btn');
+        if (checkBtn) {
+          const answeredNow = isQuestionAnswered(item, e.target.value);
+          checkBtn.disabled = !answeredNow;
+          checkBtn.textContent = answeredNow ? 'Cek Jawaban & Pembahasan' : 'Isi jawaban terlebih dahulu';
+        }
+        persistState();
       });
       input.addEventListener('blur', async () => {
+        if (isInstant && state.revealed[item.questionId]) return;
         const nowHasVal = Boolean((state.answers[item.questionId] || '').trim());
         if (hadNonEmpty && nowHasVal) {
           state.answerChangedCount[item.questionId] = (state.answerChangedCount[item.questionId] || 0) + 1;
@@ -758,6 +812,7 @@ export async function renderQuizView(container, navigate) {
     }
 
     container.querySelector('#check-instant-btn')?.addEventListener('click', async () => {
+      if (!isQuestionAnswered(item, state.answers[item.questionId])) return;
       state.revealed[item.questionId] = true;
       if (checkAnswerCorrect(item, state.answers[item.questionId])) playCorrect();
       else playWrong();
@@ -800,6 +855,8 @@ export async function renderQuizView(container, navigate) {
   renderQuestion();
 
   timerIntervalId = setInterval(() => {
+    if (isFinishing || isAdvancingStage) return;
+    tickCount += 1;
     commitElapsedTime();
     if (state.totalDurationSeconds > 0) {
       state.remainingSeconds = Math.max(0, state.remainingSeconds - 1);
@@ -820,6 +877,8 @@ export async function renderQuizView(container, navigate) {
         return;
       }
     }
-    persistState();
+    if (tickCount % 5 === 0) {
+      persistState();
+    }
   }, 1000);
 }

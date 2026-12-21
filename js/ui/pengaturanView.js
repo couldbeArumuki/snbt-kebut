@@ -257,7 +257,7 @@ export async function renderPengaturanView(container, _navigate, focusSection = 
           <div class="grid-2">
             <div class="form-group">
               <label class="form-label" for="goal-questions-input">Soal / Hari</label>
-              <input type="number" min="1" max="200" id="goal-questions-input" class="input tabular-nums" value="${settings.dailyGoalQuestions}">
+              <input type="number" min="5" max="200" id="goal-questions-input" class="input tabular-nums" value="${Math.max(5, Number(settings.dailyGoalQuestions) || 10)}">
             </div>
             <div class="form-group">
               <label class="form-label" for="goal-materi-input">Materi / Hari</label>
@@ -546,8 +546,10 @@ export async function renderPengaturanView(container, _navigate, focusSection = 
 
   // Goals & UTBK Date save
   container.querySelector('#save-goals-btn').addEventListener('click', () => {
-    const qVal = Math.max(1, Math.min(200, Number(container.querySelector('#goal-questions-input').value) || 10));
+    const qInput = container.querySelector('#goal-questions-input');
+    const qVal = Math.max(5, Math.min(200, Number(qInput.value) || 10));
     const mVal = Math.max(1, Math.min(20, Number(container.querySelector('#goal-materi-input').value) || 1));
+    qInput.value = String(qVal);
     const dateVal = container.querySelector('#utbk-date-input').value || '2027-05-15';
     saveSettings({ dailyGoalQuestions: qVal, dailyGoalMateri: mVal, utbkDate: dateVal });
     const cd = formatCountdownBadge(dateVal);

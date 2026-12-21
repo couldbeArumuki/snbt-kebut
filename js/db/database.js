@@ -8,10 +8,11 @@ import {
   deleteRecord,
   clearStore
 } from './idb.js';
+import { isAttemptAnswered } from '../domain/quizEngine.js';
 
 const DB_NAME = 'snbt-kebut-db';
 const DB_VERSION = 1;
-const SEED_BANK_VERSION = '2026-12-21-katkiel-v7-clean-formatting';
+const SEED_BANK_VERSION = '2026-12-21-katkiel-v10-mathml-fractions';
 const SEED_BANK_KEY = 'snbt_kebut_seed_bank_ver';
 const SEED_MATERI_VERSION = '2026-12-21-materi-v3-complete-64';
 const SEED_MATERI_KEY = 'snbt_kebut_seed_materi_ver';
@@ -92,7 +93,8 @@ export async function ensureSeeded() {
       lastFreezeAwardedStreak: 0,
       unlockedBadges: [],
       lastTopicId: '',
-      lastSubtestId: ''
+      lastSubtestId: '',
+      rewardedMateriIds: []
     });
   }
 
@@ -185,6 +187,7 @@ export async function ensureSeeded() {
               status: prev.status || m.status || 'belum',
               catatan: typeof prev.catatan === 'string' ? prev.catatan : (m.catatan || ''),
               youtube_video_id: (prev.youtube_video_id || '').trim() || (m.youtube_video_id || '').trim(),
+              xpRewarded: Boolean(prev.xpRewarded || prev.status === 'selesai'),
               order: idx
             };
           }
@@ -193,6 +196,7 @@ export async function ensureSeeded() {
             catatan: '',
             youtube_video_id: '',
             linked_question_ids: [],
+            xpRewarded: false,
             ...m,
             order: idx
           };
@@ -282,20 +286,20 @@ export async function getAllAttempts() {
 
 export async function getWrongOrFlaggedQuestionIds() {
   const attempts = await getAllAttempts();
-  // Kumpulkan status terbaru tiap soal; soal masuk daftar review jika pernah salah & belum dibenarkan di percobaan terbaru, atau ditandai ragu-ragu
+  // Kumpulkan status terbaru tiap soal yang benar-benar dijawab atau ditandai ragu-ragu; soal yang dilewati kosong tidak membanjiri daftar review
   const latestByQuestion = new Map();
-  const sorted = [...attempts].sort((a, b) => a.timestamp - b.timestamp);
+  const sorted = [...attempts].sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
   for (const att of sorted) {
-    const prev = latestByQuestion.get(att.questionId);
+    const prev = latestByQuestion.get(att.questionId) || { needsFix: false, latestFlagged: false };
+    const answered = isAttemptAnswered(att);
     latestByQuestion.set(att.questionId, {
-      latestCorrect: att.isCorrect,
-      everWrong: (prev?.everWrong || false) || !att.isCorrect,
-      latestFlagged: att.isFlagged
+      needsFix: answered ? !att.isCorrect : prev.needsFix,
+      latestFlagged: Boolean(att.isFlagged)
     });
   }
   const ids = [];
   for (const [qId, status] of latestByQuestion.entries()) {
-    if (!status.latestCorrect || status.latestFlagged) {
+    if (status.needsFix || status.latestFlagged) {
       ids.push(qId);
     }
   }
@@ -370,14 +374,16 @@ export async function resetAllLocalUserData() {
     lastFreezeAwardedStreak: 0,
     unlockedBadges: [],
     lastTopicId: '',
-    lastSubtestId: ''
+    lastSubtestId: '',
+    rewardedMateriIds: []
   });
   const allMateri = await getAllRecords(db, STORES.MATERI);
   if (allMateri.length > 0) {
     const resetMateri = allMateri.map((m) => ({
       ...m,
       status: 'belum',
-      catatan: ''
+      catatan: '',
+      xpRewarded: false
     }));
     await putManyRecords(db, STORES.MATERI, resetMateri);
   }

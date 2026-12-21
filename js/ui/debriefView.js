@@ -2,7 +2,7 @@ import { getAllQuestions, getAttemptsBySession, getSessionById, saveActiveQuiz, 
 import { analyzeSessionLayerA, buildQuizSessionPayload, formatAnswerForDisplay, shuffleArray } from '../domain/quizEngine.js';
 import { requestAiDebrief } from '../services/geminiCoach.js';
 import { loadSettings } from '../state/settings.js';
-import { escapeHtml, formatDuration, renderEmptyState, renderErrorState, renderLoadingSkeleton, showToast } from './components.js';
+import { escapeHtml, renderMathTextHtml, formatDuration, renderEmptyState, renderErrorState, renderLoadingSkeleton, showToast } from './components.js';
 import { getIconSvg } from './icons.js';
 
 function formatAiTextToHtml(text) {
@@ -117,6 +117,7 @@ export async function renderDebriefView(container, sessionId, navigate) {
               <span class="meta-dot" aria-hidden="true">·</span>
               <span style="color:var(--flame);font-weight:700;">+${session.xpEarned || 0} XP</span>
             </div>
+            ${session.xpNote ? `<div class="form-hint" style="margin-top:4px;">${escapeHtml(session.xpNote)}</div>` : ''}
           </div>
         </header>
 
@@ -320,9 +321,9 @@ function renderAttemptCard(att, indexNum) {
         </div>
         <span class="form-hint tabular-nums">${sec} dtk</span>
       </div>
-      ${att.teks_stimulus ? `<div class="stimulus-box" style="margin-bottom:4px;">${escapeHtml(att.teks_stimulus)}</div>` : ''}
+      ${att.teks_stimulus ? `<div class="stimulus-box" style="margin-bottom:4px;">${renderMathTextHtml(att.teks_stimulus)}</div>` : ''}
       ${att.gambar ? `<div class="question-image-wrap"><img src="${escapeHtml(att.gambar)}" alt="Ilustrasi soal" class="question-image" loading="lazy"></div>` : ''}
-      <p style="margin:0;font-weight:600;">${indexNum}. ${escapeHtml(att.soal)}</p>
+      <p style="margin:0;font-weight:600;">${indexNum}. ${renderMathTextHtml(att.soal)}</p>
       ${att.tipe === 'benar_salah' && Array.isArray(att.pernyataan) && att.pernyataan.length > 0 ? `
         <div class="bs-table-wrap">
           <table class="bs-table">
@@ -340,7 +341,7 @@ function renderAttemptCard(att, indexNum) {
                 const ok = uVal.toLowerCase() === kVal.toLowerCase();
                 return `
                   <tr class="${ok ? 'bs-row-ok' : 'bs-row-bad'}">
-                    <td class="bs-stmt-cell">${escapeHtml(stmt)}</td>
+                    <td class="bs-stmt-cell">${renderMathTextHtml(stmt)}</td>
                     <td class="bs-radio-cell" style="font-weight:700;color:${ok ? 'var(--correct)' : 'var(--wrong)'};">${escapeHtml(uVal)}</td>
                     <td class="bs-radio-cell" style="font-weight:700;color:var(--correct);">${escapeHtml(kVal)}</td>
                   </tr>
@@ -351,13 +352,13 @@ function renderAttemptCard(att, indexNum) {
         </div>
       ` : `
         <div class="card-muted stack-sm" style="font-size:14px;">
-          <div><strong>Jawabanmu:</strong> <span style="color:${att.isCorrect ? 'var(--correct)' : 'var(--wrong)'};">${escapeHtml(formatAnswerForDisplay(att.userAnswer))}</span></div>
-          <div><strong>Kunci jawaban:</strong> <span style="color:var(--correct);">${escapeHtml(formatAnswerForDisplay(att.correctAnswer))}</span></div>
+          <div><strong>Jawabanmu:</strong> <span style="color:${att.isCorrect ? 'var(--correct)' : 'var(--wrong)'};">${renderMathTextHtml(formatAnswerForDisplay(att.userAnswer))}</span></div>
+          <div><strong>Kunci jawaban:</strong> <span style="color:var(--correct);">${renderMathTextHtml(formatAnswerForDisplay(att.correctAnswer))}</span></div>
         </div>
       `}
       <div class="pembahasan-box">
         <strong>Pembahasan:</strong><br>
-        ${escapeHtml(att.pembahasan || 'Belum ada pembahasan.')}
+        ${renderMathTextHtml(att.pembahasan || 'Belum ada pembahasan.')}
       </div>
     </article>
   `;

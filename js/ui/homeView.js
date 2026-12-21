@@ -16,7 +16,7 @@ import {
   reconcileMotivationState,
   xpProgressInLevel
 } from '../domain/motivation.js';
-import { buildQuizSessionPayload, shuffleArray } from '../domain/quizEngine.js';
+import { buildQuizSessionPayload, isAttemptAnswered, shuffleArray } from '../domain/quizEngine.js';
 import { checkDailyReminder } from '../services/reminder.js';
 import { fetchLeaderboard } from '../services/firebaseClient.js';
 import { loadSettings } from '../state/settings.js';
@@ -44,31 +44,35 @@ export async function renderHomeView(container, navigate) {
     const xpInfo = xpProgressInLevel(profile.xp);
     const comparison = buildTodayVsYesterday(dailyList, settings);
     const reminder = checkDailyReminder({ goalMet: comparison.goalMet });
+    const answeredAttempts = attempts.filter(isAttemptAnswered);
     const microcopy = pickMotivationalMicrocopy({
       profile,
       sessionsCount: sessions.length,
       comparison,
-      attemptsCount: attempts.length
+      attemptsCount: answeredAttempts.length
     });
 
-    const utbkTarget = new Date(`${settings.utbkDate}T00:00:00`);
+    const parsedUtbkTarget = new Date(`${settings.utbkDate}T00:00:00`);
+    const utbkTarget = Number.isNaN(parsedUtbkTarget.getTime()) ? new Date('2027-05-15T00:00:00') : parsedUtbkTarget;
     const now = new Date();
     const daysLeft = Math.max(0, Math.ceil((utbkTarget.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)));
 
     const subtestMap = new Map(subtests.map((s) => [s.id, s.nama]));
-    const topicStats = computeTopicStats(attempts).sort((a, b) => a.accuracy - b.accuracy);
+    const topicStats = computeTopicStats(answeredAttempts).sort((a, b) => a.accuracy - b.accuracy);
     const weakestTopic = topicStats.find((t) => t.accuracy < 80) || null;
     const lastMateri = profile.lastTopicId ? allMateri.find((m) => m.id === profile.lastTopicId && m.status !== 'selesai') : null;
+    const validActiveQuiz = activeQuiz && Array.isArray(activeQuiz.items) && activeQuiz.items.length > 0 ? activeQuiz : null;
 
     let smartAction = {
       label: 'Mulai Belajar',
       subtitle: 'Pilih subtest di atas untuk belajar santai atau latihan berwaktu.',
       type: 'belajar'
     };
-    if (activeQuiz) {
+    if (validActiveQuiz) {
+      const safeIdx = Math.max(0, Math.min(validActiveQuiz.items.length - 1, Number(validActiveQuiz.currentIndex) || 0));
       smartAction = {
         label: 'Lanjutkan Sesi Terakhir',
-        subtitle: `${activeQuiz.title} (soal ${activeQuiz.currentIndex + 1} dari ${activeQuiz.items.length})`,
+        subtitle: `${validActiveQuiz.title} (soal ${safeIdx + 1} dari ${validActiveQuiz.items.length})`,
         type: 'resume'
       };
     } else if (lastMateri) {

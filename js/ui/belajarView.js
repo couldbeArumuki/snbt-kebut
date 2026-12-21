@@ -9,11 +9,12 @@ import {
   saveActiveQuiz,
   clearActiveQuiz
 } from '../db/database.js';
-import { buildQuizSessionPayload, buildTryoutSessionPayload, formatAnswerForDisplay, shuffleArray } from '../domain/quizEngine.js';
+import { buildQuizSessionPayload, buildTryoutSessionPayload, formatAnswerForDisplay, isAttemptAnswered, shuffleArray } from '../domain/quizEngine.js';
 import { requestAiExplainQuestion } from '../services/geminiCoach.js';
 import { loadSettings } from '../state/settings.js';
 import {
   escapeHtml,
+  renderMathTextHtml,
   formatDuration,
   openModal,
   renderEmptyState,
@@ -49,9 +50,14 @@ export async function renderBelajarView(container, navigate) {
     }
 
     const subtestNameMap = new Map(subtests.map((s) => [s.id, s.nama]));
-    const uniqueAnsweredCount = new Set(allAttempts.map((a) => a.questionId)).size;
-    // Selalu mulai dari menu utama Belajar setiap kali membuka tab Belajar
-    let activeTab = '';
+    const answeredAttempts = allAttempts.filter(isAttemptAnswered);
+    const uniqueAnsweredCount = new Set(answeredAttempts.map((a) => a.questionId)).size;
+    const validActiveQuiz = activeQuiz && Array.isArray(activeQuiz.items) && activeQuiz.items.length > 0 ? activeQuiz : null;
+    const pendingReturnTab = sessionStorage.getItem('snbt_belajar_tab') || '';
+    if (pendingReturnTab) {
+      sessionStorage.removeItem('snbt_belajar_tab');
+    }
+    let activeTab = ['latihan', 'review', 'tryout', 'materi'].includes(pendingReturnTab) ? pendingReturnTab : '';
 
     const sectionMeta = {
       latihan: { title: 'Latihan Soal', subtitle: `${allQuestions.length} soal tersedia` },
@@ -81,16 +87,16 @@ export async function renderBelajarView(container, navigate) {
           ${isHub ? `<span class="header-meta tabular-nums">${allQuestions.length} soal</span>` : ''}
         </header>
 
-        ${activeQuiz ? `
+        ${validActiveQuiz ? `
           <section class="card" style="border-color: rgba(245,158,11,0.42); margin-bottom: 14px;">
             <div class="row-between">
               <div>
                 <div class="meta-line">
                   <span style="color:var(--flame);font-weight:700;">Sesi belum selesai</span>
                   <span class="meta-dot" aria-hidden="true">·</span>
-                  <span class="tabular-nums">Soal ${activeQuiz.currentIndex + 1}/${activeQuiz.items.length}</span>
+                  <span class="tabular-nums">Soal ${Math.max(0, Math.min(validActiveQuiz.items.length - 1, Number(validActiveQuiz.currentIndex) || 0)) + 1}/${validActiveQuiz.items.length}</span>
                 </div>
-                <h2 style="margin:4px 0 0;font-size:17px;">${escapeHtml(activeQuiz.title)}</h2>
+                <h2 style="margin:4px 0 0;font-size:17px;">${escapeHtml(validActiveQuiz.title)}</h2>
               </div>
               <div class="row-wrap">
                 <button type="button" class="btn btn-primary" id="resume-quiz-btn">Lanjutkan</button>
@@ -196,7 +202,7 @@ export async function renderBelajarView(container, navigate) {
       } else if (activeTab === 'latihan') {
         renderLatihanTab(tabRoot, subtests, allQuestions, reviewIds, subtestNameMap, navigate);
       } else if (activeTab === 'review') {
-        renderReviewBedahTab(tabRoot, subtests, allQuestions, allAttempts, allSessions, reviewIds, subtestNameMap, navigate);
+        renderReviewBedahTab(tabRoot, subtests, allQuestions, answeredAttempts, allSessions, reviewIds, subtestNameMap, navigate);
       } else if (activeTab === 'tryout') {
         renderTryoutTab(tabRoot, subtests, allQuestions, navigate);
       } else {
@@ -996,9 +1002,9 @@ function renderReviewBedahTab(tabRoot, subtests, allQuestions, allAttempts, allS
             <span class="form-hint tabular-nums">${sec} dtk</span>
           </div>
 
-          ${att.teks_stimulus ? `<div class="stimulus-box" style="margin-bottom:2px;">${escapeHtml(att.teks_stimulus)}</div>` : ''}
+          ${att.teks_stimulus ? `<div class="stimulus-box" style="margin-bottom:2px;">${renderMathTextHtml(att.teks_stimulus)}</div>` : ''}
           ${att.gambar ? `<div class="question-image-wrap"><img src="${escapeHtml(att.gambar)}" alt="Ilustrasi soal" class="question-image" loading="lazy"></div>` : ''}
-          <p style="margin:0;font-weight:600;white-space:pre-line;overflow-wrap:anywhere;">${idx + 1}. ${escapeHtml(att.soal || '')}</p>
+          <p style="margin:0;font-weight:600;white-space:pre-line;overflow-wrap:anywhere;">${idx + 1}. ${renderMathTextHtml(att.soal || '')}</p>
 
           ${att.tipe === 'benar_salah' && Array.isArray(att.pernyataan) && att.pernyataan.length > 0 ? `
             <div class="bs-table-wrap">
@@ -1017,7 +1023,7 @@ function renderReviewBedahTab(tabRoot, subtests, allQuestions, allAttempts, allS
                     const ok = uVal.toLowerCase() === kVal.toLowerCase();
                     return `
                       <tr class="${ok ? 'bs-row-ok' : 'bs-row-bad'}">
-                        <td class="bs-stmt-cell">${escapeHtml(stmt)}</td>
+                        <td class="bs-stmt-cell">${renderMathTextHtml(stmt)}</td>
                         <td class="bs-radio-cell" style="font-weight:700;color:${ok ? 'var(--correct)' : 'var(--wrong)'};">${escapeHtml(uVal)}</td>
                         <td class="bs-radio-cell" style="font-weight:700;color:var(--correct);">${escapeHtml(kVal)}</td>
                       </tr>
@@ -1028,14 +1034,14 @@ function renderReviewBedahTab(tabRoot, subtests, allQuestions, allAttempts, allS
             </div>
           ` : `
             <div class="card-muted stack-sm" style="font-size:13.5px;">
-              <div><strong>Jawabanmu:</strong> <span style="color:${att.isCorrect ? 'var(--correct)' : 'var(--wrong)'};">${escapeHtml(formatAnswerForDisplay(att.userAnswer))}</span></div>
-              <div><strong>Kunci jawaban:</strong> <span style="color:var(--correct);">${escapeHtml(formatAnswerForDisplay(att.correctAnswer))}</span></div>
+              <div><strong>Jawabanmu:</strong> <span style="color:${att.isCorrect ? 'var(--correct)' : 'var(--wrong)'};">${renderMathTextHtml(formatAnswerForDisplay(att.userAnswer))}</span></div>
+              <div><strong>Kunci jawaban:</strong> <span style="color:var(--correct);">${renderMathTextHtml(formatAnswerForDisplay(att.correctAnswer))}</span></div>
             </div>
           `}
 
           <div class="pembahasan-box">
             <strong>Pembahasan Offline:</strong><br>
-            ${escapeHtml(att.pembahasan || 'Belum ada pembahasan tersimpan.')}
+            ${renderMathTextHtml(att.pembahasan || 'Belum ada pembahasan tersimpan.')}
           </div>
 
           <div class="stack-sm">

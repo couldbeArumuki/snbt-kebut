@@ -50,7 +50,7 @@
       "Budi mencari bahan referensi, sedangkan Dito akan mencatat semua hasil diskusi secara detail."
     ],
     "jawaban_benar": "Budi akan membagi beban kerja dan Dito akan mencatat semua hasil diskusi secara detail.",
-    "pembahasan": "Jawaban: B. Budi membagi beban kerja dan Dito mencatat hasil diskusi.\nSolusi. Misalkan 𝑎: Adi memimpin diskusi, 𝑖: Adi mengungkapkan ide, 𝑑: Dito\nmencatat. Premisnya (𝑎 ∨ 𝑖) → 𝑑. Karena 𝑎 ∨ 𝑖 benar, dengan modus ponens 𝑑 benar. Kegiatan Budi merupakan pernyataan yang menyertai, sehingga Budi juga membagi beban kerja. Jadi, jawabannya adalah B. Komentar. Opsi (e) juga sah secara logika karena mencari referensi pun kegiatan Budi. Sebaiknya salah satu opsi diubah.",
+    "pembahasan": "Jawaban: B. Budi membagi beban kerja dan Dito mencatat hasil diskusi.\nSolusi. Misalkan 𝑎: Adi memimpin diskusi, 𝑖: Adi mengungkapkan ide, 𝑑: Dito mencatat. Premisnya (𝑎 ∨ 𝑖) → 𝑑. Karena 𝑎 ∨ 𝑖 benar, dengan modus ponens 𝑑 benar. Kegiatan Budi merupakan pernyataan yang menyertai, sehingga Budi juga membagi beban kerja. Jadi, jawabannya adalah B. Komentar. Opsi (e) juga sah secara logika karena mencari referensi pun kegiatan Budi. Sebaiknya salah satu opsi diubah.",
     "tingkat": "sedang"
   },
   {
@@ -68,7 +68,7 @@
       "Dika memutuskan untuk mundur dan tidak mengunggah naskah ceritanya ke portal panitia."
     ],
     "jawaban_benar": "Jaringan internet Dika tidak terganggu, meskipun banyak bagian naskah yang belum direvisi.",
-    "pembahasan": "Jawaban: B. Jaringan tidak terganggu, meskipun banyak bagian belum direvisi.\nSolusi. Premis: terganggu → ¬ tepat waktu. Diketahui Dika tepat waktu, maka\ndengan modus tollens jaringan tidak terganggu. Fakta bahwa banyak bagian belum direvisi tetap berlaku. Jadi, jawabannya adalah B.",
+    "pembahasan": "Jawaban: B. Jaringan tidak terganggu, meskipun banyak bagian belum direvisi.\nSolusi. Premis: terganggu → ¬ tepat waktu. Diketahui Dika tepat waktu, maka dengan modus tollens jaringan tidak terganggu. Fakta bahwa banyak bagian belum direvisi tetap berlaku. Jadi, jawabannya adalah B.",
     "tingkat": "sedang"
   },
   {
@@ -86,7 +86,7 @@
       "Jemputan Iwan tidak jadi datang terlambat dan ia bisa pulang tepat waktu hari ini."
     ],
     "jawaban_benar": "Iwan belum menelepon orang tua jemputannya dan ia tidak bisa pulang tepat waktu hari ini.",
-    "pembahasan": "Jawaban: B. Iwan belum menelepon dan tidak bisa pulang tepat waktu.\nSolusi. Dua fakta dinyatakan langsung dalam teks: Iwan tidak bisa pulang tepat\nwaktu, dan ia belum menelepon. Gabungkan dengan konjungsi 𝑝 ∧ 𝑞. Jadi, jawabannya adalah B.",
+    "pembahasan": "Jawaban: B. Iwan belum menelepon dan tidak bisa pulang tepat waktu.\nSolusi. Dua fakta dinyatakan langsung dalam teks: Iwan tidak bisa pulang tepat waktu, dan ia belum menelepon. Gabungkan dengan konjungsi 𝑝 ∧ 𝑞. Jadi, jawabannya adalah B.",
     "tingkat": "sedang"
   },
   {
@@ -95,7 +95,7 @@
     "topik": "Penalaran Deduktif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Keluarga Iwan akan menggunakan dua jenis transportasi untuk liburan tahun ini. Dua jenis tersebut adalah kereta api untuk perjalanan antarkota dan mobil untuk perjalanan dalam kota. Penggunaan transportasi tersebut juga bergantung pada kondisi nenek Iwan. Jika nenek Iwan ikut berlibur, mereka akan menggunakan pesawat. Jika keluarga Iwan tidak jadi naik kereta dan mobil saat liburan,\npernyataan di bawah ini yang PALING TEPAT adalah …",
+    "soal": "Keluarga Iwan akan menggunakan dua jenis transportasi untuk liburan tahun ini. Dua jenis tersebut adalah kereta api untuk perjalanan antarkota dan mobil untuk perjalanan dalam kota. Penggunaan transportasi tersebut juga bergantung pada kondisi nenek Iwan. Jika nenek Iwan ikut berlibur, mereka akan menggunakan pesawat. Jika keluarga Iwan tidak jadi naik kereta dan mobil saat liburan, pernyataan di bawah ini yang PALING TEPAT adalah …",
     "opsi": [
       "Keluarga Iwan tidak jadi naik kereta api dan menggunakan mobil.",
       "Jika nenek ikut berlibur, mereka akan menggunakan pesawat.",
@@ -104,7 +104,7 @@
       "Jika keluarga Iwan naik kereta api, nenek tidak ikut berlibur."
     ],
     "jawaban_benar": "Jika nenek ikut berlibur, mereka akan menggunakan pesawat.",
-    "pembahasan": "Jawaban: B. Jika nenek ikut berlibur, mereka akan menggunakan pesawat.\nSolusi. Premis 𝑛 → 𝑠 (𝑛: nenek ikut, 𝑠: naik pesawat) tetap berlaku. Dari “tidak\nnaik kereta dan mobil” kita tidak boleh menyimpulkan bahwa nenek ikut, karena itu merupakan kesalahan logika (menegaskan konsekuen). Pernyataan yang pasti benar adalah premis itu sendiri. Jadi, jawabannya adalah B. Komentar. Opsi (e) bisa dianggap benar jika diasumsikan pesawat menggantikan kereta. Asumsi itu tidak tertulis di soal.",
+    "pembahasan": "Jawaban: B. Jika nenek ikut berlibur, mereka akan menggunakan pesawat.\nSolusi. Premis 𝑛 → 𝑠 (𝑛: nenek ikut, 𝑠: naik pesawat) tetap berlaku. Dari “tidak naik kereta dan mobil” kita tidak boleh menyimpulkan bahwa nenek ikut, karena itu merupakan kesalahan logika (menegaskan konsekuen). Pernyataan yang pasti benar adalah premis itu sendiri. Jadi, jawabannya adalah B. Komentar. Opsi (e) bisa dianggap benar jika diasumsikan pesawat menggantikan kereta. Asumsi itu tidak tertulis di soal.",
     "tingkat": "sedang"
   },
   {
@@ -122,7 +122,7 @@
       "Jika Ami mengepel lantai, Dea tidak membantu kegiatan di dapur."
     ],
     "jawaban_benar": "Ali menyapu lantai semua ruangan atau Didi mencuci peralatan dapur.",
-    "pembahasan": "Jawaban: B. Ali menyapu semua ruangan atau Didi mencuci peralatan dapur.\nSolusi. Premis: ¬𝑎 → Ali dan ¬𝑑 → Didi. Diketahui salah satu tidak bertugas,\nyaitu ¬𝑎 ∨ ¬𝑑. Dengan dilema konstruktif diperoleh Ali ∨ Didi. Jadi, jawabannya adalah B.",
+    "pembahasan": "Jawaban: B. Ali menyapu semua ruangan atau Didi mencuci peralatan dapur.\nSolusi. Premis: ¬𝑎 → Ali dan ¬𝑑 → Didi. Diketahui salah satu tidak bertugas, yaitu ¬𝑎 ∨ ¬𝑑. Dengan dilema konstruktif diperoleh Ali ∨ Didi. Jadi, jawabannya adalah B.",
     "tingkat": "sedang"
   },
   {
@@ -149,7 +149,7 @@
     "topik": "Penalaran Deduktif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Pemerintah Daerah X meluncurkan program Sekolah Inovatif yang bertujuan untuk meningkatkan kualitas pembelajaran berbasis teknologi di seluruh daerah. Pemerintah berjanji, jika sekolah-sekolah di daerah berhasil menyusun kurikulum inovatif sesuai standar nasional, sekolah-sekolah tersebut akan mendapatkan pelatihan guru atau bantuan perangkat digital. Pernyataan tersebut menunjukkan bahwa penyusunan kurikulum inovatif merupakan indikator utama komitmen sekolah terhadap pembaruan pendidikan. Selain itu, pemerintah juga menyatakan jika sekolah sudah mendapatkan pelatihan guru atau bantuan perangkat digital, sekolah tersebut akan dikategorikan sebagai sekolah maju sehingga sekolah tersebut berpeluang menjadi sekolah percontohan dalam penerapan teknologi dan inovasi pendidikan di daerahnya. Berdasarkan\npernyataan Pemerintah Daerah X, apa kesimpulan yang PALING TEPAT?",
+    "soal": "Pemerintah Daerah X meluncurkan program Sekolah Inovatif yang bertujuan untuk meningkatkan kualitas pembelajaran berbasis teknologi di seluruh daerah. Pemerintah berjanji, jika sekolah-sekolah di daerah berhasil menyusun kurikulum inovatif sesuai standar nasional, sekolah-sekolah tersebut akan mendapatkan pelatihan guru atau bantuan perangkat digital. Pernyataan tersebut menunjukkan bahwa penyusunan kurikulum inovatif merupakan indikator utama komitmen sekolah terhadap pembaruan pendidikan. Selain itu, pemerintah juga menyatakan jika sekolah sudah mendapatkan pelatihan guru atau bantuan perangkat digital, sekolah tersebut akan dikategorikan sebagai sekolah maju sehingga sekolah tersebut berpeluang menjadi sekolah percontohan dalam penerapan teknologi dan inovasi pendidikan di daerahnya. Berdasarkan pernyataan Pemerintah Daerah X, apa kesimpulan yang PALING TEPAT?",
     "opsi": [
       "Sekolah bisa menjadi percontohan meskipun tidak pernah mendapat pelatihan guru atau bantuan perangkat digital.",
       "Sekolah yang gurunya tidak mendapatkan pelatihan tidak bisa dikategorikan ke dalam sekolah maju.",
@@ -158,7 +158,7 @@
       "Sekolah yang bukan sekolah maju tidak menjalankan program pembelajaran berbasis teknologi."
     ],
     "jawaban_benar": "Jika berhasil menyusun kurikulum inovatif sesuai standar nasional, sekolah tersebut dikelompokkan sebagai sekolah maju.",
-    "pembahasan": "Jawaban: D. Jika kurikulum inovatif berhasil disusun, sekolah menjadi sekolah\nmaju.\nSolusi. 𝑘 → (𝑔 ∨ 𝑑) dan (𝑔 ∨ 𝑑) → 𝑚, dengan 𝑘: kurikulum, 𝑔: pelatihan guru, 𝑑:\nbantuan digital, 𝑚: sekolah maju. Dengan silogisme: 𝑘 → 𝑚. Jadi, jawabannya adalah D.",
+    "pembahasan": "Jawaban: D. Jika kurikulum inovatif berhasil disusun, sekolah menjadi sekolah maju.\nSolusi. 𝑘 → (𝑔 ∨ 𝑑) dan (𝑔 ∨ 𝑑) → 𝑚, dengan 𝑘: kurikulum, 𝑔: pelatihan guru, 𝑑:\nbantuan digital, 𝑚: sekolah maju. Dengan silogisme: 𝑘 → 𝑚. Jadi, jawabannya adalah D.",
     "tingkat": "sedang"
   },
   {
@@ -176,7 +176,7 @@
       "Biji kopi bukan premium, tetapi mesin kopi bekerja dengan baik."
     ],
     "jawaban_benar": "Biji kopi bukan premium atau mesin kopi tidak bekerja dengan baik.",
-    "pembahasan": "Jawaban: B. Biji kopi bukan premium atau mesin tidak bekerja baik.\nSolusi. Premis: 𝑝 → 𝑒, 𝑚 → 𝑎, dan (𝑒 ∨ 𝑎) → 𝑡. Diketahui ¬𝑡. Modus tollens\nmemberi ¬(𝑒 ∨ 𝑎) ≡ ¬𝑒 ∧ ¬𝑎. Modus tollens sekali lagi memberi ¬𝑝 ∧ ¬𝑚. Jika ¬𝑝 ∧ ¬𝑚 benar, maka ¬𝑝 ∨ ¬𝑚 juga benar. Jadi, jawabannya adalah B.",
+    "pembahasan": "Jawaban: B. Biji kopi bukan premium atau mesin tidak bekerja baik.\nSolusi. Premis: 𝑝 → 𝑒, 𝑚 → 𝑎, dan (𝑒 ∨ 𝑎) → 𝑡. Diketahui ¬𝑡. Modus tollens memberi ¬(𝑒 ∨ 𝑎) ≡ ¬𝑒 ∧ ¬𝑎. Modus tollens sekali lagi memberi ¬𝑝 ∧ ¬𝑚. Jika ¬𝑝 ∧ ¬𝑚 benar, maka ¬𝑝 ∨ ¬𝑚 juga benar. Jadi, jawabannya adalah B.",
     "tingkat": "sedang"
   },
   {
@@ -212,7 +212,7 @@
       "Sebagian anak mengenal permainan budaya leluhur apabila perkembangan game online tidak dikendalikan."
     ],
     "jawaban_benar": "Sebagian anak tidak mengenal permainan budaya leluhur apabila perkembangan game online tidak dikendalikan.",
-    "pembahasan": "Jawaban: D. Sebagian anak tidak mengenal permainan leluhur jika game online\ntidak dikendalikan.\nSolusi. “Kondisi tersebut” merujuk pada sebagian anak tidak mengenal\npermainan leluhur. Jadi, ¬ dikendalikan → sebagian anak tidak mengenal. Jadi, jawabannya adalah D.",
+    "pembahasan": "Jawaban: D. Sebagian anak tidak mengenal permainan leluhur jika game online tidak dikendalikan.\nSolusi. “Kondisi tersebut” merujuk pada sebagian anak tidak mengenal permainan leluhur. Jadi, ¬ dikendalikan → sebagian anak tidak mengenal. Jadi, jawabannya adalah D.",
     "tingkat": "sedang"
   },
   {
@@ -230,7 +230,7 @@
       "Arus sungai sangat deras ketika tidak ditambahkan bahan kimia ke dalam air."
     ],
     "jawaban_benar": "Arus sungai yang deras menyebabkan air sungai menjadi sangat keruh.",
-    "pembahasan": "Jawaban: B. Arus sungai yang deras menyebabkan air menjadi sangat keruh.\nSolusi. Rantai sebab-akibat (silogisme): hujan deras → arus deras → lumpur\ntergerus → air sangat keruh. Jadi, arus deras → air sangat keruh. Jadi, jawabannya adalah B.",
+    "pembahasan": "Jawaban: B. Arus sungai yang deras menyebabkan air menjadi sangat keruh.\nSolusi. Rantai sebab-akibat (silogisme): hujan deras → arus deras → lumpur tergerus → air sangat keruh. Jadi, arus deras → air sangat keruh. Jadi, jawabannya adalah B.",
     "tingkat": "sedang"
   },
   {
@@ -248,7 +248,7 @@
       "X tidak mendapatkan hasil panen padi yang memuaskan atau X mencabut hama pada tanaman palawija."
     ],
     "jawaban_benar": "X mendapatkan hasil panen padi yang memuaskan atau X tidak mencabut hama pada tanaman palawija.",
-    "pembahasan": "Jawaban: C. X mendapat panen memuaskan atau tidak mencabut hama.\nSolusi. Premis: ¬𝑚 → 𝑗 dan ℎ → ¬𝑢 (𝑚: panen memuaskan, 𝑗: jual bibit, ℎ: cabut\nhama, 𝑢: beri pupuk). Diketahui ¬𝑗 ∨ 𝑢. Dengan kontraposisi: ¬𝑗 → 𝑚 dan 𝑢 → ¬ℎ.\nJadi, 𝑚 ∨ ¬ℎ.\nJadi, jawabannya adalah C.",
+    "pembahasan": "Jawaban: C. X mendapat panen memuaskan atau tidak mencabut hama.\nSolusi. Premis: ¬𝑚 → 𝑗 dan ℎ → ¬𝑢 (𝑚: panen memuaskan, 𝑗: jual bibit, ℎ: cabut hama, 𝑢: beri pupuk). Diketahui ¬𝑗 ∨ 𝑢. Dengan kontraposisi: ¬𝑗 → 𝑚 dan 𝑢 → ¬ℎ.\nJadi, 𝑚 ∨ ¬ℎ.\nJadi, jawabannya adalah C.",
     "tingkat": "sedang"
   },
   {
@@ -265,8 +265,8 @@
       "Sebagian rumah di perdesaan di daerah terpencil tidak memiliki nilai sejarah yang tinggi.",
       "Semua rumah di perdesaan di daerah terpencil tidak memiliki nilai sejarah yang tinggi."
     ],
-    "jawaban_benar": "Sebagian rumah di perdesaan di daerah terpencil tidak memiliki nilai sejarah yang tinggi.",
-    "pembahasan": "Jadi, jawabannya adalah D.",
+    "jawaban_benar": "Sebagian rumah di perdesaan di daerah terpencil bukan rumah joglo.",
+    "pembahasan": "Jawaban: B. Sebagian rumah di perdesaan di daerah terpencil bukan rumah joglo.\nSolusi. Semua joglo bernilai sejarah tinggi. Sebagian rumah di perdesaan terpencil tidak bernilai sejarah. Berdasarkan aturan kuantor, sebagian rumah tersebut bukan joglo.\nJadi, jawabannya adalah B.",
     "tingkat": "sedang"
   },
   {
@@ -284,7 +284,7 @@
       "Sebagian komputer yang menggunakan teknologi canggih di Toko X dilengkapi dengan sistem proteksi data yang lebih baik daripada komputer lain."
     ],
     "jawaban_benar": "Sebagian komputer yang menggunakan teknologi canggih di Toko X memiliki kemampuan menyimpan data yang besar.",
-    "pembahasan": "Jawaban: D. Sebagian komputer canggih di Toko X menyimpan data besar.\nSolusi. Jika semua komputer canggih di Toko X menyimpan data besar, maka\nsebagian di antaranya juga pasti demikian. Opsi (e) tidak sah karena komputer berproteksi belum tentu berasal dari kelompok komputer canggih. Jadi, jawabannya adalah D.",
+    "pembahasan": "Jawaban: D. Sebagian komputer canggih di Toko X menyimpan data besar.\nSolusi. Jika semua komputer canggih di Toko X menyimpan data besar, maka sebagian di antaranya juga pasti demikian. Opsi (e) tidak sah karena komputer berproteksi belum tentu berasal dari kelompok komputer canggih. Jadi, jawabannya adalah D.",
     "tingkat": "sedang"
   },
   {
@@ -302,7 +302,7 @@
       "Siswa yang sering hadir rapat juga konsisten menyelesaikan tugas."
     ],
     "jawaban_benar": "Tidak ada hubungan antara kehadiran rapat dengan konsistensi dalam menyelesaikan tugas.",
-    "pembahasan": "Jawaban: D. Tidak ada hubungan antara kehadiran rapat dan konsistensi tugas.\nSolusi. Ada siswa jarang hadir yang tepat waktu, dan ada siswa sering hadir yang\ntidak tepat waktu. Data ini tidak menunjukkan pola hubungan, sedangkan opsi lain menggeneralisasi dari “sebagian” menjadi “semua”. Jadi, jawabannya adalah D. Komentar. Secara ketat, data “sebagian” juga belum membuktikan tidak ada hubungan. Opsi (d) dipilih sebagai yang paling tepat.",
+    "pembahasan": "Jawaban: D. Tidak ada hubungan antara kehadiran rapat dan konsistensi tugas.\nSolusi. Ada siswa jarang hadir yang tepat waktu, dan ada siswa sering hadir yang tidak tepat waktu. Data ini tidak menunjukkan pola hubungan, sedangkan opsi lain menggeneralisasi dari “sebagian” menjadi “semua”. Jadi, jawabannya adalah D. Komentar. Secara ketat, data “sebagian” juga belum membuktikan tidak ada hubungan. Opsi (d) dipilih sebagai yang paling tepat.",
     "tingkat": "sedang"
   },
   {
@@ -338,7 +338,7 @@
       "Semua kasus hiponatremia yang terjadi disebabkan oleh pengonsumsian air mineral."
     ],
     "jawaban_benar": "Beberapa masalah kesehatan muncul karena mengonsumsi air mineral dengan kadar natrium yang rendah.",
-    "pembahasan": "Jawaban: B. Beberapa masalah kesehatan muncul akibat air mineral rendah\nnatrium.\nSolusi. Teks menyebut ada merek air mineral rendah natrium yang dapat\nmenyebabkan hiponatremia dan gangguan pencernaan. Opsi lain terlalu umum (“sering”, “semua”) atau tidak disebut dalam teks. Jadi, jawabannya adalah B.",
+    "pembahasan": "Jawaban: B. Beberapa masalah kesehatan muncul akibat air mineral rendah natrium.\nSolusi. Teks menyebut ada merek air mineral rendah natrium yang dapat menyebabkan hiponatremia dan gangguan pencernaan. Opsi lain terlalu umum (“sering”, “semua”) atau tidak disebut dalam teks. Jadi, jawabannya adalah B.",
     "tingkat": "sedang"
   },
   {
@@ -374,7 +374,7 @@
       "Penggunaan kendaraan pribadi secara masif menyebabkan jalan menjadi macet."
     ],
     "jawaban_benar": "Penggunaan kendaraan pribadi tidak menyebabkan polusi udara.",
-    "pembahasan": "Jawaban: A. Penggunaan kendaraan pribadi tidak menyebabkan polusi udara.\nSolusi. Teks menyatakan kendaraan pribadi yang terlalu banyak menjadi\nsumber polusi. Opsi (a) adalah negasi dari informasi tersebut, sehingga pasti salah. Jadi, jawabannya adalah A.",
+    "pembahasan": "Jawaban: A. Penggunaan kendaraan pribadi tidak menyebabkan polusi udara.\nSolusi. Teks menyatakan kendaraan pribadi yang terlalu banyak menjadi sumber polusi. Opsi (a) adalah negasi dari informasi tersebut, sehingga pasti salah. Jadi, jawabannya adalah A.",
     "tingkat": "sedang"
   },
   {
@@ -392,7 +392,7 @@
       "Simpulan tidak dapat dinilai karena informasi tidak cukup. B. Penalaran Induktif No. 23–40"
     ],
     "jawaban_benar": "Simpulan tersebut mungkin benar.",
-    "pembahasan": "Jawaban: B. Simpulan tersebut mungkin benar.\nSolusi. Syaratnya lagu ciptaan sendiri dan belum pernah diputar di radio. Lagu\nyang ditolak satu stasiun belum tentu tidak pernah diputar di stasiun lain, dan Y mungkin punya lagu lain. Informasi ini tidak cukup untuk memastikan Y gugur atau lolos. Jadi, jawabannya adalah B. Bagian B. Penalaran Induktif No. 23–40 Kunci Penalaran Induktif\n○ Generalisasi: jangan melampaui cakupan data (“sebagian” tidak menjadi “semua”).\n○ Sebab-akibat: cari faktor yang berubah antara dua kondisi.\n○ Memperkuat: mendukung hubungan sebab-akibat atau menutup sebab lain.\n○ Memperlemah: menunjukkan bukti berlawanan atau sebab lain.\n○ Asumsi: hal tidak tertulis yang harus benar agar argumen berlaku.",
+    "pembahasan": "Jawaban: B. Simpulan tersebut mungkin benar.\nSolusi. Syaratnya lagu ciptaan sendiri dan belum pernah diputar di radio. Lagu yang ditolak satu stasiun belum tentu tidak pernah diputar di stasiun lain, dan Y mungkin punya lagu lain. Informasi ini tidak cukup untuk memastikan Y gugur atau lolos. Jadi, jawabannya adalah B. Bagian B. Penalaran Induktif No. 23–40 Kunci Penalaran Induktif\n○ Generalisasi: jangan melampaui cakupan data (“sebagian” tidak menjadi “semua”).\n○ Sebab-akibat: cari faktor yang berubah antara dua kondisi.\n○ Memperkuat: mendukung hubungan sebab-akibat atau menutup sebab lain.\n○ Memperlemah: menunjukkan bukti berlawanan atau sebab lain.\n○ Asumsi: hal tidak tertulis yang harus benar agar argumen berlaku.",
     "tingkat": "sedang"
   },
   {
@@ -410,7 +410,7 @@
       "Penurunan ketahanan fisik menyebabkan panitia menjadwalkan olahraga secara rutin."
     ],
     "jawaban_benar": "Pemberian kesempatan istirahat dan penjadwalan olahraga rutin memiliki dampak yang sama.",
-    "pembahasan": "Jawaban: C. Kurang istirahat dan olahraga rutin berdampak sama.\nSolusi. Dua kondisi (istirahat tidak cukup dan jadwal olahraga rutin) sama-sama\ndiikuti penurunan ketahanan fisik.\nJadi, jawabannya adalah C.\nKomentar. Redaksi opsi (c) seharusnya “tidak diberikannya kesempatan istirahat”. Opsi lain menambah informasi yang tidak ada atau menggeneralisasi.",
+    "pembahasan": "Jawaban: C. Kurang istirahat dan olahraga rutin berdampak sama.\nSolusi. Dua kondisi (istirahat tidak cukup dan jadwal olahraga rutin) sama-sama diikuti penurunan ketahanan fisik.\nJadi, jawabannya adalah C.\nKomentar. Redaksi opsi (c) seharusnya “tidak diberikannya kesempatan istirahat”. Opsi lain menambah informasi yang tidak ada atau menggeneralisasi.",
     "tingkat": "sedang"
   },
   {
@@ -428,7 +428,7 @@
       "Seseorang yang menunjukkan sikap saling menghargai merasa puas dalam pertemanan meskipun kurang mendapat kepercayaan dari teman."
     ],
     "jawaban_benar": "Kekuatan hubungan kehangatan interpersonal terhadap kepuasan pertemanan bergantung pada tingkat kepercayaan antarteman.",
-    "pembahasan": "Jawaban: C. Kekuatan pengaruh kehangatan bergantung pada tingkat\nkepercayaan.\nSolusi. Kepercayaan berperan sebagai variabel moderator, yaitu memengaruhi\nkuat-lemahnya hubungan antara kehangatan interpersonal dan kepuasan. Jadi, jawabannya adalah C.",
+    "pembahasan": "Jawaban: C. Kekuatan pengaruh kehangatan bergantung pada tingkat kepercayaan.\nSolusi. Kepercayaan berperan sebagai variabel moderator, yaitu memengaruhi kuat-lemahnya hubungan antara kehangatan interpersonal dan kepuasan. Jadi, jawabannya adalah C.",
     "tingkat": "sedang"
   },
   {
@@ -446,7 +446,7 @@
       "Adanya daya tarik dari program yang ditawarkan."
     ],
     "jawaban_benar": "Adanya pengaruh teman sebaya pada remaja.",
-    "pembahasan": "Jawaban: B. Adanya pengaruh teman sebaya pada remaja.\nSolusi. Teks: pengaruh teman sebaya ditunjukkan oleh antusiasme dan\nkomitmen. Jika indikatornya meningkat, kemungkinan besar pengaruh teman sebaya ada. Jadi, jawabannya adalah B.",
+    "pembahasan": "Jawaban: B. Adanya pengaruh teman sebaya pada remaja.\nSolusi. Teks: pengaruh teman sebaya ditunjukkan oleh antusiasme dan komitmen. Jika indikatornya meningkat, kemungkinan besar pengaruh teman sebaya ada. Jadi, jawabannya adalah B.",
     "tingkat": "sedang"
   },
   {
@@ -464,7 +464,7 @@
       "Setiap fakultas di Universitas Z akan mendapatkan dana tambahan penelitian pada setiap tahunnya."
     ],
     "jawaban_benar": "Setiap fakultas di Universitas Z akan mendapatkan dana tambahan penelitian pada setiap tahunnya.",
-    "pembahasan": "Jawaban: E. Setiap fakultas mendapat dana tambahan setiap tahun.\nSolusi. Target tercapai → semua fakultas mendapat dana. Sejak 2015 publikasi\nselalu 10% di atas target, sehingga target selalu tercapai. Dengan modus ponens, dana diberikan setiap tahun (sejak 2015). Jadi, jawabannya adalah E.",
+    "pembahasan": "Jawaban: E. Setiap fakultas mendapat dana tambahan setiap tahun.\nSolusi. Target tercapai → semua fakultas mendapat dana. Sejak 2015 publikasi selalu 10% di atas target, sehingga target selalu tercapai. Dengan modus ponens, dana diberikan setiap tahun (sejak 2015). Jadi, jawabannya adalah E.",
     "tingkat": "sedang"
   },
   {
@@ -482,19 +482,28 @@
       "Jika kewirausahaan tidak didorong, pertumbuhan ekonomi akan menurun."
     ],
     "jawaban_benar": "Pelatihan kewirausahaan seperti benih yang ditanam di tanah subur, yang dapat mengembangkan wirausaha masyarakat.",
-    "pembahasan": "Jawaban: D. Pelatihan seperti benih di tanah subur yang mengembangkan\nwirausaha.\nSolusi. Analogi benih berarti pelatihan menjadi dasar bagi tumbuhnya usaha.\nOpsi (d) sesuai persis dengan analogi tersebut tanpa menambah klaim baru. Jadi, jawabannya adalah D.",
+    "pembahasan": "Jawaban: D. Pelatihan seperti benih di tanah subur yang mengembangkan wirausaha.\nSolusi. Analogi benih berarti pelatihan menjadi dasar bagi tumbuhnya usaha.\nOpsi (d) sesuai persis dengan analogi tersebut tanpa menambah klaim baru. Jadi, jawabannya adalah D.",
     "tingkat": "sedang"
   },
   {
     "id": "kk-pena-main-028",
     "subtest": "penalaran_umum",
     "topik": "Penalaran Induktif",
-    "tipe": "isian_singkat",
+    "tipe": "pilihan_majemuk_kompleks",
     "teks_stimulus": "",
-    "soal": "Menumbuhkan minat baca siswa menjadi tantangan bagi guru. Hasil penelitian menyebutkan bahwa siswa tidak memiliki minat baca karena metode pembelajaran yang tidak kreatif. Manakah DUA simpulan yang PALING DIDUKUNG oleh bacaan tersebut? (Pilih maksimal 2 pilihan.) Guru tidak memberikan contoh yang baik untuk menumbuhkan minat baca siswa. Kemampuan guru untuk memotivasi siswa membaca tidak sama. Siswa tidak termotivasi membaca karena bosan dengan pembelajaran di kelas. Metode pembelajaran di kelas cenderung tidak membuat siswa tertarik membaca. Metode pembelajaran yang lama lebih efektif dalam menumbuhkan minat baca.",
-    "opsi": [],
-    "jawaban_benar": "3 dan 4. Pernyataan ketiga dan keempat",
-    "pembahasan": "Jawaban: 3 dan 4. Pernyataan ketiga dan keempat.\nSolusi. Penelitian menyebut penyebabnya adalah metode pembelajaran yang\ntidak kreatif. Ini mendukung (3) siswa bosan dengan pembelajaran di kelas, dan (4) metode di kelas tidak membuat siswa tertarik. Guru sebagai teladan, kemampuan guru, dan metode lama tidak dibahas. Jadi, jawabannya adalah 3 dan 4 .",
+    "soal": "Menumbuhkan minat baca siswa menjadi tantangan bagi guru. Hasil penelitian menyebutkan bahwa siswa tidak memiliki minat baca karena metode pembelajaran yang tidak kreatif.\n\nManakah DUA simpulan yang PALING DIDUKUNG oleh bacaan tersebut? (Pilih 2 pilihan.)",
+    "opsi": [
+      "Guru tidak memberikan contoh yang baik untuk menumbuhkan minat baca siswa.",
+      "Kemampuan guru untuk memotivasi siswa membaca tidak sama.",
+      "Siswa tidak termotivasi membaca karena bosan dengan pembelajaran di kelas.",
+      "Metode pembelajaran di kelas cenderung tidak membuat siswa tertarik membaca.",
+      "Metode pembelajaran yang lama lebih efektif dalam menumbuhkan minat baca."
+    ],
+    "jawaban_benar": [
+      "Siswa tidak termotivasi membaca karena bosan dengan pembelajaran di kelas.",
+      "Metode pembelajaran di kelas cenderung tidak membuat siswa tertarik membaca."
+    ],
+    "pembahasan": "Jawaban: Pernyataan (3) dan (4).\nSolusi. Penelitian menyebut penyebabnya adalah metode pembelajaran yang tidak kreatif. Ini mendukung pernyataan (3) siswa tidak termotivasi karena bosan dengan pembelajaran di kelas dan pernyataan (4) metode pembelajaran di kelas cenderung tidak membuat siswa tertarik membaca.",
     "tingkat": "sedang"
   },
   {
@@ -512,7 +521,7 @@
       "Tingginya tingkat penjualan di suatu perkebunan pasti disebabkan oleh sayuran berkualitas yang dihasilkan."
     ],
     "jawaban_benar": "Banyaknya sayuran berkualitas yang dihasilkan di Perkebunan A berkontribusi pada tingginya tingkat penjualan di perkebunan tersebut.",
-    "pembahasan": "Jawaban: D. Banyaknya sayuran berkualitas mendorong tingginya penjualan.\nSolusi. Makin banyak sayuran berkualitas, makin tinggi penjualan (hubungan\nberbanding lurus). Perkebunan A paling banyak menghasilkannya. Kata “berkontribusi” tepat karena tidak mengklaim satu-satunya sebab. Jadi, jawabannya adalah D.",
+    "pembahasan": "Jawaban: D. Banyaknya sayuran berkualitas mendorong tingginya penjualan.\nSolusi. Makin banyak sayuran berkualitas, makin tinggi penjualan (hubungan berbanding lurus). Perkebunan A paling banyak menghasilkannya. Kata “berkontribusi” tepat karena tidak mengklaim satu-satunya sebab. Jadi, jawabannya adalah D.",
     "tingkat": "sedang"
   },
   {
@@ -530,7 +539,7 @@
       "Kulit Ibu A sensitif terhadap kandungan yang terdapat pada sabun merek X."
     ],
     "jawaban_benar": "Kulit Ibu A sensitif terhadap kandungan yang terdapat pada sabun merek X.",
-    "pembahasan": "Jawaban: E. Kulit Ibu A sensitif terhadap kandungan sabun X.\nSolusi. Faktor yang berbeda adalah merek sabun, sedangkan gejala kering dan\nmengelupas hanya muncul pada sabun X. Penjelasan paling langsung adalah sensitivitas terhadap kandungan sabun X. Jadi, jawabannya adalah E. Komentar. Opsi (d) hanya menjelaskan kulit halus saat memakai Y, tidak menjelaskan mengapa kulit mengelupas.",
+    "pembahasan": "Jawaban: E. Kulit Ibu A sensitif terhadap kandungan sabun X.\nSolusi. Faktor yang berbeda adalah merek sabun, sedangkan gejala kering dan mengelupas hanya muncul pada sabun X. Penjelasan paling langsung adalah sensitivitas terhadap kandungan sabun X. Jadi, jawabannya adalah E. Komentar. Opsi (d) hanya menjelaskan kulit halus saat memakai Y, tidak menjelaskan mengapa kulit mengelupas.",
     "tingkat": "sedang"
   },
   {
@@ -548,7 +557,7 @@
       "Perusahaan memberikan peringatan kepada pekerja agar bekerja lebih giat."
     ],
     "jawaban_benar": "Perusahaan memusatkan diri pada pengembangan kompetensi kepemimpinan para atasan.",
-    "pembahasan": "Jawaban: C. Fokus pada pengembangan kepemimpinan para atasan.\nSolusi. Motivasi dipengaruhi kualitas arahan atasan. Setelah manajer\ndidampingi, ide karyawan meningkat. Tindakan yang tepat adalah melanjutkan pengembangan kepemimpinan. Jadi, jawabannya adalah C.",
+    "pembahasan": "Jawaban: C. Fokus pada pengembangan kepemimpinan para atasan.\nSolusi. Motivasi dipengaruhi kualitas arahan atasan. Setelah manajer didampingi, ide karyawan meningkat. Tindakan yang tepat adalah melanjutkan pengembangan kepemimpinan. Jadi, jawabannya adalah C.",
     "tingkat": "sedang"
   },
   {
@@ -566,7 +575,7 @@
       "Pada awalnya, masyarakat mengira bahwa program ini akan memberikan beasiswa penuh tanpa syarat tambahan."
     ],
     "jawaban_benar": "Pada awalnya, masyarakat mengira bahwa program ini akan memberikan beasiswa penuh tanpa syarat tambahan.",
-    "pembahasan": "Jawaban: E. Masyarakat awalnya mengira beasiswa penuh tanpa syarat.\nSolusi. Penjelasan harus mencakup dua hal: pendaftar awalnya tinggi lalu\nturun. Salah persepsi di awal, yang kemudian terkoreksi, menjelaskan keduanya. Jadi, jawabannya adalah E.",
+    "pembahasan": "Jawaban: E. Masyarakat awalnya mengira beasiswa penuh tanpa syarat.\nSolusi. Penjelasan harus mencakup dua hal: pendaftar awalnya tinggi lalu turun. Salah persepsi di awal, yang kemudian terkoreksi, menjelaskan keduanya. Jadi, jawabannya adalah E.",
     "tingkat": "sedang"
   },
   {
@@ -584,7 +593,7 @@
       "Kesamaan frekuensi perilaku berbagi pengetahuan pada kedua kelompok murid sebelum program."
     ],
     "jawaban_benar": "Kesamaan frekuensi perilaku berbagi pengetahuan pada kedua kelompok murid sebelum program.",
-    "pembahasan": "Jawaban: E. Kesamaan frekuensi berbagi sebelum program.\nSolusi. Untuk menyatakan program sebagai penyebab, kedua kelompok harus\nsetara pada kondisi awal (kontrol). Jika sebelumnya sama, perbedaan sesudahnya dapat dikaitkan dengan program. Jadi, jawabannya adalah E.",
+    "pembahasan": "Jawaban: E. Kesamaan frekuensi berbagi sebelum program.\nSolusi. Untuk menyatakan program sebagai penyebab, kedua kelompok harus setara pada kondisi awal (kontrol). Jika sebelumnya sama, perbedaan sesudahnya dapat dikaitkan dengan program. Jadi, jawabannya adalah E.",
     "tingkat": "sedang"
   },
   {
@@ -602,7 +611,7 @@
       "Orang yang tidak suka dengan lingkungan kotor tidak mengunjungi pantai sama sekali."
     ],
     "jawaban_benar": "Orang yang tidak suka dengan lingkungan kotor dapat mengunjungi Pantai X yang bersih dari sampah.",
-    "pembahasan": "Jawaban: D. Orang yang tidak suka kotor dapat mengunjungi Pantai X.\nSolusi. Kata “untungnya” mengandaikan bahwa Pantai X merupakan alternatif\nyang bisa dikunjungi orang-orang tersebut.\nJadi, jawabannya adalah D.",
+    "pembahasan": "Jawaban: D. Orang yang tidak suka kotor dapat mengunjungi Pantai X.\nSolusi. Kata “untungnya” mengandaikan bahwa Pantai X merupakan alternatif yang bisa dikunjungi orang-orang tersebut.\nJadi, jawabannya adalah D.",
     "tingkat": "sedang"
   },
   {
@@ -620,7 +629,7 @@
       "Alasan mahasiswa tidak mengikuti perkuliahan tidak hanya karena mengikuti magang."
     ],
     "jawaban_benar": "Program magang di luar kampus belum dimulai dua minggu yang lalu.",
-    "pembahasan": "Jawaban: D. Program magang belum dimulai dua minggu lalu.\nSolusi. Kehadiran turun dalam satu minggu terakhir, dan magang juga baru\nmulai pada rentang itu. Kesesuaian waktu memperkuat hubungan sebab-akibat. Jadi, jawabannya adalah D.",
+    "pembahasan": "Jawaban: D. Program magang belum dimulai dua minggu lalu.\nSolusi. Kehadiran turun dalam satu minggu terakhir, dan magang juga baru mulai pada rentang itu. Kesesuaian waktu memperkuat hubungan sebab-akibat. Jadi, jawabannya adalah D.",
     "tingkat": "sedang"
   },
   {
@@ -638,20 +647,33 @@
       "Tidak relevan dengan pernyataan pakar teknologi A dan B."
     ],
     "jawaban_benar": "Memperkuat pernyataan pakar teknologi A.",
-    "pembahasan": "Jawaban: A. Memperkuat pernyataan pakar teknologi A.\nSolusi. Maraknya pencurian data menjadi alasan kuat masyarakat belum\npercaya pada keamanan data. Data ini tidak membahas fokus pemerintah pada partisipasi (pakar B). Jadi, jawabannya adalah A.",
+    "pembahasan": "Jawaban: A. Memperkuat pernyataan pakar teknologi A.\nSolusi. Maraknya pencurian data menjadi alasan kuat masyarakat belum percaya pada keamanan data. Data ini tidak membahas fokus pemerintah pada partisipasi (pakar B). Jadi, jawabannya adalah A.",
     "tingkat": "sedang"
   },
   {
     "id": "kk-pena-main-037",
     "subtest": "penalaran_umum",
     "topik": "Penalaran Induktif",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "",
-    "soal": "Pencurian data pribadi di dunia maya makin sering terjadi. Pakar teknologi menyebutkan bahwa masyarakat memiliki kesadaran yang rendah dalam menjaga data pribadinya. Manakah pernyataan-pernyataan berikut yang MEMPERLEMAH dan TIDAK MEMPERLEMAH pendapat pakar teknologi tersebut? (Beri tanda pada kolom yang sesuai untuk setiap pernyataan.)\nPernyataan Memperlemah Tidak Memperlemah\nMasyarakat sering menampilkan informasi pribadinya di media sosial. Penyebaran data pribadi tanpa sadar dilakukan oleh teman sendiri. Masyarakat membatasi pemberian informasi pribadinya di media sosial. Masyarakat menggunakan autentikasi keamanan ganda pada akun media sosialnya. Penggunaan data pribadi di media sosial tidak dianggap hal yang serius oleh sebagian besar masyarakat.",
+    "soal": "Pencurian data pribadi di dunia maya makin sering terjadi. Pakar teknologi menyebutkan bahwa masyarakat memiliki kesadaran yang rendah dalam menjaga data pribadinya.\n\nTentukan apakah setiap pernyataan berikut MEMPERLEMAH pendapat pakar teknologi tersebut! (Benar = Memperlemah, Salah = Tidak Memperlemah)",
     "opsi": [],
-    "jawaban_benar": "TIDAK MEMPERLEMAH – TIDAK MEMPERLEMAH – MEMPERLEMAH",
-    "pembahasan": "Jawaban: TIDAK MEMPERLEMAH – TIDAK MEMPERLEMAH – MEMPERLEMAH\n– MEMPERLEMAH – TIDAK MEMPERLEMAH\nSolusi. Pendapat pakar: kesadaran masyarakat dalam menjaga data\npribadi rendah. Pernyataan yang menunjukkan masyarakat berhati-hati akan memperlemah pendapat tersebut.\nPernyataan Memperlemah Tidak Memperlemah\nMasyarakat sering menampilkan informasi pribadinya di media sosial. ✓ Penyebaran data pribadi tanpa sadar dilakukan oleh teman sendiri. ✓ Masyarakat membatasi pemberian informasi pribadinya di media sosial. ✓ Masyarakat menggunakan autentikasi keamanan ganda pada akun media sosialnya.\n✓\nPenggunaan data pribadi di media sosial tidak dianggap hal yang serius oleh sebagian besar masyarakat.\n✓",
-    "tingkat": "sedang"
+    "jawaban_benar": [
+      "Salah",
+      "Salah",
+      "Benar",
+      "Benar",
+      "Salah"
+    ],
+    "pembahasan": "Jawaban: TIDAK MEMPERLEMAH – TIDAK MEMPERLEMAH – MEMPERLEMAH – MEMPERLEMAH – TIDAK MEMPERLEMAH.\nSolusi. Pendapat pakar: kesadaran masyarakat rendah. Pernyataan (1) dan (5) justru mendukung rendahnya kesadaran; pernyataan (2) tidak relevan dengan kesadaran masyarakat; pernyataan (3) dan (4) menunjukkan kesadaran yang baik sehingga memperlemah pendapat pakar.",
+    "tingkat": "sedang",
+    "pernyataan": [
+      "Masyarakat sering menampilkan informasi pribadinya di media sosial.",
+      "Penyebaran data pribadi tanpa sadar dilakukan oleh teman sendiri.",
+      "Masyarakat membatasi pemberian informasi pribadinya di media sosial.",
+      "Masyarakat menggunakan autentikasi keamanan ganda pada akun media sosialnya.",
+      "Penggunaan data pribadi di media sosial tidak dianggap hal yang serius oleh sebagian besar masyarakat."
+    ]
   },
   {
     "id": "kk-pena-main-038",
@@ -677,7 +699,7 @@
     "topik": "Penalaran Induktif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Kerja sama adalah kesediaan individu untuk berkontribusi dan berkoordinasi dengan orang lain guna mencapai tujuan bersama secara efektif. Manakah dari\npernyataan berikut yang PALING TEPAT dengan definisi kerja sama?",
+    "soal": "Kerja sama adalah kesediaan individu untuk berkontribusi dan berkoordinasi dengan orang lain guna mencapai tujuan bersama secara efektif. Manakah dari pernyataan berikut yang PALING TEPAT dengan definisi kerja sama?",
     "opsi": [
       "Dalam penyelesaian proyek, Adi menyesuaikan cara kerjanya agar selaras dengan rekan lain untuk mendapatkan hasil sesuai target.",
       "Dalam rapat, Rina menyampaikan pendapatnya secara rinci dan berfokus pada hasil pribadi yang ingin dicapai.",
@@ -686,7 +708,7 @@
       "Ketika rekannya kesulitan, Lia memberikan semangat agar tetap percaya diri untuk menyelesaikan tugas hingga akhir."
     ],
     "jawaban_benar": "Dalam penyelesaian proyek, Adi menyesuaikan cara kerjanya agar selaras dengan rekan lain untuk mendapatkan hasil sesuai target.",
-    "pembahasan": "Jawaban: A. Adi menyesuaikan cara kerja agar selaras dengan rekan.\nSolusi. Cek unsur definisi: berkontribusi, berkoordinasi, dan mencapai tujuan\nbersama. Hanya opsi (a) yang memuat ketiganya.\nJadi, jawabannya adalah A.",
+    "pembahasan": "Jawaban: A. Adi menyesuaikan cara kerja agar selaras dengan rekan.\nSolusi. Cek unsur definisi: berkontribusi, berkoordinasi, dan mencapai tujuan bersama. Hanya opsi (a) yang memuat ketiganya.\nJadi, jawabannya adalah A.",
     "tingkat": "sedang"
   },
   {
@@ -704,7 +726,7 @@
       "Menyederhanakan prosedur layanan agar setiap permintaan tamu dapat ditangani dalam waktu singkat. C. Penalaran Kuantitatif No. 41–83"
     ],
     "jawaban_benar": "Menyesuaikan prioritas layanan berdasarkan jenis permintaan tamu untuk menjaga kelancaran operasional.",
-    "pembahasan": "Jawaban: C. Menyesuaikan prioritas layanan.\nSolusi. Kendalanya adalah staf kurang dan kekhawatiran penolakan tugas\ntambahan. Memprioritaskan layanan memperbaiki respons tanpa menambah beban staf. Opsi (b) dan (d) menambah beban orang lain. Jadi, jawabannya adalah C. Bagian C. Penalaran Kuantitatif No. 41–83 Rumus Kuantitatif yang Dipakai\n○ 𝑝% dari 𝑁 =\n𝑝\n100\n× 𝑁 dan persentase untung =\njual − beli beli\n× 100%.\n○ Substitusi aljabar: 𝑥2𝑦 = 𝑥(𝑥𝑦).\n○ Umur/harga 𝑛 tahun lalu: setiap objek dikurangi 𝑛 × kenaikan per tahun.\n○ Dua himpunan: gunakan tabel 2 × 2 dengan total dimisalkan 100.\n○ Waktu bersama pertama: KPK. Kerja bersama: 𝑡 =\n𝑎𝑏\n𝑎+𝑏\n.\n○ Kecukupan data: uji (i) sendiri, lalu (ii) sendiri, baru gabungan.",
+    "pembahasan": "Jawaban: C. Menyesuaikan prioritas layanan.\nSolusi. Kendalanya adalah staf kurang dan kekhawatiran penolakan tugas tambahan. Memprioritaskan layanan memperbaiki respons tanpa menambah beban staf. Opsi (b) dan (d) menambah beban orang lain. Jadi, jawabannya adalah C. Bagian C. Penalaran Kuantitatif No. 41–83 Rumus Kuantitatif yang Dipakai\n○ 𝑝% dari 𝑁 = <math><mfrac><mi>p</mi><mn>100</mn></mfrac></math> × 𝑁 dan persentase untung = <math><mfrac><mrow><mi>jual</mi><mo>−</mo><mi>beli</mi></mrow><mi>beli</mi></mfrac></math> × 100%.\n○ Substitusi aljabar: 𝑥2𝑦 = 𝑥(𝑥𝑦).\n○ Umur/harga 𝑛 tahun lalu: setiap objek dikurangi 𝑛 × kenaikan per tahun.\n○ Dua himpunan: gunakan tabel 2 × 2 dengan total dimisalkan 100.\n○ Waktu bersama pertama: KPK. Kerja bersama: 𝑡 = <math><mfrac><mrow><mi>a</mi><mi>b</mi></mrow><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></mfrac></math>.\n○ Kecukupan data: uji (i) sendiri, lalu (ii) sendiri, baru gabungan.",
     "tingkat": "sedang"
   },
   {
@@ -713,7 +735,7 @@
     "topik": "Penalaran Induktif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Berdasarkan hasil sensus penduduk RT 01 Desa X, sejumlah 0,50 dari 3 5 total penduduk adalah 30 orang. Berapakah 75% dari total penduduk RT 01 Desa X?",
+    "soal": "Berdasarkan hasil sensus penduduk RT 01 Desa X, sejumlah 0,50 dari <math><mfrac><mn>3</mn><mn>5</mn></mfrac></math> total penduduk adalah 30 orang. Berapakah 75% dari total penduduk RT 01 Desa X?",
     "opsi": [
       "85",
       "75",
@@ -722,7 +744,7 @@
       "50"
     ],
     "jawaban_benar": "75",
-    "pembahasan": "Jawaban: B. 75\nSolusi.\n1\n2\n×\n3\n5\n× 𝑁 = 30 ⇒ 𝑁 = 100. Maka 75% × 100 = 75.\nJadi, jawabannya adalah B.",
+    "pembahasan": "Jawaban: B. 75\nSolusi.\n<math><mfrac><mn>1</mn><mn>2</mn></mfrac></math> × <math><mfrac><mn>3</mn><mn>5</mn></mfrac></math> × 𝑁 = 30 ⇒ 𝑁 = 100. Maka 75% × 100 = 75.\nJadi, jawabannya adalah B.",
     "tingkat": "sedang"
   },
   {
@@ -731,7 +753,7 @@
     "topik": "Penalaran Induktif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Pada suatu perlombaan, sejumlah 0,6 dari 1 5 total peserta adalah 36 orang. Jumlah peserta 40% dari total peserta lomba adalah …",
+    "soal": "Pada suatu perlombaan, sejumlah 0,6 dari <math><mfrac><mn>1</mn><mn>5</mn></mfrac></math> total peserta adalah 36 orang. Jumlah peserta 40% dari total peserta lomba adalah …",
     "opsi": [
       "100",
       "110",
@@ -740,7 +762,7 @@
       "140"
     ],
     "jawaban_benar": "120",
-    "pembahasan": "Jawaban: C. 120\nSolusi. 0,6 ×\n1\n5\n× 𝑁 = 36 ⇒ 𝑁 = 300. Maka 40% × 300 = 120.\nJadi, jawabannya adalah C.",
+    "pembahasan": "Jawaban: C. 120\nSolusi. 0,6 × <math><mfrac><mn>1</mn><mn>5</mn></mfrac></math> × 𝑁 = 36 ⇒ 𝑁 = 300. Maka 40% × 300 = 120.\nJadi, jawabannya adalah C.",
     "tingkat": "sedang"
   },
   {
@@ -749,7 +771,7 @@
     "topik": "Penalaran Induktif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Berdasarkan data kependudukan RW 05, diketahui bahwa 1 1 4 dari 20% total penduduk adalah laki-laki dewasa yang berjumlah 45 orang. Jika jumlah penduduk perempuan adalah 3 5 dari total penduduk, maka berapakah jumlah penduduk perempuan di RW 05?",
+    "soal": "Berdasarkan data kependudukan RW 05, diketahui bahwa <math><mn>1</mn><mfrac><mn>1</mn><mn>4</mn></mfrac></math> dari 20% total penduduk adalah laki-laki dewasa yang berjumlah 45 orang. Jika jumlah penduduk perempuan adalah <math><mfrac><mn>3</mn><mn>5</mn></mfrac></math> dari total penduduk, maka berapakah jumlah penduduk perempuan di RW 05?",
     "opsi": [
       "108 orang",
       "135 orang",
@@ -758,7 +780,7 @@
       "270 orang"
     ],
     "jawaban_benar": "108 orang",
-    "pembahasan": "Jawaban: A. 108 orang\nSolusi. 1\n1\n4\n× 20% × 𝑁 = 45 ⇒\n1\n4\n𝑁 = 45 ⇒ 𝑁 = 180. Perempuan =\n3\n5\n× 180 = 108.\nJadi, jawabannya adalah A.",
+    "pembahasan": "Jawaban: A. 108 orang\nSolusi. <math><mn>1</mn><mfrac><mn>1</mn><mn>4</mn></mfrac></math> × 20% × 𝑁 = 45 ⇒ <math><mfrac><mn>1</mn><mn>4</mn></mfrac></math> 𝑁 = 45 ⇒ 𝑁 = 180. Perempuan = <math><mfrac><mn>3</mn><mn>5</mn></mfrac></math> × 180 = 108.\nJadi, jawabannya adalah A.",
     "tingkat": "sedang"
   },
   {
@@ -767,7 +789,7 @@
     "topik": "Penalaran Induktif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Jika 4 7 dari 45 adalah suatu bilangan, maka 70% dari bilangan tersebut adalah …",
+    "soal": "Jika <math><mfrac><mn>4</mn><mn>7</mn></mfrac></math> dari 45 adalah suatu bilangan, maka 70% dari bilangan tersebut adalah …",
     "opsi": [
       "16",
       "18",
@@ -776,16 +798,16 @@
       "24"
     ],
     "jawaban_benar": "18",
-    "pembahasan": "Jawaban: B. 18\nSolusi. 70% ×\n4\n7\n× 45 =\n7\n10\n×\n4\n7\n× 45 =\n2\n5\n× 45 = 18.\nJadi, jawabannya adalah B.",
+    "pembahasan": "Jawaban: B. 18\nSolusi. 70% × <math><mfrac><mn>4</mn><mn>7</mn></mfrac></math> × 45 = <math><mfrac><mn>7</mn><mn>10</mn></mfrac></math> × <math><mfrac><mn>4</mn><mn>7</mn></mfrac></math> × 45 = <math><mfrac><mn>2</mn><mn>5</mn></mfrac></math> × 45 = 18.\nJadi, jawabannya adalah B.",
     "tingkat": "sedang"
   },
   {
     "id": "kk-pena-main-045",
     "subtest": "penalaran_umum",
-    "topik": "Penalaran Induktif",
+    "topik": "Penalaran Kuantitatif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Hasil dari 12𝑝3𝑞2\n4𝑝2𝑞2 = ⋯",
+    "soal": "Hasil dari <math><mfrac><mrow><mn>12</mn><msup><mi>p</mi><mn>3</mn></msup><msup><mi>q</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><msup><mi>p</mi><mn>2</mn></msup><msup><mi>q</mi><mn>2</mn></msup></mrow></mfrac></math> = ⋯",
     "opsi": [
       "𝑝",
       "𝑞",
@@ -793,8 +815,8 @@
       "3𝑞",
       "3𝑝𝑞"
     ],
-    "jawaban_benar": "𝑞",
-    "pembahasan": "Digital kelas Inggris = 70 − 45 = 25.\nJadi, jawabannya adalah B.",
+    "jawaban_benar": "3𝑝",
+    "pembahasan": "Jawaban: C. 3𝑝\nSolusi. <math><mfrac><mrow><mn>12</mn><msup><mi>p</mi><mn>3</mn></msup><msup><mi>q</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><msup><mi>p</mi><mn>2</mn></msup><msup><mi>q</mi><mn>2</mn></msup></mrow></mfrac></math> = 3𝑝^(3−2)𝑞^(2−2) = 3𝑝.\nJadi, jawabannya adalah C.",
     "tingkat": "sedang"
   },
   {
@@ -803,7 +825,7 @@
     "topik": "Penalaran Induktif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Nilai dari 12\n1\n2\n27− 1 2 = ⋯",
+    "soal": "Nilai dari <math><mfrac><msup><mn>12</mn><mfrac><mn>1</mn><mn>2</mn></mfrac></msup><msup><mn>27</mn><mfrac><mrow><mo>−</mo><mn>1</mn></mrow><mn>2</mn></mfrac></msup></mfrac></math> = ⋯",
     "opsi": [
       "9",
       "12",
@@ -812,7 +834,7 @@
       "32"
     ],
     "jawaban_benar": "18",
-    "pembahasan": "Jawaban: C. 18\nSolusi.\n12\n1\n2\n27−1 2 = √12 × √27 = √324 = 18.\nJadi, jawabannya adalah C.",
+    "pembahasan": "Jawaban: C. 18\nSolusi. <math><mfrac><msup><mn>12</mn><mfrac><mn>1</mn><mn>2</mn></mfrac></msup><msup><mn>27</mn><mfrac><mrow><mo>−</mo><mn>1</mn></mrow><mn>2</mn></mfrac></msup></mfrac></math> = √12 × √27 = √324 = 18.\nJadi, jawabannya adalah C.",
     "tingkat": "sedang"
   },
   {
@@ -823,14 +845,14 @@
     "teks_stimulus": "",
     "soal": "Jika 6𝑥2𝑦 = 12 dan 𝑥𝑦 = 3, maka 𝑦 = ⋯",
     "opsi": [
-      "3 1 4",
-      "3 3 4",
-      "4 1 2",
-      "4 2 3",
-      "5 1 3"
+      "<math><mn>3</mn><mfrac><mn>1</mn><mn>4</mn></mfrac></math>",
+      "<math><mn>3</mn><mfrac><mn>3</mn><mn>4</mn></mfrac></math>",
+      "<math><mn>4</mn><mfrac><mn>1</mn><mn>2</mn></mfrac></math>",
+      "<math><mn>4</mn><mfrac><mn>2</mn><mn>3</mn></mfrac></math>",
+      "<math><mn>5</mn><mfrac><mn>1</mn><mn>3</mn></mfrac></math>"
     ],
-    "jawaban_benar": "4 1 2",
-    "pembahasan": "Jawaban: C. 4\n1\n2\nSolusi. 𝑥2𝑦 = 2, sehingga 𝑥(𝑥𝑦) = 3𝑥 = 2 ⇒ 𝑥 = 2\n3\n. Lalu 𝑦 = 3 :\n2\n3\n=\n9\n2\n.\nJadi, jawabannya adalah C.",
+    "jawaban_benar": "<math><mn>4</mn><mfrac><mn>1</mn><mn>2</mn></mfrac></math>",
+    "pembahasan": "Jawaban: C. <math><mn>4</mn><mfrac><mn>1</mn><mn>2</mn></mfrac></math>\nSolusi. 𝑥2𝑦 = 2, sehingga 𝑥(𝑥𝑦) = 3𝑥 = 2 ⇒ 𝑥 = <math><mfrac><mn>2</mn><mn>3</mn></mfrac></math>. Lalu 𝑦 = 3 :\n<math><mfrac><mn>2</mn><mn>3</mn></mfrac></math> = <math><mfrac><mn>9</mn><mn>2</mn></mfrac></math>.\nJadi, jawabannya adalah C.",
     "tingkat": "sedang"
   },
   {
@@ -841,14 +863,14 @@
     "teks_stimulus": "",
     "soal": "Jika 𝑥2𝑦 + 1 = 6 dan 𝑥𝑦 = 4, maka 2𝑥 adalah …",
     "opsi": [
-      "1 2 6",
-      "1 3 6",
-      "2 2 6",
-      "2 3 6",
-      "3 3 6"
+      "<math><mn>1</mn><mfrac><mn>2</mn><mn>6</mn></mfrac></math>",
+      "<math><mn>1</mn><mfrac><mn>3</mn><mn>6</mn></mfrac></math>",
+      "<math><mn>2</mn><mfrac><mn>2</mn><mn>6</mn></mfrac></math>",
+      "<math><mn>2</mn><mfrac><mn>3</mn><mn>6</mn></mfrac></math>",
+      "<math><mn>3</mn><mfrac><mn>3</mn><mn>6</mn></mfrac></math>"
     ],
-    "jawaban_benar": "2 3 6",
-    "pembahasan": "Jawaban: D. 2\n3\n6\nSolusi. 𝑥2𝑦 = 5, sehingga 4𝑥 = 5 ⇒ 𝑥 = 5\n4\n. Maka 2𝑥 =\n5\n2\n= 2\n3\n6\n.\nJadi, jawabannya adalah D.",
+    "jawaban_benar": "<math><mn>2</mn><mfrac><mn>3</mn><mn>6</mn></mfrac></math>",
+    "pembahasan": "Jawaban: D. <math><mn>2</mn><mfrac><mn>3</mn><mn>6</mn></mfrac></math>\nSolusi. 𝑥2𝑦 = 5, sehingga 4𝑥 = 5 ⇒ 𝑥 = <math><mfrac><mn>5</mn><mn>4</mn></mfrac></math>. Maka 2𝑥 = <math><mfrac><mn>5</mn><mn>2</mn></mfrac></math> = <math><mn>2</mn><mfrac><mn>3</mn><mn>6</mn></mfrac></math>.\nJadi, jawabannya adalah D.",
     "tingkat": "sedang"
   },
   {
@@ -857,16 +879,16 @@
     "topik": "Penalaran Kuantitatif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Jika 3𝑥𝑦2 − 4 = 5 dan 𝑥 = 2 𝑦 , maka nilai 𝑦 adalah …",
+    "soal": "Jika 3𝑥𝑦2 − 4 = 5 dan 𝑥 = <math><mfrac><mn>2</mn><mi>y</mi></mfrac></math>, maka nilai 𝑦 adalah …",
     "opsi": [
-      "1 2 6",
-      "1 3 6",
-      "1 5 6",
-      "2 1 6",
-      "2 3 6"
+      "<math><mn>1</mn><mfrac><mn>2</mn><mn>6</mn></mfrac></math>",
+      "<math><mn>1</mn><mfrac><mn>3</mn><mn>6</mn></mfrac></math>",
+      "<math><mn>1</mn><mfrac><mn>5</mn><mn>6</mn></mfrac></math>",
+      "<math><mn>2</mn><mfrac><mn>1</mn><mn>6</mn></mfrac></math>",
+      "<math><mn>2</mn><mfrac><mn>3</mn><mn>6</mn></mfrac></math>"
     ],
-    "jawaban_benar": "1 3 6",
-    "pembahasan": "Jawaban: B. 1\n3\n6\nSolusi. 3𝑥𝑦2 = 9 ⇒ 𝑥𝑦2 = 3. Substitusi 𝑥 = 2\n𝑦\n: 2𝑦 = 3 ⇒ 𝑦 =\n3\n2\n= 1\n3\n6\n.\nJadi, jawabannya adalah B.",
+    "jawaban_benar": "<math><mn>1</mn><mfrac><mn>3</mn><mn>6</mn></mfrac></math>",
+    "pembahasan": "Jawaban: B. <math><mn>1</mn><mfrac><mn>3</mn><mn>6</mn></mfrac></math>\nSolusi. 3𝑥𝑦2 = 9 ⇒ 𝑥𝑦2 = 3. Substitusi 𝑥 = <math><mfrac><mn>2</mn><mi>y</mi></mfrac></math> : 2𝑦 = 3 ⇒ 𝑦 = <math><mfrac><mn>3</mn><mn>2</mn></mfrac></math> = <math><mn>1</mn><mfrac><mn>3</mn><mn>6</mn></mfrac></math>.\nJadi, jawabannya adalah B.",
     "tingkat": "sedang"
   },
   {
@@ -877,14 +899,14 @@
     "teks_stimulus": "",
     "soal": "Diketahui 3𝑥2𝑦 = 20 dan 𝑥𝑦 = 5. Nilai 𝑦 adalah …",
     "opsi": [
-      "2 1 4",
-      "2 3 4",
-      "3 1 4",
-      "3 3 4",
-      "4 1 4"
+      "<math><mn>2</mn><mfrac><mn>1</mn><mn>4</mn></mfrac></math>",
+      "<math><mn>2</mn><mfrac><mn>3</mn><mn>4</mn></mfrac></math>",
+      "<math><mn>3</mn><mfrac><mn>1</mn><mn>4</mn></mfrac></math>",
+      "<math><mn>3</mn><mfrac><mn>3</mn><mn>4</mn></mfrac></math>",
+      "<math><mn>4</mn><mfrac><mn>1</mn><mn>4</mn></mfrac></math>"
     ],
-    "jawaban_benar": "3 3 4",
-    "pembahasan": "Jawaban: D. 3\n3\n4\nSolusi. 3𝑥(𝑥𝑦) = 20 ⇒ 15𝑥 = 20 ⇒ 𝑥 =\n4\n3\n. Maka 𝑦 = 5 :\n4\n3\n=\n15\n4\n.\nJadi, jawabannya adalah D.",
+    "jawaban_benar": "<math><mn>3</mn><mfrac><mn>3</mn><mn>4</mn></mfrac></math>",
+    "pembahasan": "Jawaban: D. <math><mn>3</mn><mfrac><mn>3</mn><mn>4</mn></mfrac></math>\nSolusi. 3𝑥(𝑥𝑦) = 20 ⇒ 15𝑥 = 20 ⇒ 𝑥 = <math><mfrac><mn>4</mn><mn>3</mn></mfrac></math>. Maka 𝑦 = 5 :\n<math><mfrac><mn>4</mn><mn>3</mn></mfrac></math> = <math><mfrac><mn>15</mn><mn>4</mn></mfrac></math>.\nJadi, jawabannya adalah D.",
     "tingkat": "sedang"
   },
   {
@@ -893,16 +915,16 @@
     "topik": "Penalaran Kuantitatif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Jika 8𝑥3𝑦2 = 144 dan 2𝑥𝑦 = 6, maka nilai 𝑥 𝑦 adalah …",
+    "soal": "Jika 8𝑥3𝑦2 = 144 dan 2𝑥𝑦 = 6, maka nilai <math><mfrac><mi>x</mi><mi>y</mi></mfrac></math> adalah …",
     "opsi": [
       "1",
-      "2 3",
-      "4 3",
+      "<math><mfrac><mn>2</mn><mn>3</mn></mfrac></math>",
+      "<math><mfrac><mn>4</mn><mn>3</mn></mfrac></math>",
       "2",
-      "1 2"
+      "<math><mfrac><mn>1</mn><mn>2</mn></mfrac></math>"
     ],
-    "jawaban_benar": "4 3",
-    "pembahasan": "Jawaban: C.\n4\n3\nSolusi. 𝑥𝑦 = 3. 8𝑥(𝑥𝑦)2 = 144 ⇒ 72𝑥 = 144 ⇒ 𝑥 = 2 dan 𝑦 = 3\n2\n. Jadi\n𝑥\n𝑦\n=\n4\n3\n.\nJadi, jawabannya adalah C.",
+    "jawaban_benar": "<math><mfrac><mn>4</mn><mn>3</mn></mfrac></math>",
+    "pembahasan": "Jawaban: C.\n<math><mfrac><mn>4</mn><mn>3</mn></mfrac></math>\nSolusi. 𝑥𝑦 = 3. 8𝑥(𝑥𝑦)2 = 144 ⇒ 72𝑥 = 144 ⇒ 𝑥 = 2 dan 𝑦 = <math><mfrac><mn>3</mn><mn>2</mn></mfrac></math>. Jadi <math><mfrac><mi>x</mi><mi>y</mi></mfrac></math> = <math><mfrac><mn>4</mn><mn>3</mn></mfrac></math>.\nJadi, jawabannya adalah C.",
     "tingkat": "sedang"
   },
   {
@@ -911,10 +933,10 @@
     "topik": "Penalaran Kuantitatif",
     "tipe": "isian_singkat",
     "teks_stimulus": "",
-    "soal": "Jika 3𝑥2 = 6 𝑦 dan 𝑥𝑦 = 2, maka nilai dari 3𝑥 adalah .",
+    "soal": "Jika 3𝑥2 = <math><mfrac><mn>6</mn><mi>y</mi></mfrac></math> dan 𝑥𝑦 = 2, maka nilai dari 3𝑥 adalah.",
     "opsi": [],
-    "jawaban_benar": "3. (isian)",
-    "pembahasan": "Jawaban: 3. (isian)\nSolusi. 𝑥2𝑦 = 2 ⇒ 𝑥(𝑥𝑦) = 2𝑥 = 2 ⇒ 𝑥 = 1. Jadi 3𝑥 = 3.\nJadi, jawabannya adalah 3 .",
+    "jawaban_benar": "3",
+    "pembahasan": "Jawaban: 3. (isian)\nSolusi. 𝑥2𝑦 = 2 ⇒ 𝑥(𝑥𝑦) = 2𝑥 = 2 ⇒ 𝑥 = 1. Jadi 3𝑥 = 3.\nJadi, jawabannya adalah 3.",
     "tingkat": "sedang"
   },
   {
@@ -923,10 +945,10 @@
     "topik": "Penalaran Kuantitatif",
     "tipe": "isian_singkat",
     "teks_stimulus": "",
-    "soal": "Jika 𝑥3 = 54 𝑦2 dan 𝑥𝑦 = 3, maka nilai dari 2𝑥 adalah .",
+    "soal": "Jika 𝑥3 = <math><mfrac><mn>54</mn><msup><mi>y</mi><mn>2</mn></msup></mfrac></math> dan 𝑥𝑦 = 3, maka nilai dari 2𝑥 adalah.",
     "opsi": [],
-    "jawaban_benar": "12. (isian)",
-    "pembahasan": "Jawaban: 12. (isian)\nSolusi. 𝑥3𝑦2 = 54 ⇒ 𝑥(𝑥𝑦)2 = 9𝑥 = 54 ⇒ 𝑥 = 6. Jadi 2𝑥 = 12.\nJadi, jawabannya adalah 12 .",
+    "jawaban_benar": "12",
+    "pembahasan": "Jawaban: 12. (isian)\nSolusi. 𝑥3𝑦2 = 54 ⇒ 𝑥(𝑥𝑦)2 = 9𝑥 = 54 ⇒ 𝑥 = 6. Jadi 2𝑥 = 12.\nJadi, jawabannya adalah 12.",
     "tingkat": "sedang"
   },
   {
@@ -935,10 +957,10 @@
     "topik": "Penalaran Kuantitatif",
     "tipe": "isian_singkat",
     "teks_stimulus": "",
-    "soal": "Jika 𝑥2𝑦 − 3𝑥𝑦 = 10 dan 𝑥𝑦 = 2, maka nilai dari 𝑥 adalah .",
+    "soal": "Jika 𝑥2𝑦 − 3𝑥𝑦 = 10 dan 𝑥𝑦 = 2, maka nilai dari 𝑥 adalah.",
     "opsi": [],
-    "jawaban_benar": "8. (isian)",
-    "pembahasan": "Jawaban: 8. (isian)\nSolusi. 𝑥(𝑥𝑦) − 3𝑥𝑦 = 10 ⇒ 2𝑥 − 6 = 10 ⇒ 𝑥 = 8.\nJadi, jawabannya adalah 8 .",
+    "jawaban_benar": "8",
+    "pembahasan": "Jawaban: 8. (isian)\nSolusi. 𝑥(𝑥𝑦) − 3𝑥𝑦 = 10 ⇒ 2𝑥 − 6 = 10 ⇒ 𝑥 = 8.\nJadi, jawabannya adalah 8.",
     "tingkat": "sedang"
   },
   {
@@ -992,7 +1014,7 @@
       "Rp520.000.000,00"
     ],
     "jawaban_benar": "Rp420.000.000,00",
-    "pembahasan": "Jawaban: D. Rp420.000.000,00\nSolusi. Keduanya naik dengan faktor yang sama (1,05), sehingga perbandingan\ntetap 𝐴 : 𝐵 = 1 : 2. Maka 𝐵 =\n2\n3\n× 630 = 420 juta.\nJadi, jawabannya adalah D.",
+    "pembahasan": "Jawaban: D. Rp420.000.000,00\nSolusi. Keduanya naik dengan faktor yang sama (1,05), sehingga perbandingan tetap 𝐴 : 𝐵 = 1 : 2. Maka 𝐵 = <math><mfrac><mn>2</mn><mn>3</mn></mfrac></math> × 630 = 420 juta.\nJadi, jawabannya adalah D.",
     "tingkat": "sedang"
   },
   {
@@ -1010,7 +1032,7 @@
       "8 tahun"
     ],
     "jawaban_benar": "7 tahun",
-    "pembahasan": "Jawaban: D. 7 tahun\nSolusi. 𝑘 + 𝑎 = 20 dan 𝑘 − 4 = 2(𝑎 − 4) ⇒ 𝑘 = 2𝑎 − 4. Maka 3𝑎 = 24 ⇒ 𝑎 = 8. Setahun\nlalu usia adik 7.\nJadi, jawabannya adalah D.",
+    "pembahasan": "Jawaban: D. 7 tahun\nSolusi. 𝑘 + 𝑎 = 20 dan 𝑘 − 4 = 2(𝑎 − 4) ⇒ 𝑘 = 2𝑎 − 4. Maka 3𝑎 = 24 ⇒ 𝑎 = 8. Setahun lalu usia adik 7.\nJadi, jawabannya adalah D.",
     "tingkat": "sedang"
   },
   {
@@ -1046,7 +1068,7 @@
       "25%"
     ],
     "jawaban_benar": "15%",
-    "pembahasan": "Jawaban: C. 15%\nSolusi. Misal 100 kreasi: kertas 40, terjual 50. Dari yang terjual, separuh kain,\nsehingga kertas terjual 25. Kertas belum terjual = 40 − 25 = 15. Jadi, jawabannya adalah C.",
+    "pembahasan": "Jawaban: C. 15%\nSolusi. Misal 100 kreasi: kertas 40, terjual 50. Dari yang terjual, separuh kain, sehingga kertas terjual 25. Kertas belum terjual = 40 − 25 = 15. Jadi, jawabannya adalah C.",
     "tingkat": "sedang"
   },
   {
@@ -1064,7 +1086,7 @@
       "60%"
     ],
     "jawaban_benar": "40%",
-    "pembahasan": "Jawaban: C. 40%\nSolusi. Misal 100 siswa: 40 laki-laki, 60 kursi merah. Laki-laki di kursi merah 20,\nsehingga perempuan di kursi merah 60 − 20 = 40.\nJadi, jawabannya adalah C.",
+    "pembahasan": "Jawaban: C. 40%\nSolusi. Misal 100 siswa: 40 laki-laki, 60 kursi merah. Laki-laki di kursi merah 20, sehingga perempuan di kursi merah 60 − 20 = 40.\nJadi, jawabannya adalah C.",
     "tingkat": "sedang"
   },
   {
@@ -1100,7 +1122,7 @@
       "191"
     ],
     "jawaban_benar": "83",
-    "pembahasan": "Jawaban: A. 83\nSolusi. Pola: × 3, −4. Karena hari ke-3 adalah 11, maka hari ke-2 adalah 15 dan\nhari ke-1 adalah 5. Barisannya: 5, 15, 11, 33, 29, 87, 83. Jadi, jawabannya adalah A.",
+    "pembahasan": "Jawaban: A. 83\nSolusi. Pola: × 3, −4. Karena hari ke-3 adalah 11, maka hari ke-2 adalah 15 dan hari ke-1 adalah 5. Barisannya: 5, 15, 11, 33, 29, 87, 83. Jadi, jawabannya adalah A.",
     "tingkat": "sedang"
   },
   {
@@ -1145,7 +1167,7 @@
     "topik": "Penalaran Kuantitatif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Seorang pemetik jeruk mencatat hasil panennya selama lima hari, yaitu sebagai berikut: 13, 18, 9, 25, 27. Pencatatan hasil panen ada kesalahan. Hasil panen hari ketiga seharusnya 22 buah. Jika hasil panen mengikuti pola tertentu, hasil panen jeruk pada hari ketujuh adalah ….. buah.",
+    "soal": "Seorang pemetik jeruk mencatat hasil panennya selama lima hari, yaitu sebagai berikut: 13, 18, 9, 25, 27. Pencatatan hasil panen ada kesalahan. Hasil panen hari ketiga seharusnya 22 buah. Jika hasil panen mengikuti pola tertentu, hasil panen jeruk pada hari ketujuh adalah …. buah.",
     "opsi": [
       "18",
       "21",
@@ -1253,7 +1275,7 @@
     "topik": "Penalaran Kuantitatif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Tabel berikut menunjukkan persentase nilai ujian olahraga lima siswa dalam dua\njenis cabang olahraga: lari jarak menengah dan lompat jauh. Angka dalam tanda kurung menunjukkan nilai maksimum yang dapat dicapai pada masing-masing cabang. ATLET Lari (120) Lompat Jauh (80)\nK 85% 70%\nL 95% 60%\nM 80% 80%\nN 90% 80%\nO 88% 75%\nSiapa yang memperoleh skor total tertinggi?",
+    "soal": "Tabel berikut menunjukkan persentase nilai ujian olahraga lima siswa dalam dua jenis cabang olahraga: lari jarak menengah dan lompat jauh. Angka dalam tanda kurung menunjukkan nilai maksimum yang dapat dicapai pada masing-masing cabang. ATLET Lari (120) Lompat Jauh (80)\nK 85% 70%\nL 95% 60%\nM 80% 80%\nN 90% 80%\nO 88% 75%\nSiapa yang memperoleh skor total tertinggi?",
     "opsi": [
       "K",
       "L",
@@ -1289,7 +1311,7 @@
     "topik": "Penalaran Kuantitatif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Tabel di bawah ini menunjukkan hasil seleksi beasiswa dari lima kandidat\nberdasarkan tiga kriteria penilaian: Tes Akademik, Kemampuan Bahasa, dan Wawancara. Angka dalam kurung menunjukkan bobot nilai maksimal (poin penuh) untuk masing-masing kriteria. KANDIDAT Akademik (250) Bahasa (150) Wawancara (100)\nP 84% 90% 84%\nQ 92% 70% 90%\nR 78% 95% 95%\nS 88% 80% 80%\nT 80% 100% 75%\nBerdasarkan data tersebut, kandidat yang memperoleh total poin (skor akumulatif) tertinggi untuk mendapatkan beasiswa adalah …",
+    "soal": "Tabel di bawah ini menunjukkan hasil seleksi beasiswa dari lima kandidat berdasarkan tiga kriteria penilaian: Tes Akademik, Kemampuan Bahasa, dan Wawancara. Angka dalam kurung menunjukkan bobot nilai maksimal (poin penuh) untuk masing-masing kriteria. KANDIDAT Akademik (250) Bahasa (150) Wawancara (100)\nP 84% 90% 84%\nQ 92% 70% 90%\nR 78% 95% 95%\nS 88% 80% 80%\nT 80% 100% 75%\nBerdasarkan data tersebut, kandidat yang memperoleh total poin (skor akumulatif) tertinggi untuk mendapatkan beasiswa adalah …",
     "opsi": [
       "P",
       "Q",
@@ -1343,7 +1365,7 @@
     "topik": "Penalaran Kuantitatif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Jumlah siswa kelas 12 di SMA Harapan disajikan dalam bentuk diagram dan tabel berikut.\n12A\n24%\n12B\n18%\n12C\n22%\n12D\n20%\n12E\n16%\nKelas 12 Banyak siswa laki-laki\nA 24\nB 16\nC 22\nD 25\nE 28\nJika total siswa kelas 12B adalah 36 orang, maka banyak siswa perempuan kelas 12D adalah ….. orang.",
+    "soal": "Jumlah siswa kelas 12 di SMA Harapan disajikan dalam bentuk diagram dan tabel berikut.\n12A\n24%\n12B\n18%\n12C\n22%\n12D\n20%\n12E\n16%\nKelas 12 Banyak siswa laki-laki\nA 24\nB 16\nC 22\nD 25\nE 28\nJika total siswa kelas 12B adalah 36 orang, maka banyak siswa perempuan kelas 12D adalah …. orang.",
     "opsi": [
       "30",
       "25",
@@ -1361,7 +1383,7 @@
     "topik": "Penalaran Kuantitatif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Tabel pertama di bawah ini menunjukkan persentase distribusi total karyawan\ndi Perusahaan Z pada lima divisi yang berbeda (A, B, C, D, dan E). Tabel kedua menunjukkan persentase karyawan perempuan dari total jumlah karyawan pada masing-masing divisi tersebut. Divisi A B C D E % Distribusi 30% 20% 10% 25% 15% Divisi % Karyawan Perempuan\nA 40%\nB 50%\nC 60%\nD 20%\nE 80%\nJika diketahui jumlah karyawan pada Divisi C adalah 40 orang, berapakah jumlah karyawan laki-laki pada Divisi E?",
+    "soal": "Tabel pertama di bawah ini menunjukkan persentase distribusi total karyawan di Perusahaan Z pada lima divisi yang berbeda (A, B, C, D, dan E). Tabel kedua menunjukkan persentase karyawan perempuan dari total jumlah karyawan pada masing-masing divisi tersebut. Divisi A B C D E % Distribusi 30% 20% 10% 25% 15% Divisi % Karyawan Perempuan\nA 40%\nB 50%\nC 60%\nD 20%\nE 80%\nJika diketahui jumlah karyawan pada Divisi C adalah 40 orang, berapakah jumlah karyawan laki-laki pada Divisi E?",
     "opsi": [
       "12 orang",
       "16 orang",
@@ -1415,7 +1437,7 @@
     "topik": "Penalaran Kuantitatif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Bacalah dua informasi tentang produktivitas petani dalam perbandingan hasil\njagung jenis A dan jagung jenis B:\n(i) Hasil panen jagung jenis A adalah 20% lebih banyak dari hasil panen jagung jenis B.\n(ii) Hasil panen jagung jenis B adalah 0,83 kali hasil panen jagung jenis A.\nApakah hasil panen jagung A lebih produktif dibandingkan hasil jagung B?",
+    "soal": "Bacalah dua informasi tentang produktivitas petani dalam perbandingan hasil jagung jenis A dan jagung jenis B:\n(i) Hasil panen jagung jenis A adalah 20% lebih banyak dari hasil panen jagung jenis B.\n(ii) Hasil panen jagung jenis B adalah 0,83 kali hasil panen jagung jenis A.\nApakah hasil panen jagung A lebih produktif dibandingkan hasil jagung B?",
     "opsi": [
       "Pernyataan (i) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (ii) SAJA tidak cukup.",
       "Pernyataan (ii) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (i) SAJA tidak cukup.",
@@ -1442,7 +1464,7 @@
       "Pernyataan (i) dan pernyataan (ii) TIDAK CUKUP untuk menjawab pertanyaan."
     ],
     "jawaban_benar": "Pernyataan (ii) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (i) SAJA tidak cukup.",
-    "pembahasan": "Jawaban: B. (ii) saja cukup.\nSolusi. (i) hanya memberi waktu gabungan, tidak bisa membandingkan (tidak\ncukup). (ii) laju A = 1,2 × laju B, jadi A lebih cepat (cukup). Jadi, jawabannya adalah B.",
+    "pembahasan": "Jawaban: B. (ii) saja cukup.\nSolusi. (i) hanya memberi waktu gabungan, tidak bisa membandingkan (tidak cukup). (ii) laju A = 1,2 × laju B, jadi A lebih cepat (cukup). Jadi, jawabannya adalah B.",
     "tingkat": "sedang"
   },
   {
@@ -1460,7 +1482,7 @@
       "Pernyataan (i) dan pernyataan (ii) TIDAK CUKUP untuk menjawab pertanyaan."
     ],
     "jawaban_benar": "Pernyataan (i) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (ii) SAJA tidak cukup.",
-    "pembahasan": "Jawaban: A. (i) saja cukup.\nSolusi. Jarak sama dan 𝑡 =\n𝑠\n𝑣\n. (i) 𝑣𝑋 > 𝑣𝑌 sehingga 𝑡𝑋 < 𝑡𝑌 (cukup). (ii) tidak memberi informasi tentang X (tidak cukup). Jadi, jawabannya adalah A. Komentar. Diasumsikan keduanya berangkat bersamaan dan melalui rute yang sama.",
+    "pembahasan": "Jawaban: A. (i) saja cukup.\nSolusi. Jarak sama dan 𝑡 =\n𝑠\n𝑣. (i) 𝑣𝑋 > 𝑣𝑌 sehingga 𝑡𝑋 < 𝑡𝑌 (cukup). (ii) tidak memberi informasi tentang X (tidak cukup). Jadi, jawabannya adalah A. Komentar. Diasumsikan keduanya berangkat bersamaan dan melalui rute yang sama.",
     "tingkat": "sedang"
   }
 ]
