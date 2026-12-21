@@ -477,14 +477,32 @@ export async function restoreFromCloudBackup() {
     lastSubtestId: ''
   };
 
-  const mergedXp = Math.max(localProfile.xp || 0, Number(data.xp) || 0);
-  const mergedBadges = [...new Set([...(localProfile.unlockedBadges || []), ...(Array.isArray(data.unlockedBadges) ? data.unlockedBadges : [])])];
+  const cleanDate = (val) => {
+    const s = safeTrim(val, 10);
+    return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : '';
+  };
+  const cleanIdList = (arr, maxItems) => (
+    Array.isArray(arr)
+      ? arr.filter((x) => typeof x === 'string').map((x) => safeTrim(x, 80)).filter(Boolean).slice(0, maxItems)
+      : []
+  );
+
+  const cloudBadges = cleanIdList(data.unlockedBadges, 30);
+  const cloudMateriIds = cleanIdList(data.materiDoneIds, 120);
+  const mergedXp = clampInt(Math.max(localProfile.xp || 0, clampInt(data.xp, 0, 5000000)), 0, 5000000);
+  const mergedBadges = [...new Set([...(localProfile.unlockedBadges || []), ...cloudBadges])];
   const mergedRewardedMateri = [...new Set([
     ...(Array.isArray(localProfile.rewardedMateriIds) ? localProfile.rewardedMateriIds : []),
-    ...(Array.isArray(data.materiDoneIds) ? data.materiDoneIds : [])
+    ...cloudMateriIds
   ])];
-  const restoredCurrentStreak = Math.max(localProfile.currentStreak || 0, Number(data.currentStreak) || 0);
-  const restoredLongestStreak = Math.max(restoredCurrentStreak, localProfile.longestStreak || 0, Number(data.longestStreak) || 0);
+  const restoredCurrentStreak = clampInt(Math.max(localProfile.currentStreak || 0, clampInt(data.currentStreak, 0, 5000)), 0, 5000);
+  const restoredLongestStreak = clampInt(
+    Math.max(restoredCurrentStreak, localProfile.longestStreak || 0, clampInt(data.longestStreak, 0, 5000)),
+    0,
+    5000
+  );
+  const cloudGoalDate = cleanDate(data.lastGoalMetDate);
+  const localGoalDate = cleanDate(localProfile.lastGoalMetDate);
 
   await saveProfile({
     ...localProfile,
@@ -492,16 +510,14 @@ export async function restoreFromCloudBackup() {
     level: levelFromXp(mergedXp),
     currentStreak: restoredCurrentStreak,
     longestStreak: restoredLongestStreak,
-    streakFreezes: Math.max(localProfile.streakFreezes || 0, Number(data.streakFreezes) || 0),
-    lastGoalMetDate: (data.lastGoalMetDate || '') > (localProfile.lastGoalMetDate || '')
-      ? data.lastGoalMetDate
-      : (localProfile.lastGoalMetDate || ''),
+    streakFreezes: clampInt(Math.max(localProfile.streakFreezes || 0, clampInt(data.streakFreezes, 0, 1000)), 0, 1000),
+    lastGoalMetDate: cloudGoalDate > localGoalDate ? cloudGoalDate : localGoalDate,
     unlockedBadges: mergedBadges,
     rewardedMateriIds: mergedRewardedMateri
   });
 
-  if (Array.isArray(data.materiDoneIds) && data.materiDoneIds.length > 0) {
-    const doneSet = new Set(data.materiDoneIds);
+  if (cloudMateriIds.length > 0) {
+    const doneSet = new Set(cloudMateriIds);
     const allMateri = await getAllMateri();
     let updatedMateri = 0;
     for (const m of allMateri) {
@@ -516,7 +532,7 @@ export async function restoreFromCloudBackup() {
   saveSettings({
     dailyGoalQuestions: clampInt(data.dailyGoalQuestions, 5, 200),
     dailyGoalMateri: clampInt(data.dailyGoalMateri, 1, 20),
-    utbkDate: safeTrim(data.utbkDate, 10) || '2027-05-15',
+    utbkDate: cleanDate(data.utbkDate) || '2027-05-15',
     ...(data.profileName ? { profileName: safeTrim(data.profileName, 40) } : {}),
     ...(data.profileTarget ? { profileTarget: safeTrim(data.profileTarget, 80) } : {})
   });

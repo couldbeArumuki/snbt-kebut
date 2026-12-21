@@ -1,10 +1,11 @@
-const CACHE_NAME = 'snbt-kebut-cache-v52';
+const CACHE_NAME = 'snbt-kebut-cache-v53';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.json',
   './css/styles.css',
+  './js/boot.js',
   './js/app.js',
   './js/db/idb.js',
   './js/db/database.js',

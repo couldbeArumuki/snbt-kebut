@@ -15,6 +15,7 @@ import { playTap, playCorrect, playWrong, playComplete } from '../services/sound
 import {
   escapeHtml,
   renderMathTextHtml,
+  sanitizeMediaUrl,
   formatDuration,
   openModal,
   renderEmptyState,
@@ -684,7 +685,10 @@ export async function renderQuizView(container, navigate) {
 
         ${item.teks_stimulus ? `<div class="stimulus-box">${renderMathTextHtml(item.teks_stimulus)}</div>` : ''}
 
-        ${item.gambar ? `<div class="question-image-wrap"><img src="${escapeHtml(item.gambar)}" alt="Ilustrasi soal" class="question-image" loading="lazy"></div>` : ''}
+        ${(() => {
+          const safeImg = sanitizeMediaUrl(item.gambar);
+          return safeImg ? `<div class="question-image-wrap"><img src="${escapeHtml(safeImg)}" alt="Ilustrasi soal" class="question-image" loading="lazy"></div>` : '';
+        })()}
 
         <p class="question-text">${renderMathTextHtml(item.soal)}</p>
 

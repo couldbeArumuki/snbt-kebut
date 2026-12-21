@@ -14,8 +14,18 @@ import { buildQuizSessionPayload, shuffleArray } from '../domain/quizEngine.js';
 import { MATERI_FINISH_XP, reconcileMotivationState } from '../domain/motivation.js';
 import { vibrateTap, vibrateSuccess } from '../services/haptics.js';
 import { playComplete } from '../services/sound.js';
-import { escapeHtml, renderEmptyState, renderErrorState, renderLoadingSkeleton, renderMathTextHtml, showToast } from './components.js';
+import { escapeHtml, renderEmptyState, renderErrorState, renderLoadingSkeleton, renderMathTextHtml, sanitizeExternalUrl, showToast } from './components.js';
 import { getIconSvg } from './icons.js';
+
+const ALLOWED_YT_HOSTS = new Set([
+  'youtu.be',
+  'www.youtu.be',
+  'youtube.com',
+  'www.youtube.com',
+  'm.youtube.com',
+  'youtube-nocookie.com',
+  'www.youtube-nocookie.com'
+]);
 
 export function extractYouTubeId(input) {
   const raw = (input || '').trim();
@@ -23,7 +33,10 @@ export function extractYouTubeId(input) {
   if (/^[a-zA-Z0-9_-]{11}$/.test(raw)) return raw;
   try {
     const url = new URL(raw);
-    if (url.hostname.includes('youtu.be')) {
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return '';
+    const host = url.hostname.toLowerCase();
+    if (!ALLOWED_YT_HOSTS.has(host)) return '';
+    if (host === 'youtu.be' || host === 'www.youtu.be') {
       const id = url.pathname.replace(/^\//, '').slice(0, 11);
       return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : '';
     }
@@ -190,21 +203,34 @@ export async function renderMateriPlayerView(container, topicId, navigate) {
           <section class="card stack-sm" style="margin-top:12px;">
             <h2 style="margin:0;font-size:17px;">Sumber & Referensi Resmi</h2>
             <div class="stack-sm">
-              ${sumberList.map((src) => `
-                <a
-                  href="${escapeHtml(src.url)}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="card-muted row-between"
-                  style="color:var(--text);text-decoration:none;"
-                >
-                  <div style="min-width:0;flex:1;">
-                    <strong style="font-size:13.5px;display:block;">${escapeHtml(src.nama)}</strong>
-                    <span class="form-hint" style="font-size:12px;">${escapeHtml(src.url)}</span>
-                  </div>
-                  ${getIconSvg('chevronRight', 16)}
-                </a>
-              `).join('')}
+              ${sumberList.map((src) => {
+                const safeSrcUrl = sanitizeExternalUrl(src?.url);
+                if (!safeSrcUrl) {
+                  return `
+                    <div class="card-muted row-between" style="color:var(--text-muted);">
+                      <div style="min-width:0;flex:1;">
+                        <strong style="font-size:13.5px;display:block;">${escapeHtml(src?.nama || 'Referensi')}</strong>
+                        <span class="form-hint" style="font-size:12px;">Tautan tidak tersedia atau tidak valid</span>
+                      </div>
+                    </div>
+                  `;
+                }
+                return `
+                  <a
+                    href="${escapeHtml(safeSrcUrl)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="card-muted row-between"
+                    style="color:var(--text);text-decoration:none;"
+                  >
+                    <div style="min-width:0;flex:1;">
+                      <strong style="font-size:13.5px;display:block;">${escapeHtml(src?.nama || 'Referensi')}</strong>
+                      <span class="form-hint" style="font-size:12px;">${escapeHtml(safeSrcUrl)}</span>
+                    </div>
+                    ${getIconSvg('chevronRight', 16)}
+                  </a>
+                `;
+              }).join('')}
             </div>
           </section>
         ` : ''}

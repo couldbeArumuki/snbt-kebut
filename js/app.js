@@ -48,13 +48,25 @@ function triggerViewTransition() {
   mainContent.classList.add('page-enter');
 }
 
+function safeRouteParam(raw) {
+  if (!raw) return '';
+  let decoded = '';
+  try {
+    decoded = decodeURIComponent(raw);
+  } catch {
+    return '';
+  }
+  const cleaned = decoded.trim().slice(0, 128);
+  return /^[a-zA-Z0-9_.-]+$/.test(cleaned) ? cleaned : '';
+}
+
 async function handleRoute() {
   if (!isReady) return;
   const rawHash = window.location.hash || '#home';
   const cleaned = rawHash.replace(/^#/, '');
   const parts = cleaned.split('/');
-  const route = parts[0] || 'home';
-  const param = parts[1] || '';
+  const route = (parts[0] || 'home').trim();
+  const param = safeRouteParam(parts[1] || '');
 
   if (route === 'quiz') {
     updateBottomNav('quiz');

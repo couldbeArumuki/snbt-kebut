@@ -157,18 +157,55 @@ export function getNameInitials(name) {
   return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
 }
 
+export function sanitizeExternalUrl(rawUrl, { httpsOnly = false } = {}) {
+  const raw = String(rawUrl || '').trim();
+  if (!raw || raw.length > 1000) return '';
+  // Reject ASCII control chars or whitespace inside URL
+  if (/[\u0000-\u001F\u007F\s]/.test(raw)) return '';
+  try {
+    const parsed = new URL(raw);
+    if (httpsOnly) {
+      if (parsed.protocol !== 'https:') return '';
+    } else if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+      return '';
+    }
+    return parsed.href;
+  } catch {
+    return '';
+  }
+}
+
+export function sanitizeMediaUrl(rawUrl) {
+  const raw = String(rawUrl || '').trim();
+  if (!raw || raw.length > 1000) return '';
+  if (/[\u0000-\u001F\u007F\s]/.test(raw)) return '';
+  if (/^(\.\/|\/)?assets\/[a-zA-Z0-9_./-]+$/.test(raw) && !raw.includes('..')) {
+    return raw.startsWith('/') ? `.${raw}` : (raw.startsWith('./') ? raw : `./${raw}`);
+  }
+  return sanitizeExternalUrl(raw);
+}
+
+if (typeof document !== 'undefined' && !globalThis.__snbtAvatarErrBound) {
+  globalThis.__snbtAvatarErrBound = true;
+  document.addEventListener('error', (ev) => {
+    const target = ev?.target;
+    if (target && target.tagName === 'IMG' && target.classList?.contains('avatar-img') && !target.closest('.brand-logo-wrap')) {
+      target.remove();
+    }
+  }, true);
+}
+
 export function renderAvatarHtml({ name = '', photoUrl = '', className = 'avatar-pill', id = '' } = {}) {
   const cleanedName = String(name || '').trim();
   const initials = getNameInitials(cleanedName);
-  const raw = String(photoUrl || '').trim();
-  const safeUrl = /^https:\/\/[a-zA-Z0-9._~:/?#@!$&'()*+,;=%-]+$/.test(raw) ? raw : '';
+  const safeUrl = sanitizeExternalUrl(photoUrl, { httpsOnly: true });
   const idAttr = id ? ` id="${escapeHtml(id)}"` : '';
   const useBrandLogo = !safeUrl && (!cleanedName || cleanedName.toLowerCase() === 'snbt kebut');
   if (useBrandLogo) {
     return `<div${idAttr} class="${escapeHtml(className)} avatar-wrap brand-logo-wrap" aria-hidden="true"><img src="./assets/icons/brand-logo.jpg" alt="SNBT Kebut" class="avatar-img"></div>`;
   }
   const imgHtml = safeUrl
-    ? `<img src="${escapeHtml(safeUrl)}" alt="${escapeHtml(cleanedName || 'Foto profil')}" class="avatar-img" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove();">`
+    ? `<img src="${escapeHtml(safeUrl)}" alt="${escapeHtml(cleanedName || 'Foto profil')}" class="avatar-img" loading="lazy" referrerpolicy="no-referrer">`
     : '';
   return `<div${idAttr} class="${escapeHtml(className)} avatar-wrap" aria-hidden="true"><span class="avatar-initials">${escapeHtml(initials)}</span>${imgHtml}</div>`;
 }

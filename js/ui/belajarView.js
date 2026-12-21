@@ -15,6 +15,7 @@ import { loadSettings } from '../state/settings.js';
 import {
   escapeHtml,
   renderMathTextHtml,
+  sanitizeMediaUrl,
   formatDuration,
   openModal,
   renderEmptyState,
@@ -1003,7 +1004,10 @@ function renderReviewBedahTab(tabRoot, subtests, allQuestions, allAttempts, allS
           </div>
 
           ${att.teks_stimulus ? `<div class="stimulus-box" style="margin-bottom:2px;">${renderMathTextHtml(att.teks_stimulus)}</div>` : ''}
-          ${att.gambar ? `<div class="question-image-wrap"><img src="${escapeHtml(att.gambar)}" alt="Ilustrasi soal" class="question-image" loading="lazy"></div>` : ''}
+          ${(() => {
+            const safeImg = sanitizeMediaUrl(att.gambar);
+            return safeImg ? `<div class="question-image-wrap"><img src="${escapeHtml(safeImg)}" alt="Ilustrasi soal" class="question-image" loading="lazy"></div>` : '';
+          })()}
           <p style="margin:0;font-weight:600;white-space:pre-line;overflow-wrap:anywhere;">${idx + 1}. ${renderMathTextHtml(att.soal || '')}</p>
 
           ${att.tipe === 'benar_salah' && Array.isArray(att.pernyataan) && att.pernyataan.length > 0 ? `
