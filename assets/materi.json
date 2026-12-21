@@ -2,145 +2,1549 @@
   {
     "id": "mat-pu-01",
     "subtest": "penalaran_umum",
-    "judul": "Silogisme dan Logika Proposisi (isi video ID)",
+    "level": "Dasar",
+    "estimasi_menit": 12,
+    "judul": "Penalaran Deduktif: Silogisme Kategorik",
     "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Penalaran Umum silogisme kategorik semua sebagian",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["pu-001", "pu-003"]
+    "linked_question_ids": ["pu-001", "pu-003"],
+    "ringkasan": "Silogisme kategorik menarik simpulan pasti dari dua premis berkuantifikator (semua, sebagian, tidak ada). Ketelitian membaca cakupan himpunan menjadi kunci utama.",
+    "poin_kunci": [
+      "Semua A = B dan semua B = C → Semua A = C.",
+      "Semua A = B dan sebagian A = C → Sebagian B adalah C (atau sebagian C adalah B).",
+      "Dua premis yang keduanya 'sebagian' tidak menghasilkan simpulan pasti.",
+      "Jangan membalik 'Semua A adalah B' menjadi 'Semua B adalah A'."
+    ],
+    "contoh_kasus": {
+      "soal": "P1: Semua peserta lomba membawa kartu. P2: Sebagian siswa kelas XII adalah peserta lomba. Simpulan?",
+      "pembahasan": "Sebagian siswa kelas XII membawa kartu."
+    },
+    "sumber": [
+      { "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" },
+      { "nama": "KBBI Daring — Silogisme", "url": "https://kbbi.kemdikbud.go.id" }
+    ]
   },
   {
     "id": "mat-pu-02",
     "subtest": "penalaran_umum",
-    "judul": "Penalaran Induktif dan Pola Bilangan (isi video ID)",
+    "level": "Dasar",
+    "estimasi_menit": 12,
+    "judul": "Penalaran Induktif: Pola Bilangan",
     "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Penalaran Umum pola bilangan deret angka",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["pu-002", "pu-004", "pu-005"]
+    "linked_question_ids": ["pu-002", "pu-004", "pu-005"],
+    "ringkasan": "Mengenali aturan keteraturan dari deretan bilangan melalui selisih bertingkat, rasio perkalian, deret loncat, atau pola kuadrat dan Fibonacci.",
+    "poin_kunci": [
+      "Cek selisih antar-suku terlebih dahulu (+, -, ×, ÷).",
+      "Jika naik-turun tidak beraturan, pisahkan suku ganjil dan suku genap.",
+      "Kenali pola Fibonacci (suku baru = jumlah 2 suku sebelumnya), kuadrat, dan prima.",
+      "Selalu verifikasi aturan pada seluruh angka yang tersedia."
+    ],
+    "contoh_kasus": {
+      "soal": "Tentukan suku berikutnya: 3, 6, 11, 18, 27, ...",
+      "pembahasan": "Selisihnya +3, +5, +7, +9 → berikutnya +11, sehingga 27 + 11 = 38."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-pu-03",
+    "subtest": "penalaran_umum",
+    "level": "Dasar",
+    "estimasi_menit": 12,
+    "judul": "Logika Proposisi: Modus Ponens, Tollens & Ekuivalensi",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Penalaran Umum modus ponens tollens ekuivalensi negasi",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Menentukan simpulan sah, negasi, dan kalimat setara dari pernyataan bersyarat ('jika P, maka Q') serta pernyataan majemuk ('dan'/'atau').",
+    "poin_kunci": [
+      "Modus Ponens: P → Q dan P ⇒ Q.",
+      "Modus Tollens: P → Q dan ~Q ⇒ ~P.",
+      "Ekuivalensi: P → Q ≡ ~Q → ~P ≡ ~P ∨ Q.",
+      "Negasi implikasi: ~(P → Q) ≡ P ∧ ~Q. Hukum De Morgan: ~(P ∧ Q) ≡ ~P ∨ ~Q."
+    ],
+    "contoh_kasus": {
+      "soal": "Negasi dari 'Jika hujan turun, maka jalanan macet' adalah...",
+      "pembahasan": "Gunakan ~(P → Q) ≡ P ∧ ~Q: 'Hujan turun dan jalanan tidak macet'."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-pu-04",
+    "subtest": "penalaran_umum",
+    "level": "Dasar",
+    "estimasi_menit": 10,
+    "judul": "Pola Huruf, Kode Gambar & Analogi Verbal",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Penalaran Umum pola huruf analogi verbal",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Memecahkan pola urutan huruf berdasarkan posisi alfabet (A=1 sampai Z=26) serta mencari padanan hubungan makna antarkata (analogi).",
+    "poin_kunci": [
+      "Tulis patokan cepat alfabet: E=5, J=10, O=15, T=20, Y=25.",
+      "Cek apakah pola huruf berputar (setelah Z kembali ke A).",
+      "Pada analogi verbal, buat satu kalimat jembatan yang spesifik untuk pasangan kata soal.",
+      "Pastikan arah dan jenis kata pada pasangan pilihan sama persis dengan soal."
+    ],
+    "contoh_kasus": {
+      "soal": "Pola huruf: B, D, G, K, P, ...",
+      "pembahasan": "Posisi 2, 4, 7, 11, 16 (selisih +2, +3, +4, +5) → +6 = 22 (V)."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-pu-05",
+    "subtest": "penalaran_umum",
+    "level": "Menengah",
+    "estimasi_menit": 15,
+    "judul": "Evaluasi Argumen: Memperkuat & Memperlemah",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Penalaran Umum memperkuat memperlemah argumen",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Menilai apakah pernyataan baru mendukung (memperkuat) atau menggoyahkan (memperlemah) hubungan sebab-akibat pada argumen utama teks.",
+    "poin_kunci": [
+      "Memperkuat: memberi bukti tambahan, korelasi konsisten, atau menyingkirkan faktor lain.",
+      "Memperlemah: memberi contoh tandingan atau menunjukkan penyebab alternatif yang lebih masuk akal.",
+      "Abaikan opsi yang tidak relevan dengan klaim sebab-akibat utama.",
+      "Opsi yang hanya menyalin fakta teks biasanya netral."
+    ],
+    "contoh_kasus": {
+      "soal": "Klaim: Konsumsi kopi malam menyebabkan nilai turun. Mana yang memperlemah?",
+      "pembahasan": "'Peserta bernilai rendah memang jarang belajar sejak awal' karena menghadirkan penyebab alternatif."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-pu-06",
+    "subtest": "penalaran_umum",
+    "level": "Menengah",
+    "estimasi_menit": 14,
+    "judul": "Asumsi Tersembunyi & Kesesuaian Pernyataan",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Penalaran Umum kualitas simpulan pasti benar pasti salah",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Menentukan kualitas sebuah simpulan (pasti benar, mungkin benar, pasti salah, atau tidak relevan) berdasarkan kecukupan informasi dalam teks.",
+    "poin_kunci": [
+      "Pasti benar: wajib benar menurut informasi teks tanpa asumsi tambahan.",
+      "Pasti salah: bertentangan langsung dengan fakta teks.",
+      "Tidak dapat dinilai: teks tidak menyebut hubungan/data yang diperlukan.",
+      "Gunakan metode negasi untuk menguji asumsi tersembunyi."
+    ],
+    "contoh_kasus": {
+      "soal": "Teks menyebut hanya anggota terdaftar yang boleh meminjam buku. Dita meminjam buku.",
+      "pembahasan": "Pernyataan 'Dita bukan anggota' berstatus pasti salah; 'Dita adalah anggota terdaftar' pasti benar."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-pu-07",
+    "subtest": "penalaran_umum",
+    "level": "Lanjutan",
+    "estimasi_menit": 15,
+    "judul": "Simpulan Paling Mungkin & Analisis Data Tabel",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Penalaran Umum simpulan paling mungkin data tabel",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Memprediksi kecenderungan paling masuk akal dari fakta, grafik, atau tabel tanpa melampaui batas informasi yang tersedia.",
+    "poin_kunci": [
+      "Hindari kata mutlak ('selalu', 'pasti', 'tidak pernah') untuk soal prediksi induktif.",
+      "Bandingkan laju perubahan atau persentase, bukan hanya nilai absolut.",
+      "Periksa judul, satuan, dan rentang tahun di grafik/tabel.",
+      "Jangan menyamakan korelasi statistik dengan hubungan sebab-akibat."
+    ],
+    "contoh_kasus": {
+      "soal": "Penumpang kereta naik 15% per tahun selama 3 tahun terakhir. Simpulan paling mungkin?",
+      "pembahasan": "Jika kondisi serupa berlanjut, jumlah penumpang tahun berikutnya kemungkinan tetap meningkat."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-pu-08",
+    "subtest": "penalaran_umum",
+    "level": "Lanjutan",
+    "estimasi_menit": 15,
+    "judul": "Penalaran Kuantitatif Dasar dalam PU",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Penalaran Umum kuantitatif aritmetika rasio persen",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Bagian ketiga PU menguji kemampuan hitung logis sederhana seperti estimasi persen, rasio, perbandingan harga, dan pola hitung cepat dari informasi singkat.",
+    "poin_kunci": [
+      "Gunakan pembulatan cerdas untuk memperkirakan jawaban tanpa menghitung detail berlebihan.",
+      "Ubah pecahan umum ke persen cepat: 1/4=25%, 1/5=20%, 1/8=12,5%, 3/8=37,5%.",
+      "Tulis variabel sederhana untuk memodelkan perbandingan jumlah barang/uang.",
+      "Cek apakah soal meminta nilai terbesar, terkecil, selisih, atau rata-rata."
+    ],
+    "contoh_kasus": {
+      "soal": "Toko A menjual 3 buku Rp45.000; Toko B menjual 5 buku Rp70.000. Mana lebih murah?",
+      "pembahasan": "Toko A = Rp15.000/buku; Toko B = Rp14.000/buku → Toko B lebih murah."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
   },
   {
     "id": "mat-ppu-01",
     "subtest": "pengetahuan_pemahaman_umum",
-    "judul": "Makna Kata, Imbuhan, dan Sinonim Kontekstual (isi video ID)",
+    "level": "Dasar",
+    "estimasi_menit": 10,
+    "judul": "Makna Kata & Sinonim Kontekstual",
     "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT PPU makna kata sinonim kontekstual",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["ppu-001", "ppu-002", "ppu-004"]
+    "linked_question_ids": ["ppu-001", "ppu-002", "ppu-004"],
+    "ringkasan": "Memilih padanan makna kata paling tepat berdasarkan konteks kalimat dan kamus baku KBBI.",
+    "poin_kunci": [
+      "Selalu substitusi opsi jawaban langsung ke kalimat asli.",
+      "Pastikan kelas kata sama (verba diganti verba, nomina diganti nomina).",
+      "Perhatikan nuansa nilai rasa (positif, netral, atau negatif).",
+      "Bedakan makna denotatif (lugas) dan konotatif (kiasan)."
+    ],
+    "contoh_kasus": {
+      "soal": "'Kebijakan ini memicu perdebatan sengit.' Sinonim paling tepat untuk 'sengit'?",
+      "pembahasan": "Dalam konteks perdebatan, 'sengit' bermakna 'panas/tajam/hebat'."
+    },
+    "sumber": [
+      { "nama": "KBBI Daring Resmi (Kemdikbud)", "url": "https://kbbi.kemdikbud.go.id" },
+      { "nama": "Badan Bahasa", "url": "https://badanbahasa.kemdikbud.go.id" }
+    ]
   },
   {
     "id": "mat-ppu-02",
     "subtest": "pengetahuan_pemahaman_umum",
-    "judul": "Fungsi Kalimat dan Hubungan Gagasan (isi video ID)",
+    "level": "Dasar",
+    "estimasi_menit": 12,
+    "judul": "Imbuhan (Afiksasi) & Proses Morfologi",
     "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT PPU imbuhan afiksasi makna awalan akhiran",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["ppu-003", "ppu-005"]
+    "linked_question_ids": [],
+    "ringkasan": "Mengenali fungsi dan perubahan makna akibat awalan, sisipan, akhiran, dan konfiks (me-N-, di-, pe-N-an, ke-an, ber-, ter-, -kan, -i).",
+    "poin_kunci": [
+      "Peluluhan K-P-T-S: me- + sapu = menyapu, me- + tulis = menulis (kecuali klaster konsonan seperti 'mengkristal').",
+      "pe-N-an biasanya menyatakan proses; ke-an menyatakan keadaan atau hal.",
+      "Bandingkan makna imbuhan di kalimat contoh dengan tiap opsi.",
+      "Imbuhan ber- dapat bermakna memiliki, mengenakan, melakukan, atau menghasilkan."
+    ],
+    "contoh_kasus": {
+      "soal": "Makna 'ke-an' pada kata 'kehujanan' sama dengan...",
+      "pembahasan": "Bermakna 'terkena/menderita' seperti pada 'kepanasan' atau 'kedinginan'."
+    },
+    "sumber": [{ "nama": "KBBI Daring Resmi (Kemdikbud)", "url": "https://kbbi.kemdikbud.go.id" }]
+  },
+  {
+    "id": "mat-ppu-03",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "level": "Menengah",
+    "estimasi_menit": 12,
+    "judul": "Fungsi Kalimat & Hubungan Antargagasan",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT PPU fungsi kalimat hubungan antarkalimat",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": ["ppu-003", "ppu-005"],
+    "ringkasan": "Menganalisis peran suatu kalimat terhadap kalimat sebelumnya: menjelaskan, memperluas, memberi bukti, mempertentangkan, atau menyimpulkan.",
+    "poin_kunci": [
+      "Cek penanda hubungan: 'akibatnya', 'namun', 'misalnya', 'dengan kata lain'.",
+      "Kalimat perluasan merinci unsur tertentu dari kalimat sebelumnya.",
+      "Perhatikan pronomina penunjuk ('hal ini', 'tersebut').",
+      "Hubungan antarparagraf ditentukan dari perbandingan ide pokok keduanya."
+    ],
+    "contoh_kasus": {
+      "soal": "Kalimat 1: Olahraga rutin menyehatkan jantung. Kalimat 2: Berjalan 30 menit sehari sudah membantu sirkulasi darah.",
+      "pembahasan": "Kalimat 2 memperjelas/memberi contoh konkret untuk gagasan di Kalimat 1."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-ppu-04",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "level": "Menengah",
+    "estimasi_menit": 12,
+    "judul": "Pola Frasa & Struktur Inti Kalimat",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT PPU frasa sepola inti kalimat subjek predikat",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Mengidentifikasi jenis frasa (endosentrik/eksosentrik), hukum D-M, dan inti kalimat (S-P inti tanpa perluasan keterangan).",
+    "poin_kunci": [
+      "Uji kesejajaran kelas kata pada frasa (N+A, N+N, V+N).",
+      "Hukum D-M: unsur yang diterangkan (inti) berada di depan unsur penerang.",
+      "Inti kalimat diperoleh dengan membuang anak kalimat, aposisi, dan keterangan.",
+      "Kalimat berpola S-P-O tetap mempertahankan inti S-P-O."
+    ],
+    "contoh_kasus": {
+      "soal": "Frasa yang sepola dengan 'rumah sakit besar' adalah...",
+      "pembahasan": "Pola Nomina + Adjektiva dengan inti frasa majemuk → contoh: 'mata air jernih'."
+    },
+    "sumber": [{ "nama": "Badan Bahasa", "url": "https://badanbahasa.kemdikbud.go.id" }]
+  },
+  {
+    "id": "mat-ppu-05",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "level": "Menengah",
+    "estimasi_menit": 12,
+    "judul": "Perubahan Makna: Ameliorasi, Peyorasi & Sinestesia",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT PPU perubahan makna ameliorasi peyorasi asosiasi sinestesia",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Membedakan pergeseran makna kata seperti ameliorasi, peyorasi, generalisasi, spesialisasi, asosiasi, dan sinestesia.",
+    "poin_kunci": [
+      "Ameliorasi: makin halus/tinggi ('tunanetra'). Peyorasi: makin kasar/rendah ('oknum').",
+      "Generalisasi: meluas ('berlayar', 'bapak'). Spesialisasi: menyempit ('sarjana').",
+      "Asosiasi: kemiripan sifat ('kursi' = jabatan, 'amplop' = suap).",
+      "Sinestesia: pertukaran tanggapan indra ('kata-kata pedas', 'senyum manis')."
+    ],
+    "contoh_kasus": {
+      "soal": "'Pidatonya terasa hambar bagi audiens.' Jenis perubahan makna?",
+      "pembahasan": "Sinestesia (indra pengecap 'hambar' dipakai untuk indra pendengaran)."
+    },
+    "sumber": [{ "nama": "KBBI Daring Resmi (Kemdikbud)", "url": "https://kbbi.kemdikbud.go.id" }]
+  },
+  {
+    "id": "mat-ppu-06",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "level": "Menengah",
+    "estimasi_menit": 12,
+    "judul": "Polisemi, Homonim, Homograf & Homofon",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT PPU polisemi homonim homograf homofon majas",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Mengenali perbedaan hubungan bentuk dan makna kata ganda serta memahami majas yang sering muncul dalam bacaan analitis.",
+    "poin_kunci": [
+      "Polisemi: 1 kata berakar makna sama dengan beberapa arti terkait ('kepala' tubuh/sekolah).",
+      "Homonim: lafal dan ejaan sama tetapi makna tidak berhubungan ('bisa' = dapat / racun ular).",
+      "Homograf: ejaan sama, lafal beda ('apel' buah / 'apèl' upacara).",
+      "Homofon: lafal sama, ejaan beda ('bank' / 'bang')."
+    ],
+    "contoh_kasus": {
+      "soal": "Pasangan 'masa' (waktu) dan 'massa' (kumpulan orang) disebut...",
+      "pembahasan": "Homofon karena bunyi ucapannya sama tetapi tulisan dan maknanya berbeda."
+    },
+    "sumber": [{ "nama": "KBBI Daring Resmi (Kemdikbud)", "url": "https://kbbi.kemdikbud.go.id" }]
+  },
+  {
+    "id": "mat-ppu-07",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "level": "Lanjutan",
+    "estimasi_menit": 14,
+    "judul": "Gagasan Utama & Koherensi Paragraf Kompleks",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT PPU gagasan utama paragraf sikap penulis nada",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Mengukur kesatuan makna paragraf, menemukan judul paling akurat, dan menangkap sikap atau kecenderungan penulis dalam teks panjang.",
+    "poin_kunci": [
+      "Judul yang baik harus spesifik, singkat, dan mencakup seluruh gagasan paragraf.",
+      "Cek konsistensi topik di tiap kalimat untuk mendeteksi kalimat menyimpang.",
+      "Bedakan fakta objektif dengan opini penulis (kata sifat evaluatif).",
+      "Hindari opsi terlalu sempit yang hanya membahas satu contoh."
+    ],
+    "contoh_kasus": {
+      "soal": "Apa ciri paragraf yang koheren?",
+      "pembahasan": "Semua kalimat terhubung secara logis dan mendukung satu gagasan utama yang utuh."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-ppu-08",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "level": "Lanjutan",
+    "estimasi_menit": 15,
+    "judul": "Bahasa Panda (Sandi & Pemecahan Pola Sintaksis)",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT PPU bahasa panda trik cepat pembahasan",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Memecahkan kode bahasa buatan dengan mengidentifikasi pola urutan kata (S-P-O, D-M/M-D), imbuhan, dan makna kosa kata dari beberapa kalimat contoh.",
+    "poin_kunci": [
+      "Bandingkan dua kalimat paling mirip untuk mengisolasi 1 kata baru.",
+      "Tentukan apakah bahasa buatan mengikuti urutan D-M atau M-D.",
+      "Catat penanda waktu, jamak, atau negasi jika muncul berulang.",
+      "Uji kembali aturan temuanmu ke seluruh kalimat contoh."
+    ],
+    "contoh_kasus": {
+      "soal": "Jika 'luma ka' = buku merah dan 'luma ti' = meja merah, apa arti 'luma'?",
+      "pembahasan": "Unsur yang berulang adalah 'luma' = merah (pola M-D)."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
   },
   {
     "id": "mat-pbm-01",
     "subtest": "pemahaman_bacaan_menulis",
-    "judul": "Kaidah EYD V dan Penulisan Kata Baku (isi video ID)",
+    "level": "Dasar",
+    "estimasi_menit": 12,
+    "judul": "Kaidah EYD V: Huruf Kapital & Huruf Miring",
     "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT PBM EYD V huruf kapital huruf miring",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["pbm-001", "pbm-003", "pbm-005"]
+    "linked_question_ids": ["pbm-001", "pbm-003", "pbm-005"],
+    "ringkasan": "Aturan resmi pemakaian huruf kapital (nama diri, jabatan, geografi, agama/bangsa) serta huruf miring (judul karya, penegasan, istilah asing).",
+    "poin_kunci": [
+      "Nama jenis ('jeruk bali', 'gula jawa', 'kunci inggris') ditulis kecil semua.",
+      "Jabatan kapital hanya jika diikuti nama orang/instansi/wilayah tertentu.",
+      "Huruf miring wajib untuk istilah asing yang belum diserap ke KBBI.",
+      "Nama suku/bahasa kapital pada nama resminya ('bahasa Indonesia', bukan 'Bahasa Indonesia')."
+    ],
+    "contoh_kasus": {
+      "soal": "Mana penulisan tepat: 'Gubernur Jawa Barat' atau 'gubernur Jawa Barat'?",
+      "pembahasan": "'Gubernur Jawa Barat' (kapital karena diikuti nama wilayah spesifik)."
+    },
+    "sumber": [{ "nama": "EYD Edisi V Resmi (Kemendikdasmen)", "url": "https://ejaan.kemendikdasmen.go.id" }]
   },
   {
     "id": "mat-pbm-02",
     "subtest": "pemahaman_bacaan_menulis",
-    "judul": "Kalimat Efektif dan Konjungsi Antarkalimat (isi video ID)",
+    "level": "Dasar",
+    "estimasi_menit": 12,
+    "judul": "Penulisan Kata Baku & Unsur Serapan",
     "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT PBM kata baku tidak baku unsur serapan KBBI",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["pbm-002", "pbm-004"]
+    "linked_question_ids": [],
+    "ringkasan": "Memilih ejaan kata baku sesuai KBBI dan penyesuaian huruf asing menjadi kata serapan yang benar.",
+    "poin_kunci": [
+      "Daftar rawan salah: risiko, praktik, analisis, objek, subjek, izin, aktivitas, sistem, karier, apotek, jadwal.",
+      "Gabungan kata yang belum padu ditulis terpisah ('terima kasih', 'kerja sama', 'tanggung jawab').",
+      "Gabungan kata yang sudah padu ditulis serangkai ('olahraga', 'matahari', 'beasiswa', 'kacamata').",
+      "Cek ejaan baku lewat KBBI Daring saat ragu."
+    ],
+    "contoh_kasus": {
+      "soal": "Pilih bentuk baku: 'analisa jadwal apotik' atau 'analisis jadwal apotek'?",
+      "pembahasan": "Bentuk baku adalah 'analisis jadwal apotek'."
+    },
+    "sumber": [
+      { "nama": "KBBI Daring Resmi (Kemdikbud)", "url": "https://kbbi.kemdikbud.go.id" },
+      { "nama": "EYD Edisi V Resmi", "url": "https://ejaan.kemendikdasmen.go.id" }
+    ]
+  },
+  {
+    "id": "mat-pbm-03",
+    "subtest": "pemahaman_bacaan_menulis",
+    "level": "Dasar",
+    "estimasi_menit": 12,
+    "judul": "Tanda Baca: Koma, Titik Koma, Hubung & Petik",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT PBM tanda baca koma titik koma tanda hubung",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": ["pbm-002", "pbm-004"],
+    "ringkasan": "Aturan tanda baca EYD V yang paling sering diuji dalam soal perbaikan kalimat PBM.",
+    "poin_kunci": [
+      "Koma wajib setelah konjungsi antarkalimat ('Namun,', 'Oleh karena itu,', 'Selain itu,').",
+      "Koma dipakai sebelum 'tetapi', 'melainkan', 'sedangkan'.",
+      "Dilarang memakai koma sebelum 'bahwa', 'karena', 'sehingga', atau memisahkan S-P.",
+      "Tanda hubung (-) merangkai angka/kapital dengan imbuhan ('ke-2', 'di-Indonesia-kan', 'tahun 1990-an')."
+    ],
+    "contoh_kasus": {
+      "soal": "Perbaiki: 'Dia rajin belajar, karena ingin lulus PTN.'",
+      "pembahasan": "Hapus koma sebelum 'karena': 'Dia rajin belajar karena ingin lulus PTN.'"
+    },
+    "sumber": [{ "nama": "EYD Edisi V Resmi (Kemendikdasmen)", "url": "https://ejaan.kemendikdasmen.go.id" }]
+  },
+  {
+    "id": "mat-pbm-04",
+    "subtest": "pemahaman_bacaan_menulis",
+    "level": "Dasar",
+    "estimasi_menit": 10,
+    "judul": "Penulisan di-/ke-/dari & Bentuk Terikat",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT PBM penulisan di ke dari dipisah digabung partikel pun",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Membedakan kata depan (preposisi) yang wajib dipisah, imbuhan pasif yang dirangkai, partikel 'pun', serta bentuk terikat seperti 'pasca-', 'antar-', 'non-'.",
+    "poin_kunci": [
+      "'di' dan 'ke' dipisah untuk tempat/arah ('di sekolah', 'ke atas'); digabung jika imbuhan ('dibaca').",
+      "Bentuk terikat ditulis serangkai dengan kata dasar ('pascabencana', 'antarnegara', 'nonaktif').",
+      "Bentuk terikat + huruf kapital memakai tanda hubung ('non-Indonesia', 'pro-Pancasila').",
+      "Partikel 'pun' dipisah kecuali pada 12 kata hubung padu ('meskipun', 'walaupun', 'adapun', 'maupun')."
+    ],
+    "contoh_kasus": {
+      "soal": "Manakah yang benar: 'disana' atau 'di sana'? 'pasca panen' atau 'pascapanen'?",
+      "pembahasan": "Yang benar: 'di sana' (dipisah) dan 'pascapanen' (serangkai)."
+    },
+    "sumber": [{ "nama": "EYD Edisi V Resmi (Kemendikdasmen)", "url": "https://ejaan.kemendikdasmen.go.id" }]
+  },
+  {
+    "id": "mat-pbm-05",
+    "subtest": "pemahaman_bacaan_menulis",
+    "level": "Menengah",
+    "estimasi_menit": 15,
+    "judul": "Kalimat Efektif: Kejelasan S-P & Kehematan",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT PBM kalimat efektif subjek predikat kehematan pleonasme",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Memastikan setiap kalimat baku memiliki minimal Subjek dan Predikat yang jelas tanpa pemborosan kata (pleonasme).",
+    "poin_kunci": [
+      "Preposisi di awal ('Dalam laporan ini membahas...') menghilangkan Subjek.",
+      "Hapus pengulangan makna: 'para siswa-siswa', 'agar supaya', 'mulai dari sejak', 'sangat baik sekali'.",
+      "Hilangkan kata 'adalah' atau 'merupakan' jika predikat sudah jelas.",
+      "Uji kalimat dengan membaca inti S-P secara cepat."
+    ],
+    "contoh_kasus": {
+      "soal": "Perbaiki: 'Bagi peserta yang terlambat tidak diperkenankan masuk.'",
+      "pembahasan": "Hapus 'Bagi': 'Peserta yang terlambat tidak diperkenankan masuk.'"
+    },
+    "sumber": [{ "nama": "Badan Bahasa", "url": "https://badanbahasa.kemdikbud.go.id" }]
+  },
+  {
+    "id": "mat-pbm-06",
+    "subtest": "pemahaman_bacaan_menulis",
+    "level": "Menengah",
+    "estimasi_menit": 12,
+    "judul": "Paralelisme & Kelogisan Kalimat",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT PBM kesejajaran paralelisme kelogisan kalimat",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Menjaga kesamaan bentuk imbuhan dalam rincian (paralelisme) serta memastikan makna kalimat masuk akal secara logika.",
+    "poin_kunci": [
+      "Rincian harus sejajar kelas kata dan imbuhannya (nomina dengan nomina, me-N dengan me-N).",
+      "Kelogisan: 'menghemat waktu' (bukan 'mempersingkat waktu'), 'juara pertama' (bukan 'juara satu').",
+      "Waspadai kalimat bermakna ganda (ambigu).",
+      "Periksa kesesuaian pelaku pada kalimat aktif-pasif."
+    ],
+    "contoh_kasus": {
+      "soal": "Perbaiki: 'Tugas panitia meliputi pencatatan, pendataan, dan mengecek ruangan.'",
+      "pembahasan": "Ubah 'mengecek' menjadi 'pengecekan' agar sejajar."
+    },
+    "sumber": [{ "nama": "Badan Bahasa", "url": "https://badanbahasa.kemdikbud.go.id" }]
+  },
+  {
+    "id": "mat-pbm-07",
+    "subtest": "pemahaman_bacaan_menulis",
+    "level": "Lanjutan",
+    "estimasi_menit": 14,
+    "judul": "Konjungsi Intrakalimat & Antarkalimat",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT PBM konjungsi intrakalimat antarkalimat korelatif",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Memilih kata penghubung yang tepat sesuai posisi (tengah vs awal kalimat) dan hubungan logisnya (sebab, akibat, pertentangan, penambahan).",
+    "poin_kunci": [
+      "Intrakalimat: 'tetapi', 'sedangkan', 'sehingga', 'karena', 'melainkan'.",
+      "Antarkalimat: 'Namun,', 'Akan tetapi,', 'Oleh sebab itu,', 'Sementara itu,', 'Dengan demikian,'.",
+      "Konjungsi korelatif baku: 'baik ... maupun ...', 'tidak hanya ... tetapi juga ...', 'bukan ... melainkan ...'.",
+      "Jangan menaruh konjungsi intrakalimat di awal kalimat mandiri."
+    ],
+    "contoh_kasus": {
+      "soal": "Pilih korelatif tepat: 'Ia tidak hanya pintar, ... juga rendah hati.'",
+      "pembahasan": "Pasangan 'tidak hanya' adalah 'tetapi juga'."
+    },
+    "sumber": [{ "nama": "EYD Edisi V Resmi (Kemendikdasmen)", "url": "https://ejaan.kemendikdasmen.go.id" }]
+  },
+  {
+    "id": "mat-pbm-08",
+    "subtest": "pemahaman_bacaan_menulis",
+    "level": "Lanjutan",
+    "estimasi_menit": 15,
+    "judul": "Kepaduan Paragraf, Kalimat Sumbang & Penggabungan",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT PBM kalimat sumbang tidak padu penggabungan kalimat",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Menyunting alur paragraf utuh: membuang kalimat tidak relevan, menambahkan kalimat pengisi rumpang, serta menggabungkan dua kalimat pendek secara efektif.",
+    "poin_kunci": [
+      "Kalimat sumbang selalu melenceng dari topik utama paragraf.",
+      "Penggabungan kalimat harus mempertahankan hubungan sebab-akibat/pertentangan aslinya.",
+      "Saat mengisi kalimat rumpang, periksa kalimat persis sebelum dan sesudahnya.",
+      "Jaga konsistensi istilah dan sudut pandang penulis."
+    ],
+    "contoh_kasus": {
+      "soal": "Paragraf membahas polusi udara kota, tiba-tiba 1 kalimat membahas resep makanan khas. Perannya?",
+      "pembahasan": "Kalimat sumbang (tidak padu) sehingga harus dihilangkan."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
   },
   {
     "id": "mat-pk-01",
     "subtest": "pengetahuan_kuantitatif",
-    "judul": "Aljabar, SPLDV, dan Fungsi Kuadrat (isi video ID)",
+    "level": "Dasar",
+    "estimasi_menit": 12,
+    "judul": "Sifat Bilangan, Keterbagian & Operasi Dasar",
     "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Pengetahuan Kuantitatif sifat bilangan keterbagian prima",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["pk-001", "pk-003", "pk-005"]
+    "linked_question_ids": ["pk-001"],
+    "ringkasan": "Fondasi hitung cepat PK: bilangan prima, ganjil/genap, faktor/kelipatan, sisa pembagian, serta urutan operasi bilangan.",
+    "poin_kunci": [
+      "2 adalah satu-satunya bilangan prima genap. 1 bukan bilangan prima.",
+      "Habis dibagi 3: jumlah digit kelipatan 3. Habis dibagi 4: 2 digit akhir kelipatan 4.",
+      "Habis dibagi 9: jumlah digit kelipatan 9. Habis dibagi 5: digit akhir 0 atau 5.",
+      "Ganjil ± Ganjil = Genap; Ganjil × Genap = Genap."
+    ],
+    "contoh_kasus": {
+      "soal": "Apakah 1.248 habis dibagi 3 dan 4?",
+      "pembahasan": "1+2+4+8=15 (kelipatan 3) dan 48 kelipatan 4 → Ya, habis dibagi 3 dan 4 (juga habis dibagi 12)."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
   },
   {
     "id": "mat-pk-02",
     "subtest": "pengetahuan_kuantitatif",
-    "judul": "Geometri Datar dan Peluang Dasar (isi video ID)",
+    "level": "Dasar",
+    "estimasi_menit": 14,
+    "judul": "Eksponen, Bentuk Akar & Logaritma Dasar",
     "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Pengetahuan Kuantitatif eksponen bentuk akar logaritma",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["pk-002", "pk-004"]
+    "linked_question_ids": [],
+    "ringkasan": "Sifat pangkat, penyederhanaan akar, rasionalisasi penyebut, serta konsep dasar logaritma untuk menyederhanakan persamaan PK.",
+    "poin_kunci": [
+      "aᵐ · aⁿ = aᵐ⁺ⁿ; aᵐ / aⁿ = aᵐ⁻ⁿ; (aᵐ)ⁿ = aᵐⁿ; a⁻ⁿ = 1/aⁿ.",
+      "Rasionalisasi a/√b = (a√b)/b.",
+      "ᵃlog(bc) = ᵃlog b + ᵃlog c; ᵃlog(b/c) = ᵃlog b - ᵃlog c; ᵃlog(bⁿ) = n·ᵃlog b.",
+      "Syarat logaritma: basis a > 0, a ≠ 1, numerus b > 0."
+    ],
+    "contoh_kasus": {
+      "soal": "Hitung nilai 2⁵ · 4⁻².",
+      "pembahasan": "4⁻² = (2²)⁻² = 2⁻⁴. Jadi 2⁵ · 2⁻⁴ = 2¹ = 2."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-pk-03",
+    "subtest": "pengetahuan_kuantitatif",
+    "level": "Dasar",
+    "estimasi_menit": 14,
+    "judul": "Aljabar, Pemfaktoran & SPLDV",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Pengetahuan Kuantitatif aljabar pemfaktoran SPLDV",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": ["pk-003", "pk-005"],
+    "ringkasan": "Manipulasi identitas aljabar dan penyelesaian Sistem Persamaan Linear Dua Variabel (SPLDV) secara cepat.",
+    "poin_kunci": [
+      "(a + b)² = a² + 2ab + b²; (a - b)² = a² - 2ab + b²; a² - b² = (a + b)(a - b).",
+      "Pada SPLDV, kadang tidak perlu cari x dan y terpisah—cukup jumlahkan atau kurangkan kedua persamaan.",
+      "Syarat SPLDV punya 1 solusi unik: rasio koefisien a₁/a₂ ≠ b₁/b₂.",
+      "Periksa apakah persamaan bisa dibagi konstanta agar angka lebih kecil."
+    ],
+    "contoh_kasus": {
+      "soal": "Jika x + y = 7 dan xy = 10, tentukan x² + y².",
+      "pembahasan": "x² + y² = (x + y)² - 2xy = 49 - 20 = 29."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-pk-04",
+    "subtest": "pengetahuan_kuantitatif",
+    "level": "Menengah",
+    "estimasi_menit": 15,
+    "judul": "Persamaan & Pertidaksamaan Kuadrat",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Pengetahuan Kuantitatif persamaan pertidaksamaan kuadrat",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Hubungan akar-akar (Vieta), diskriminan, serta garis bilangan tanda untuk pertidaksamaan kuadrat/pecahan.",
+    "poin_kunci": [
+      "x₁ + x₂ = -b/a dan x₁ · x₂ = c/a.",
+      "Diskriminan D = b² - 4ac: >0 (2 akar real), =0 (kembar), <0 (tanpa akar real).",
+      "Pada pertidaksamaan, jangan kali silang penyebut yang masih mengandung variabel!",
+      "Selalu balik tanda pertidaksamaan saat dikali/dibagi bilangan negatif."
+    ],
+    "contoh_kasus": {
+      "soal": "Tentukan jumlah dan hasil kali akar dari 2x² - 6x + 5 = 0.",
+      "pembahasan": "x₁ + x₂ = -(-6)/2 = 3; x₁ · x₂ = 5/2."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-pk-05",
+    "subtest": "pengetahuan_kuantitatif",
+    "level": "Menengah",
+    "estimasi_menit": 15,
+    "judul": "Fungsi, Komposisi, Invers & Grafik Parabola",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Pengetahuan Kuantitatif fungsi komposisi invers grafik kuadrat",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Menghitung domain, range, fungsi komposisi, invers, serta membaca tanda koefisien a, b, c dari sketsa parabola.",
+    "poin_kunci": [
+      "(f ∘ g)(x) = f(g(x)); (f ∘ g)⁻¹ = g⁻¹ ∘ f⁻¹.",
+      "Untuk f(x) = (ax+b)/(cx+d), invers cepatnya f⁻¹(x) = (-dx+b)/(cx-a).",
+      "Parabola membuka ke atas jika a > 0; memotong sumbu Y di (0, c).",
+      "Sumbu simetri xₚ = -b/(2a)."
+    ],
+    "contoh_kasus": {
+      "soal": "Jika f(x) = 2x + 3 dan g(x) = x - 1, hitung (f ∘ g)(4).",
+      "pembahasan": "g(4) = 3 → f(3) = 2(3) + 3 = 9."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-pk-06",
+    "subtest": "pengetahuan_kuantitatif",
+    "level": "Menengah",
+    "estimasi_menit": 15,
+    "judul": "Geometri Datar, Kesebangunan & Lingkaran",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Pengetahuan Kuantitatif geometri datar kesebangunan lingkaran",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": ["pk-002", "pk-004"],
+    "ringkasan": "Sifat sudut pada garis sejajar, kesebangunan segitiga, tripel Pythagoras, luas arsir, dan sudut pusat/keliling lingkaran.",
+    "poin_kunci": [
+      "Tripel Pythagoras: (3,4,5), (5,12,13), (7,24,25), (8,15,17).",
+      "Sudut pusat = 2 × sudut keliling untuk busur sama; hadap diameter = 90°.",
+      "Total sudut segi-n = (n - 2) × 180°.",
+      "Luas daerah arsir = luas bangun luar - luas bangun kosong."
+    ],
+    "contoh_kasus": {
+      "soal": "Segitiga siku-siku dengan sisi siku 6 cm dan 8 cm. Berapa jari-jari lingkaran luarnya?",
+      "pembahasan": "Hipotenusa = 10 cm (diameter), sehingga R = 5 cm."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-pk-07",
+    "subtest": "pengetahuan_kuantitatif",
+    "level": "Menengah",
+    "estimasi_menit": 14,
+    "judul": "Koordinat Kartesius & Persamaan Garis Lurus",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Pengetahuan Kuantitatif koordinat kartesius gradien garis lurus",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Menghitung gradien, jarak dua titik, titik tengah, dan hubungan garis sejajar atau tegak lurus.",
+    "poin_kunci": [
+      "Gradien m = (y₂ - y₁)/(x₂ - x₁). Pada ax + by + c = 0, m = -a/b.",
+      "Dua garis sejajar: m₁ = m₂. Tegak lurus: m₁ · m₂ = -1.",
+      "Jarak dua titik: √[(x₂-x₁)² + (y₂-y₁)²].",
+      "Persamaan garis melalui (x₁,y₁): y - y₁ = m(x - x₁)."
+    ],
+    "contoh_kasus": {
+      "soal": "Garis tegak lurus dengan y = 2x + 5 memiliki gradien...",
+      "pembahasan": "m₁ = 2 → m₂ = -1/2."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-pk-08",
+    "subtest": "pengetahuan_kuantitatif",
+    "level": "Lanjutan",
+    "estimasi_menit": 18,
+    "judul": "Peluang, Pencacahan, P vs Q & Kecukupan Data",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Pengetahuan Kuantitatif kecukupan data perbandingan P Q peluang",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Menaklukkan format khas PK: permutasi/kombinasi, perbandingan kuantitas P vs Q, dan kecukupan data pernyataan (1) & (2).",
+    "poin_kunci": [
+      "Permutasi (urutan penting) vs Kombinasi (urutan tidak penting).",
+      "P vs Q: uji nilai negatif, 0, pecahan (0 < x < 1), dan > 1.",
+      "Kecukupan data: uji (1) sendiri, lalu (2) sendiri, baru gabungkan jika belum cukup.",
+      "Waspadai x² = 25 yang menghasilkan 2 nilai (+5 dan -5)."
+    ],
+    "contoh_kasus": {
+      "soal": "Berapa nilai x? (1) x² = 16. (2) x > 0.",
+      "pembahasan": "Masing-masing belum cukup, tetapi digabung menghasilkan x = 4 (bersama-sama cukup)."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
   },
   {
     "id": "mat-lip-01",
     "subtest": "literasi_ilmu_pengetahuan",
-    "judul": "LIP Saintek: Sains, Kimia, Fisika, Biologi (isi video ID)",
+    "level": "Dasar",
+    "estimasi_menit": 12,
+    "judul": "Metode Ilmiah: Variabel, Grafik & Hipotesis",
     "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT literasi sains membaca grafik variabel bebas terikat",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": []
+    "linked_question_ids": [],
+    "ringkasan": "Dasar literasi sains: menentukan variabel bebas/terikat/kontrol, membaca sumbu grafik dengan akurat, dan menguji kesesuaian hipotesis.",
+    "poin_kunci": [
+      "Variabel bebas = diubah peneliti (sumbu X). Variabel terikat = diukur (sumbu Y).",
+      "Variabel kontrol dijaga sama di semua kelompok eksperimen.",
+      "Cek satuan, skala, dan legenda grafik sebelum menyimpulkan tren.",
+      "Kesimpulan valid hanya boleh bertumpu pada bukti eksperimen."
+    ],
+    "contoh_kasus": {
+      "soal": "Uji pengaruh pupuk terhadap tinggi tanaman dengan air dijaga sama. Variabel kontrol?",
+      "pembahasan": "Jumlah air (faktor yang dijaga konstan)."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
   },
   {
     "id": "mat-lip-02",
     "subtest": "literasi_ilmu_pengetahuan",
-    "judul": "LIP Soshum: Ekonomi, Sosiologi, Sejarah, Geografi (isi video ID)",
+    "level": "Menengah",
+    "estimasi_menit": 14,
+    "judul": "Fisika Kontekstual: Gerak, Gaya, Energi & Daya",
     "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT literasi sains fisika gerak energi daya kontekstual",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": []
+    "linked_question_ids": [],
+    "ringkasan": "Memahami hubungan fisis dasar dalam bacaan sains sehari-hari: kecepatan, percepatan, hukum Newton, usaha, energi, dan efisiensi.",
+    "poin_kunci": [
+      "v = s/t; F = m·a; W = F·s; P = W/t.",
+      "Energi mekanik kekal jika tidak ada gesekan: Ek + Ep = konstan.",
+      "Efisiensi = (Energi keluar / Energi masuk) × 100%.",
+      "Fokus pada arah perbandingan (berbanding lurus atau terbalik)."
+    ],
+    "contoh_kasus": {
+      "soal": "Sebuah alat listrik menggunakan 200 J energi dalam 4 detik. Berapa dayanya?",
+      "pembahasan": "P = W/t = 200/4 = 50 Watt."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-lip-03",
+    "subtest": "literasi_ilmu_pengetahuan",
+    "level": "Menengah",
+    "estimasi_menit": 14,
+    "judul": "Fisika Kontekstual: Gelombang, Cahaya & Listrik",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT literasi sains gelombang bunyi cahaya listrik",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Konsep gelombang (frekuensi, panjang gelombang), optik dasar, rangkaian listrik sederhana, serta energi terbarukan dalam konteks bacaan ilmiah.",
+    "poin_kunci": [
+      "v = λ · f (kecepatan gelombang = panjang gelombang × frekuensi).",
+      "Hukum Ohm: V = I · R; daya listrik P = V · I.",
+      "Rangkaian seri membagi tegangan; rangkaian paralel membagi arus.",
+      "Semakin tinggi frekuensi gelombang elektromagnetik, semakin besar energinya."
+    ],
+    "contoh_kasus": {
+      "soal": "Jika hambatan diperbesar dua kali pada tegangan tetap, bagaimana arusnya?",
+      "pembahasan": "I = V/R → arus menjadi setengah kali semula."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-lip-04",
+    "subtest": "literasi_ilmu_pengetahuan",
+    "level": "Menengah",
+    "estimasi_menit": 14,
+    "judul": "Kimia Kontekstual: pH, Larutan & Laju Reaksi",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT literasi sains kimia pH laju reaksi lingkungan",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Menganalisis fenomena kimia sehari-hari seperti hujan asam, netralisasi, konsentrasi larutan, katalis, dan perubahan energi reaksi.",
+    "poin_kunci": [
+      "pH < 7 asam, pH = 7 netral, pH > 7 basa.",
+      "Laju reaksi dipercepat oleh kenaikan suhu, konsentrasi, luas permukaan, dan katalis.",
+      "Reaksi eksoterm melepas panas (suhu lingkungan naik); endoterm menyerap panas.",
+      "Perubahan kimia menghasilkan zat baru; perubahan fisika hanya mengubah wujud/bentuk."
+    ],
+    "contoh_kasus": {
+      "soal": "Mengapa obat sakit maag bersifat basa?",
+      "pembahasan": "Untuk menetralkan kelebihan asam lambung (pH rendah)."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-lip-05",
+    "subtest": "literasi_ilmu_pengetahuan",
+    "level": "Menengah",
+    "estimasi_menit": 14,
+    "judul": "Biologi Kontekstual: Sel, Genetika & Ekosistem",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT literasi sains biologi sel genetika ekosistem",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Pemahaman proses hidup utama: fotosintesis, respirasi sel, pewarisan sifat sederhana, keseimbangan ekosistem, dan isu kesehatan.",
+    "poin_kunci": [
+      "Fotosintesis menyerap CO₂ + H₂O menghasilkan glukosa + O₂.",
+      "Rantai makanan: produsen → konsumen I → konsumen II → pengurai.",
+      "Imunitas aktif terbentuk dari paparan antigen/vaksin; pasif dari antibodi siap pakai.",
+      "Hilangnya satu spesies kunci dapat mengganggu keseimbangan seluruh jaring makanan."
+    ],
+    "contoh_kasus": {
+      "soal": "Jika predator puncak berkurang drastis, bagaimana populasi herbivora jangka pendek?",
+      "pembahasan": "Populasi herbivora cenderung naik karena pemangsaan berkurang."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-lip-06",
+    "subtest": "literasi_ilmu_pengetahuan",
+    "level": "Menengah",
+    "estimasi_menit": 14,
+    "judul": "Ekonomi Kontekstual: Permintaan, Penawaran & Inflasi",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT literasi soshum ekonomi permintaan penawaran inflasi",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Membaca teks ekonomi populer terkait hukum pasar, harga keseimbangan, inflasi, daya beli, dan kebijakan fiskal/moneter sederhana.",
+    "poin_kunci": [
+      "Harga naik → permintaan turun (ceteris paribus), penawaran naik.",
+      "Inflasi tinggi menggerus daya beli riil uang.",
+      "Biaya peluang adalah nilai alternatif terbaik yang dikorbankan saat memilih.",
+      "Subsidi cenderung menurunkan harga barang bagi konsumen."
+    ],
+    "contoh_kasus": {
+      "soal": "Apa dampak gagal panen beras terhadap harga keseimbangan beras?",
+      "pembahasan": "Penawaran berkurang sementara permintaan tetap sehingga harga cenderung naik."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-lip-07",
+    "subtest": "literasi_ilmu_pengetahuan",
+    "level": "Menengah",
+    "estimasi_menit": 14,
+    "judul": "Sosiologi Kontekstual: Stratifikasi & Perubahan Sosial",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT literasi soshum sosiologi stratifikasi perubahan sosial",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Menganalisis fenomena masyarakat, interaksi sosial, mobilitas sosial, ketimpangan, serta dampak teknologi dan globalisasi.",
+    "poin_kunci": [
+      "Stratifikasi sosial = pengelompokan bertingkat (vertikal). Diferensiasi = setara (horizontal).",
+      "Mobilitas sosial vertikal bisa naik (climbing) atau turun (sinking).",
+      "Perubahan sosial bisa direncanakan (agent of change) atau tidak direncanakan.",
+      "Periksa apakah teks menyoroti dampak positif, negatif, atau keduanya."
+    ],
+    "contoh_kasus": {
+      "soal": "Pengelompokan masyarakat berdasarkan suku dan agama termasuk...",
+      "pembahasan": "Diferensiasi sosial karena bersifat horizontal/setara."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-lip-08",
+    "subtest": "literasi_ilmu_pengetahuan",
+    "level": "Lanjutan",
+    "estimasi_menit": 15,
+    "judul": "Sejarah, Geografi & Evaluasi Validitas Studi",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT literasi sejarah geografi evaluasi validitas penelitian",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Menilai sumber primer vs sekunder, memahami prinsip spasial geografi, serta mengkritisi bias sampel dan kekuatan bukti penelitian untuk kebijakan.",
+    "poin_kunci": [
+      "Sumber primer berasal dari saksi sezaman; sumber sekunder berupa kajian belakangan.",
+      "Prinsip geografi: persebaran, interelasi, deskripsi, dan korologi.",
+      "Sampel terlalu kecil atau tidak acak melemahkan validitas generalisasi.",
+      "Timbang manfaat dan risiko saat mengevaluasi solusi kebijakan."
+    ],
+    "contoh_kasus": {
+      "soal": "Survei kota hanya mewawancarai 10 warga di satu kafe. Kelemahan utamanya?",
+      "pembahasan": "Sampel terlalu kecil dan tidak representatif (bias seleksi)."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
   },
   {
     "id": "mat-lbi-01",
     "subtest": "literasi_bahasa_indonesia",
-    "judul": "Menemukan Gagasan Utama dan Inferensi Teks (isi video ID)",
+    "level": "Dasar",
+    "estimasi_menit": 12,
+    "judul": "Ide Pokok, Topik & Kalimat Utama",
     "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Literasi Bahasa Indonesia ide pokok gagasan utama",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["lbi-001", "lbi-002", "lbi-005"]
+    "linked_question_ids": ["lbi-001", "lbi-002", "lbi-005"],
+    "ringkasan": "Menguasai cara cepat menemukan payung pembahasan paragraf (deduktif, induktif, campuran) tanpa membaca seluruh teks berulang kali.",
+    "poin_kunci": [
+      "Baca pertanyaan dulu sebelum memindai teks.",
+      "Ide pokok biasanya di awal (deduktif) atau akhir paragraf (induktif).",
+      "Coret opsi yang terlalu sempit (hanya 1 detail) atau terlalu luas.",
+      "Topik teks merangkum seluruh paragraf, bukan satu paragraf saja."
+    ],
+    "contoh_kasus": {
+      "soal": "Paragraf diawali 'Sampah plastik mengancam laut.' lalu memberi 3 contoh biota. Ide pokok?",
+      "pembahasan": "Ancaman sampah plastik terhadap ekosistem laut."
+    },
+    "sumber": [
+      { "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" },
+      { "nama": "KBBI Daring Resmi", "url": "https://kbbi.kemdikbud.go.id" }
+    ]
   },
   {
     "id": "mat-lbi-02",
     "subtest": "literasi_bahasa_indonesia",
-    "judul": "Sikap Penulis dan Evaluasi Kelemahan Argumen (isi video ID)",
+    "level": "Dasar",
+    "estimasi_menit": 10,
+    "judul": "Informasi Tersurat & Teknik Scanning",
     "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Literasi Bahasa Indonesia informasi tersurat scanning",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["lbi-003", "lbi-004"]
+    "linked_question_ids": [],
+    "ringkasan": "Menemukan fakta spesifik secara akurat di dalam bacaan panjang dengan teknik scanning kata kunci (nama, tahun, angka, istilah).",
+    "poin_kunci": [
+      "Cari kata kunci unik di pertanyaan lalu sapu cepat paragraf.",
+      "Baca 1 kalimat penuh sebelum dan sesudah kata kunci agar tidak salah tafsir.",
+      "Waspadai kata negatif di soal ('kecuali', 'tidak sesuai').",
+      "Bandingkan angka dan syarat di opsi dengan kalimat asli."
+    ],
+    "contoh_kasus": {
+      "soal": "Mengapa opsi dengan kata sama persis bisa tetap salah pada soal tersurat?",
+      "pembahasan": "Karena sering dibalik subjek/predikatnya atau diubah kata 'sebagian' menjadi 'semua'."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-lbi-03",
+    "subtest": "literasi_bahasa_indonesia",
+    "level": "Menengah",
+    "estimasi_menit": 14,
+    "judul": "Inferensi Teks & Makna Tersirat",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Literasi Bahasa Indonesia inferensi makna tersirat",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Menarik simpulan logis dari petunjuk teks meskipun tidak ditulis secara eksplisit.",
+    "poin_kunci": [
+      "Inferensi harus berakar pada bukti teks, bukan spekulasi pribadi.",
+      "Amati hubungan sebab-akibat dan kontras antarkalimat.",
+      "Hindari opsi bermakna ekstrem yang tidak didukung teks.",
+      "Uji: apakah kesimpulan ini tetap masuk akal jika teks benar?"
+    ],
+    "contoh_kasus": {
+      "soal": "'Setelah lampu jalan ditambah, aktivitas warga malam hari meningkat pesat.' Tersiratnya?",
+      "pembahasan": "Penerangan meningkatkan rasa aman atau kenyamanan beraktivitas di malam hari."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-lbi-04",
+    "subtest": "literasi_bahasa_indonesia",
+    "level": "Menengah",
+    "estimasi_menit": 12,
+    "judul": "Tujuan Penulis & Fungsi Paragraf",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Literasi Bahasa Indonesia tujuan penulis fungsi paragraf",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Mengidentifikasi maksud utama teks (menjelaskan, meyakinkan, mengkritik, membandingkan) dan peran tiap paragraf dalam alur tulisan.",
+    "poin_kunci": [
+      "Eksposisi: menjelaskan/menginformasikan secara objektif.",
+      "Argumentasi/Persuasi: meyakinkan pembaca dengan bukti/alasan.",
+      "Paragraf pembuka biasanya memberi latar belakang masalah; penutup memberi simpulan/rekomendasi.",
+      "Perhatikan diksi bernuansa ajakan atau evaluasi."
+    ],
+    "contoh_kasus": {
+      "soal": "Teks berisi data bahaya begadang diakhiri saran tidur 7 jam. Tujuan utama penulis?",
+      "pembahasan": "Mengajak/mengimbau pembaca menjaga durasi tidur yang sehat."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-lbi-05",
+    "subtest": "literasi_bahasa_indonesia",
+    "level": "Menengah",
+    "estimasi_menit": 12,
+    "judul": "Rujukan Kata & Kepaduan Wacana",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Literasi Bahasa Indonesia rujukan kata pronomina kohesi",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Melacak kata tunjuk dan kata ganti ('hal tersebut', 'mereka', 'ia', '-nya', 'itu') untuk menjaga ketepatan pemahaman wacana.",
+    "poin_kunci": [
+      "Substitusikan frasa kandidat langsung ke posisi pronomina.",
+      "Pastikan kesesuaian jumlah (tunggal vs jamak) dan kategori (orang vs peristiwa).",
+      "Kata tunjuk 'hal ini' biasanya merujuk ke satu klausa/peristiwa penuh sebelumnya.",
+      "Cek kalimat tepat sebelum kata rujukan."
+    ],
+    "contoh_kasus": {
+      "soal": "'Penggunaan plastik sekali pakai meningkat. Hal ini mencemari sungai.' Apa rujukan 'Hal ini'?",
+      "pembahasan": "Merujuk pada 'meningkatnya penggunaan plastik sekali pakai'."
+    },
+    "sumber": [{ "nama": "EYD Edisi V Resmi", "url": "https://ejaan.kemendikdasmen.go.id" }]
+  },
+  {
+    "id": "mat-lbi-06",
+    "subtest": "literasi_bahasa_indonesia",
+    "level": "Menengah",
+    "estimasi_menit": 14,
+    "judul": "Teks Sastra: Watak, Konflik & Amanat",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Literasi Bahasa Indonesia teks sastra cerpen amanat watak",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Menganalisis kutipan fiksi/cerpen/novel: penokohan, latar suasana, konflik batin maupun sosial, serta nilai moral/amanat.",
+    "poin_kunci": [
+      "Watak terbaca dari ucapan, tindakan, dan reaksi tokoh lain.",
+      "Konflik batin = gejolak di dalam diri; konflik sosial = benturan antartokoh/norma.",
+      "Amanat erat kaitannya dengan cara tokoh menyelesaikan konflik.",
+      "Perhatikan bahasa kiasan dan simbol dalam kutipan sastra."
+    ],
+    "contoh_kasus": {
+      "soal": "Tokoh diam-diam membantu temannya tanpa menceritakan ke siapa pun. Wataknya?",
+      "pembahasan": "Peduli, tulus, dan rendah hati."
+    },
+    "sumber": [{ "nama": "Badan Bahasa", "url": "https://badanbahasa.kemdikbud.go.id" }]
+  },
+  {
+    "id": "mat-lbi-07",
+    "subtest": "literasi_bahasa_indonesia",
+    "level": "Lanjutan",
+    "estimasi_menit": 14,
+    "judul": "Sikap Penulis & Nada Bahasa",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Literasi Bahasa Indonesia sikap penulis nada opini",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": ["lbi-003"],
+    "ringkasan": "Menilai keberpihakan dan emosi penulis melalui pilihan kata (netral, mendukung, skeptis, prihatin, atau kritis).",
+    "poin_kunci": [
+      "Perhatikan kata bernilai rasa: 'ironisnya', 'sayangnya' (kritis/prihatin); 'patut diapresiasi' (mendukung).",
+      "Berita lugas umumnya bernada objektif/netral.",
+      "Nada berimbang biasanya memuat pujian sekaligus catatan kekurangan.",
+      "Jangan tertukar antara sikap penulis dan sikap tokoh yang dikutip."
+    ],
+    "contoh_kasus": {
+      "soal": "'Langkah itu positif, namun pengawasannya masih sangat lemah.' Sikap penulis?",
+      "pembahasan": "Kritis konstruktif / berimbang."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-lbi-08",
+    "subtest": "literasi_bahasa_indonesia",
+    "level": "Lanjutan",
+    "estimasi_menit": 15,
+    "judul": "Evaluasi Argumen & Perbandingan Dua Teks",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Literasi Bahasa Indonesia perbandingan dua teks evaluasi argumen",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": ["lbi-004"],
+    "ringkasan": "Menemukan titik persamaan, perbedaan, dan kekuatan/kelemahan bukti ketika dua bacaan membahas topik yang sama dari sudut berbeda.",
+    "poin_kunci": [
+      "Catat klaim utama Teks 1 dan Teks 2 dalam 1 baris masing-masing.",
+      "Cek apakah keduanya saling mendukung, bertentangan, atau saling melengkapi.",
+      "Argumen tanpa data/sumber kredibel cenderung lebih lemah.",
+      "Waspadai generalisasi tergesa-gesa dalam kesimpulan penulis."
+    ],
+    "contoh_kasus": {
+      "soal": "Teks 1 fokus pada keuntungan ekonomi tambang; Teks 2 fokus pada kerusakan sungai. Hubungannya?",
+      "pembahasan": "Menyoroti dua sudut pandang berbeda (ekonomi vs lingkungan) atas isu yang sama."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
   },
   {
     "id": "mat-lbe-01",
     "subtest": "literasi_bahasa_inggris",
-    "judul": "Main Idea, Vocabulary, and Pronoun Reference (isi video ID)",
+    "level": "Dasar",
+    "estimasi_menit": 12,
+    "judul": "Main Idea & Passage Topic",
     "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Literasi Bahasa Inggris main idea passage topic",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["lbe-001", "lbe-002", "lbe-005"]
+    "linked_question_ids": ["lbe-001"],
+    "ringkasan": "Menentukan gagasan utama keseluruhan bacaan atau paragraf tunggal dengan membaca kalimat pembuka dan penutup secara strategis.",
+    "poin_kunci": [
+      "Skim kalimat pertama dan terakhir tiap paragraf untuk menangkap benang merah.",
+      "Hindari opsi yang hanya mengulang satu detail contoh (too narrow).",
+      "Hindari opsi yang melebar di luar isi bacaan (too broad).",
+      "Cek kata kunci yang paling sering muncul lintas paragraf."
+    ],
+    "contoh_kasus": {
+      "soal": "Pertanyaan umum: 'What is the passage mainly about?'",
+      "pembahasan": "Pilih jawaban yang merangkum seluruh paragraf tanpa memotong atau menambah ide luar."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
   },
   {
     "id": "mat-lbe-02",
     "subtest": "literasi_bahasa_inggris",
-    "judul": "Inference and Author's Tone Analysis (isi video ID)",
+    "level": "Dasar",
+    "estimasi_menit": 10,
+    "judul": "Specific Detail & Scanning Facts",
     "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Literasi Bahasa Inggris specific detail scanning",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["lbe-003", "lbe-004"]
+    "linked_question_ids": ["lbe-002"],
+    "ringkasan": "Menemukan informasi tersurat secara cepat untuk pertanyaan 'According to the passage...', 'Which is NOT true...', atau detail angka/tanggal.",
+    "poin_kunci": [
+      "Scan nama diri, angka, tahun, atau istilah unik di teks.",
+      "Baca 1 kalimat penuh di sekitar kata kunci.",
+      "Waspadai distractor dengan kata sama namun makna dibalik.",
+      "Pada soal 'EXCEPT/NOT', eliminasi satu per satu pernyataan yang benar di teks."
+    ],
+    "contoh_kasus": {
+      "soal": "Teks menyebut 'almost half of respondents'. Opsi 'majority of respondents'?",
+      "pembahasan": "Salah — 'almost half' (<50%) berbeda dengan 'majority' (>50%)."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-lbe-03",
+    "subtest": "literasi_bahasa_inggris",
+    "level": "Dasar",
+    "estimasi_menit": 10,
+    "judul": "Pronoun Reference & Antecedents",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Literasi Bahasa Inggris pronoun reference it they",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": ["lbe-005"],
+    "ringkasan": "Melacak kata benda yang dirujuk oleh it, they, them, this, those, which, maupun its di kalimat sebelumnya.",
+    "poin_kunci": [
+      "Cocokkan jumlah tunggal/jamak (it/this = singular, they/those = plural).",
+      "Substitusikan opsi ke dalam posisi pronoun untuk menguji kelogisan kalimat.",
+      "Biasanya antecedent berada di kalimat yang sama atau tepat sebelumnya.",
+      "Periksa apakah pronoun merujuk subjek atau objek kalimat."
+    ],
+    "contoh_kasus": {
+      "soal": "'Solar panels store energy on sunny days. They lower electricity bills.' 'They' refers to...",
+      "pembahasan": "'Solar panels' (jamak terdekat yang logis menurunkan tagihan listrik)."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-lbe-04",
+    "subtest": "literasi_bahasa_inggris",
+    "level": "Menengah",
+    "estimasi_menit": 12,
+    "judul": "Vocabulary in Context & Synonyms",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Literasi Bahasa Inggris vocabulary in context synonym",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Menebak arti kata sulit dalam bacaan menggunakan petunjuk konteks (contrast, definition, example, cause-effect) tanpa harus menghafal seluruh kamus.",
+    "poin_kunci": [
+      "Contrast clue: 'however', 'although', 'unlike'.",
+      "Example clue: 'such as', 'for instance', 'including'.",
+      "Pastikan part of speech (noun/verb/adj/adv) sama dengan kata soal.",
+      "Coba masukkan sinonim ke kalimat asli untuk mengecek rasa bahasa."
+    ],
+    "contoh_kasus": {
+      "soal": "'Although the desert looks barren, resilient plants survive.' Meaning of 'resilient'?",
+      "pembahasan": "Able to endure / strong (karena tetap bertahan meski di gurun)."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-lbe-05",
+    "subtest": "literasi_bahasa_inggris",
+    "level": "Menengah",
+    "estimasi_menit": 12,
+    "judul": "Paraphrasing & Sentence Restatement",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Literasi Bahasa Inggris paraphrasing restatement",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Memilih kalimat ulang yang mempertahankan seluruh makna penting kalimat asli dengan kosakata dan struktur berbeda.",
+    "poin_kunci": [
+      "Pastikan tidak ada fakta penting atau syarat ('only', 'unless', 'rarely') yang hilang.",
+      "Hindari opsi yang menambah opini baru.",
+      "Waspadai perubahan kalimat aktif ↔ pasif atau sebab ↔ akibat.",
+      "Pecah kalimat panjang menjadi klausa inti sebelum membandingkan opsi."
+    ],
+    "contoh_kasus": {
+      "soal": "'Unless treated early, the infection spreads rapidly.'",
+      "pembahasan": "Setara dengan: 'Early treatment prevents the infection from spreading quickly.'"
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-lbe-06",
+    "subtest": "literasi_bahasa_inggris",
+    "level": "Menengah",
+    "estimasi_menit": 15,
+    "judul": "Inference & Implied Meaning",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Literasi Bahasa Inggris inference implied meaning",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": ["lbe-003"],
+    "ringkasan": "Menarik kesimpulan tersirat dari petunjuk dalam teks ('It can be inferred...', 'The author implies...').",
+    "poin_kunci": [
+      "Jangan pilih kalimat yang disalin mentah jika ditanya tersirat.",
+      "Hati-hati extreme words: 'always', 'never', 'all', 'completely'.",
+      "Pilih simpulan yang paling dekat dan logis dengan bukti teks.",
+      "Hubungkan dua fakta berdekatan untuk menangkap implikasinya."
+    ],
+    "contoh_kasus": {
+      "soal": "'Remote calls replaced most flights at the firm.' Inferred?",
+      "pembahasan": "The firm likely reduced travel costs or carbon emissions from business trips."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-lbe-07",
+    "subtest": "literasi_bahasa_inggris",
+    "level": "Menengah",
+    "estimasi_menit": 14,
+    "judul": "Author's Purpose & Text Organization",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Literasi Bahasa Inggris author purpose text organization",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Mengenali tujuan penulisan (to inform, argue, compare, warn) serta pola organisasi teks (cause-effect, problem-solution, chronological, preceding/following paragraph).",
+    "poin_kunci": [
+      "Cek verba utama opsi: explain, persuade, criticize, illustrate, compare.",
+      "Preceding paragraph terhubung dengan kalimat pertama teks; following paragraph dengan kalimat terakhir.",
+      "Problem-solution biasanya memaparkan isu lalu menutup dengan rekomendasi.",
+      "Transisi 'similarly', 'in contrast', 'consequently' menyingkap struktur teks."
+    ],
+    "contoh_kasus": {
+      "soal": "Paragraf 1 menjelaskan masalah macet, Paragraf 2 membahas bus listrik. Polanya?",
+      "pembahasan": "Problem and solution."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-lbe-08",
+    "subtest": "literasi_bahasa_inggris",
+    "level": "Lanjutan",
+    "estimasi_menit": 15,
+    "judul": "Author's Tone, Attitude & Two-Text Comparison",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Literasi Bahasa Inggris author tone attitude thread comparison",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": ["lbe-004"],
+    "ringkasan": "Menganalisis sikap emosional penulis (objective, optimistic, skeptical, cautionary) dan membandingkan posisi dua teks atau utas opini.",
+    "poin_kunci": [
+      "Kenali kosakata tone: neutral, enthusiastic, skeptical, concerned, sarcastic, supportive.",
+      "Cari kata penunjuk sikap seperti 'unfortunately', 'remarkably', 'yet', 'merely'.",
+      "Pada dua teks/thread, petakan siapa yang setuju, menentang, atau memberi catatan tambahan.",
+      "Nilai keseluruhan teks, bukan hanya satu kalimat kutipan."
+    ],
+    "contoh_kasus": {
+      "soal": "'While promising, rushing untested medicine risks patient safety.' Tone?",
+      "pembahasan": "Cautious / concerned."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
   },
   {
     "id": "mat-pm-01",
     "subtest": "penalaran_matematika",
-    "judul": "Statistika, Perbandingan, dan Aritmetika Sosial (isi video ID)",
+    "level": "Dasar",
+    "estimasi_menit": 14,
+    "judul": "Perbandingan Senilai & Berbalik Nilai",
     "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Penalaran Matematika perbandingan senilai berbalik nilai",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["pm-001", "pm-002", "pm-005"]
+    "linked_question_ids": ["pm-001"],
+    "ringkasan": "Membedakan dua variabel yang naik-turun searah (senilai) versus berlawanan arah (berbalik nilai) dalam konteks cerita nyata.",
+    "poin_kunci": [
+      "Senilai: a₁/b₁ = a₂/b₂ (jarak ↔ bensin, jumlah barang ↔ harga).",
+      "Berbalik nilai: a₁·b₁ = a₂·b₂ (jumlah pekerja ↔ waktu, kecepatan ↔ waktu).",
+      "Cek apakah ada pekerjaan terhenti di tengah jalan (sisa beban = pekerja × sisa hari).",
+      "Samakan satuan sebelum menyusun persamaan."
+    ],
+    "contoh_kasus": {
+      "soal": "6 pekerja selesai 10 hari. Berapa hari jika dikerjakan 12 pekerja?",
+      "pembahasan": "Berbalik nilai: 6 × 10 = 12 × t → t = 5 hari."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
   },
   {
     "id": "mat-pm-02",
     "subtest": "penalaran_matematika",
-    "judul": "KPK Terapan, Geometri, dan Debit Air (isi video ID)",
+    "level": "Dasar",
+    "estimasi_menit": 14,
+    "judul": "Persentase, Diskon Bertingkat & Aritmetika Sosial",
     "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Penalaran Matematika diskon bertingkat untung rugi bunga",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["pm-003", "pm-004"]
+    "linked_question_ids": ["pm-002", "pm-005"],
+    "ringkasan": "Menghitung diskon ganda, pajak, untung/rugi, bunga tunggal, dan cicilan dalam masalah keuangan sehari-hari.",
+    "poin_kunci": [
+      "Diskon 20% + 10% ⇒ bayar 0,8 × 0,9 = 0,72 (diskon total 28%, bukan 30%).",
+      "Persentase untung/rugi selalu berdasar HARGA BELI awal.",
+      "Pajak/PPN menambah harga akhir: total = harga × (1 + tarif).",
+      "Bunga tunggal: I = M · r · t."
+    ],
+    "contoh_kasus": {
+      "soal": "Harga Rp200.000 diskon 25% lalu 20%. Harga akhir?",
+      "pembahasan": "200.000 × 0,75 × 0,8 = Rp120.000."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-pm-03",
+    "subtest": "penalaran_matematika",
+    "level": "Menengah",
+    "estimasi_menit": 15,
+    "judul": "Statistika Terapan: Mean, Median, Modus & Kuartil",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Penalaran Matematika statistika rata-rata median kuartil",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Menghitung ukuran pemusatan & penyebaran data tunggal maupun berkelompok, termasuk rata-rata gabungan dan efek perubahan data.",
+    "poin_kunci": [
+      "Gunakan total (Σ = x̄ · n) saat menambah/menghapus anggota kelompok.",
+      "Urutkan data dulu sebelum mencari median dan kuartil.",
+      "Tambah konstanta k: mean/median +k, jangkauan tetap.",
+      "Kali konstanta k: mean/median/jangkauan semuanya ×k."
+    ],
+    "contoh_kasus": {
+      "soal": "Rata-rata 4 siswa 75. Tambah 1 siswa rata-rata jadi 78. Nilai siswa baru?",
+      "pembahasan": "5×78 - 4×75 = 390 - 300 = 90."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-pm-04",
+    "subtest": "penalaran_matematika",
+    "level": "Menengah",
+    "estimasi_menit": 14,
+    "judul": "Interpretasi Tabel, Grafik & Diagram Lingkaran",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Penalaran Matematika membaca tabel grafik diagram lingkaran",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Menerjemahkan data visual (diagram batang, garis, lingkaran dalam derajat/persen, tabel silang) menjadi informasi matematis.",
+    "poin_kunci": [
+      "Diagram lingkaran: total 360° setara 100%.",
+      "Periksa apakah nilai di sumbu Y dalam ribuan, jutaan, atau persen.",
+      "Kenaikan persen = [(baru - lama) / lama] × 100%.",
+      "Cek label kolom/baris pada tabel silang sebelum menjumlah."
+    ],
+    "contoh_kasus": {
+      "soal": "Sektor diagram lingkaran 90° dari total 240 siswa mewakili berapa siswa?",
+      "pembahasan": "(90/360) × 240 = 60 siswa."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-pm-05",
+    "subtest": "penalaran_matematika",
+    "level": "Menengah",
+    "estimasi_menit": 14,
+    "judul": "KPK/FPB Terapan & Masalah Penjadwalan",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Penalaran Matematika KPK FPB penjadwalan",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": ["pm-003"],
+    "ringkasan": "Menentukan waktu pertemuan berulang (KPK), pembagian paket sama rata terbesar (FPB), serta hari/tanggal menggunakan konsep sisa bagi (modulo 7).",
+    "poin_kunci": [
+      "KPK: lampu berkedip bersama / bus berangkat bersamaan lagi.",
+      "FPB: membagi barang ke bungkus terbanyak tanpa sisa.",
+      "Perhitungan hari: ambil sisa bagi 7 (modulo 7).",
+      "Perhatikan jumlah hari tiap bulan (28/29/30/31) saat melompat tanggal."
+    ],
+    "contoh_kasus": {
+      "soal": "Lampu A menyala tiap 6 detik, B tiap 8 detik. Kapan menyala bersamaan lagi?",
+      "pembahasan": "KPK(6, 8) = 24 detik."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-pm-06",
+    "subtest": "penalaran_matematika",
+    "level": "Menengah",
+    "estimasi_menit": 15,
+    "judul": "Kecepatan, Waktu, Jarak & Debit Air",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Penalaran Matematika kecepatan berpapasan menyusul debit air",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": ["pm-004"],
+    "ringkasan": "Menyelesaikan soal perjalanan (berpapasan, menyusul, kecepatan rata-rata) dan debit pengisian tangki oleh beberapa keran.",
+    "poin_kunci": [
+      "Kecepatan rata-rata = Total jarak / Total waktu (bukan rata-rata angka kecepatan!).",
+      "Berpapasan: t = s / (v₁ + v₂). Menyusul: t = Δs / (v_cepat - v_lambat).",
+      "Kerja/keran gabungan: 1/t = 1/t₁ + 1/t₂.",
+      "1 liter = 1 dm³; 1 m³ = 1.000 liter."
+    ],
+    "contoh_kasus": {
+      "soal": "Keran A mengisi penuh 6 jam, B mengisi 3 jam. Waktu jika dibuka bersama?",
+      "pembahasan": "1/t = 1/6 + 1/3 = 1/2 → t = 2 jam."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-pm-07",
+    "subtest": "penalaran_matematika",
+    "level": "Lanjutan",
+    "estimasi_menit": 15,
+    "judul": "Barisan, Deret & Pertumbuhan Eksponensial",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Penalaran Matematika barisan deret aritmetika geometri",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Memodelkan pertumbuhan populasi, bunga majemuk, peluruhan, atau susunan kursi gedung memakai rumus aritmetika dan geometri.",
+    "poin_kunci": [
+      "Aritmetika (selisih tetap b): Uₙ = a + (n-1)b; Sₙ = (n/2)(a + Uₙ).",
+      "Geometri (rasio tetap r): Uₙ = a · rⁿ⁻¹.",
+      "Bunga majemuk: Mₙ = M₀ · (1 + r)ⁿ.",
+      "Tulis 3–4 suku pertama agar tidak salah menentukan nilai n."
+    ],
+    "contoh_kasus": {
+      "soal": "Bakteri membelah jadi 2 tiap 20 menit. Dari 5 bakteri, berapa setelah 1 jam?",
+      "pembahasan": "1 jam = 3 kali pembelahan → 5 × 2³ = 40 bakteri."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+  },
+  {
+    "id": "mat-pm-08",
+    "subtest": "penalaran_matematika",
+    "level": "Lanjutan",
+    "estimasi_menit": 18,
+    "judul": "Geometri Ruang, Optimasi & Peluang Kontekstual",
+    "youtube_video_id": "",
+    "youtube_search_query": "UTBK SNBT Penalaran Matematika geometri ruang optimasi peluang",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": [],
+    "ringkasan": "Mengubah masalah kemasan, tangki, lintasan terpendek, keuntungan maksimum, dan peluang kejadian majemuk menjadi model matematika.",
+    "poin_kunci": [
+      "Volume prisma/tabung = Luas alas × t; limas/kerucut = (1/3) × Luas alas × t; bola = (4/3)πr³.",
+      "Optimasi kuadrat: nilai maksimum/minimum dicapai saat x = -b/(2a).",
+      "Gunakan peluang komplemen 1 - P(sebaliknya) jika kasus positif terlalu banyak.",
+      "Buat sketsa sederhana agar tidak ada sisi yang terlewat saat menghitung luas permukaan."
+    ],
+    "contoh_kasus": {
+      "soal": "Dua dadu dilempar. Peluang jumlah mata dadu bukan 12?",
+      "pembahasan": "P(12) = 1/36 → P(bukan 12) = 1 - 1/36 = 35/36."
+    },
+    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
   }
 ]

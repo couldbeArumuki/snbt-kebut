@@ -11,8 +11,10 @@ import {
 
 const DB_NAME = 'snbt-kebut-db';
 const DB_VERSION = 1;
-const SEED_BANK_VERSION = '2026-12-21-katkiel-v5-bs-clean';
+const SEED_BANK_VERSION = '2026-12-21-katkiel-v7-clean-formatting';
 const SEED_BANK_KEY = 'snbt_kebut_seed_bank_ver';
+const SEED_MATERI_VERSION = '2026-12-21-materi-v3-complete-64';
+const SEED_MATERI_KEY = 'snbt_kebut_seed_materi_ver';
 
 export const STORES = {
   SUBTESTS: 'subtests',
@@ -106,50 +108,70 @@ export async function ensureSeeded() {
   }
 
   const existingQuestions = await getAllRecords(db, STORES.QUESTIONS);
-  if (loadedSeedVer !== SEED_BANK_VERSION) {
-    // Hapus soal seed lama saat versi bank soal berubah (pertahankan soal hasil impor manual)
-    for (const q of existingQuestions) {
-      if (q.source !== 'imported') {
-        await deleteRecord(db, STORES.QUESTIONS, q.id);
-      }
-    }
-    await deleteRecord(db, STORES.ACTIVE_QUIZ, 'current');
-  }
+  const needsReseed = existingQuestions.length === 0 || loadedSeedVer !== SEED_BANK_VERSION;
 
-  const remainingQuestions = loadedSeedVer !== SEED_BANK_VERSION
-    ? await getAllRecords(db, STORES.QUESTIONS)
-    : existingQuestions;
-
-  if (remainingQuestions.length === 0 || loadedSeedVer !== SEED_BANK_VERSION) {
-    const existingIds = new Set(remainingQuestions.map((q) => q.id));
+  if (needsReseed) {
+    // Ambil semua file soal lebih dulu sebelum menyentuh IndexedDB agar fetch yang gagal tidak pernah mengosongkan bank soal.
+    const importedQuestions = existingQuestions.filter((q) => q.source === 'imported');
+    const importedIds = new Set(importedQuestions.map((q) => q.id));
     const allSeedQuestions = [];
-    for (const subtest of subtests) {
-      try {
-        const res = await fetch(`./assets/questions/${subtest.id}.json`);
-        if (res.ok) {
-          const list = await res.json();
-          for (const q of list) {
-            if (!existingIds.has(q.id) || q.source === 'seed') {
-              allSeedQuestions.push({ ...q, source: 'seed' });
-            }
+    let allFetchesOk = true;
+
+    const results = await Promise.all(
+      subtests.map(async (subtest) => {
+        try {
+          const res = await fetch(`./assets/questions/${subtest.id}.json`);
+          if (!res.ok) {
+            console.warn(`Gagal memuat soal ${subtest.id}: HTTP ${res.status}`);
+            return { ok: false, list: [] };
           }
+          const list = await res.json();
+          if (!Array.isArray(list)) {
+            return { ok: false, list: [] };
+          }
+          return { ok: true, list };
+        } catch (err) {
+          console.warn(`Gagal fetch soal ${subtest.id}:`, err);
+          return { ok: false, list: [] };
         }
-      } catch (err) {
-        console.warn(`Lewati seed pertanyaan ${subtest.id}:`, err);
+      })
+    );
+
+    for (const r of results) {
+      if (!r.ok) {
+        allFetchesOk = false;
+        continue;
+      }
+      for (const q of r.list) {
+        if (!importedIds.has(q.id)) {
+          allSeedQuestions.push({ ...q, source: 'seed' });
+        }
       }
     }
+
     if (allSeedQuestions.length > 0) {
-      await putManyRecords(db, STORES.QUESTIONS, allSeedQuestions);
-    }
-    try {
-      localStorage.setItem(SEED_BANK_KEY, SEED_BANK_VERSION);
-    } catch {
-      // Abaikan
+      // Hapus hanya jika semua file berhasil dimuat, lalu tulis ulang seluruh soal seed + impor dalam satu batch.
+      if (allFetchesOk) {
+        await clearStore(db, STORES.QUESTIONS);
+        await putManyRecords(db, STORES.QUESTIONS, [...allSeedQuestions, ...importedQuestions]);
+        if (loadedSeedVer !== SEED_BANK_VERSION) {
+          await deleteRecord(db, STORES.ACTIVE_QUIZ, 'current');
+        }
+        try {
+          localStorage.setItem(SEED_BANK_KEY, SEED_BANK_VERSION);
+        } catch {
+          // Abaikan
+        }
+      } else {
+        // Tetap simpan hasil yang berhasil dimuat tanpa menandai versi selesai agar reload berikutnya melengkapi sisanya.
+        await putManyRecords(db, STORES.QUESTIONS, allSeedQuestions);
+      }
     }
   }
 
   const existingMateri = await getAllRecords(db, STORES.MATERI);
-  if (existingMateri.length === 0 || loadedSeedVer !== SEED_BANK_VERSION) {
+  const loadedMateriVer = localStorage.getItem(SEED_MATERI_KEY);
+  if (existingMateri.length === 0 || loadedMateriVer !== SEED_MATERI_VERSION) {
     try {
       const mRes = await fetch('./assets/materi.json');
       if (mRes.ok) {
@@ -158,7 +180,13 @@ export async function ensureSeeded() {
         const normalizedMateri = materiList.map((m, idx) => {
           const prev = existingMateriMap.get(m.id);
           if (prev) {
-            return { ...prev, order: idx };
+            return {
+              ...m,
+              status: prev.status || m.status || 'belum',
+              catatan: typeof prev.catatan === 'string' ? prev.catatan : (m.catatan || ''),
+              youtube_video_id: (prev.youtube_video_id || '').trim() || (m.youtube_video_id || '').trim(),
+              order: idx
+            };
           }
           return {
             status: 'belum',
@@ -170,6 +198,11 @@ export async function ensureSeeded() {
           };
         });
         await putManyRecords(db, STORES.MATERI, normalizedMateri);
+        try {
+          localStorage.setItem(SEED_MATERI_KEY, SEED_MATERI_VERSION);
+        } catch {
+          // Abaikan
+        }
       }
     } catch (err) {
       console.warn('Gagal seed materi.json:', err);

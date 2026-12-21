@@ -11,7 +11,7 @@ import {
 import { checkAnswerCorrect, formatAnswerForDisplay } from '../domain/quizEngine.js';
 import { reconcileMotivationState } from '../domain/motivation.js';
 import { vibrateTap, vibrateSuccess } from '../services/haptics.js';
-import { playTap, playCorrect, playWrong } from '../services/sound.js';
+import { playTap, playCorrect, playWrong, playComplete } from '../services/sound.js';
 import {
   escapeHtml,
   formatDuration,
@@ -21,6 +21,7 @@ import {
   renderLoadingSkeleton,
   showToast
 } from './components.js';
+import { getIconSvg } from './icons.js';
 
 function isQuestionAnswered(item, answer) {
   if (item.tipe === 'benar_salah') {
@@ -108,12 +109,50 @@ export async function renderQuizView(container, navigate) {
     }
   };
 
+  const onKeyDown = (e) => {
+    const tag = (e.target?.tagName || '').toUpperCase();
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (document.getElementById('modal-root')?.children.length > 0) return;
+
+    const { startIndex, endIndex } = getStageBounds();
+    const item = state.items[state.currentIndex];
+    if (!item) return;
+
+    if (e.key === 'ArrowLeft' && state.currentIndex > startIndex) {
+      e.preventDefault();
+      container.querySelector('#prev-btn')?.click();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      if (state.currentIndex < endIndex) {
+        container.querySelector('#next-btn')?.click();
+      }
+    } else if (e.key.toLowerCase() === 'f') {
+      e.preventDefault();
+      container.querySelector('#flag-btn')?.click();
+    } else if (/^[1-5]$/.test(e.key) && (item.tipe === 'pilihan_ganda' || item.tipe === 'pilihan_majemuk_kompleks')) {
+      const idx = Number(e.key) - 1;
+      const optBtn = container.querySelector(`[data-opt-idx="${idx}"]`);
+      if (optBtn) {
+        e.preventDefault();
+        optBtn.click();
+      }
+    } else if (e.key === 'Enter' && e.target?.tagName !== 'BUTTON') {
+      const checkBtn = container.querySelector('#check-instant-btn');
+      if (checkBtn && !checkBtn.disabled) {
+        e.preventDefault();
+        checkBtn.click();
+      }
+    }
+  };
+
   const cleanup = () => {
     if (timerIntervalId) {
       clearInterval(timerIntervalId);
       timerIntervalId = null;
     }
     document.removeEventListener('visibilitychange', onVisibilityChange);
+    document.removeEventListener('keydown', onKeyDown);
     window.removeEventListener('hashchange', cleanup);
   };
 
@@ -127,6 +166,7 @@ export async function renderQuizView(container, navigate) {
   };
 
   document.addEventListener('visibilitychange', onVisibilityChange);
+  document.addEventListener('keydown', onKeyDown);
   window.addEventListener('hashchange', cleanup, { once: true });
 
   const advanceToNextTryoutStage = async (autoTimeout = false) => {
@@ -282,6 +322,7 @@ export async function renderQuizView(container, navigate) {
 
       await clearActiveQuiz();
       vibrateSuccess();
+      playComplete();
       if (autoTimeout) {
         showToast('Waktu habis! Sesi otomatis diselesaikan.');
       } else if (motRes?.leveledUp) {
@@ -536,16 +577,23 @@ export async function renderQuizView(container, navigate) {
       `;
     }
 
+    const bsTotalRows = Array.isArray(item.pernyataan) ? item.pernyataan.length : 0;
+    const bsPickedRows = Array.isArray(currentAnswer)
+      ? currentAnswer.filter((v) => v === 'Benar' || v === 'Salah').length
+      : 0;
     const bsAllPicked = item.tipe !== 'benar_salah' || isQuestionAnswered(item, currentAnswer);
+    const checkBtnLabel = item.tipe === 'benar_salah' && !bsAllPicked
+      ? `Pilih semua pernyataan (${bsPickedRows}/${bsTotalRows})`
+      : 'Cek Jawaban & Pembahasan';
     const instantCheckBtn = (isInstant && !isRevealed && item.tipe !== 'pilihan_ganda')
-      ? `<button type="button" class="btn btn-primary btn-full" id="check-instant-btn" style="margin-top:12px;" ${!bsAllPicked && item.tipe === 'benar_salah' ? 'disabled' : ''}>Cek Jawaban & Pembahasan</button>`
+      ? `<button type="button" class="btn btn-primary btn-full" id="check-instant-btn" style="margin-top:12px;" ${!bsAllPicked && item.tipe === 'benar_salah' ? 'disabled' : ''}>${checkBtnLabel}</button>`
       : '';
 
     const instantFeedbackHtml = isRevealed ? `
       <div class="instant-feedback-box ${isCurCorrect ? 'ok' : 'bad'}">
         <div class="row-between" style="margin-bottom:6px;">
-          <strong>${isCurCorrect ? 'Benar!' : 'Kurang tepat'}</strong>
-          <span class="chip ${isCurCorrect ? 'chip-correct' : 'chip-wrong'}">${isCurCorrect ? 'Tepat' : 'Cek Pembahasan'}</span>
+          <strong style="display:inline-flex;align-items:center;gap:6px;">${getIconSvg(isCurCorrect ? 'checkCircle' : 'alertCircle', 16)} ${isCurCorrect ? 'Benar!' : 'Kurang tepat'}</strong>
+          <span class="meta-line" style="font-weight:700;color:${isCurCorrect ? 'var(--correct)' : 'var(--wrong)'};">${isCurCorrect ? 'Tepat' : 'Cek pembahasan'}</span>
         </div>
         <div style="margin-bottom:6px;"><strong>Kunci jawaban:</strong> ${escapeHtml(formatAnswerForDisplay(item.jawaban_benar))}</div>
         <div style="white-space:pre-line;"><strong>Pembahasan:</strong>\n${escapeHtml(item.pembahasan || 'Belum ada pembahasan.')}</div>
@@ -553,20 +601,30 @@ export async function renderQuizView(container, navigate) {
     ` : '';
 
     const finishBtnLabel = hasNextStage ? 'Selesai Subtest' : 'Selesai';
-    const nextBtnLabel = state.currentIndex === endIndex
+    const isLastQuestion = state.currentIndex === endIndex;
+    const nextBtnLabel = isLastQuestion
       ? (hasNextStage ? 'Lanjut Subtest' : 'Cek & Selesai')
       : 'Selanjutnya';
 
+    const stageItems = state.items.slice(startIndex, endIndex + 1);
+    const stageAnswered = stageItems.filter((it) => isQuestionAnswered(it, state.answers[it.questionId])).length;
+    const timerToneClass = state.totalDurationSeconds > 0
+      ? (state.remainingSeconds <= 15 ? 'is-urgent' : (state.remainingSeconds <= 60 ? 'is-warning' : ''))
+      : '';
+
     container.innerHTML = `
       <div class="quiz-topbar">
-        <div class="row-between">
-          <div>
-            <div style="font-size:13px;color:var(--text-muted);">${escapeHtml(headerTitle)}</div>
-            <div class="tabular-nums" style="font-weight:700;font-size:16px;">Soal ${localNum} dari ${stageTotal}</div>
+        <div class="row-between" style="flex-wrap:nowrap;">
+          <div style="min-width:0;">
+            <div style="font-size:12px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(headerTitle)}</div>
+            <div class="tabular-nums" style="font-weight:700;font-size:16px;">Soal ${localNum} / ${stageTotal}</div>
           </div>
-          <div class="row-wrap">
-            <span class="chip tabular-nums" id="quiz-timer-chip">${escapeHtml(timerText)}</span>
-            <button type="button" class="btn btn-secondary" id="open-nav-btn" style="padding:8px 12px;">Daftar Soal</button>
+          <div class="row-wrap" style="flex-wrap:nowrap;flex-shrink:0;">
+            <span class="timer-readout ${timerToneClass} tabular-nums" id="quiz-timer-chip">${getIconSvg('clock', 14)}<span>${escapeHtml(timerText)}</span></span>
+            <button type="button" class="btn btn-secondary tabular-nums" id="open-nav-btn" style="min-height:38px;padding:6px 12px;font-size:13px;" aria-label="Buka daftar soal (${stageAnswered} dari ${stageTotal} terjawab)">
+              ${getIconSvg('grid', 15)}
+              <span>${stageAnswered}/${stageTotal}</span>
+            </button>
           </div>
         </div>
         <div class="quiz-progress-track" aria-hidden="true">
@@ -574,11 +632,12 @@ export async function renderQuizView(container, navigate) {
         </div>
       </div>
 
-      <article class="card stack-md">
-        <div class="row-wrap">
-          <span class="chip chip-primary">${escapeHtml(item.topik)}</span>
-          <span class="chip">${escapeHtml(item.tingkat)}</span>
-          ${item.contoh ? `<span class="chip chip-flame">Soal contoh - verifikasi sendiri</span>` : ''}
+      <article class="card stack-md question-card-enter">
+        <div class="meta-line">
+          <span style="color:var(--primary);font-weight:700;">${escapeHtml(item.topik)}</span>
+          <span class="meta-dot" aria-hidden="true">·</span>
+          <span>${escapeHtml(item.tingkat)}</span>
+          ${item.contoh ? `<span class="meta-dot" aria-hidden="true">·</span><span style="color:var(--flame);font-weight:600;">Soal contoh</span>` : ''}
         </div>
 
         ${item.teks_stimulus ? `<div class="stimulus-box">${escapeHtml(item.teks_stimulus)}</div>` : ''}
@@ -593,16 +652,29 @@ export async function renderQuizView(container, navigate) {
       </article>
 
       <footer class="quiz-footer">
-        <div class="row-between">
-          <button type="button" class="btn ${isFlagged ? 'btn-flame' : 'btn-ghost'}" id="flag-btn" aria-pressed="${isFlagged}">
-            ${isFlagged ? 'Ditandai Ragu-ragu' : 'Tandai Ragu-ragu'}
+        <div class="quiz-nav-row">
+          <button type="button" class="btn btn-secondary" id="prev-btn" style="min-height:50px;" ${state.currentIndex <= startIndex ? 'disabled' : ''}>
+            ${getIconSvg('chevronLeft', 18)}
+            <span>Sebelumnya</span>
           </button>
-          <button type="button" class="btn btn-primary" id="finish-quiz-btn">${finishBtnLabel}</button>
+          <button type="button" class="btn btn-primary" id="next-btn" style="min-height:50px;">
+            <span>${nextBtnLabel}</span>
+            ${isLastQuestion ? '' : getIconSvg('chevronRight', 18)}
+          </button>
         </div>
 
-        <div class="quiz-nav-row">
-          <button type="button" class="btn btn-secondary" id="prev-btn" ${state.currentIndex <= startIndex ? 'disabled' : ''}>Sebelumnya</button>
-          <button type="button" class="btn btn-primary" id="next-btn">${nextBtnLabel}</button>
+        <div class="quiz-footer-meta">
+          <button type="button" class="btn ${isFlagged ? 'btn-flame' : 'btn-ghost'}" id="flag-btn" style="min-height:42px;padding:6px 14px;font-size:13.5px;" aria-pressed="${isFlagged}">
+            ${getIconSvg('flag', 15)}
+            <span>${isFlagged ? 'Ragu-ragu' : 'Tandai'}</span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="finish-quiz-btn" style="min-height:42px;padding:6px 14px;font-size:13.5px;">${finishBtnLabel}</button>
+        </div>
+
+        <div class="kbd-hints" aria-hidden="true">
+          <span><kbd class="kbd-key">1-5</kbd>Pilih opsi</span>
+          <span><kbd class="kbd-key">←</kbd><kbd class="kbd-key">→</kbd>Navigasi</span>
+          <span><kbd class="kbd-key">F</kbd>Tandai ragu</span>
         </div>
       </footer>
     `;
@@ -732,7 +804,12 @@ export async function renderQuizView(container, navigate) {
     if (state.totalDurationSeconds > 0) {
       state.remainingSeconds = Math.max(0, state.remainingSeconds - 1);
       const chip = container.querySelector('#quiz-timer-chip');
-      if (chip) chip.textContent = formatDuration(state.remainingSeconds);
+      if (chip) {
+        const span = chip.querySelector('span');
+        if (span) span.textContent = formatDuration(state.remainingSeconds);
+        chip.classList.toggle('is-warning', state.remainingSeconds > 15 && state.remainingSeconds <= 60);
+        chip.classList.toggle('is-urgent', state.remainingSeconds <= 15);
+      }
       if (state.remainingSeconds <= 0) {
         const { hasNextStage } = getStageBounds();
         if (hasNextStage) {

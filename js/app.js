@@ -8,6 +8,7 @@ import { renderDebriefView } from './ui/debriefView.js';
 import { renderStatistikView } from './ui/statistikView.js';
 import { applyTheme, renderPengaturanView } from './ui/pengaturanView.js';
 import { renderMateriPlayerView } from './ui/materiPlayerView.js';
+import { initClickSfx } from './services/sound.js';
 
 const appShell = document.getElementById('app');
 const mainContent = document.getElementById('main-content');
@@ -106,13 +107,6 @@ async function registerServiceWorker() {
 }
 
 window.addEventListener('hashchange', handleRoute);
+initClickSfx();
 registerServiceWorker();
 initApp();
-
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch((err) => {
-      console.warn('Registrasi Service Worker gagal:', err);
-    });
-  });
-}

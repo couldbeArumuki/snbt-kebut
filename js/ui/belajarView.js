@@ -41,7 +41,7 @@ export async function renderBelajarView(container, navigate) {
     const sectionMeta = {
       latihan: { title: 'Latihan & Belajar Santai', subtitle: 'Pilih subtest, topik, tipe soal, dan mode pembahasan.' },
       tryout: { title: 'Tryout Simulasi', subtitle: 'Simulasi berurutan dengan timer per subtest.' },
-      materi: { title: 'Materi Video (Coming Soon)', subtitle: 'Video pembelajaran sedang disiapkan. Kamu tetap bisa catat manual.' }
+      materi: { title: 'Materi & Konsep SNBT', subtitle: 'Daftar lengkap materi tiap subtest lengkap dengan ringkasan, contoh, dan slot video.' }
     };
 
     const animateSection = () => {
@@ -58,19 +58,22 @@ export async function renderBelajarView(container, navigate) {
       container.innerHTML = `
         <header class="page-header">
           <div>
-            ${!isHub ? `<button type="button" class="btn btn-ghost" id="belajar-hub-back" style="min-height:36px;padding:4px 10px;font-size:13px;margin-bottom:8px;">Kembali ke Menu Belajar</button>` : ''}
+            ${!isHub ? `<button type="button" class="back-link" id="belajar-hub-back">${getIconSvg('chevronLeft', 18)}<span>Menu Belajar</span></button>` : ''}
             <h1 class="page-title">${isHub ? 'Belajar' : escapeHtml(sectionMeta[activeTab].title)}</h1>
             <p class="page-subtitle">${isHub ? 'Pilih mau mulai dari mana hari ini.' : escapeHtml(sectionMeta[activeTab].subtitle)}</p>
           </div>
         </header>
 
         ${activeQuiz ? `
-          <section class="card" style="border-color: var(--flame); margin-bottom: 14px;">
+          <section class="card" style="border-color: rgba(245,158,11,0.42); margin-bottom: 14px;">
             <div class="row-between">
               <div>
-                <span class="chip chip-flame">Sesi belum selesai</span>
-                <h2 style="margin:6px 0 2px;font-size:17px;">${escapeHtml(activeQuiz.title)}</h2>
-                <p class="page-subtitle" style="margin:0;">Soal ${activeQuiz.currentIndex + 1} dari ${activeQuiz.items.length}</p>
+                <div class="meta-line">
+                  <span style="color:var(--flame);font-weight:700;">Sesi belum selesai</span>
+                  <span class="meta-dot" aria-hidden="true">·</span>
+                  <span class="tabular-nums">Soal ${activeQuiz.currentIndex + 1}/${activeQuiz.items.length}</span>
+                </div>
+                <h2 style="margin:4px 0 0;font-size:17px;">${escapeHtml(activeQuiz.title)}</h2>
               </div>
               <div class="row-wrap">
                 <button type="button" class="btn btn-primary" id="resume-quiz-btn">Lanjutkan</button>
@@ -103,13 +106,15 @@ export async function renderBelajarView(container, navigate) {
           <div class="hub-grid">
             <button type="button" class="hub-card" data-open-section="latihan">
               <div class="hub-card-left">
-                <span class="tile-icon-box" style="width:46px;height:46px;border-radius:14px;">${getIconSvg('pbm', 22)}</span>
+                <span class="tile-icon-box" style="width:48px;height:48px;border-radius:15px;">${getIconSvg('pbm', 22)}</span>
                 <div class="hub-card-body">
-                  <div class="row-wrap" style="gap:8px;">
-                    <strong class="hub-card-title">Latihan Soal</strong>
-                    <span class="chip chip-primary tabular-nums">${allQuestions.length} soal</span>
+                  <strong class="hub-card-title">Latihan Soal</strong>
+                  <div class="meta-line tabular-nums" style="margin-top:2px;">
+                    <span style="color:var(--primary);font-weight:600;">${allQuestions.length} soal</span>
+                    <span class="meta-dot" aria-hidden="true">·</span>
+                    <span>Belajar santai & berwaktu</span>
                   </div>
-                  <p class="hub-card-desc">Belajar santai (langsung bahas), latihan berwaktu, filter Benar/Salah, dan review kesalahan.</p>
+                  <p class="hub-card-desc">Filter subtest, topik, Benar/Salah, dan review kesalahan.</p>
                 </div>
               </div>
               <span class="hub-card-arrow">${getIconSvg('chevronRight', 20)}</span>
@@ -117,27 +122,31 @@ export async function renderBelajarView(container, navigate) {
 
             <button type="button" class="hub-card" data-open-section="tryout">
               <div class="hub-card-left">
-                <span class="tile-icon-box tone-teal" style="width:46px;height:46px;border-radius:14px;">${getIconSvg('clock', 22)}</span>
+                <span class="tile-icon-box tone-teal" style="width:48px;height:48px;border-radius:15px;">${getIconSvg('clock', 22)}</span>
                 <div class="hub-card-body">
-                  <div class="row-wrap" style="gap:8px;">
-                    <strong class="hub-card-title">Tryout Simulasi</strong>
-                    <span class="chip tabular-nums">${subtests.length} subtest, ${totalMins} mnt</span>
+                  <strong class="hub-card-title">Tryout Simulasi</strong>
+                  <div class="meta-line tabular-nums" style="margin-top:2px;">
+                    <span>${subtests.length} subtest</span>
+                    <span class="meta-dot" aria-hidden="true">·</span>
+                    <span>${totalMins} menit</span>
                   </div>
-                  <p class="hub-card-desc">Ujian penuh berurutan dengan timer terpisah per subtest dan rincian skor di akhir.</p>
+                  <p class="hub-card-desc">Ujian penuh berurutan dengan timer terpisah dan rincian skor di akhir.</p>
                 </div>
               </div>
               <span class="hub-card-arrow">${getIconSvg('chevronRight', 20)}</span>
             </button>
 
-            <button type="button" class="hub-card hub-card-soon" data-open-section="materi">
+            <button type="button" class="hub-card" data-open-section="materi">
               <div class="hub-card-left">
-                <span class="tile-icon-box tone-amber" style="width:46px;height:46px;border-radius:14px;">${getIconSvg('ppu', 22)}</span>
+                <span class="tile-icon-box tone-amber" style="width:48px;height:48px;border-radius:15px;">${getIconSvg('ppu', 22)}</span>
                 <div class="hub-card-body">
-                  <div class="row-wrap" style="gap:8px;">
-                    <strong class="hub-card-title">Materi Video</strong>
-                    <span class="chip chip-flame">Coming Soon</span>
+                  <strong class="hub-card-title">Materi & Konsep</strong>
+                  <div class="meta-line tabular-nums" style="margin-top:2px;">
+                    <span style="color:var(--flame);font-weight:600;">${allMateri.length} topik</span>
+                    <span class="meta-dot" aria-hidden="true">·</span>
+                    <span>${subtests.length} subtest</span>
                   </div>
-                  <p class="hub-card-desc">Daftar video YouTube per subtest sedang disiapkan. Sementara kamu bisa isi link video sendiri.</p>
+                  <p class="hub-card-desc">Ringkasan bertingkat, contoh soal, dan slot link video YouTube pilihanmu.</p>
                 </div>
               </div>
               <span class="hub-card-arrow">${getIconSvg('chevronRight', 20)}</span>
@@ -158,7 +167,7 @@ export async function renderBelajarView(container, navigate) {
       } else if (activeTab === 'tryout') {
         renderTryoutTab(tabRoot, subtests, allQuestions, navigate);
       } else {
-        tabRoot.innerHTML = `<div class="reminder-banner" role="status"><strong>Coming Soon:</strong> Koleksi video materi pilihan masih disiapkan. Kamu tetap bisa membuka topik di bawah untuk menulis catatan atau menempel link YouTube sendiri.</div><div id="materi-inner-root"></div>`;
+        tabRoot.innerHTML = `<div class="reminder-banner" role="status"><strong>Siap diisi video:</strong> Semua judul materi SNBT sudah tersedia lengkap dengan ringkasan offline. Buka topik mana saja untuk membaca konsep atau menempel link video YouTube pilihanmu.</div><div id="materi-inner-root"></div>`;
         renderMateriTab(tabRoot.querySelector('#materi-inner-root'), subtests, allMateri, subtestNameMap, navigate);
       }
     };
@@ -175,14 +184,35 @@ export async function renderBelajarView(container, navigate) {
 }
 
 function renderLatihanTab(tabRoot, subtests, allQuestions, reviewIds, subtestNameMap, navigate) {
+  let selectedMode = 'belajar_santai';
+  let selectedCount = 10;
+
   tabRoot.innerHTML = `
+    <section class="stack-sm" aria-label="Preset cepat">
+      <div class="preset-row">
+        <button type="button" class="preset-btn" data-preset="santai-5">Santai 5 Soal</button>
+        <button type="button" class="preset-btn active" data-preset="fokus-10">Fokus 10 Soal</button>
+        <button type="button" class="preset-btn" data-preset="benar-salah">Tabel Benar/Salah</button>
+        <button type="button" class="preset-btn" data-preset="campuran-15">Campuran 15 · 15 mnt</button>
+      </div>
+    </section>
+
     <section class="card stack-md" aria-labelledby="latihan-heading">
       <div class="row-between">
         <div>
-          <h2 id="latihan-heading" style="margin:0;font-size:18px;">Latihan Fokus</h2>
-          <p class="page-subtitle" style="margin:2px 0 0;">Satu soal per layar, opsi diacak setiap sesi.</p>
+          <h2 id="latihan-heading" style="margin:0;font-size:18px;">Atur Sesi Latihan</h2>
+          <p class="page-subtitle" style="margin:2px 0 0;">Satu soal per layar, opsi diacak otomatis.</p>
         </div>
-        <span class="chip chip-primary tabular-nums" id="available-count-chip">0 soal tersedia</span>
+        <span class="form-hint tabular-nums" id="available-count-chip" style="font-weight:700;color:var(--primary);">0 soal cocok</span>
+      </div>
+
+      <div class="form-group">
+        <span class="form-label">Mode Belajar</span>
+        <div class="segmented" role="group" aria-label="Pilih mode belajar">
+          <button type="button" class="segmented-btn active" data-mode-val="belajar_santai">Belajar Santai</button>
+          <button type="button" class="segmented-btn" data-mode-val="latihan">Latihan Berwaktu</button>
+        </div>
+        <span class="form-hint" id="mode-helper-text">Pembahasan langsung muncul setelah menjawab, tanpa timer.</span>
       </div>
 
       <div class="form-group">
@@ -193,83 +223,86 @@ function renderLatihanTab(tabRoot, subtests, allQuestions, reviewIds, subtestNam
         </select>
       </div>
 
-      <div class="grid-2">
-        <div class="form-group">
-          <label class="form-label" for="latihan-topik">Topik (opsional)</label>
-          <select id="latihan-topik" class="select">
-            <option value="all">Semua Topik</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="latihan-tingkat">Tingkat</label>
-          <select id="latihan-tingkat" class="select">
-            <option value="all">Semua Tingkat</option>
-            <option value="mudah">Mudah</option>
-            <option value="sedang">Sedang</option>
-            <option value="sulit">Sulit</option>
-          </select>
+      <div class="form-group">
+        <span class="form-label">Jumlah Soal</span>
+        <div class="segmented" role="group" aria-label="Pilih jumlah soal">
+          <button type="button" class="segmented-btn" data-count-val="5">5</button>
+          <button type="button" class="segmented-btn active" data-count-val="10">10</button>
+          <button type="button" class="segmented-btn" data-count-val="15">15</button>
+          <button type="button" class="segmented-btn" data-count-val="20">20</button>
+          <button type="button" class="segmented-btn" data-count-val="999">Semua</button>
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="form-group">
-          <label class="form-label" for="latihan-tipe">Tipe Soal</label>
-          <select id="latihan-tipe" class="select">
-            <option value="all">Semua Tipe</option>
-            <option value="pilihan_ganda">Pilihan Ganda</option>
-            <option value="benar_salah">Benar / Salah (Tabel)</option>
-            <option value="isian_singkat">Isian Singkat</option>
-            <option value="pilihan_majemuk_kompleks">Pilihan Majemuk</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="latihan-jumlah">Jumlah Soal</label>
-          <select id="latihan-jumlah" class="select">
-            <option value="5">5 soal</option>
-            <option value="10" selected>10 soal</option>
-            <option value="15">15 soal</option>
-            <option value="20">20 soal</option>
-            <option value="999">Semua yang cocok</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="latihan-mode">Mode Belajar</label>
-          <select id="latihan-mode" class="select">
-            <option value="belajar_santai" selected>Belajar Santai (langsung bahas tiap soal, tanpa timer)</option>
-            <option value="latihan">Latihan Fokus (pembahasan di akhir)</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="latihan-timer">Timer (opsional)</label>
-          <select id="latihan-timer" class="select">
-            <option value="0">Tanpa batas waktu</option>
-            <option value="5">5 menit</option>
-            <option value="10">10 menit</option>
-            <option value="15">15 menit</option>
-            <option value="25">25 menit</option>
-            <option value="42">42 menit</option>
-          </select>
-        </div>
+      <div class="form-group" id="timer-group" style="display:none;">
+        <label class="form-label" for="latihan-timer">Batas Waktu</label>
+        <select id="latihan-timer" class="select">
+          <option value="0">Tanpa batas waktu</option>
+          <option value="5">5 menit</option>
+          <option value="10">10 menit</option>
+          <option value="15" selected>15 menit</option>
+          <option value="25">25 menit</option>
+          <option value="42">42 menit</option>
+        </select>
       </div>
 
-      <button type="button" class="btn btn-primary btn-full" id="start-latihan-btn">Mulai Latihan</button>
+      <details class="disclosure-panel" id="advanced-filters">
+        <summary class="disclosure-summary">
+          <span class="disclosure-summary-left">
+            ${getIconSvg('sliders', 16)}
+            <span>Filter Lanjutan</span>
+            <span class="form-hint tabular-nums" id="adv-filter-count" style="font-weight:600;"></span>
+          </span>
+          <span class="disclosure-chevron">${getIconSvg('chevronRight', 17)}</span>
+        </summary>
+        <div class="disclosure-body">
+          <div class="form-group">
+            <label class="form-label" for="latihan-topik">Topik</label>
+            <select id="latihan-topik" class="select">
+              <option value="all">Semua Topik</option>
+            </select>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="latihan-tingkat">Tingkat</label>
+              <select id="latihan-tingkat" class="select">
+                <option value="all">Semua Tingkat</option>
+                <option value="mudah">Mudah</option>
+                <option value="sedang">Sedang</option>
+                <option value="sulit">Sulit</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="latihan-tipe">Tipe Soal</label>
+              <select id="latihan-tipe" class="select">
+                <option value="all">Semua Tipe</option>
+                <option value="pilihan_ganda">Pilihan Ganda</option>
+                <option value="benar_salah">Benar / Salah (Tabel)</option>
+                <option value="isian_singkat">Isian Singkat</option>
+                <option value="pilihan_majemuk_kompleks">Pilihan Majemuk</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <button type="button" class="btn btn-primary btn-full" id="start-latihan-btn" style="min-height:48px;">
+        ${getIconSvg('play', 16)}
+        <span id="start-latihan-label">Mulai 10 Soal</span>
+      </button>
     </section>
 
     <section class="card stack-sm" aria-labelledby="review-heading" style="margin-top:12px;">
       <div class="row-between">
         <div>
-          <h2 id="review-heading" style="margin:0;font-size:18px;">Review Kesalahan</h2>
-          <p class="page-subtitle" style="margin:2px 0 0;">Latihan ulang soal yang pernah salah atau kamu tandai ragu-ragu.</p>
+          <h2 id="review-heading" style="margin:0;font-size:17px;">Review Kesalahan</h2>
+          <p class="page-subtitle" style="margin:2px 0 0;">Ulangi soal yang pernah salah atau ditandai ragu-ragu.</p>
         </div>
-        <span class="chip ${reviewIds.length > 0 ? 'chip-flame' : ''} tabular-nums">${reviewIds.length} soal</span>
+        <span class="form-hint tabular-nums" style="font-weight:700;color:${reviewIds.length > 0 ? 'var(--flame)' : 'var(--text-muted)'};">${reviewIds.length} soal</span>
       </div>
       ${reviewIds.length > 0
-        ? `<button type="button" class="btn btn-flame btn-full" id="start-review-btn">Mulai Review Kesalahan (${reviewIds.length} soal)</button>`
-        : `<p class="form-hint" style="margin:4px 0 0;">Belum ada soal salah atau ragu-ragu. Selesaikan latihan dulu untuk mengumpulkan soal review.</p>`
+        ? `<button type="button" class="btn btn-flame btn-full" id="start-review-btn">${getIconSvg('rotateCcw', 16)}<span>Mulai Review (${reviewIds.length} soal)</span></button>`
+        : `<p class="form-hint" style="margin:2px 0 0;">Belum ada soal salah atau ragu-ragu. Selesaikan latihan dulu untuk mengumpulkan soal review.</p>`
       }
     </section>
   `;
@@ -278,11 +311,14 @@ function renderLatihanTab(tabRoot, subtests, allQuestions, reviewIds, subtestNam
   const topikSelect = tabRoot.querySelector('#latihan-topik');
   const tingkatSelect = tabRoot.querySelector('#latihan-tingkat');
   const tipeSelect = tabRoot.querySelector('#latihan-tipe');
-  const jumlahSelect = tabRoot.querySelector('#latihan-jumlah');
-  const modeSelect = tabRoot.querySelector('#latihan-mode');
   const timerSelect = tabRoot.querySelector('#latihan-timer');
+  const timerGroup = tabRoot.querySelector('#timer-group');
+  const modeHelper = tabRoot.querySelector('#mode-helper-text');
+  const advCountEl = tabRoot.querySelector('#adv-filter-count');
   const countChip = tabRoot.querySelector('#available-count-chip');
   const startBtn = tabRoot.querySelector('#start-latihan-btn');
+  const startLabel = tabRoot.querySelector('#start-latihan-label');
+  const advDetails = tabRoot.querySelector('#advanced-filters');
 
   const getFilteredQuestions = () => {
     const subVal = subtestSelect.value;
@@ -308,20 +344,114 @@ function renderLatihanTab(tabRoot, subtests, allQuestions, reviewIds, subtestNam
     if (topics.includes(prev)) topikSelect.value = prev;
   };
 
-  const refreshCount = () => {
-    const filtered = getFilteredQuestions();
-    countChip.textContent = `${filtered.length} soal tersedia`;
-    startBtn.disabled = filtered.length === 0;
+  const syncModeUI = () => {
+    const isSantai = selectedMode === 'belajar_santai';
+    tabRoot.querySelectorAll('[data-mode-val]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.modeVal === selectedMode);
+    });
+    timerGroup.style.display = isSantai ? 'none' : 'flex';
+    modeHelper.textContent = isSantai
+      ? 'Pembahasan langsung muncul setelah menjawab, tanpa timer.'
+      : 'Simulasi fokus: pembahasan terbuka di Bedah Sesi setelah selesai.';
   };
 
+  const syncCountUI = () => {
+    tabRoot.querySelectorAll('[data-count-val]').forEach((b) => {
+      b.classList.toggle('active', Number(b.dataset.countVal) === selectedCount);
+    });
+  };
+
+  const refreshCount = () => {
+    const filtered = getFilteredQuestions();
+    const activeAdv = [topikSelect.value, tingkatSelect.value, tipeSelect.value].filter((v) => v !== 'all').length;
+    advCountEl.textContent = activeAdv > 0 ? `(${activeAdv} aktif)` : '';
+    advCountEl.style.color = activeAdv > 0 ? 'var(--primary)' : '';
+    countChip.textContent = `${filtered.length} soal cocok`;
+    startBtn.disabled = filtered.length === 0;
+    if (filtered.length === 0) {
+      startLabel.textContent = 'Tidak Ada Soal Cocok';
+    } else {
+      const willPick = Math.min(selectedCount, filtered.length);
+      startLabel.textContent = `Mulai ${willPick} Soal`;
+    }
+  };
+
+  const markPreset = (presetName) => {
+    tabRoot.querySelectorAll('[data-preset]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.preset === presetName);
+    });
+  };
+
+  tabRoot.querySelectorAll('[data-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.dataset.preset;
+      markPreset(p);
+      if (p === 'santai-5') {
+        selectedMode = 'belajar_santai';
+        selectedCount = 5;
+        tipeSelect.value = 'all';
+        tingkatSelect.value = 'all';
+        topikSelect.value = 'all';
+      } else if (p === 'fokus-10') {
+        selectedMode = 'belajar_santai';
+        selectedCount = 10;
+        tipeSelect.value = 'all';
+        tingkatSelect.value = 'all';
+        topikSelect.value = 'all';
+      } else if (p === 'benar-salah') {
+        selectedMode = 'belajar_santai';
+        selectedCount = 10;
+        subtestSelect.value = 'all';
+        populateTopics();
+        topikSelect.value = 'all';
+        tingkatSelect.value = 'all';
+        tipeSelect.value = 'benar_salah';
+        advDetails.open = true;
+      } else if (p === 'campuran-15') {
+        selectedMode = 'latihan';
+        selectedCount = 15;
+        timerSelect.value = '15';
+        subtestSelect.value = 'all';
+        populateTopics();
+        topikSelect.value = 'all';
+        tingkatSelect.value = 'all';
+        tipeSelect.value = 'all';
+      }
+      syncModeUI();
+      syncCountUI();
+      refreshCount();
+    });
+  });
+
+  tabRoot.querySelectorAll('[data-mode-val]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedMode = btn.dataset.modeVal;
+      markPreset('');
+      syncModeUI();
+    });
+  });
+
+  tabRoot.querySelectorAll('[data-count-val]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedCount = Number(btn.dataset.countVal);
+      markPreset('');
+      syncCountUI();
+      refreshCount();
+    });
+  });
+
   subtestSelect.addEventListener('change', () => {
+    markPreset('');
     populateTopics();
     refreshCount();
   });
-  topikSelect.addEventListener('change', refreshCount);
-  tingkatSelect.addEventListener('change', refreshCount);
-  tipeSelect.addEventListener('change', refreshCount);
+  topikSelect.addEventListener('change', () => { markPreset(''); refreshCount(); });
+  tingkatSelect.addEventListener('change', () => { markPreset(''); refreshCount(); });
+  tipeSelect.addEventListener('change', () => { markPreset(''); refreshCount(); });
+
   populateTopics();
+  syncModeUI();
+  syncCountUI();
   refreshCount();
 
   startBtn.addEventListener('click', async () => {
@@ -330,10 +460,9 @@ function renderLatihanTab(tabRoot, subtests, allQuestions, reviewIds, subtestNam
       showToast('Tidak ada soal yang cocok dengan filter.');
       return;
     }
-    const requested = Number(jumlahSelect.value);
-    const picked = shuffleArray(pool).slice(0, Math.min(requested, pool.length));
+    const picked = shuffleArray(pool).slice(0, Math.min(selectedCount, pool.length));
     const subVal = subtestSelect.value;
-    const isSantai = modeSelect?.value === 'belajar_santai';
+    const isSantai = selectedMode === 'belajar_santai';
     const title = subVal === 'all'
       ? (isSantai ? 'Belajar Santai Campuran' : 'Latihan Campuran')
       : `${isSantai ? 'Belajar Santai' : 'Latihan'}: ${subtestNameMap.get(subVal) || subVal}`;
@@ -361,7 +490,8 @@ function renderLatihanTab(tabRoot, subtests, allQuestions, reviewIds, subtestNam
       title: 'Review Kesalahan & Ragu-ragu',
       questions: shuffleArray(pool),
       timerMinutes: 0,
-      subtestId: 'review'
+      subtestId: 'review',
+      instantFeedback: true
     });
     await saveActiveQuiz(payload);
     navigate('#quiz');
@@ -441,73 +571,162 @@ function renderMateriTab(tabRoot, subtests, allMateri, subtestNameMap, navigate)
   }
 
   let selectedSubtest = 'all';
+  let selectedLevel = 'all';
+  let searchQuery = '';
+
+  const levelTone = (level) => {
+    if (level === 'Dasar') return 'chip-correct';
+    if (level === 'Menengah') return 'chip-primary';
+    if (level === 'Lanjutan') return 'chip-flame';
+    return '';
+  };
+
+  const selesaiCount = allMateri.filter((m) => m.status === 'selesai').length;
+  const videoCount = allMateri.filter((m) => Boolean((m.youtube_video_id || '').trim())).length;
+  const levels = [
+    { key: 'all', label: 'Semua' },
+    { key: 'Dasar', label: 'Dasar' },
+    { key: 'Menengah', label: 'Menengah' },
+    { key: 'Lanjutan', label: 'Lanjutan' }
+  ];
+
+  tabRoot.innerHTML = `
+    <section class="stack-md">
+      <div class="card stack-md">
+        <div class="row-between" style="flex-wrap:wrap;gap:8px;">
+          <div style="min-width:0;flex:1;">
+            <h2 style="margin:0;font-size:18px;">Jalur Materi & Konsep</h2>
+            <p class="page-subtitle tabular-nums" style="margin:2px 0 0;">${selesaiCount}/${allMateri.length} selesai · ${videoCount} video terpasang</p>
+          </div>
+          <span class="chip chip-correct tabular-nums">${allMateri.length} topik</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="materi-search-input">Cari Judul Materi</label>
+          <input
+            id="materi-search-input"
+            type="search"
+            class="input"
+            placeholder="Cari topik, mis. silogisme, PUEBI, integral..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="materi-filter-subtest">Filter Subtest</label>
+          <select id="materi-filter-subtest" class="select">
+            <option value="all">Semua Subtest (${allMateri.length} materi)</option>
+            ${subtests.map((s) => {
+              const count = allMateri.filter((m) => m.subtest === s.id).length;
+              return `<option value="${escapeHtml(s.id)}">${escapeHtml(s.nama)} (${count})</option>`;
+            }).join('')}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Level Penjelasan</span>
+          <div class="segmented" role="group" aria-label="Filter level materi">
+            ${levels.map((lv) => `
+              <button type="button" class="segmented-btn ${selectedLevel === lv.key ? 'active' : ''}" data-level-val="${lv.key}">${lv.label}</button>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+
+      <div id="materi-list-meta" class="form-hint tabular-nums" style="padding:0 4px;"></div>
+      <div id="materi-list-root" class="stack-sm"></div>
+    </section>
+  `;
+
+  const listRoot = tabRoot.querySelector('#materi-list-root');
+  const listMeta = tabRoot.querySelector('#materi-list-meta');
+  const searchInput = tabRoot.querySelector('#materi-search-input');
+  const subtestSelect = tabRoot.querySelector('#materi-filter-subtest');
 
   const drawList = () => {
-    const filtered = selectedSubtest === 'all'
-      ? allMateri
-      : allMateri.filter((m) => m.subtest === selectedSubtest);
-
-    const selesaiCount = allMateri.filter((m) => m.status === 'selesai').length;
-
-    tabRoot.innerHTML = `
-      <section class="stack-md">
-        <div class="card stack-sm">
-          <div class="row-between">
-            <div>
-              <h2 style="margin:0;font-size:18px;">Jalur Materi Video</h2>
-              <p class="page-subtitle" style="margin:2px 0 0;">Tonton video penjelasan, tulis catatan, lalu latihan soal terkait.</p>
-            </div>
-            <span class="chip chip-correct tabular-nums">${selesaiCount}/${allMateri.length} selesai</span>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="materi-filter-subtest">Filter Subtest</label>
-            <select id="materi-filter-subtest" class="select">
-              <option value="all">Semua Subtest (${allMateri.length})</option>
-              ${subtests.map((s) => `<option value="${escapeHtml(s.id)}" ${selectedSubtest === s.id ? 'selected' : ''}>${escapeHtml(s.nama)}</option>`).join('')}
-            </select>
-          </div>
-        </div>
-
-        <div class="stack-sm">
-          ${filtered.map((m) => {
-            const hasVideo = Boolean((m.youtube_video_id || '').trim());
-            const meta = getSubtestMeta(m.subtest, subtestNameMap.get(m.subtest));
-            const statusClass = m.status === 'selesai' ? 'chip-correct' : m.status === 'sedang' ? 'chip-flame' : '';
-            const statusLabel = m.status === 'selesai' ? 'Selesai' : m.status === 'sedang' ? 'Sedang' : 'Belum';
-            return `
-              <button type="button" class="card stack-sm" data-materi-id="${escapeHtml(m.id)}" style="text-align:left;cursor:pointer;width:100%;">
-                <div class="row-between">
-                  <div class="row-wrap" style="gap:8px;">
-                    <span class="tile-icon-box tone-${meta.tone}" style="width:30px;height:30px;border-radius:8px;">${getIconSvg(meta.icon, 16)}</span>
-                    <span class="chip chip-primary">${escapeHtml(meta.short)}</span>
-                  </div>
-                  <span class="chip ${statusClass}">${statusLabel}</span>
-                </div>
-                <strong style="font-size:15px;line-height:1.35;">${escapeHtml(m.judul)}</strong>
-                <div class="row-between">
-                  <span class="form-hint" style="font-size:12px;">${hasVideo ? `Video siap (${escapeHtml(m.youtube_video_id)})` : 'Video belum diisi (isi video ID)'}</span>
-                  ${getIconSvg('chevronRight', 16)}
-                </div>
-              </button>
-            `;
-          }).join('')}
-        </div>
-      </section>
-    `;
-
-    tabRoot.querySelector('#materi-filter-subtest').addEventListener('change', (e) => {
-      selectedSubtest = e.target.value;
-      drawList();
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = allMateri.filter((m) => {
+      const okSubtest = selectedSubtest === 'all' || m.subtest === selectedSubtest;
+      const okLevel = selectedLevel === 'all' || (m.level || 'Dasar') === selectedLevel;
+      if (!okSubtest || !okLevel) return false;
+      if (!q) return true;
+      const subName = (subtestNameMap.get(m.subtest) || '').toLowerCase();
+      return (m.judul || '').toLowerCase().includes(q)
+        || (m.ringkasan || '').toLowerCase().includes(q)
+        || subName.includes(q);
     });
 
-    tabRoot.querySelectorAll('[data-materi-id]').forEach((btn) => {
+    listMeta.textContent = filtered.length === allMateri.length
+      ? `Menampilkan semua ${filtered.length} materi.`
+      : `Menampilkan ${filtered.length} dari ${allMateri.length} materi.`;
+
+    if (filtered.length === 0) {
+      listRoot.innerHTML = renderEmptyState({
+        title: 'Tidak ada materi yang cocok',
+        description: 'Coba ubah kata kunci pencarian, subtest, atau level penjelasan.'
+      });
+      return;
+    }
+
+    listRoot.innerHTML = filtered.map((m) => {
+      const hasVideo = Boolean((m.youtube_video_id || '').trim());
+      const hasText = Boolean((m.ringkasan || '').trim());
+      const meta = getSubtestMeta(m.subtest, subtestNameMap.get(m.subtest));
+      const lv = m.level || 'Dasar';
+      const statusClass = m.status === 'selesai' ? 'chip-correct' : m.status === 'sedang' ? 'chip-flame' : '';
+      const statusLabel = m.status === 'selesai' ? 'Selesai' : m.status === 'sedang' ? 'Sedang' : 'Belum';
+      const metaParts = [];
+      if (hasText) metaParts.push('Ringkasan offline');
+      if (hasVideo) metaParts.push('Video terpasang');
+      else metaParts.push('Siap tambah video');
+      if (m.estimasi_menit) metaParts.push(`~${m.estimasi_menit} mnt`);
+
+      return `
+        <button type="button" class="card stack-sm" data-materi-id="${escapeHtml(m.id)}" style="text-align:left;cursor:pointer;width:100%;">
+          <div class="row-between" style="flex-wrap:wrap;gap:6px;">
+            <div class="row-wrap" style="gap:6px;">
+              <span class="tile-icon-box tone-${meta.tone}" style="width:30px;height:30px;border-radius:8px;">${getIconSvg(meta.icon, 16)}</span>
+              <span class="chip">${escapeHtml(meta.code)}</span>
+              <span class="chip ${levelTone(lv)}">${escapeHtml(lv)}</span>
+            </div>
+            <span class="chip ${statusClass}">${statusLabel}</span>
+          </div>
+          <strong style="font-size:15px;line-height:1.35;">${escapeHtml(m.judul)}</strong>
+          <div class="row-between">
+            <span class="form-hint" style="font-size:12px;">${metaParts.join(' · ')}</span>
+            ${getIconSvg('chevronRight', 16)}
+          </div>
+        </button>
+      `;
+    }).join('');
+
+    listRoot.querySelectorAll('[data-materi-id]').forEach((btn) => {
       btn.addEventListener('click', () => {
         sessionStorage.setItem('snbt_belajar_tab', 'materi');
         navigate(`#materi/${btn.dataset.materiId}`);
       });
     });
   };
+
+  searchInput.addEventListener('input', (e) => {
+    searchQuery = e.target.value;
+    drawList();
+  });
+
+  subtestSelect.addEventListener('change', (e) => {
+    selectedSubtest = e.target.value;
+    drawList();
+  });
+
+  tabRoot.querySelectorAll('[data-level-val]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedLevel = btn.dataset.levelVal;
+      tabRoot.querySelectorAll('[data-level-val]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.levelVal === selectedLevel);
+      });
+      drawList();
+    });
+  });
 
   drawList();
 }

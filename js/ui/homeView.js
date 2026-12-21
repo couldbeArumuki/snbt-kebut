@@ -100,16 +100,21 @@ export async function renderHomeView(container, navigate) {
       qCountBySub.set(q.subtest, (qCountBySub.get(q.subtest) || 0) + 1);
     }
 
+    const remainingDailyQ = Math.max(0, settings.dailyGoalQuestions - comparison.today.questionsAnswered);
+    const goalStatusCopy = comparison.goalMet
+      ? 'Target hari ini tercapai!'
+      : `${remainingDailyQ} soal lagi untuk target hari ini`;
+
     container.innerHTML = `
       <header class="page-header">
-        <div class="row-wrap" style="gap:11px;flex-wrap:nowrap;">
+        <div class="row-wrap" style="gap:12px;flex-wrap:nowrap;min-width:0;">
           <div class="avatar-pill" aria-hidden="true">${escapeHtml(initials)}</div>
-          <div>
-            <h1 class="page-title" style="font-size:21px;">${nickname ? `Halo, ${escapeHtml(nickname)}` : 'SNBT Kebut'}</h1>
+          <div style="min-width:0;">
+            <h1 class="page-title">${nickname ? `Halo, ${escapeHtml(nickname)}` : 'SNBT Kebut'}</h1>
             <p class="page-subtitle" style="margin:2px 0 0;font-size:13px;">${settings.profileTarget ? escapeHtml(settings.profileTarget) : 'Persiapan UTBK-SNBT 2027'}</p>
           </div>
         </div>
-        <span class="chip chip-primary tabular-nums">${getIconSvg('trophy', 13)} Lv ${xpInfo.level}</span>
+        <span class="header-level tabular-nums">${getIconSvg('trophy', 14)} Lv ${xpInfo.level}</span>
       </header>
 
       ${reminder.showInAppBanner ? `
@@ -119,54 +124,82 @@ export async function renderHomeView(container, navigate) {
       ` : ''}
 
       ${motResult.freezeJustUsed ? `
-        <div class="card-muted" style="border-color:var(--flame);margin-bottom:12px;font-size:14px;">
+        <div class="card-muted" style="border-color:rgba(245,158,11,0.4);margin-bottom:12px;font-size:14px;">
           <strong>Streak Freeze aktif otomatis.</strong> Kemarin terlewat, streak kamu tetap aman. Sisa freeze: ${profile.streakFreezes}.
         </div>
       ` : ''}
 
-      <section class="hero-card stack-md">
-        <div class="hero-top">
-          <div class="row-wrap" style="gap:12px;flex-wrap:nowrap;min-width:0;">
-            <div class="streak-badge-icon">${getIconSvg('flame', 26)}</div>
-            <div style="min-width:0;">
-              <div class="stat-value tabular-nums" style="color:var(--flame);font-size:22px;">${profile.currentStreak || 0} hari streak</div>
-              <div class="form-hint tabular-nums">Rekor ${profile.longestStreak || 0} hari, ${profile.streakFreezes || 0} freeze</div>
+      <div class="home-top-grid">
+        <section class="hero-card stack-md">
+          <div class="hero-top">
+            <div class="row-wrap" style="gap:12px;flex-wrap:nowrap;min-width:0;">
+              <div class="streak-badge-icon">${getIconSvg('flame', 26)}</div>
+              <div style="min-width:0;">
+                <div class="stat-value tabular-nums" style="color:var(--flame);font-size:24px;">${profile.currentStreak || 0} hari</div>
+                <div class="meta-line tabular-nums">
+                  <span>Streak</span>
+                  <span class="meta-dot" aria-hidden="true">·</span>
+                  <span>Rekor ${profile.longestStreak || 0}</span>
+                  <span class="meta-dot" aria-hidden="true">·</span>
+                  <span>${profile.streakFreezes || 0} freeze</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ring-wrap" aria-label="Progres target harian ${comparison.goalPercent}%">
+              <svg class="ring-svg" viewBox="0 0 76 76">
+                <circle class="ring-track" cx="38" cy="38" r="${radius}"></circle>
+                <circle
+                  class="ring-fill"
+                  cx="38"
+                  cy="38"
+                  r="${radius}"
+                  stroke-dasharray="${circumference.toFixed(2)}"
+                  stroke-dashoffset="${strokeOffset.toFixed(2)}"
+                ></circle>
+              </svg>
+              <span class="ring-label tabular-nums">${comparison.goalPercent}%</span>
             </div>
           </div>
 
-          <div class="ring-wrap" aria-label="Progres target harian ${comparison.goalPercent}%">
-            <svg class="ring-svg" viewBox="0 0 72 72">
-              <circle class="ring-track" cx="36" cy="36" r="${radius}"></circle>
-              <circle
-                class="ring-fill"
-                cx="36"
-                cy="36"
-                r="${radius}"
-                stroke-dasharray="${circumference.toFixed(2)}"
-                stroke-dashoffset="${strokeOffset.toFixed(2)}"
-              ></circle>
-            </svg>
-            <span class="ring-label tabular-nums">${comparison.goalPercent}%</span>
+          <div class="bar-row">
+            <div class="row-between" style="font-size:12.5px;">
+              <span class="goal-delta-text ${comparison.goalMet ? 'met' : ''} tabular-nums">${escapeHtml(goalStatusCopy)}</span>
+              <span class="form-hint tabular-nums">${comparison.today.questionsAnswered}/${settings.dailyGoalQuestions} soal</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${xpInfo.percent}%;"></div></div>
+            <div class="row-between" style="font-size:12px;">
+              <span class="form-hint tabular-nums">${profile.xp || 0} XP</span>
+              <span class="form-hint tabular-nums">${xpInfo.currentInLevel}/${xpInfo.neededForNext} XP ke Lv ${xpInfo.level + 1}</span>
+            </div>
           </div>
-        </div>
+        </section>
 
-        <div class="bar-row">
-          <div class="row-between" style="font-size:12px;">
-            <span class="form-hint tabular-nums">Target hari ini: ${comparison.today.questionsAnswered}/${settings.dailyGoalQuestions} soal atau ${comparison.today.materiFinished}/${settings.dailyGoalMateri} materi</span>
-            <strong class="tabular-nums" style="color:${comparison.goalMet ? 'var(--correct)' : 'var(--text-muted)'};">${comparison.goalMet ? 'Tercapai' : 'Berjalan'}</strong>
+        <section class="action-hero-card stack-md">
+          <div>
+            <div class="row-wrap" style="gap:8px;margin-bottom:6px;">
+              <span class="tile-icon-box" style="width:28px;height:28px;border-radius:9px;">${getIconSvg('target', 15)}</span>
+              <strong style="font-size:15.5px;letter-spacing:-0.015em;">Langkah Berikutnya</strong>
+            </div>
+            <p class="page-subtitle" style="margin:0;">${escapeHtml(smartAction.subtitle)}</p>
           </div>
-          <div class="row-between" style="font-size:12px;margin-top:2px;">
-            <span class="form-hint tabular-nums">${profile.xp || 0} XP</span>
-            <span class="form-hint tabular-nums">${xpInfo.currentInLevel}/${xpInfo.neededForNext} XP ke Lv ${xpInfo.level + 1}</span>
+          <div class="row-wrap">
+            <button type="button" class="btn btn-primary" id="home-smart-cta" style="flex:1;">
+              ${getIconSvg('play', 15)}
+              <span>${escapeHtml(smartAction.label)}</span>
+            </button>
+            ${reviewIds.length > 0
+              ? `<button type="button" class="btn btn-flame" id="home-go-review">${getIconSvg('alertCircle', 15)}<span>Review (${reviewIds.length})</span></button>`
+              : ''
+            }
           </div>
-          <div class="bar-track"><div class="bar-fill" style="width:${xpInfo.percent}%;"></div></div>
-        </div>
-      </section>
+        </section>
+      </div>
 
-      <section class="stack-sm" style="margin-top:16px;">
+      <section class="stack-sm" style="margin-top:20px;">
         <div class="row-between">
           <h2 class="section-title" style="margin:0;">Mulai Cepat</h2>
-          <span class="chip chip-flame" style="font-size:11px;">Belajar Santai</span>
+          <span class="form-hint" style="font-weight:600;">10 soal · Belajar Santai</span>
         </div>
         <div class="quick-grid">
           ${subtests.map((s) => {
@@ -177,7 +210,7 @@ export async function renderHomeView(container, navigate) {
                 type="button"
                 class="quick-tile"
                 data-quick-subtest="${escapeHtml(s.id)}"
-                ${cnt === 0 ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : ''}
+                ${cnt === 0 ? 'disabled style="opacity:0.54;cursor:not-allowed;"' : ''}
               >
                 <div class="quick-tile-top">
                   <span class="tile-icon-box tone-${meta.tone}">${getIconSvg(meta.icon, 19)}</span>
@@ -185,7 +218,7 @@ export async function renderHomeView(container, navigate) {
                 </div>
                 <div>
                   <div class="quick-name">${escapeHtml(meta.short)}</div>
-                  <div class="quick-meta tabular-nums">${cnt} soal</div>
+                  <div class="quick-meta tabular-nums">${cnt === 0 ? 'Segera hadir' : `${cnt} soal`}</div>
                 </div>
               </button>
             `;
@@ -193,29 +226,7 @@ export async function renderHomeView(container, navigate) {
         </div>
       </section>
 
-      <section class="action-hero-card stack-md" style="margin-top:14px;">
-        <div class="row-between" style="flex-wrap:nowrap;">
-          <div style="min-width:0;">
-            <div class="row-wrap" style="gap:6px;margin-bottom:4px;">
-              <span class="tile-icon-box" style="width:26px;height:26px;border-radius:8px;">${getIconSvg('target', 15)}</span>
-              <strong style="font-size:15px;">Langkah Berikutnya</strong>
-            </div>
-            <p class="page-subtitle" style="margin:0;">${escapeHtml(smartAction.subtitle)}</p>
-          </div>
-        </div>
-        <div class="row-wrap">
-          <button type="button" class="btn btn-primary" id="home-smart-cta" style="flex:1;">
-            ${getIconSvg('play', 16)}
-            <span>${escapeHtml(smartAction.label)}</span>
-          </button>
-          ${reviewIds.length > 0
-            ? `<button type="button" class="btn btn-flame" id="home-go-review" style="flex:1;">${getIconSvg('alertCircle', 16)}<span>Review (${reviewIds.length})</span></button>`
-            : ''
-          }
-        </div>
-      </section>
-
-      <div class="quote-strip" style="margin-top:12px;">
+      <div class="quote-strip" style="margin-top:14px;">
         ${getIconSvg('quote', 18)}
         <span>${escapeHtml(microcopy)}</span>
       </div>

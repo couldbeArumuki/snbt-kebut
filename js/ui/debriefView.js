@@ -1,8 +1,9 @@
-import { getAttemptsBySession, getSessionById, updateSession } from '../db/database.js';
-import { analyzeSessionLayerA, formatAnswerForDisplay } from '../domain/quizEngine.js';
+import { getAllQuestions, getAttemptsBySession, getSessionById, saveActiveQuiz, updateSession } from '../db/database.js';
+import { analyzeSessionLayerA, buildQuizSessionPayload, formatAnswerForDisplay, shuffleArray } from '../domain/quizEngine.js';
 import { requestAiDebrief } from '../services/geminiCoach.js';
 import { loadSettings } from '../state/settings.js';
 import { escapeHtml, formatDuration, renderEmptyState, renderErrorState, renderLoadingSkeleton, showToast } from './components.js';
+import { getIconSvg } from './icons.js';
 
 function formatAiTextToHtml(text) {
   const safe = escapeHtml(text || '');
@@ -85,35 +86,78 @@ export async function renderDebriefView(container, sessionId, navigate) {
         `;
       }
 
+      const scoreRadius = 36;
+      const scoreCirc = 2 * Math.PI * scoreRadius;
+      const scoreOffset = scoreCirc * (1 - analysis.accuracyPercent / 100);
+      const verdictColor = analysis.accuracyPercent >= 80
+        ? 'var(--correct-border)'
+        : analysis.accuracyPercent >= 55
+          ? 'var(--primary)'
+          : 'var(--flame-solid)';
+      const verdictTitle = analysis.accuracyPercent >= 80
+        ? 'Mantap sekali!'
+        : analysis.accuracyPercent >= 55
+          ? 'Progres bagus!'
+          : 'Yuk evaluasi & coba lagi';
+      const verdictDesc = analysis.accuracyPercent >= 80
+        ? 'Pertahankan ritme pengerjaanmu dan jaga ketelitian.'
+        : analysis.weakestTopic
+          ? `Fokus berikutnya: perkuat topik ${analysis.weakestTopic.topik}.`
+          : 'Pelajari pembahasan di bawah untuk meningkatkan akurasi.';
+
       container.innerHTML = `
         <header class="page-header">
           <div>
-            <span class="chip chip-primary">Bedah Sesi</span>
-            <h1 class="page-title" style="margin-top:6px;">${escapeHtml(session.title)}</h1>
-            <p class="page-subtitle">Ringkasan performa dan evaluasi jawaban langkah demi langkah.</p>
+            <button type="button" class="back-link" id="debrief-back-belajar">${getIconSvg('chevronLeft', 18)}<span>Belajar</span></button>
+            <h1 class="page-title">${escapeHtml(session.title)}</h1>
+            <div class="meta-line tabular-nums" style="margin-top:4px;">
+              <span>Bedah Sesi</span>
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <span>${formatDuration(analysis.totalTimeSec)}</span>
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <span style="color:var(--flame);font-weight:700;">+${session.xpEarned || 0} XP</span>
+            </div>
           </div>
         </header>
 
-        <section class="card stack-md">
-          <div class="grid-2">
-            <div class="card-muted">
-              <div class="stat-label">Skor Benar</div>
-              <div class="stat-value tabular-nums">${analysis.correctCount} / ${analysis.totalQuestions}</div>
-              <div class="stat-label tabular-nums">Akurasi ${analysis.accuracyPercent}%</div>
+        <section class="hero-card stack-md">
+          <div class="debrief-hero-row">
+            <div class="debrief-ring-wrap" aria-label="Skor akurasi ${analysis.accuracyPercent}%">
+              <svg class="debrief-ring-svg" viewBox="0 0 92 92">
+                <circle class="ring-track" cx="46" cy="46" r="${scoreRadius}"></circle>
+                <circle
+                  fill="none"
+                  stroke="${verdictColor}"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                  cx="46"
+                  cy="46"
+                  r="${scoreRadius}"
+                  stroke-dasharray="${scoreCirc.toFixed(2)}"
+                  stroke-dashoffset="${scoreOffset.toFixed(2)}"
+                ></circle>
+              </svg>
+              <span class="debrief-ring-label tabular-nums">${analysis.accuracyPercent}%</span>
             </div>
-            <div class="card-muted">
-              <div class="stat-label">Waktu Belajar</div>
-              <div class="stat-value tabular-nums">${formatDuration(analysis.totalTimeSec)}</div>
-              <div class="stat-label tabular-nums">Rata-rata ${analysis.avgTimeSec} dtk/soal</div>
+            <div class="debrief-hero-copy">
+              <h2 style="margin:0;font-size:20px;letter-spacing:-0.02em;">${verdictTitle}</h2>
+              <p class="page-subtitle" style="margin:4px 0 0;">${escapeHtml(verdictDesc)}</p>
+              <div class="meta-line tabular-nums" style="margin-top:8px;">
+                <strong style="color:var(--text);">${analysis.correctCount}/${analysis.totalQuestions} benar</strong>
+                <span class="meta-dot" aria-hidden="true">·</span>
+                <span>Rata-rata ${analysis.avgTimeSec} dtk/soal</span>
+              </div>
             </div>
           </div>
-          <div class="row-between">
-            <span class="chip chip-flame tabular-nums">+${session.xpEarned || 0} XP diraih</span>
-            ${analysis.weakestTopic
-              ? `<span class="chip chip-wrong">Topik terlemah: ${escapeHtml(analysis.weakestTopic.topik)} (${analysis.weakestTopic.accuracy}%)</span>`
-              : `<span class="chip chip-correct">Semua topik tuntas 100%!</span>`
-            }
-          </div>
+          ${analysis.wrongAttempts.length > 0 ? `
+            <div class="row-wrap">
+              <button type="button" class="btn btn-flame" id="retry-wrong-btn" style="flex:1;">
+                ${getIconSvg('rotateCcw', 16)}
+                <span>Ulangi ${analysis.wrongAttempts.length} Soal Salah</span>
+              </button>
+              <button type="button" class="btn btn-primary" id="top-back-belajar-btn" style="flex:1;">Latihan Lagi</button>
+            </div>
+          ` : ''}
         </section>
 
         ${Array.isArray(session.subtestBreakdown) && session.subtestBreakdown.length > 0 ? `
@@ -227,8 +271,30 @@ export async function renderDebriefView(container, sessionId, navigate) {
       container.querySelector('#run-ai-btn')?.addEventListener('click', triggerAi);
       container.querySelector('#refresh-ai-btn')?.addEventListener('click', triggerAi);
       container.querySelector('#goto-settings-key-btn')?.addEventListener('click', () => navigate('#pengaturan'));
+      container.querySelector('#debrief-back-belajar')?.addEventListener('click', () => navigate('#belajar'));
+      container.querySelector('#top-back-belajar-btn')?.addEventListener('click', () => navigate('#belajar'));
       container.querySelector('#back-to-belajar-btn').addEventListener('click', () => navigate('#belajar'));
       container.querySelector('#back-to-home-btn').addEventListener('click', () => navigate('#home'));
+
+      container.querySelector('#retry-wrong-btn')?.addEventListener('click', async () => {
+        const wrongIds = new Set(analysis.wrongAttempts.map((a) => a.questionId));
+        const allQuestions = await getAllQuestions();
+        const pool = allQuestions.filter((q) => wrongIds.has(q.id));
+        if (pool.length === 0) {
+          showToast('Soal tidak ditemukan di bank lokal.');
+          return;
+        }
+        const payload = buildQuizSessionPayload({
+          mode: 'review',
+          title: `Ulangi Salah: ${session.title}`,
+          questions: shuffleArray(pool),
+          timerMinutes: 0,
+          subtestId: session.subtestId || 'review',
+          instantFeedback: true
+        });
+        await saveActiveQuiz(payload);
+        navigate('#quiz');
+      });
     };
 
     draw();

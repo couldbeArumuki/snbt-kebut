@@ -13,7 +13,9 @@ import {
 import { buildQuizSessionPayload, shuffleArray } from '../domain/quizEngine.js';
 import { reconcileMotivationState } from '../domain/motivation.js';
 import { vibrateTap, vibrateSuccess } from '../services/haptics.js';
+import { playComplete } from '../services/sound.js';
 import { escapeHtml, renderEmptyState, renderErrorState, renderLoadingSkeleton, showToast } from './components.js';
+import { getIconSvg } from './icons.js';
 
 export function extractYouTubeId(input) {
   const raw = (input || '').trim();
@@ -73,28 +75,68 @@ export async function renderMateriPlayerView(container, topicId, navigate) {
     const renderView = () => {
       const videoId = extractYouTubeId(topic.youtube_video_id);
       const isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
+      const cleanTitle = (topic.judul || '').replace('(isi video ID)', '').trim();
+      const ytQuery = (topic.youtube_search_query || `UTBK SNBT ${cleanTitle}`).trim();
+      const levelLabel = topic.level || 'Dasar';
+      const levelClass = levelLabel === 'Dasar' ? 'chip-correct' : levelLabel === 'Menengah' ? 'chip-primary' : 'chip-flame';
+      const poinKunci = Array.isArray(topic.poin_kunci) ? topic.poin_kunci : [];
+      const contohKasus = topic.contoh_kasus && topic.contoh_kasus.soal ? topic.contoh_kasus : null;
+      const sumberList = Array.isArray(topic.sumber) ? topic.sumber : [];
 
       container.innerHTML = `
         <header class="page-header">
-          <div>
-            <button type="button" class="btn btn-ghost" id="materi-back-btn" style="padding:6px 10px;margin-bottom:8px;">Kembali ke Belajar</button>
+          <div style="min-width:0;">
+            <button type="button" class="back-link" id="materi-back-btn">${getIconSvg('chevronLeft', 18)}<span>Materi</span></button>
             <div class="row-wrap">
               <span class="chip chip-primary">${escapeHtml(subtestMap.get(topic.subtest) || topic.subtest)}</span>
+              <span class="chip ${levelClass}">Level: ${escapeHtml(levelLabel)}</span>
+              ${topic.estimasi_menit ? `<span class="chip tabular-nums">~${escapeHtml(String(topic.estimasi_menit))} mnt</span>` : ''}
               <span class="chip ${topic.status === 'selesai' ? 'chip-correct' : topic.status === 'sedang' ? 'chip-flame' : ''}">
-                Status: ${topic.status === 'selesai' ? 'Selesai' : topic.status === 'sedang' ? 'Sedang' : 'Belum'}
+                ${topic.status === 'selesai' ? 'Selesai' : topic.status === 'sedang' ? 'Sedang' : 'Belum'}
               </span>
             </div>
-            <h1 class="page-title" style="margin-top:8px;">${escapeHtml(topic.judul)}</h1>
+            <h1 class="page-title" style="margin-top:8px;">${escapeHtml(cleanTitle)}</h1>
           </div>
         </header>
 
-        <section class="card stack-md">
+        ${topic.ringkasan ? `
+          <section class="card stack-md">
+            <div>
+              <h2 style="margin:0;font-size:17px;">Ringkasan Konsep</h2>
+              <p class="page-subtitle" style="margin:4px 0 0;color:var(--text);font-size:14.5px;line-height:1.6;">${escapeHtml(topic.ringkasan)}</p>
+            </div>
+
+            ${poinKunci.length > 0 ? `
+              <div class="card-muted stack-sm">
+                <strong style="font-size:14px;">Poin Kunci & Rumus Cepat</strong>
+                <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.6;display:flex;flex-direction:column;gap:5px;">
+                  ${poinKunci.map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}
+                </ul>
+              </div>
+            ` : ''}
+
+            ${contohKasus ? `
+              <div class="card-muted stack-sm" style="border-color:rgba(0,102,204,0.22);">
+                <strong style="font-size:14px;color:var(--primary);">Contoh & Pembahasan Singkat</strong>
+                <p style="margin:0;font-size:14px;line-height:1.55;"><strong>Soal:</strong> ${escapeHtml(contohKasus.soal)}</p>
+                <p style="margin:0;font-size:14px;line-height:1.55;color:var(--text-muted);"><strong>Pembahasan:</strong> ${escapeHtml(contohKasus.pembahasan)}</p>
+              </div>
+            ` : ''}
+          </section>
+        ` : ''}
+
+        <section class="card stack-md" style="margin-top:12px;">
+          <div>
+            <h2 style="margin:0;font-size:17px;">Video Penjelasan (YouTube)</h2>
+            <p class="page-subtitle" style="margin:2px 0 0;">Cari video tutorial pilihanmu atau tempel link/ID YouTube untuk diputar di sini.</p>
+          </div>
+
           ${videoId ? `
-            ${!isOnline ? `<div class="card-muted" style="font-size:13px;color:var(--flame);">Kamu sedang offline. Video YouTube butuh koneksi internet, tapi catatan dan latihan soal tetap jalan offline.</div>` : ''}
+            ${!isOnline ? `<div class="card-muted" style="font-size:13px;color:var(--flame);">Kamu sedang offline. Video YouTube butuh koneksi internet, tapi ringkasan materi, catatan, dan latihan soal tetap jalan offline.</div>` : ''}
             <div class="video-frame-wrap">
               <iframe
                 src="https://www.youtube.com/embed/${encodeURIComponent(videoId)}?rel=0"
-                title="${escapeHtml(topic.judul)}"
+                title="${escapeHtml(cleanTitle)}"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowfullscreen
                 loading="lazy"
@@ -111,19 +153,19 @@ export async function renderMateriPlayerView(container, topicId, navigate) {
             </div>
           ` : `
             <div class="video-placeholder">
-              <strong>Video belum diisi (isi video ID)</strong>
-              <p class="page-subtitle" style="margin:0;max-width:340px;">Tempel ID atau tautan YouTube di bawah, atau perbarui file assets/materi.json.</p>
+              <strong>Belum ada video terpasang</strong>
+              <p class="page-subtitle" style="margin:0;max-width:360px;">Buka pencarian YouTube terkurasi untuk topik ini (contoh kanal: Privat Al Faiz, Edcent.id, Zenius), lalu tempel ID/link videonya di bawah.</p>
               <a
-                href="https://www.youtube.com/results?search_query=${encodeURIComponent('UTBK SNBT ' + topic.judul.replace('(isi video ID)', '').trim())}"
+                href="https://www.youtube.com/results?search_query=${encodeURIComponent(ytQuery)}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn-secondary"
-              >Buka di YouTube</a>
+                class="btn btn-primary"
+              >Cari Video di YouTube</a>
             </div>
           `}
 
           <details class="card-muted">
-            <summary style="cursor:pointer;font-weight:600;font-size:14px;">Atur / Ubah YouTube Video ID</summary>
+            <summary style="cursor:pointer;font-weight:600;font-size:14px;">Atur / Tempel YouTube Video ID</summary>
             <div class="stack-sm" style="margin-top:10px;">
               <label class="form-label" for="video-id-input">ID atau Link YouTube</label>
               <div class="row-wrap">
@@ -131,8 +173,8 @@ export async function renderMateriPlayerView(container, topicId, navigate) {
                   type="text"
                   id="video-id-input"
                   class="input"
-                  style="flex:1;min-width:180px;"
-                  placeholder="Contoh: dQw4w9WgXcQ atau URL youtube.com"
+                  style="flex:1;min-width:140px;"
+                  placeholder="Contoh: link youtube.com/watch?v=..."
                   value="${escapeHtml(topic.youtube_video_id || '')}"
                 >
                 <button type="button" class="btn btn-primary" id="save-video-id-btn">Simpan ID</button>
@@ -141,10 +183,33 @@ export async function renderMateriPlayerView(container, topicId, navigate) {
           </details>
         </section>
 
+        ${sumberList.length > 0 ? `
+          <section class="card stack-sm" style="margin-top:12px;">
+            <h2 style="margin:0;font-size:17px;">Sumber & Referensi Resmi</h2>
+            <div class="stack-sm">
+              ${sumberList.map((src) => `
+                <a
+                  href="${escapeHtml(src.url)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="card-muted row-between"
+                  style="color:var(--text);text-decoration:none;"
+                >
+                  <div style="min-width:0;flex:1;">
+                    <strong style="font-size:13.5px;display:block;">${escapeHtml(src.nama)}</strong>
+                    <span class="form-hint" style="font-size:12px;">${escapeHtml(src.url)}</span>
+                  </div>
+                  ${getIconSvg('chevronRight', 16)}
+                </a>
+              `).join('')}
+            </div>
+          </section>
+        ` : ''}
+
         <section class="card stack-md" style="margin-top:12px;">
           <div>
             <h2 style="margin:0;font-size:17px;">Status Belajar</h2>
-            <p class="page-subtitle" style="margin:2px 0 0;">Tandai progres topik ini secara manual.</p>
+            <p class="page-subtitle" style="margin:2px 0 0;">Tandai progres topik ini (+25 XP saat Selesai).</p>
           </div>
           <div class="segmented" role="group" aria-label="Status topik materi">
             <button type="button" class="segmented-btn ${topic.status === 'belum' ? 'active' : ''}" data-status-val="belum">Belum</button>
@@ -171,7 +236,7 @@ export async function renderMateriPlayerView(container, topicId, navigate) {
           <p class="page-subtitle" style="margin:0;">
             ${linkedQuestions.length > 0
               ? `Tersedia ${linkedQuestions.length} soal latihan yang terhubung langsung dengan topik ini.`
-              : `Belum ada soal tertaut khusus; akan menggunakan ${fallbackQuestions.length} soal dari subtest terkait.`
+              : `Akan menggunakan ${fallbackQuestions.length} soal latihan dari subtest terkait.`
             }
           </p>
           <button type="button" class="btn btn-primary btn-full" id="practice-topic-btn" ${fallbackQuestions.length === 0 ? 'disabled' : ''}>
@@ -220,6 +285,7 @@ export async function renderMateriPlayerView(container, topicId, navigate) {
             });
             const motRes = await reconcileMotivationState({ extraXp: 25 });
             vibrateSuccess();
+            playComplete();
             if (motRes?.leveledUp) {
               showToast(`Topik selesai! Naik ke Level ${motRes.newLevel}!`);
             } else {

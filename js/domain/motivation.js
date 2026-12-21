@@ -1,6 +1,7 @@
 import {
   getAllAttempts,
   getAllDailyActivity,
+  getAllMateri,
   getAllSessions,
   getDailyActivity,
   getLocalDateString,
@@ -10,42 +11,130 @@ import {
 } from '../db/database.js';
 import { loadSettings } from '../state/settings.js';
 
+export const TIER_META = {
+  perunggu: { label: 'Perunggu', rank: 1, praise: 'Awal yang mantap!' },
+  perak: { label: 'Perak', rank: 2, praise: 'Konsistensimu luar biasa!' },
+  emas: { label: 'Emas', rank: 3, praise: 'Kualitas juaramu terlihat!' },
+  berlian: { label: 'Berlian', rank: 4, praise: 'Dedikasi kelas legenda!' }
+};
+
 export const BADGE_DEFINITIONS = [
   {
+    id: 'first_session',
+    tier: 'perunggu',
+    nama: 'Langkah Pertama',
+    deskripsi: 'Selesaikan sesi latihan pertamamu.',
+    praise: 'Keren banget! Kamu sudah berani mulai—itu langkah paling penting menuju kampus impian.',
+    progress: ({ sessions }) => ({ cur: Math.min(1, sessions.length), max: 1, unit: 'sesi' }),
+    check: ({ sessions }) => sessions.length >= 1
+  },
+  {
+    id: 'streak_3',
+    tier: 'perunggu',
+    nama: 'Semangat 3 Hari',
+    deskripsi: 'Capai target harian 3 hari berturut-turut.',
+    praise: 'Hebat! Kebiasaan belajarmu mulai terbentuk kuat. Pertahankan ritmenya!',
+    progress: ({ profile }) => ({ cur: Math.min(3, profile.longestStreak || 0), max: 3, unit: 'hari' }),
+    check: ({ profile }) => (profile.longestStreak || 0) >= 3
+  },
+  {
+    id: 'materi_5',
+    tier: 'perunggu',
+    nama: 'Penjelajah Konsep',
+    deskripsi: 'Tandai selesai minimal 5 topik materi.',
+    praise: 'Mantap! Kamu tidak cuma latihan soal, tapi juga memperkuat fondasi konsepnya.',
+    progress: ({ materiDoneCount = 0 }) => ({ cur: Math.min(5, materiDoneCount), max: 5, unit: 'materi' }),
+    check: ({ materiDoneCount = 0 }) => materiDoneCount >= 5
+  },
+  {
     id: 'first_tryout',
+    tier: 'perak',
     nama: 'Tryout Pertama',
     deskripsi: 'Selesaikan minimal 1 simulasi Tryout penuh.',
+    praise: 'Luar biasa! Kamu sudah berani menghadapi simulasi penuh layaknya UTBK sesungguhnya.',
+    progress: ({ sessions }) => ({ cur: Math.min(1, sessions.filter((s) => s.mode === 'tryout').length), max: 1, unit: 'tryout' }),
     check: ({ sessions }) => sessions.some((s) => s.mode === 'tryout')
   },
   {
+    id: 'questions_50',
+    tier: 'perak',
+    nama: 'Pejuang 50 Soal',
+    deskripsi: 'Jawab total 50 soal di mode apa saja.',
+    praise: 'Salut! 50 soal sudah kamu taklukkan—kemampuan analisismu pasti makin tajam!',
+    progress: ({ attempts }) => ({ cur: Math.min(50, attempts.length), max: 50, unit: 'soal' }),
+    check: ({ attempts }) => attempts.length >= 50
+  },
+  {
     id: 'streak_7',
+    tier: 'perak',
     nama: 'Streak 7 Hari',
     deskripsi: 'Capai target harian 7 hari berturut-turut.',
+    praise: 'Gokil, seminggu penuh tanpa bolong! Disiplinmu patut dibanggakan.',
+    progress: ({ profile }) => ({ cur: Math.min(7, profile.longestStreak || 0), max: 7, unit: 'hari' }),
     check: ({ profile }) => (profile.longestStreak || 0) >= 7
   },
   {
-    id: 'streak_30',
-    nama: 'Streak 30 Hari',
-    deskripsi: 'Capai target harian 30 hari berturut-turut.',
-    check: ({ profile }) => (profile.longestStreak || 0) >= 30
-  },
-  {
-    id: 'questions_100',
-    nama: '100 Soal Dilibas',
-    deskripsi: 'Jawab total 100 soal di mode apa saja.',
-    check: ({ attempts }) => attempts.length >= 100
-  },
-  {
     id: 'fixes_10',
-    nama: '10 Kesalahan Diperbaiki',
+    tier: 'emas',
+    nama: 'Bangkit dari Salah',
     deskripsi: 'Jawab benar 10 soal berbeda yang sebelumnya pernah salah.',
+    praise: 'Ini mental juara sejati! Kamu belajar dari kesalahan dan bangkit lebih kuat.',
+    progress: ({ fixedQuestionsCount }) => ({ cur: Math.min(10, fixedQuestionsCount), max: 10, unit: 'soal' }),
     check: ({ fixedQuestionsCount }) => fixedQuestionsCount >= 10
   },
   {
+    id: 'sharp_shooter',
+    tier: 'emas',
+    nama: 'Akurasi Emas',
+    deskripsi: 'Raih akurasi minimal 85% dalam 1 sesi (minimal 10 soal).',
+    praise: 'Tajam banget! Ketelitianmu benar-benar layak diapresiasi.',
+    progress: ({ sessions }) => {
+      const best = sessions
+        .filter((s) => (s.totalQuestions || 0) >= 10)
+        .reduce((m, s) => Math.max(m, s.accuracyPercent || 0), 0);
+      return { cur: Math.min(85, best), max: 85, unit: '%' };
+    },
+    check: ({ sessions }) => sessions.some((s) => (s.totalQuestions || 0) >= 10 && (s.accuracyPercent || 0) >= 85)
+  },
+  {
+    id: 'questions_100',
+    tier: 'emas',
+    nama: '100 Soal Dilibas',
+    deskripsi: 'Jawab total 100 soal di mode apa saja.',
+    praise: 'Bangga banget! Tembus 100 soal adalah bukti nyata kerja kerasmu.',
+    progress: ({ attempts }) => ({ cur: Math.min(100, attempts.length), max: 100, unit: 'soal' }),
+    check: ({ attempts }) => attempts.length >= 100
+  },
+  {
     id: 'topic_master',
+    tier: 'emas',
     nama: 'Penguasa Topik',
     deskripsi: 'Raih akurasi minimal 80% pada satu topik (minimal 10 soal).',
+    praise: 'Keren maksimal! Satu topik sudah benar-benar ada di genggamanmu.',
+    progress: ({ topicStats }) => {
+      const eligible = topicStats.filter((t) => t.total >= 10);
+      const best = eligible.reduce((m, t) => Math.max(m, t.accuracy), 0);
+      return { cur: Math.min(80, best), max: 80, unit: '%' };
+    },
     check: ({ topicStats }) => topicStats.some((t) => t.total >= 10 && t.accuracy >= 80)
+  },
+  {
+    id: 'streak_30',
+    tier: 'berlian',
+    nama: 'Legenda 30 Hari',
+    deskripsi: 'Capai target harian 30 hari berturut-turut.',
+    praise: 'Luar biasa tak terbendung! Satu bulan penuh konsisten—kampus impian makin dekat!',
+    progress: ({ profile }) => ({ cur: Math.min(30, profile.longestStreak || 0), max: 30, unit: 'hari' }),
+    check: ({ profile }) => (profile.longestStreak || 0) >= 30
+  },
+  {
+    id: 'questions_300',
+    tier: 'berlian',
+    nama: 'Master 300 Soal',
+    deskripsi: 'Jawab total 300 soal di mode apa saja.',
+    praise: 'Dedikasi luar biasa! 300 soal sudah jadi bekal emasmu menghadapi UTBK-SNBT.',
+    progress: ({ attempts }) => ({ cur: Math.min(300, attempts.length), max: 300, unit: 'soal' }),
+    check: ({ attempts }) => attempts.length >= 300
   }
 ];
 
@@ -116,11 +205,12 @@ export async function reconcileMotivationState({ extraXp = 0 } = {}) {
   const todayStr = getLocalDateString();
   const yesterdayStr = shiftDateString(todayStr, -1);
 
-  const [profileRaw, allDaily, sessions, attempts] = await Promise.all([
+  const [profileRaw, allDaily, sessions, attempts, allMateri] = await Promise.all([
     getProfile(),
     getAllDailyActivity(),
     getAllSessions(),
-    getAllAttempts()
+    getAllAttempts(),
+    getAllMateri()
   ]);
 
   const profile = profileRaw || {
@@ -213,12 +303,20 @@ export async function reconcileMotivationState({ extraXp = 0 } = {}) {
 
   const fixedQuestionsCount = countFixedQuestions(attempts);
   const topicStats = computeTopicStats(attempts);
+  const materiDoneCount = allMateri.filter((m) => m.status === 'selesai').length;
   const unlockedSet = new Set(nextProfile.unlockedBadges || []);
   const newlyUnlockedBadges = [];
 
   for (const badge of BADGE_DEFINITIONS) {
     if (!unlockedSet.has(badge.id)) {
-      const ok = badge.check({ profile: nextProfile, sessions, attempts, fixedQuestionsCount, topicStats });
+      const ok = badge.check({
+        profile: nextProfile,
+        sessions,
+        attempts,
+        fixedQuestionsCount,
+        topicStats,
+        materiDoneCount
+      });
       if (ok) {
         unlockedSet.add(badge.id);
         newlyUnlockedBadges.push(badge);
