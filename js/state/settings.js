@@ -1,7 +1,7 @@
 const SETTINGS_KEY = 'snbt_kebut_settings_v1';
 
 const DEFAULT_SETTINGS = {
-  theme: 'dark',
+  theme: 'light',
   soundEnabled: true,
   profileName: '',
   profileTarget: '',

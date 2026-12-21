@@ -1,4 +1,4 @@
-const CACHE_NAME = 'snbt-kebut-cache-v15';
+const CACHE_NAME = 'snbt-kebut-cache-v21';
 
 const PRECACHE_URLS = [
   './',
@@ -17,6 +17,7 @@ const PRECACHE_URLS = [
   './js/services/geminiCoach.js',
   './js/services/backup.js',
   './js/ui/components.js',
+  './js/ui/icons.js',
   './js/ui/homeView.js',
   './js/ui/belajarView.js',
   './js/ui/quizView.js',

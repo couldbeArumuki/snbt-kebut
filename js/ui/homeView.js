@@ -19,18 +19,8 @@ import {
 import { buildQuizSessionPayload, shuffleArray } from '../domain/quizEngine.js';
 import { checkDailyReminder } from '../services/reminder.js';
 import { loadSettings } from '../state/settings.js';
-import { escapeHtml, formatDuration, renderErrorState, renderLoadingSkeleton } from './components.js';
-
-const SUBTEST_CODES = {
-  penalaran_umum: 'PU',
-  pengetahuan_pemahaman_umum: 'PPU',
-  pemahaman_bacaan_menulis: 'PBM',
-  pengetahuan_kuantitatif: 'PK',
-  literasi_ilmu_pengetahuan: 'LIP',
-  literasi_bahasa_indonesia: 'LBI',
-  literasi_bahasa_inggris: 'LBE',
-  penalaran_matematika: 'PM'
-};
+import { escapeHtml, renderErrorState, renderLoadingSkeleton } from './components.js';
+import { getIconSvg, getSubtestMeta } from './icons.js';
 
 export async function renderHomeView(container, navigate) {
   container.innerHTML = renderLoadingSkeleton();
@@ -69,7 +59,11 @@ export async function renderHomeView(container, navigate) {
     const weakestTopic = topicStats.find((t) => t.accuracy < 80) || null;
     const lastMateri = profile.lastTopicId ? allMateri.find((m) => m.id === profile.lastTopicId && m.status !== 'selesai') : null;
 
-    let smartAction = { label: 'Lanjutkan Belajar', subtitle: 'Pilih latihan soal untuk memulai ritme hari ini.', type: 'belajar' };
+    let smartAction = {
+      label: 'Mulai Belajar',
+      subtitle: 'Pilih subtest di atas untuk belajar santai atau latihan berwaktu.',
+      type: 'belajar'
+    };
     if (activeQuiz) {
       smartAction = {
         label: 'Lanjutkan Sesi Terakhir',
@@ -85,7 +79,7 @@ export async function renderHomeView(container, navigate) {
       };
     } else if (weakestTopic) {
       smartAction = {
-        label: `Latih Topik Lemah: ${weakestTopic.topik}`,
+        label: `Perkuat: ${weakestTopic.topik}`,
         subtitle: `Akurasi saat ini ${weakestTopic.accuracy}% (${weakestTopic.correct}/${weakestTopic.total} benar).`,
         type: 'weak_topic',
         topik: weakestTopic.topik
@@ -97,6 +91,10 @@ export async function renderHomeView(container, navigate) {
     const strokeOffset = circumference * (1 - comparison.goalPercent / 100);
     const lastSession = sessions[0] || null;
     const nickname = (settings.profileName || '').trim();
+    const initials = nickname
+      ? nickname.split(/\s+/).slice(0, 2).map((w) => w[0].toUpperCase()).join('')
+      : 'SK';
+
     const qCountBySub = new Map();
     for (const q of allQuestions) {
       qCountBySub.set(q.subtest, (qCountBySub.get(q.subtest) || 0) + 1);
@@ -104,11 +102,14 @@ export async function renderHomeView(container, navigate) {
 
     container.innerHTML = `
       <header class="page-header">
-        <div>
-          <h1 class="page-title">${nickname ? `Halo, ${escapeHtml(nickname)}` : 'SNBT Kebut'}</h1>
-          <p class="page-subtitle">${settings.profileTarget ? `Target: ${escapeHtml(settings.profileTarget)}` : 'Target UTBK-SNBT 2027, konsisten tiap hari.'}</p>
+        <div class="row-wrap" style="gap:11px;flex-wrap:nowrap;">
+          <div class="avatar-pill" aria-hidden="true">${escapeHtml(initials)}</div>
+          <div>
+            <h1 class="page-title" style="font-size:21px;">${nickname ? `Halo, ${escapeHtml(nickname)}` : 'SNBT Kebut'}</h1>
+            <p class="page-subtitle" style="margin:2px 0 0;font-size:13px;">${settings.profileTarget ? escapeHtml(settings.profileTarget) : 'Persiapan UTBK-SNBT 2027'}</p>
+          </div>
         </div>
-        <span class="chip chip-primary tabular-nums">Lv ${xpInfo.level}</span>
+        <span class="chip chip-primary tabular-nums">${getIconSvg('trophy', 13)} Lv ${xpInfo.level}</span>
       </header>
 
       ${reminder.showInAppBanner ? `
@@ -119,21 +120,17 @@ export async function renderHomeView(container, navigate) {
 
       ${motResult.freezeJustUsed ? `
         <div class="card-muted" style="border-color:var(--flame);margin-bottom:12px;font-size:14px;">
-          <strong>Streak Freeze aktif otomatis!</strong> Kemarin terlewat, tapi streak kamu tetap aman. Sisa freeze: ${profile.streakFreezes}.
+          <strong>Streak Freeze aktif otomatis.</strong> Kemarin terlewat, streak kamu tetap aman. Sisa freeze: ${profile.streakFreezes}.
         </div>
       ` : ''}
 
-      <section class="card stack-md">
-        <div class="row-between" style="flex-wrap:nowrap;">
-          <div class="row-wrap" style="gap:12px;">
-            <div style="width:48px;height:48px;border-radius:12px;background:var(--flame-soft);display:flex;align-items:center;justify-content:center;color:var(--flame);flex-shrink:0;">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12.5 2.2c.3 2.7-1.1 4.4-2.4 5.9-1.1 1.2-2.1 2.4-2.1 4.2 0 2.2 1.7 3.9 4 3.9 2.4 0 4.2-1.8 4.2-4.3 0-2-.9-3.7-2.2-5.1-.1 1.3-.7 2.2-1.5 2.7.2-2.4.7-4.8 0-7.3zM12 22c-4.4 0-7.5-3.1-7.5-7.4 0-3 1.5-5.3 3.4-7.4C9.5 5.4 11 3.7 11 1.3c0-.3.4-.5.7-.3 3.4 2.2 7.8 6.4 7.8 13.6C19.5 18.9 16.4 22 12 22z"/>
-              </svg>
-            </div>
-            <div>
-              <div class="stat-value tabular-nums" style="color:var(--flame);">${profile.currentStreak || 0} hari streak</div>
-              <div class="form-hint tabular-nums">Terpanjang: ${profile.longestStreak || 0} hari, Freeze: ${profile.streakFreezes || 0}</div>
+      <section class="hero-card stack-md">
+        <div class="hero-top">
+          <div class="row-wrap" style="gap:12px;flex-wrap:nowrap;min-width:0;">
+            <div class="streak-badge-icon">${getIconSvg('flame', 26)}</div>
+            <div style="min-width:0;">
+              <div class="stat-value tabular-nums" style="color:var(--flame);font-size:22px;">${profile.currentStreak || 0} hari streak</div>
+              <div class="form-hint tabular-nums">Rekor ${profile.longestStreak || 0} hari, ${profile.streakFreezes || 0} freeze</div>
             </div>
           </div>
 
@@ -154,45 +151,40 @@ export async function renderHomeView(container, navigate) {
         </div>
 
         <div class="bar-row">
-          <div class="row-between" style="font-size:13px;">
-            <span class="form-hint">Target hari ini: ${comparison.today.questionsAnswered}/${settings.dailyGoalQuestions} soal atau ${comparison.today.materiFinished}/${settings.dailyGoalMateri} materi</span>
-            <strong class="tabular-nums" style="color:${comparison.goalMet ? 'var(--correct)' : 'var(--text-muted)'};">${comparison.goalMet ? 'Tercapai' : 'Proses'}</strong>
-          </div>
-        </div>
-
-        <div class="bar-row">
           <div class="row-between" style="font-size:12px;">
-            <span class="form-hint tabular-nums">Level ${xpInfo.level} (${profile.xp || 0} XP)</span>
+            <span class="form-hint tabular-nums">Target hari ini: ${comparison.today.questionsAnswered}/${settings.dailyGoalQuestions} soal atau ${comparison.today.materiFinished}/${settings.dailyGoalMateri} materi</span>
+            <strong class="tabular-nums" style="color:${comparison.goalMet ? 'var(--correct)' : 'var(--text-muted)'};">${comparison.goalMet ? 'Tercapai' : 'Berjalan'}</strong>
+          </div>
+          <div class="row-between" style="font-size:12px;margin-top:2px;">
+            <span class="form-hint tabular-nums">${profile.xp || 0} XP</span>
             <span class="form-hint tabular-nums">${xpInfo.currentInLevel}/${xpInfo.neededForNext} XP ke Lv ${xpInfo.level + 1}</span>
           </div>
           <div class="bar-track"><div class="bar-fill" style="width:${xpInfo.percent}%;"></div></div>
         </div>
       </section>
 
-      <section class="card stack-sm" style="margin-top:12px;">
-        <p style="margin:0;font-size:15px;font-weight:500;">${escapeHtml(microcopy)}</p>
-      </section>
-
-      <section class="stack-sm" style="margin-top:14px;">
+      <section class="stack-sm" style="margin-top:16px;">
         <div class="row-between">
-          <h2 class="section-title" style="margin:0;">Mulai Cepat (Belajar Santai)</h2>
-          <span class="form-hint">Tanpa timer, bahas langsung</span>
+          <h2 class="section-title" style="margin:0;">Mulai Cepat</h2>
+          <span class="chip chip-flame" style="font-size:11px;">Belajar Santai</span>
         </div>
         <div class="quick-grid">
-          ${subtests.map((s, idx) => {
-            const code = SUBTEST_CODES[s.id] || s.id.slice(0, 3).toUpperCase();
+          ${subtests.map((s) => {
+            const meta = getSubtestMeta(s.id, s.nama);
             const cnt = qCountBySub.get(s.id) || 0;
-            const accentClass = idx % 3 === 1 ? 'accent' : '';
             return `
               <button
                 type="button"
-                class="quick-tile ${accentClass}"
+                class="quick-tile"
                 data-quick-subtest="${escapeHtml(s.id)}"
-                ${cnt === 0 ? 'disabled style="opacity:0.55;cursor:not-allowed;"' : ''}
+                ${cnt === 0 ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : ''}
               >
-                <span class="quick-code">${escapeHtml(code)}</span>
+                <div class="quick-tile-top">
+                  <span class="tile-icon-box tone-${meta.tone}">${getIconSvg(meta.icon, 19)}</span>
+                  <span class="quick-code">${escapeHtml(meta.code)}</span>
+                </div>
                 <div>
-                  <div class="quick-name">${escapeHtml(s.nama)}</div>
+                  <div class="quick-name">${escapeHtml(meta.short)}</div>
                   <div class="quick-meta tabular-nums">${cnt} soal</div>
                 </div>
               </button>
@@ -201,57 +193,59 @@ export async function renderHomeView(container, navigate) {
         </div>
       </section>
 
-      <section class="card stack-md" style="margin-top:14px;">
-        <div>
-          <h2 style="margin:0;font-size:18px;">Lanjutkan Belajar</h2>
-          <p class="page-subtitle" style="margin:2px 0 0;">${escapeHtml(smartAction.subtitle)}</p>
+      <section class="action-hero-card stack-md" style="margin-top:14px;">
+        <div class="row-between" style="flex-wrap:nowrap;">
+          <div style="min-width:0;">
+            <div class="row-wrap" style="gap:6px;margin-bottom:4px;">
+              <span class="tile-icon-box" style="width:26px;height:26px;border-radius:8px;">${getIconSvg('target', 15)}</span>
+              <strong style="font-size:15px;">Langkah Berikutnya</strong>
+            </div>
+            <p class="page-subtitle" style="margin:0;">${escapeHtml(smartAction.subtitle)}</p>
+          </div>
         </div>
         <div class="row-wrap">
-          <button type="button" class="btn btn-primary" id="home-smart-cta" style="flex:1;">${escapeHtml(smartAction.label)}</button>
+          <button type="button" class="btn btn-primary" id="home-smart-cta" style="flex:1;">
+            ${getIconSvg('play', 16)}
+            <span>${escapeHtml(smartAction.label)}</span>
+          </button>
           ${reviewIds.length > 0
-            ? `<button type="button" class="btn btn-flame" id="home-go-review" style="flex:1;">Review Salah (${reviewIds.length})</button>`
+            ? `<button type="button" class="btn btn-flame" id="home-go-review" style="flex:1;">${getIconSvg('alertCircle', 16)}<span>Review (${reviewIds.length})</span></button>`
             : ''
           }
         </div>
       </section>
 
-      <section class="card stack-sm" style="margin-top:12px;">
-        <div class="row-between">
-          <h2 style="margin:0;font-size:17px;">Hari Ini vs Kemarin</h2>
-          <span class="chip tabular-nums">${comparison.diffQ >= 0 ? `+${comparison.diffQ}` : comparison.diffQ} soal</span>
+      <div class="quote-strip" style="margin-top:12px;">
+        ${getIconSvg('quote', 18)}
+        <span>${escapeHtml(microcopy)}</span>
+      </div>
+
+      <section class="grid-2" style="margin-top:12px;">
+        <div class="mini-stat-card">
+          <div class="mini-stat-head">${getIconSvg('calendar', 14)}<span>Hitung Mundur UTBK</span></div>
+          <div class="stat-value tabular-nums" style="color:var(--flame);">${daysLeft} hari</div>
+          <div class="form-hint tabular-nums">${escapeHtml(settings.utbkDate)}</div>
         </div>
-        <p class="page-subtitle" style="margin:0;">${escapeHtml(comparison.summaryText)}</p>
-        <div class="grid-2" style="margin-top:4px;">
-          <div class="card-muted">
-            <div class="stat-label">Hari ini</div>
-            <div style="font-weight:700;" class="tabular-nums">${comparison.today.questionsAnswered} soal</div>
-            <div class="form-hint tabular-nums">${comparison.today.minutes} mnt, akurasi ${comparison.today.accuracy}%</div>
-          </div>
-          <div class="card-muted">
-            <div class="stat-label">Kemarin</div>
-            <div style="font-weight:700;" class="tabular-nums">${comparison.yesterday.questionsAnswered} soal</div>
-            <div class="form-hint tabular-nums">${comparison.yesterday.minutes} mnt, akurasi ${comparison.yesterday.accuracy}%</div>
-          </div>
+
+        <div class="mini-stat-card">
+          <div class="mini-stat-head">${getIconSvg(comparison.diffQ >= 0 ? 'trendUp' : 'trendFlat', 14)}<span>Hari Ini vs Kemarin</span></div>
+          <div class="stat-value tabular-nums">${comparison.today.questionsAnswered} <span style="font-size:13px;font-weight:600;color:var(--text-muted);">soal</span></div>
+          <div class="form-hint tabular-nums">${comparison.diffQ >= 0 ? `+${comparison.diffQ}` : comparison.diffQ} dari kemarin (${comparison.today.accuracy}%)</div>
         </div>
       </section>
 
-      <section class="grid-2" style="margin-top:12px;">
-        <div class="card stack-sm">
-          <div class="stat-label">Hitung Mundur UTBK</div>
-          <div class="stat-value tabular-nums" style="color:var(--flame);">${daysLeft} hari</div>
-          <div class="form-hint">${escapeHtml(settings.utbkDate)}</div>
-        </div>
-        <div class="card stack-sm">
-          <div class="stat-label">Sesi Terakhir</div>
-          ${lastSession ? `
-            <div style="font-weight:700;font-size:15px;">${escapeHtml(lastSession.title)}</div>
-            <div class="form-hint tabular-nums">${lastSession.correctCount}/${lastSession.totalQuestions} (${lastSession.accuracyPercent}%)</div>
-            <button type="button" class="btn btn-secondary" id="open-last-debrief" style="min-height:38px;padding:6px 10px;font-size:13px;">Bedah Sesi</button>
-          ` : `
-            <div class="form-hint">Belum ada sesi selesai.</div>
-          `}
-        </div>
-      </section>
+      ${lastSession ? `
+        <section class="card breakdown-row" style="margin-top:12px;">
+          <div class="row-wrap" style="gap:10px;flex-wrap:nowrap;min-width:0;flex:1;">
+            <span class="tile-icon-box tone-emerald">${getIconSvg('checkCircle', 19)}</span>
+            <div class="breakdown-info">
+              <strong style="font-size:14px;">${escapeHtml(lastSession.title)}</strong>
+              <div class="form-hint tabular-nums">${lastSession.correctCount}/${lastSession.totalQuestions} benar (${lastSession.accuracyPercent}%)</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary" id="open-last-debrief" style="min-height:40px;padding:6px 12px;font-size:13px;">Bedah</button>
+        </section>
+      ` : ''}
     `;
 
     container.querySelectorAll('[data-quick-subtest]').forEach((btn) => {
@@ -281,11 +275,12 @@ export async function renderHomeView(container, navigate) {
         const pool = allQuestions.filter((q) => q.topik === smartAction.topik);
         if (pool.length > 0) {
           const payload = buildQuizSessionPayload({
-            mode: 'latihan',
-            title: `Latihan: ${smartAction.topik}`,
+            mode: 'belajar_santai',
+            title: `Belajar Santai: ${smartAction.topik}`,
             questions: shuffleArray(pool).slice(0, 10),
             timerMinutes: 0,
-            subtestId: pool[0].subtest
+            subtestId: pool[0].subtest,
+            instantFeedback: true
           });
           await saveActiveQuiz(payload);
           navigate('#quiz');
@@ -306,7 +301,8 @@ export async function renderHomeView(container, navigate) {
           title: 'Review Kesalahan & Ragu-ragu',
           questions: shuffleArray(pool),
           timerMinutes: 0,
-          subtestId: 'review'
+          subtestId: 'review',
+          instantFeedback: true
         });
         await saveActiveQuiz(payload);
         navigate('#quiz');

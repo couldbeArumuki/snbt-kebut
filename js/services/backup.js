@@ -17,7 +17,7 @@ import {
 import { putManyRecords } from '../db/idb.js';
 import { loadSettings, saveSettings } from '../state/settings.js';
 
-const VALID_TYPES = new Set(['pilihan_ganda', 'pilihan_majemuk_kompleks', 'isian_singkat']);
+const VALID_TYPES = new Set(['pilihan_ganda', 'pilihan_majemuk_kompleks', 'isian_singkat', 'benar_salah']);
 const VALID_LEVELS = new Set(['mudah', 'sedang', 'sulit']);
 const VALID_MATERI_STATUS = new Set(['belum', 'sedang', 'selesai']);
 
@@ -45,7 +45,7 @@ export function validateQuestionsPayload(data) {
     if (typeof item.subtest !== 'string' || !item.subtest.trim()) rowErrors.push("field 'subtest' wajib diisi");
     if (typeof item.topik !== 'string' || !item.topik.trim()) rowErrors.push("field 'topik' wajib diisi");
     if (!VALID_TYPES.has(item.tipe)) {
-      rowErrors.push("field 'tipe' harus pilihan_ganda, pilihan_majemuk_kompleks, atau isian_singkat");
+      rowErrors.push("field 'tipe' harus pilihan_ganda, pilihan_majemuk_kompleks, isian_singkat, atau benar_salah");
     }
     if (typeof item.soal !== 'string' || !item.soal.trim()) rowErrors.push("field 'soal' wajib diisi");
     if (typeof item.pembahasan !== 'string' || !item.pembahasan.trim()) rowErrors.push("field 'pembahasan' wajib diisi");
@@ -57,7 +57,19 @@ export function validateQuestionsPayload(data) {
       }
     }
 
-    if (item.tipe === 'pilihan_majemuk_kompleks') {
+    if (item.tipe === 'benar_salah') {
+      if (!Array.isArray(item.pernyataan) || item.pernyataan.length === 0 || item.pernyataan.some((p) => typeof p !== 'string' || !p.trim())) {
+        rowErrors.push("field 'pernyataan' wajib array minimal 1 teks pernyataan untuk benar_salah");
+      }
+      if (
+        !Array.isArray(item.jawaban_benar)
+        || !Array.isArray(item.pernyataan)
+        || item.jawaban_benar.length !== item.pernyataan.length
+        || item.jawaban_benar.some((a) => !['benar', 'salah'].includes(String(a).trim().toLowerCase()))
+      ) {
+        rowErrors.push("field 'jawaban_benar' wajib array 'Benar'/'Salah' sepanjang jumlah 'pernyataan'");
+      }
+    } else if (item.tipe === 'pilihan_majemuk_kompleks') {
       if (!Array.isArray(item.jawaban_benar) || item.jawaban_benar.length === 0) {
         rowErrors.push("field 'jawaban_benar' wajib array minimal 1 jawaban untuk pilihan_majemuk_kompleks");
       }
@@ -79,6 +91,7 @@ export function validateQuestionsPayload(data) {
         gambar: typeof item.gambar === 'string' ? item.gambar.trim() : '',
         soal: item.soal.trim(),
         opsi: Array.isArray(item.opsi) ? item.opsi.map((o) => String(o)) : [],
+        ...(item.tipe === 'benar_salah' ? { pernyataan: item.pernyataan.map((p) => String(p).trim()) } : {}),
         jawaban_benar: item.jawaban_benar,
         pembahasan: item.pembahasan.trim(),
         tingkat: item.tingkat,

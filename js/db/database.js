@@ -11,7 +11,7 @@ import {
 
 const DB_NAME = 'snbt-kebut-db';
 const DB_VERSION = 1;
-const SEED_BANK_VERSION = '2026-12-21-katkiel-v3-imgs';
+const SEED_BANK_VERSION = '2026-12-21-katkiel-v5-bs-clean';
 const SEED_BANK_KEY = 'snbt_kebut_seed_bank_ver';
 
 export const STORES = {

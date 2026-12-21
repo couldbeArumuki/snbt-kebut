@@ -292,14 +292,22 @@
     "id": "kk-peng-paket_a-019",
     "subtest": "pengetahuan_kuantitatif",
     "topik": "Paket A",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "",
-    "soal": "Berdasarkan interval sudut 90° < 𝑥 < 135° tersebut, tentukan kebenaran\npernyataan berikut!\nPernyataan B S\nNilai dari cos 𝑥 selalu bernilai negatif pada interval\ntersebut\nNilai dari sin 2𝑥 berada pada rentang −1 < sin 2𝑥 < 0\nNilai dari tan 𝑥 lebih besar dari nol",
+    "soal": "Berdasarkan interval sudut 90° < 𝑥 < 135° tersebut, tentukan kebenaran\npernyataan berikut!",
     "opsi": [],
-    "jawaban_benar": "Benar-Benar-Salah",
+    "jawaban_benar": [
+      "Benar",
+      "Benar",
+      "Salah"
+    ],
     "pembahasan": "Berdasarkan interval sudut 90° < 𝑥 < 135° tersebut, tentukan kebenaran\npernyataan berikut!\nPernyataan B S\nNilai dari cos 𝑥 selalu bernilai negatif pada interval\ntersebut\nNilai dari sin 2𝑥 berada pada rentang −1 < sin 2𝑥 < 0\nNilai dari tan 𝑥 lebih besar dari nol\nJawaban: Benar-Benar-Salah\nSolusi.\n○ 𝑥 berada di kuadran II, sehingga cos 𝑥 < 0. Benar.\n○ 2𝑥 berada di kuadran III, sehingga −1 < sin 2𝑥 < 0. Benar.\n○ Di kuadran II, tan 𝑥 < 0, bukan lebih besar dari nol. Salah.\nJadi, jawabannya adalah Benar-Benar-Salah .",
     "tingkat": "sedang",
-    "gambar": "./assets/question-images/pk_p067_q19_2.jpg"
+    "pernyataan": [
+      "Nilai dari cos 𝑥 selalu bernilai negatif pada interval tersebut",
+      "Nilai dari sin 2𝑥 berada pada rentang −1 < sin 2𝑥 < 0",
+      "Nilai dari tan 𝑥 lebih besar dari nol"
+    ]
   },
   {
     "id": "kk-peng-paket_a-020",
@@ -848,14 +856,22 @@
     "id": "kk-peng-paket_c-017",
     "subtest": "pengetahuan_kuantitatif",
     "topik": "Paket C",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "",
-    "soal": "Diketahui fungsi 𝑔(𝑥) = 𝑥2 − 𝑘𝑥 + 4. Tentukan kebenaran pernyataan\nberikut!\nPernyataan B S\nJika 𝑘 = 4, grafik fungsi menyinggung sumbu 𝑥\nJika 𝑘 = 0, grafik fungsi simetris terhadap sumbu 𝑦\nJika 𝑘 = 5, grafik fungsi tidak memotong sumbu 𝑥",
+    "soal": "Diketahui fungsi 𝑔(𝑥) = 𝑥2 − 𝑘𝑥 + 4. Tentukan kebenaran pernyataan\nberikut!",
     "opsi": [],
-    "jawaban_benar": "Benar-Benar-Salah",
+    "jawaban_benar": [
+      "Benar",
+      "Benar",
+      "Salah"
+    ],
     "pembahasan": "Diketahui fungsi 𝑔(𝑥) = 𝑥2 − 𝑘𝑥 + 4. Tentukan kebenaran pernyataan\nberikut!\nPernyataan B S\nJika 𝑘 = 4, grafik fungsi menyinggung sumbu 𝑥\nJika 𝑘 = 0, grafik fungsi simetris terhadap sumbu 𝑦\nJika 𝑘 = 5, grafik fungsi tidak memotong sumbu 𝑥\nJawaban: Benar-Benar-Salah\nSolusi.\n○ Untuk 𝑘 = 4: 𝑔(𝑥) = 𝑥2 − 4𝑥 + 4 = (𝑥 − 2)2, menyinggung sumbu 𝑥 di 𝑥 = 2.\nBenar.\n○ Untuk 𝑘 = 0: 𝑔(𝑥) = 𝑥2 + 4, yang simetris terhadap sumbu 𝑦 karena 𝑔(−𝑥) =\n𝑔(𝑥). Benar.\n○ Untuk 𝑘 = 5: diskriminan = 25 − 16 = 9 > 0, sehingga grafik memotong sumbu\n𝑥 di dua titik. Pernyataan “tidak memotong” salah.\nJadi, jawabannya adalah Benar-Benar-Salah .",
     "tingkat": "sedang",
-    "gambar": "./assets/question-images/pk_p078_q17_1.jpg"
+    "pernyataan": [
+      "Jika 𝑘 = 4, grafik fungsi menyinggung sumbu 𝑥",
+      "Jika 𝑘 = 0, grafik fungsi simetris terhadap sumbu 𝑦",
+      "Jika 𝑘 = 5, grafik fungsi tidak memotong sumbu 𝑥"
+    ]
   },
   {
     "id": "kk-peng-paket_c-018",
@@ -1108,14 +1124,22 @@
     "id": "kk-peng-paket_d-012",
     "subtest": "pengetahuan_kuantitatif",
     "topik": "Paket D",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "",
-    "soal": "Diberikan 2𝑥 + 𝑦 = 8. Jika 𝑥 dan 𝑦 adalah bilangan prima, manakah\npernyataan berikut yang benar?\nPernyataan B S\nHanya ada satu pasang (𝑥, 𝑦) yang memenuhi.\nNilai 𝑦 yang memenuhi haruslah bilangan genap.\nSelisih 𝑥 dan 𝑦 yang mungkin adalah 1.",
+    "soal": "Diberikan 2𝑥 + 𝑦 = 8. Jika 𝑥 dan 𝑦 adalah bilangan prima, manakah\npernyataan berikut yang benar?",
     "opsi": [],
-    "jawaban_benar": "Benar-Benar-Benar",
+    "jawaban_benar": [
+      "Benar",
+      "Benar",
+      "Benar"
+    ],
     "pembahasan": "Diberikan 2𝑥 + 𝑦 = 8. Jika 𝑥 dan 𝑦 adalah bilangan prima, manakah\npernyataan berikut yang benar?\nPernyataan B S\nHanya ada satu pasang (𝑥, 𝑦) yang memenuhi.\nNilai 𝑦 yang memenuhi haruslah bilangan genap.\nSelisih 𝑥 dan 𝑦 yang mungkin adalah 1.\nJawaban: Benar-Benar-Benar\nSolusi. Dari 𝑦 = 8 − 2𝑥, 𝑦 selalu genap. Agar 𝑦 prima maka 𝑦 = 2 sehingga 𝑥 = 3\n(prima). Cek yang lain: 𝑥 = 2 memberi 𝑦 = 4 (bukan prima), dan 𝑥 ≥ 5 memberi\n𝑦 < 0.\n○ Hanya ada satu pasang (𝑥, 𝑦) = (3, 2). Benar.\n○ Nilai 𝑦 = 2 adalah bilangan genap. Benar.\n○ Selisih 𝑥 − 𝑦 = 3 − 2 = 1. Benar.\nJadi, jawabannya adalah Benar-Benar-Benar .",
     "tingkat": "sedang",
-    "gambar": "./assets/question-images/pk_p083_q12_1.jpg"
+    "pernyataan": [
+      "Hanya ada satu pasang (𝑥, 𝑦) yang memenuhi.",
+      "Nilai 𝑦 yang memenuhi haruslah bilangan genap.",
+      "Selisih 𝑥 dan 𝑦 yang mungkin adalah 1."
+    ]
   },
   {
     "id": "kk-peng-paket_d-013",
@@ -1524,13 +1548,22 @@
     "id": "kk-peng-paket_e-017",
     "subtest": "pengetahuan_kuantitatif",
     "topik": "Paket E",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "",
-    "soal": "Perhatikan gambar bangun ruang kubus 𝐸.𝐴𝐵𝐶𝐷 (Limas dalam kubus)!\nTentukan kebenaran pernyataan berikut!\n𝐴 𝐵\n𝐶𝐷\n𝐸\n𝐹\n𝐺𝐻\nPernyataan B S\nLimas tersebut memiliki 4 titik sudut.\nLimas tersebut memiliki 3 sisi.\nLimas tersebut memiliki 6 rusuk.",
+    "soal": "Perhatikan gambar bangun ruang kubus 𝐸.𝐴𝐵𝐶𝐷 (Limas dalam kubus)!\nTentukan kebenaran pernyataan berikut!\n𝐴 𝐵\n𝐶𝐷\n𝐸\n𝐹\n𝐺𝐻",
     "opsi": [],
-    "jawaban_benar": "Benar-Salah-Benar",
+    "jawaban_benar": [
+      "Benar",
+      "Salah",
+      "Benar"
+    ],
     "pembahasan": "Perhatikan gambar bangun ruang kubus 𝐸.𝐴𝐵𝐶𝐷 (Limas dalam kubus)!\nTentukan kebenaran pernyataan berikut!\n𝐴 𝐵\n𝐶𝐷\n𝐸\n𝐹\n𝐺𝐻\nPernyataan B S\nLimas tersebut memiliki 4 titik sudut.\nLimas tersebut memiliki 3 sisi.\nLimas tersebut memiliki 6 rusuk.\nJawaban: Benar-Salah-Benar\nSolusi. Limas pada gambar adalah limas segitiga dengan alas segitiga 𝐸𝐵𝐺\ndan puncak 𝐹 (rusuk-rusuk 𝐹𝐸, 𝐹𝐵, 𝐹𝐺 adalah rusuk kubus). Limas segitiga\nmemiliki 4 titik sudut, 4 sisi, dan 6 rusuk.\n○ Memiliki 4 titik sudut. Benar.\n○ Memiliki 3 sisi, padahal ada 4 sisi (1 alas dan 3 sisi tegak). Salah.\n○ Memiliki 6 rusuk. Benar.\nJadi, jawabannya adalah Benar-Salah-Benar .",
-    "tingkat": "sedang"
+    "tingkat": "sedang",
+    "pernyataan": [
+      "Limas tersebut memiliki 4 titik sudut.",
+      "Limas tersebut memiliki 3 sisi.",
+      "Limas tersebut memiliki 6 rusuk."
+    ]
   },
   {
     "id": "kk-peng-paket_e-018",
@@ -4315,14 +4348,22 @@
     "id": "kk-peng-paket_n-008",
     "subtest": "pengetahuan_kuantitatif",
     "topik": "Paket N",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "",
-    "soal": "Diketahui 𝑔(𝑥) = 𝑥2 − 𝑘𝑥 + 9. Berdasarkan informasi tersebut, tentukan\nkebenaran pernyataan berikut!\nPernyataan B S\nJika 𝑘 = 6, grafik menyinggung sumbu 𝑥\nJika 𝑘 = 0, grafik simetris terhadap sumbu 𝑦\nJika 𝑘 = 7, grafik tidak memotong sumbu 𝑥",
+    "soal": "Diketahui 𝑔(𝑥) = 𝑥2 − 𝑘𝑥 + 9. Berdasarkan informasi tersebut, tentukan\nkebenaran pernyataan berikut!",
     "opsi": [],
-    "jawaban_benar": "Benar-Benar-Salah",
+    "jawaban_benar": [
+      "Benar",
+      "Benar",
+      "Salah"
+    ],
     "pembahasan": "Diketahui 𝑔(𝑥) = 𝑥2 − 𝑘𝑥 + 9. Berdasarkan informasi tersebut, tentukan\nkebenaran pernyataan berikut!\nPernyataan B S\nJika 𝑘 = 6, grafik menyinggung sumbu 𝑥\nJika 𝑘 = 0, grafik simetris terhadap sumbu 𝑦\nJika 𝑘 = 7, grafik tidak memotong sumbu 𝑥\nJawaban: Benar-Benar-Salah\nSolusi.\n○ Untuk 𝑘 = 6: 𝑔(𝑥) = (𝑥 − 3)2 menyinggung sumbu 𝑥 di 𝑥 = 3. Benar.\n○ Untuk 𝑘 = 0: 𝑔(𝑥) = 𝑥2 + 9 simetris terhadap sumbu 𝑦. Benar.\n○ Untuk 𝑘 = 7: diskriminan 49 − 36 = 13 > 0 sehingga grafik memotong sumbu\n𝑥 di dua titik. Pernyataan “tidak memotong” salah.\nJadi, jawabannya adalah Benar-Benar-Salah .",
     "tingkat": "sedang",
-    "gambar": "./assets/question-images/pk_p147_q08_1.jpg"
+    "pernyataan": [
+      "Jika 𝑘 = 6, grafik menyinggung sumbu 𝑥",
+      "Jika 𝑘 = 0, grafik simetris terhadap sumbu 𝑦",
+      "Jika 𝑘 = 7, grafik tidak memotong sumbu 𝑥"
+    ]
   },
   {
     "id": "kk-peng-paket_n-009",
@@ -4450,14 +4491,22 @@
     "id": "kk-peng-paket_n-017",
     "subtest": "pengetahuan_kuantitatif",
     "topik": "Paket N",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "",
-    "soal": "Diketahui interval sudut 90° < 𝑥 < 135°. Berdasarkan interval sudut\ntersebut, tentukan kebenaran pernyataan berikut!\nPernyataan B S\nNilai dari sin 𝑥 selalu bernilai positif pada interval\ntersebut\nNilai dari tan 𝑥 lebih besar dari nol\nNilai dari sin 2𝑥 berada pada rentang −1 < sin 2𝑥 < 0",
+    "soal": "Diketahui interval sudut 90° < 𝑥 < 135°. Berdasarkan interval sudut\ntersebut, tentukan kebenaran pernyataan berikut!",
     "opsi": [],
-    "jawaban_benar": "Benar-Salah-Benar",
+    "jawaban_benar": [
+      "Benar",
+      "Salah",
+      "Benar"
+    ],
     "pembahasan": "Diketahui interval sudut 90° < 𝑥 < 135°. Berdasarkan interval sudut\ntersebut, tentukan kebenaran pernyataan berikut!\nPernyataan B S\nNilai dari sin 𝑥 selalu bernilai positif pada interval\ntersebut\nNilai dari tan 𝑥 lebih besar dari nol\nNilai dari sin 2𝑥 berada pada rentang −1 < sin 2𝑥 < 0\nJawaban: Benar-Salah-Benar\nSolusi. 𝑥 berada di kuadran II dan 2𝑥 berada di kuadran III.\n○ sin 𝑥 > 0 di kuadran II. Benar.\n○ tan 𝑥 < 0 di kuadran II, bukan lebih dari nol. Salah.\n○ −1 < sin 2𝑥 < 0 untuk 180° < 2𝑥 < 270°. Benar.\nJadi, jawabannya adalah Benar-Salah-Benar .",
     "tingkat": "sedang",
-    "gambar": "./assets/question-images/pk_p149_q17_1.jpg"
+    "pernyataan": [
+      "Nilai dari sin 𝑥 selalu bernilai positif pada interval tersebut",
+      "Nilai dari tan 𝑥 lebih besar dari nol",
+      "Nilai dari sin 2𝑥 berada pada rentang −1 < sin 2𝑥 < 0"
+    ]
   },
   {
     "id": "kk-peng-paket_n-018",
@@ -5105,14 +5154,22 @@
     "id": "kk-peng-paket_p-016",
     "subtest": "pengetahuan_kuantitatif",
     "topik": "Paket P",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "",
-    "soal": "Diketahui 𝑔(𝑥) = 𝑥2 − 𝑘𝑥 + 16. Berdasarkan informasi tersebut, tentukan\nkebenaran pernyataan berikut!\nPernyataan B S\nJika 𝑘 = 8, grafik menyinggung sumbu 𝑥.\nJika 𝑘 = 0, grafik memotong sumbu 𝑥 di dua titik.\nJika 𝑘 = 10, grafik memotong sumbu 𝑥 di dua titik\nberbeda.",
+    "soal": "Diketahui 𝑔(𝑥) = 𝑥2 − 𝑘𝑥 + 16. Berdasarkan informasi tersebut, tentukan\nkebenaran pernyataan berikut!",
     "opsi": [],
-    "jawaban_benar": "Benar-Salah-Benar",
+    "jawaban_benar": [
+      "Benar",
+      "Salah",
+      "Benar"
+    ],
     "pembahasan": "Diketahui 𝑔(𝑥) = 𝑥2 − 𝑘𝑥 + 16. Berdasarkan informasi tersebut, tentukan\nkebenaran pernyataan berikut!\nPernyataan B S\nJika 𝑘 = 8, grafik menyinggung sumbu 𝑥.\nJika 𝑘 = 0, grafik memotong sumbu 𝑥 di dua titik.\nJika 𝑘 = 10, grafik memotong sumbu 𝑥 di dua titik\nberbeda.\nJawaban: Benar-Salah-Benar\nSolusi.\n○ Untuk 𝑘 = 8: 𝑔(𝑥) = (𝑥 − 4)2 menyinggung sumbu 𝑥. Benar.\n○ Untuk 𝑘 = 0: 𝑔(𝑥) = 𝑥2 + 16 > 0, tidak memotong sumbu 𝑥. Pernyataan “dua\ntitik” salah.\n○ Untuk 𝑘 = 10: diskriminan 100 − 64 = 36 > 0, dua titik berbeda. Benar.\nJadi, jawabannya adalah Benar-Salah-Benar .",
     "tingkat": "sedang",
-    "gambar": "./assets/question-images/pk_p161_q16_2.jpg"
+    "pernyataan": [
+      "Jika 𝑘 = 8, grafik menyinggung sumbu 𝑥.",
+      "Jika 𝑘 = 0, grafik memotong sumbu 𝑥 di dua titik.",
+      "Jika 𝑘 = 10, grafik memotong sumbu 𝑥 di dua titik berbeda."
+    ]
   },
   {
     "id": "kk-peng-paket_p-017",
@@ -5338,14 +5395,22 @@
     "id": "kk-peng-paket_q-010",
     "subtest": "pengetahuan_kuantitatif",
     "topik": "Paket Q",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "",
-    "soal": "Diberikan 3𝑥 + 𝑦 = 17. Jika 𝑥 dan 𝑦 adalah bilangan prima, tentukan\nkebenaran pernyataan berikut!\nPernyataan B S\nHanya ada satu pasang (𝑥, 𝑦) yang memenuhi.\nNilai 𝑦 yang memenuhi dapat berupa bilangan genap.\nSelisih 𝑥 dan 𝑦 (𝑥 − 𝑦) yang mungkin adalah −9.",
+    "soal": "Diberikan 3𝑥 + 𝑦 = 17. Jika 𝑥 dan 𝑦 adalah bilangan prima, tentukan\nkebenaran pernyataan berikut!",
     "opsi": [],
-    "jawaban_benar": "Salah-Benar-Benar",
+    "jawaban_benar": [
+      "Salah",
+      "Benar",
+      "Benar"
+    ],
     "pembahasan": "Diberikan 3𝑥 + 𝑦 = 17. Jika 𝑥 dan 𝑦 adalah bilangan prima, tentukan\nkebenaran pernyataan berikut!\nPernyataan B S\nHanya ada satu pasang (𝑥, 𝑦) yang memenuhi.\nNilai 𝑦 yang memenuhi dapat berupa bilangan genap.\nSelisih 𝑥 dan 𝑦 (𝑥 − 𝑦) yang mungkin adalah −9.\nJawaban: Salah-Benar-Benar\nSolusi. Pasangan prima (𝑥, 𝑦) dengan 𝑦 = 17 − 3𝑥: 𝑥 = 2 memberi 𝑦 = 11 (prima),\n𝑥 = 3 memberi 𝑦 = 8 (bukan), 𝑥 = 5 memberi 𝑦 = 2 (prima). Jadi pasangannya\n(2, 11) dan (5, 2).\n○ Ada dua pasang, bukan satu. Salah.\n○ 𝑦 = 2 adalah bilangan genap. Benar.\n○ 𝑥 − 𝑦 = 2 − 11 = −9. Benar.\nJadi, jawabannya adalah Salah-Benar-Benar .",
     "tingkat": "sedang",
-    "gambar": "./assets/question-images/pk_p165_q10_2.jpg"
+    "pernyataan": [
+      "Hanya ada satu pasang (𝑥, 𝑦) yang memenuhi.",
+      "Nilai 𝑦 yang memenuhi dapat berupa bilangan genap.",
+      "Selisih 𝑥 dan 𝑦 (𝑥 − 𝑦) yang mungkin adalah −9."
+    ]
   },
   {
     "id": "kk-peng-paket_q-011",
@@ -5626,13 +5691,22 @@
     "id": "kk-peng-paket_r-007",
     "subtest": "pengetahuan_kuantitatif",
     "topik": "Paket R",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "",
-    "soal": "Diketahui interval sudut 180° < 𝑥 < 270°. Berdasarkan interval tersebut,\ntentukan kebenaran pernyataan berikut!\nPernyataan B S\nNilai sin 𝑥 selalu positif pada interval tersebut.\nNilai cos 𝑥 selalu negatif pada interval tersebut.\nNilai tan 𝑥 selalu positif pada interval tersebut.",
+    "soal": "Diketahui interval sudut 180° < 𝑥 < 270°. Berdasarkan interval tersebut,\ntentukan kebenaran pernyataan berikut!",
     "opsi": [],
-    "jawaban_benar": "Salah-Benar-Benar",
+    "jawaban_benar": [
+      "Salah",
+      "Benar",
+      "Benar"
+    ],
     "pembahasan": "Diketahui interval sudut 180° < 𝑥 < 270°. Berdasarkan interval tersebut,\ntentukan kebenaran pernyataan berikut!\nPernyataan B S\nNilai sin 𝑥 selalu positif pada interval tersebut.\nNilai cos 𝑥 selalu negatif pada interval tersebut.\nNilai tan 𝑥 selalu positif pada interval tersebut.\nJawaban: Salah-Benar-Benar\nSolusi. Sudut 𝑥 di kuadran III.\n○ Di kuadran III, sin 𝑥 < 0. Pernyataan “positif” salah.\n○ Di kuadran III, cos 𝑥 < 0. Benar.\n○ Di kuadran III, tan 𝑥 > 0. Benar.\nJadi, jawabannya adalah Salah-Benar-Benar .",
-    "tingkat": "sedang"
+    "tingkat": "sedang",
+    "pernyataan": [
+      "Nilai sin 𝑥 selalu positif pada interval tersebut.",
+      "Nilai cos 𝑥 selalu negatif pada interval tersebut.",
+      "Nilai tan 𝑥 selalu positif pada interval tersebut."
+    ]
   },
   {
     "id": "kk-peng-paket_r-008",
@@ -5967,14 +6041,22 @@
     "id": "kk-peng-paket_s-007",
     "subtest": "pengetahuan_kuantitatif",
     "topik": "Paket S",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "",
-    "soal": "Diketahui 𝑓(𝑥) = 2𝑥 + 3 dan 𝑔(𝑥) = 𝑥2 − 1. Berdasarkan informasi tersebut,\ntentukan kebenaran pernyataan berikut!\nPernyataan B S\n(𝑓 ∘ 𝑔)(2) = 7.\n(𝑔 ∘ 𝑓)(1) = 24.\n𝑓−1(7) = 5.",
+    "soal": "Diketahui 𝑓(𝑥) = 2𝑥 + 3 dan 𝑔(𝑥) = 𝑥2 − 1. Berdasarkan informasi tersebut,\ntentukan kebenaran pernyataan berikut!",
     "opsi": [],
-    "jawaban_benar": "Salah-Benar-Salah",
+    "jawaban_benar": [
+      "Salah",
+      "Benar",
+      "Salah"
+    ],
     "pembahasan": "Diketahui 𝑓(𝑥) = 2𝑥 + 3 dan 𝑔(𝑥) = 𝑥2 − 1. Berdasarkan informasi tersebut,\ntentukan kebenaran pernyataan berikut!\nPernyataan B S\n(𝑓 ∘ 𝑔)(2) = 7.\n(𝑔 ∘ 𝑓)(1) = 24.\n𝑓−1(7) = 5.\nJawaban: Salah-Benar-Salah\nSolusi.\n○ (𝑓 ∘ 𝑔)(2) = 𝑓(𝑔(2)) = 𝑓(3) = 9 ≠ 7. Salah.\n○ (𝑔 ∘ 𝑓)(1) = 𝑔(𝑓(1)) = 𝑔(5) = 24. Benar.\n○ 𝑓−1(7) memenuhi 2𝑥 + 3 = 7 sehingga 𝑥 = 2 ≠ 5. Salah.\nJadi, jawabannya adalah Salah-Benar-Salah .",
     "tingkat": "sedang",
-    "gambar": "./assets/question-images/pk_p176_q07_1.jpg"
+    "pernyataan": [
+      "(𝑓 ∘ 𝑔)(2) = 7.",
+      "(𝑔 ∘ 𝑓)(1) = 24.",
+      "𝑓−1(7) = 5."
+    ]
   },
   {
     "id": "kk-peng-paket_s-008",
@@ -6329,14 +6411,22 @@
     "id": "kk-peng-paket_t-009",
     "subtest": "pengetahuan_kuantitatif",
     "topik": "Paket T",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "",
-    "soal": "Diketahui himpunan 𝐴 = {1, 2, 3, …, 10}. Berdasarkan informasi tersebut,\ntentukan kebenaran pernyataan berikut!\nPernyataan B S\nBanyak himpunan bagian 𝐴 yang terdiri dari 3 anggota\nadalah 120.\nBanyak himpunan bagian 𝐴 yang tidak memuat anggota 1\nadalah 512.\nBanyak himpunan bagian 𝐴 yang tidak kosong adalah\n1.024.",
+    "soal": "Diketahui himpunan 𝐴 = {1, 2, 3, …, 10}. Berdasarkan informasi tersebut,\ntentukan kebenaran pernyataan berikut!",
     "opsi": [],
-    "jawaban_benar": "Benar-Benar-Salah",
+    "jawaban_benar": [
+      "Benar",
+      "Benar",
+      "Salah"
+    ],
     "pembahasan": "Diketahui himpunan 𝐴 = {1, 2, 3, …, 10}. Berdasarkan informasi tersebut,\ntentukan kebenaran pernyataan berikut!\nPernyataan B S\nBanyak himpunan bagian 𝐴 yang terdiri dari 3 anggota\nadalah 120.\nBanyak himpunan bagian 𝐴 yang tidak memuat anggota 1\nadalah 512.\nBanyak himpunan bagian 𝐴 yang tidak kosong adalah\n1.024.\nJawaban: Benar-Benar-Salah\nSolusi.\n○ Himpunan bagian dengan 3 anggota: ( 10 3 ) = 120. Benar.\n○ Himpunan bagian yang tidak memuat 1: 29 = 512. Benar.\n○ Himpunan bagian tak kosong: 210 − 1 = 1023 ≠ 1024. Salah.\nJadi, jawabannya adalah Benar-Benar-Salah .",
     "tingkat": "sedang",
-    "gambar": "./assets/question-images/pk_p182_q09_1.jpg"
+    "pernyataan": [
+      "Banyak himpunan bagian 𝐴 yang terdiri dari 3 anggota adalah 120.",
+      "Banyak himpunan bagian 𝐴 yang tidak memuat anggota 1 adalah 512.",
+      "Banyak himpunan bagian 𝐴 yang tidak kosong adalah 1.024."
+    ]
   },
   {
     "id": "kk-peng-paket_t-010",
@@ -6598,14 +6688,22 @@
     "id": "kk-peng-paket_u-007",
     "subtest": "pengetahuan_kuantitatif",
     "topik": "Paket U",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "",
-    "soal": "Diketahui 𝑁 = 23 × 32 × 5. Berdasarkan informasi tersebut, tentukan\nkebenaran pernyataan berikut!\nPernyataan B S\n𝑁 memiliki 24 faktor positif.\n𝑁 memiliki 6 faktor positif yang ganjil.\nKPK(𝑁, 60) = 720.",
+    "soal": "Diketahui 𝑁 = 23 × 32 × 5. Berdasarkan informasi tersebut, tentukan\nkebenaran pernyataan berikut!",
     "opsi": [],
-    "jawaban_benar": "Benar-Benar-Salah",
+    "jawaban_benar": [
+      "Benar",
+      "Benar",
+      "Salah"
+    ],
     "pembahasan": "Diketahui 𝑁 = 23 × 32 × 5. Berdasarkan informasi tersebut, tentukan\nkebenaran pernyataan berikut!\nPernyataan B S\n𝑁 memiliki 24 faktor positif.\n𝑁 memiliki 6 faktor positif yang ganjil.\nKPK(𝑁, 60) = 720.\nJawaban: Benar-Benar-Salah\nSolusi. 𝑁 = 360.\n○ Banyak faktor positif = (3 + 1)(2 + 1)(1 + 1) = 24. Benar.\n○ Faktor ganjil berasal dari 32 . 5: (2 + 1)(1 + 1) = 6. Benar.\n○ KPK(360, 60): 60 membagi 360, sehingga KPK = 360 ≠ 720. Salah.\nJadi, jawabannya adalah Benar-Benar-Salah .",
     "tingkat": "sedang",
-    "gambar": "./assets/question-images/pk_p187_q07_1.jpg"
+    "pernyataan": [
+      "𝑁 memiliki 24 faktor positif.",
+      "𝑁 memiliki 6 faktor positif yang ganjil.",
+      "KPK(𝑁, 60) = 720."
+    ]
   },
   {
     "id": "kk-peng-paket_u-008",
@@ -6917,14 +7015,22 @@
     "id": "kk-peng-paket_v-006",
     "subtest": "pengetahuan_kuantitatif",
     "topik": "Paket V",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "",
-    "soal": "Diketahui fungsi 𝑔(𝑥) = 𝑥2 − 6𝑥 + 𝑘. Berdasarkan informasi tersebut,\ntentukan kebenaran pernyataan berikut!\nPernyataan B S\nJika 𝑘 = 9, grafik menyinggung sumbu 𝑥.\nJika 𝑘 = 10, grafik tidak memotong sumbu 𝑥.\nJika 𝑘 = 12, nilai minimum fungsi adalah 2.",
+    "soal": "Diketahui fungsi 𝑔(𝑥) = 𝑥2 − 6𝑥 + 𝑘. Berdasarkan informasi tersebut,\ntentukan kebenaran pernyataan berikut!",
     "opsi": [],
-    "jawaban_benar": "Benar-Benar-Salah",
+    "jawaban_benar": [
+      "Benar",
+      "Benar",
+      "Salah"
+    ],
     "pembahasan": "Diketahui fungsi 𝑔(𝑥) = 𝑥2 − 6𝑥 + 𝑘. Berdasarkan informasi tersebut,\ntentukan kebenaran pernyataan berikut!\nPernyataan B S\nJika 𝑘 = 9, grafik menyinggung sumbu 𝑥.\nJika 𝑘 = 10, grafik tidak memotong sumbu 𝑥.\nJika 𝑘 = 12, nilai minimum fungsi adalah 2.\nJawaban: Benar-Benar-Salah\nSolusi.\n○ Untuk 𝑘 = 9: 𝑔(𝑥) = (𝑥 − 3)2 menyinggung sumbu 𝑥. Benar.\n○ Untuk 𝑘 = 10: diskriminan 36 − 40 < 0 sehingga tidak memotong sumbu 𝑥.\nBenar.\n○ Untuk 𝑘 = 12: nilai minimum = 𝑘 − 9 = 3 ≠ 2. Salah.\nJadi, jawabannya adalah Benar-Benar-Salah .",
     "tingkat": "sedang",
-    "gambar": "./assets/question-images/pk_p192_q06_2.jpg"
+    "pernyataan": [
+      "Jika 𝑘 = 9, grafik menyinggung sumbu 𝑥.",
+      "Jika 𝑘 = 10, grafik tidak memotong sumbu 𝑥.",
+      "Jika 𝑘 = 12, nilai minimum fungsi adalah 2."
+    ]
   },
   {
     "id": "kk-peng-paket_v-007",
@@ -7303,13 +7409,22 @@
     "id": "kk-peng-paket_w-009",
     "subtest": "pengetahuan_kuantitatif",
     "topik": "Paket W",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "",
-    "soal": "Dipilih secara acak satu bilangan dua digit. Tentukan kebenaran\npernyataan berikut!\nPernyataan B S\nBanyak bilangan dua digit adalah 99.\nPeluang terpilih bilangan kelipatan 5 adalah\n1\n10\n.\nPeluang terpilih bilangan kuadrat sempurna adalah\n1\n15\n.",
+    "soal": "Dipilih secara acak satu bilangan dua digit. Tentukan kebenaran\npernyataan berikut!",
     "opsi": [],
-    "jawaban_benar": "Salah-Salah-Benar",
+    "jawaban_benar": [
+      "Salah",
+      "Salah",
+      "Benar"
+    ],
     "pembahasan": "Dipilih secara acak satu bilangan dua digit. Tentukan kebenaran pernyataan\nberikut!\nPernyataan B S\nBanyak bilangan dua digit adalah 99.\nPeluang terpilih bilangan kelipatan 5 adalah\n1\n10\n.\nPeluang terpilih bilangan kuadrat sempurna adalah\n1\n15\n.\nJawaban: Salah-Salah-Benar\nSolusi.\n○ Bilangan dua digit adalah 10, …, 99, yaitu 90 bilangan. Salah.\n○ Kelipatan 5 dua digit: 10, 15, …, 95 (18 bilangan), peluang\n18\n90\n=\n1\n5\n≠\n1\n10\n. Salah.\n○ Kuadrat sempurna dua digit: 16, 25, 36, 49, 64, 81 (6 bilangan), peluang\n6\n90\n=\n1\n15\n.\nBenar.\nJadi, jawabannya adalah Salah-Salah-Benar .",
-    "tingkat": "sedang"
+    "tingkat": "sedang",
+    "pernyataan": [
+      "Banyak bilangan dua digit adalah 99.",
+      "Peluang terpilih bilangan kelipatan 5 adalah 1 10 .",
+      "Peluang terpilih bilangan kuadrat sempurna adalah 1 15 ."
+    ]
   },
   {
     "id": "kk-peng-paket_w-010",
@@ -7651,13 +7766,22 @@
     "id": "kk-peng-paket_x-010",
     "subtest": "pengetahuan_kuantitatif",
     "topik": "Paket X",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "",
-    "soal": "Diketahui fungsi 𝑓(𝑥) = 𝑥2 − 4𝑥 + 𝑘. Tentukan kebenaran pernyataan\nberikut!\nPernyataan B S\nJika 𝑘 > 4, grafik 𝑓 seluruhnya berada di atas sumbu 𝑥.\nJika 𝑓(𝑥) ≥ −5 untuk setiap bilangan real 𝑥, maka 𝑘 ≥ −1.\nJika kedua akar 𝑓 positif, maka 𝑘 < 0.",
+    "soal": "Diketahui fungsi 𝑓(𝑥) = 𝑥2 − 4𝑥 + 𝑘. Tentukan kebenaran pernyataan\nberikut!",
     "opsi": [],
-    "jawaban_benar": "Benar-Benar-Salah",
+    "jawaban_benar": [
+      "Benar",
+      "Benar",
+      "Salah"
+    ],
     "pembahasan": "Diketahui fungsi 𝑓(𝑥) = 𝑥2 − 4𝑥 + 𝑘. Tentukan kebenaran pernyataan\nberikut!\nPernyataan B S\nJika 𝑘 > 4, grafik 𝑓 seluruhnya berada di atas sumbu 𝑥.\nJika 𝑓(𝑥) ≥ −5 untuk setiap bilangan real 𝑥, maka 𝑘 ≥ −1.\nJika kedua akar 𝑓 positif, maka 𝑘 < 0.\nJawaban: Benar-Benar-Salah\nSolusi. Nilai minimum 𝑓(𝑥) = (𝑥 − 2)2 + 𝑘 − 4 adalah 𝑘 − 4.\n○ Jika 𝑘 > 4, nilai minimum positif sehingga grafik seluruhnya di atas sumbu\n𝑥. Benar.\n○ 𝑓(𝑥) ≥ −5 untuk semua 𝑥 berarti 𝑘 − 4 ≥ −5 sehingga 𝑘 ≥ −1. Benar.\n○ Jika kedua akar positif, hasil kali akar 𝑘 > 0 (dan diskriminan 16 − 4𝑘 ≥ 0\nsehingga 0 < 𝑘 ≤ 4). Jadi pernyataan “𝑘 < 0” salah.\nJadi, jawabannya adalah Benar-Benar-Salah .",
-    "tingkat": "sedang"
+    "tingkat": "sedang",
+    "pernyataan": [
+      "Jika 𝑘 > 4, grafik 𝑓 seluruhnya berada di atas sumbu 𝑥.",
+      "Jika 𝑓(𝑥) ≥ −5 untuk setiap bilangan real 𝑥, maka 𝑘 ≥ −1.",
+      "Jika kedua akar 𝑓 positif, maka 𝑘 < 0."
+    ]
   },
   {
     "id": "kk-peng-paket_x-011",
@@ -8108,14 +8232,22 @@
     "id": "kk-peng-paket_y-017",
     "subtest": "pengetahuan_kuantitatif",
     "topik": "Paket Y",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "",
-    "soal": "Suatu barisan aritmetika memiliki suku ke-3 sama dengan 11 dan suku ke-7\nsama dengan 27. Tentukan kebenaran pernyataan berikut!\nPernyataan B S\nBeda barisan tersebut adalah 4.\nSuku pertama barisan tersebut adalah 3.\nJumlah 10 suku pertama barisan tersebut adalah 220.",
+    "soal": "Suatu barisan aritmetika memiliki suku ke-3 sama dengan 11 dan suku ke-7\nsama dengan 27. Tentukan kebenaran pernyataan berikut!",
     "opsi": [],
-    "jawaban_benar": "Benar-Benar-Salah",
+    "jawaban_benar": [
+      "Benar",
+      "Benar",
+      "Salah"
+    ],
     "pembahasan": "Suatu barisan aritmetika memiliki suku ke-3 sama dengan 11 dan suku ke-7\nsama dengan 27. Tentukan kebenaran pernyataan berikut!\nPernyataan B S\nBeda barisan tersebut adalah 4.\nSuku pertama barisan tersebut adalah 3.\nJumlah 10 suku pertama barisan tersebut adalah 220.\nJawaban: Benar-Benar-Salah\nSolusi. 𝑈7 − 𝑈3 = 4𝑑 = 16 sehingga 𝑑 = 4 dan 𝑎 = 𝑈3 − 2𝑑 = 3.\n○ Beda 4. Benar.\n○ Suku pertama 3. Benar.\n○ 𝑆10 = 5(2 . 3 + 9 . 4) = 210 ≠ 220. Salah.\nJadi, jawabannya adalah Benar-Benar-Salah .",
     "tingkat": "sedang",
-    "gambar": "./assets/question-images/pk_p212_q17_3.jpg"
+    "pernyataan": [
+      "Beda barisan tersebut adalah 4.",
+      "Suku pertama barisan tersebut adalah 3.",
+      "Jumlah 10 suku pertama barisan tersebut adalah 220."
+    ]
   },
   {
     "id": "kk-peng-paket_y-018",
@@ -8353,14 +8485,22 @@
     "id": "kk-peng-paket_z-012",
     "subtest": "pengetahuan_kuantitatif",
     "topik": "Paket Z",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "",
-    "soal": "Diketahui 𝑥 dan 𝑦 adalah bilangan real. Tentukan kebenaran pernyataan\nberikut!\nPernyataan B S\nJika 𝑥2 > 𝑦2, maka 𝑥 > 𝑦.\nJika 𝑥3 > 𝑦3, maka 𝑥 > 𝑦.\nJika 𝑥 > 𝑦 > 0, maka\n1\n𝑥\n<\n1\n𝑦\n.",
+    "soal": "Diketahui 𝑥 dan 𝑦 adalah bilangan real. Tentukan kebenaran pernyataan\nberikut!",
     "opsi": [],
-    "jawaban_benar": "Salah-Benar-Benar",
+    "jawaban_benar": [
+      "Salah",
+      "Benar",
+      "Benar"
+    ],
     "pembahasan": "Diketahui 𝑥 dan 𝑦 adalah bilangan real. Tentukan kebenaran pernyataan\nberikut!\nPernyataan B S\nJika 𝑥2 > 𝑦2, maka 𝑥 > 𝑦.\nJika 𝑥3 > 𝑦3, maka 𝑥 > 𝑦.\nJika 𝑥 > 𝑦 > 0, maka\n1\n𝑥\n<\n1\n𝑦\n.\nJawaban: Salah-Benar-Benar\nSolusi.\n○ 𝑥2 > 𝑦2 tidak menjamin 𝑥 > 𝑦: 𝑥 = −3, 𝑦 = 1. Salah.\n○ Fungsi 𝑡 → 𝑡3 naik, sehingga 𝑥3 > 𝑦3 ekuivalen dengan 𝑥 > 𝑦. Benar.\n○ Untuk 𝑥 > 𝑦 > 0,\n1\n𝑥\n<\n1\n𝑦\n. Benar.\nJadi, jawabannya adalah Salah-Benar-Benar .",
     "tingkat": "sedang",
-    "gambar": "./assets/question-images/pk_p216_q12_3.jpg"
+    "pernyataan": [
+      "Jika 𝑥2 > 𝑦2, maka 𝑥 > 𝑦.",
+      "Jika 𝑥3 > 𝑦3, maka 𝑥 > 𝑦.",
+      "Jika 𝑥 > 𝑦 > 0, maka 1 𝑥 < 1 𝑦 ."
+    ]
   },
   {
     "id": "kk-peng-paket_z-013",
@@ -11057,14 +11197,22 @@
     "id": "kk-peng-paket_hh-011",
     "subtest": "pengetahuan_kuantitatif",
     "topik": "Paket HH",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "",
-    "soal": "Diketahui 𝑓(𝑥) = |𝑥2 − 4𝑥|. Tentukan kebenaran pernyataan berikut!\nPernyataan B S\nPersamaan 𝑓(𝑥) = 0 memiliki tepat dua penyelesaian real.\nPersamaan 𝑓(𝑥) = 4 memiliki tepat tiga penyelesaian real.\nJika 0 < 𝑘 < 4, persamaan 𝑓(𝑥) = 𝑘 memiliki tepat dua\npenyelesaian real.",
+    "soal": "Diketahui 𝑓(𝑥) = |𝑥2 − 4𝑥|. Tentukan kebenaran pernyataan berikut!",
     "opsi": [],
-    "jawaban_benar": "Benar-Benar-Salah",
+    "jawaban_benar": [
+      "Benar",
+      "Benar",
+      "Salah"
+    ],
     "pembahasan": "Diketahui 𝑓(𝑥) = |𝑥2 − 4𝑥|. Tentukan kebenaran pernyataan berikut!\nPernyataan B S\nPersamaan 𝑓(𝑥) = 0 memiliki tepat dua penyelesaian real.\nPersamaan 𝑓(𝑥) = 4 memiliki tepat tiga penyelesaian real.\nJika 0 < 𝑘 < 4, persamaan 𝑓(𝑥) = 𝑘 memiliki tepat dua\npenyelesaian real.\nJawaban: Benar-Benar-Salah\nSolusi.\n○ 𝑓(𝑥) = 0 memberi 𝑥 = 0 atau 4. Benar.\n○ 𝑓(𝑥) = 4: 𝑥2 − 4𝑥 = 4 (dua akar) atau 𝑥2 − 4𝑥 = −4 (satu akar). Benar.\n○ Untuk 0 < 𝑘 < 4 ada empat penyelesaian. Salah.\nJadi, jawabannya adalah Benar-Benar-Salah .",
     "tingkat": "sedang",
-    "gambar": "./assets/question-images/pk_p270_q11_1.jpg"
+    "pernyataan": [
+      "Persamaan 𝑓(𝑥) = 0 memiliki tepat dua penyelesaian real.",
+      "Persamaan 𝑓(𝑥) = 4 memiliki tepat tiga penyelesaian real.",
+      "Jika 0 < 𝑘 < 4, persamaan 𝑓(𝑥) = 𝑘 memiliki tepat dua penyelesaian real."
+    ]
   },
   {
     "id": "kk-peng-paket_hh-012",
@@ -11458,13 +11606,22 @@
     "id": "kk-peng-paket_ii-014",
     "subtest": "pengetahuan_kuantitatif",
     "topik": "Paket II",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "",
-    "soal": "Diketahui 𝑓(𝑥) = 𝑥2 − 6𝑥 + 𝑐 dengan 𝑐 bilangan real. Tentukan kebenaran\npernyataan berikut!\nPernyataan B S\nJika 𝑐 = 9, grafik 𝑓 menyinggung sumbu 𝑥.\nJika 𝑐 < 0, kedua akar 𝑓(𝑥) = 0 berlainan tanda.\nJika 𝑐 > 0, persamaan 𝑓(𝑥) = 0 mempunyai dua akar real\npositif.",
+    "soal": "Diketahui 𝑓(𝑥) = 𝑥2 − 6𝑥 + 𝑐 dengan 𝑐 bilangan real. Tentukan kebenaran\npernyataan berikut!",
     "opsi": [],
-    "jawaban_benar": "Benar-Benar-Salah",
+    "jawaban_benar": [
+      "Benar",
+      "Benar",
+      "Salah"
+    ],
     "pembahasan": "Diketahui 𝑓(𝑥) = 𝑥2 − 6𝑥 + 𝑐 dengan 𝑐 bilangan real. Tentukan kebenaran\npernyataan berikut!\nPernyataan B S\nJika 𝑐 = 9, grafik 𝑓 menyinggung sumbu 𝑥.\nJika 𝑐 < 0, kedua akar 𝑓(𝑥) = 0 berlainan tanda.\nJika 𝑐 > 0, persamaan 𝑓(𝑥) = 0 mempunyai dua akar real\npositif.\nJawaban: Benar-Benar-Salah\nSolusi.\n○ 𝑐 = 9: 𝑓(𝑥) = (𝑥 − 3)2. Benar.\n○ 𝑐 < 0: hasil kali akar negatif. Benar.\n○ 𝑐 > 0: akar bisa tidak real, misalnya 𝑐 = 10. Salah.\nJadi, jawabannya adalah Benar-Benar-Salah .",
-    "tingkat": "sedang"
+    "tingkat": "sedang",
+    "pernyataan": [
+      "Jika 𝑐 = 9, grafik 𝑓 menyinggung sumbu 𝑥.",
+      "Jika 𝑐 < 0, kedua akar 𝑓(𝑥) = 0 berlainan tanda.",
+      "Jika 𝑐 > 0, persamaan 𝑓(𝑥) = 0 mempunyai dua akar real positif."
+    ]
   },
   {
     "id": "kk-peng-paket_ii-015",

@@ -369,14 +369,22 @@
     "id": "kk-pena-aljabar_spl_dan_aritmetika_sosial-027",
     "subtest": "penalaran_matematika",
     "topik": "Aljabar, SPL dan Aritmetika Sosial",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "Teks 7\nSebuah toko elektronik “Smart-Tech” menawarkan ponsel flagship terbaru\nmerek Omega-Z dengan harga label (price tag) sebesar Rp12.000.000,00.\nToko ini menyediakan beberapa skema pembayaran untuk menarik\nminat pelanggan. Pertama, untuk metode pembayaran tunai (cash), toko\nmemberikan diskon langsung sebesar 15%. Kedua, tersedia metode angsuran\ndengan uang muka minimal 20% dari harga label, di mana sisa pembayarannya\ndikenakan bunga tunggal sebesar 12% per tahun dengan tenor yang disepakati.\nSelain unit ponsel, toko juga menjual aksesori tambahan berupa pelindung\nlayar (tempered glass) seharga Rp200.000,00 dan pelindung badan (premium\ncase) seharga Rp300.000,00. Sebagai program promosi spesial, “Smart-Tech”\njuga memperkenalkan skema “Angsuran Progresif Tanpa Uang Muka”. Pada\nskema ini, pelanggan membayar angsuran yang mengecil setiap bulannya.\nAngsuran bulan pertama ditetapkan sebesar Rp2.000.000,00, bulan kedua\nRp1.850.000,00, bulan ketiga Rp1.700.000,00, dan seterusnya dengan selisih\ntetap (deret aritmatika) hingga nilai angsurannya mencapai nol rupiah.",
-    "soal": "Berdasarkan informasi tersebut, berikan tanda centang pada kolom\nberikut yang sesuai!\nPernyataan B S\nTotal pembayaran dengan skema progresif lebih dari\nRp14.000.000,00.\nHarga terendah yang mungkin didapat konsumen adalah\nRp10.200.000,00.\nSelisih angsuran bulan ke-1 dan bulan ke-10 pada skema\nprogresif adalah Rp1.350.000,00.",
+    "soal": "Berdasarkan informasi tersebut, berikan tanda centang pada kolom\nberikut yang sesuai!",
     "opsi": [],
-    "jawaban_benar": "Benar-Benar-Benar",
+    "jawaban_benar": [
+      "Benar",
+      "Benar",
+      "Benar"
+    ],
     "pembahasan": "Jawaban: Benar-Benar-Benar\nSolusi.\n• Pernyataan 1. Total pembayaran skema progresif sekitar Rp14.350.000,00 (atau\nRp14.300.000,00 jika hanya 13 angsuran dihitung), lebih dari Rp14.000.000,00.\nBenar.\n• Pernyataan 2. Harga terendah diperoleh dengan membayar tunai, yaitu\n12.000.000 × 85% = 10.200.000. Skema angsuran pasti lebih mahal dari harga label.\nBenar.\n• Pernyataan 3. 𝑈1 − 𝑈10 = 9 × 150.000 = 1.350.000. Benar.\nJadi, jawabannya adalah Benar-Benar-Benar.\nTeks 8",
     "tingkat": "sedang",
-    "gambar": "./assets/question-images/pm_p358_q27_1.jpg"
+    "pernyataan": [
+      "Total pembayaran dengan skema progresif lebih dari Rp14.000.000,00.",
+      "Harga terendah yang mungkin didapat konsumen adalah Rp10.200.000,00.",
+      "Selisih angsuran bulan ke-1 dan bulan ke-10 pada skema progresif adalah Rp1.350.000,00."
+    ]
   },
   {
     "id": "kk-pena-aljabar_spl_dan_aritmetika_sosial-028",
@@ -521,14 +529,22 @@
     "id": "kk-pena-aljabar_spl_dan_aritmetika_sosial-038",
     "subtest": "penalaran_matematika",
     "topik": "Aljabar, SPL dan Aritmetika Sosial",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "Teks 11\nDi sebuah pusat penjualan ikan air tawar menjual beberapa paket ikan yang\nterdiri dari ikan mas, ikan nilem, dan ikan gabus. Seorang pedagang menjual\ndengan paket promosi sebagai berikut.\nPaket Ikan mas Ikan nilem Ikan gabus Harga\nA 3 kg 1 kg 2 kg Rp355.000,00\nB 2 kg 3 kg 1 kg Rp300.000,00\nC 3 kg 3 kg 1 kg Rp345.000,00",
-    "soal": "Pusat penjualan ikan ingin membuat paket ikan air tawar yang baru yang\nhanya terdiri dari dua jenis ikan. Harga setiap ikan per kilogram masih\nsama dengan pada paket sebelumnya. Tentukan Benar atau Salah untuk\nsetiap pernyataan berikut.\nPernyataan B S\nHarga paket 3 kg ikan mas dan 4 kg ikan nilem adalah\nRp280.000,00\nHarga paket 5 kg ikan mas dan 3 kg ikan gabus adalah\nRp495.000,00\nHarga paket 2 kg ikan nilem dan 2 kg ikan gabus adalah\nRp260.000,00",
+    "soal": "Pusat penjualan ikan ingin membuat paket ikan air tawar yang baru yang\nhanya terdiri dari dua jenis ikan. Harga setiap ikan per kilogram masih\nsama dengan pada paket sebelumnya. Tentukan Benar atau Salah untuk\nsetiap pernyataan berikut.",
     "opsi": [],
-    "jawaban_benar": "Salah-Benar-Benar",
+    "jawaban_benar": [
+      "Salah",
+      "Benar",
+      "Benar"
+    ],
     "pembahasan": "Jawaban: Salah-Benar-Benar\nSolusi. Dari nomor 37, 𝑚 = 45. Dari persamaan kedua: 3𝑛 + 𝑔 = 210. Dari persamaan\npertama: 𝑛 + 2𝑔 = 220. Eliminasi: 𝑛 = 40 dan 𝑔 = 90 (ribuan rupiah).\n• Pernyataan 1. 3(45) + 4(40) = 295 ≠ 280. Salah.\n• Pernyataan 2. 5(45) + 3(90) = 495. Benar.\n• Pernyataan 3. 2(40) + 2(90) = 260. Benar.\nJadi, jawabannya adalah Salah-Benar-Benar.",
     "tingkat": "sedang",
-    "gambar": "./assets/question-images/pm_p360_q38_2.jpg"
+    "pernyataan": [
+      "Harga paket 3 kg ikan mas dan 4 kg ikan nilem adalah Rp280.000,00",
+      "Harga paket 5 kg ikan mas dan 3 kg ikan gabus adalah Rp495.000,00",
+      "Harga paket 2 kg ikan nilem dan 2 kg ikan gabus adalah Rp260.000,00"
+    ]
   },
   {
     "id": "kk-pena-aljabar_spl_dan_aritmetika_sosial-039",
@@ -594,14 +610,22 @@
     "id": "kk-pena-aljabar_spl_dan_aritmetika_sosial-043",
     "subtest": "penalaran_matematika",
     "topik": "Aljabar, SPL dan Aritmetika Sosial",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "Teks 12\nKapal selam merupakan salah satu kendaraan air yang mampu beroperasi di\nbawah permukaan laut dalam batas kedalaman tertentu. Kapal selam dibagi\nmenjadi beberapa kelas yang memiliki karakteristik dan kemampuan selam\nyang berbeda-beda. Kelas Alfa adalah salah satu jenis kelas kapal selam yang\ndidesain pertama kali pada tahun 1957 di Rusia. Kemampuan sebuah kapal\nselam menyelam di kedalaman tertentu ditentukan oleh banyak faktor, salah\nsatunya adalah bahan dari lambung kapal atau struktur kapal. Kapal selam\nkelas Alfa dibangun dari bahan titanium yang mampu bertahan dalam tekanan\nyang lebih besar daripada kapal selam di kelas lain pada saat itu. Hal ini juga\nmembuat kapal tersebut dapat menyelam di kedalaman yang lebih dalam.\nSebuah kapal selam memiliki tiga skala kedalaman, yakni:\n• Kedalaman Tes (kedalaman maksimum saat kapal selam di tes di keadaan\nnormal),\n• Kedalaman Operasional (kedalaman maksimum saat kapal selam berada\ndalam kondisi apa pun termasuk perang), serta\n• Kedalaman Kritis (kedalaman maksimum di mana kapal selam dapat hancur\ndisebabkan tekanan air yang terlalu besar).\nKedalaman tes dari kapal selam kelas Alfa adalah 400 m, kedalaman\noperasionalnya 350 m, dan kedalaman kritisnya adalah 28% dari rata-rata\nkedalaman laut dengan rata-rata kedalaman laut adalah 3.688 meter.",
-    "soal": "Berdasarkan teks, tentukan Benar atau Salah untuk setiap pernyataan\nberikut.\nPernyataan B S\nKedalaman kritis kapal selam kelas Alfa lebih dari dua kali\nkedalaman tesnya.\nKedalaman operasional kapal selam kelas Alfa lebih dari\n10% rata-rata kedalaman laut.\nSelisih antara kedalaman kritis dan kedalaman tes kapal\nselam kelas Alfa lebih dari 600 m.",
+    "soal": "Berdasarkan teks, tentukan Benar atau Salah untuk setiap pernyataan\nberikut.",
     "opsi": [],
-    "jawaban_benar": "Benar-Salah-Benar",
+    "jawaban_benar": [
+      "Benar",
+      "Salah",
+      "Benar"
+    ],
     "pembahasan": "Jawaban: Benar-Salah-Benar\nSolusi.\n• Pernyataan 1. Dua kali kedalaman tes = 800 m, sedangkan kedalaman kritis\n1.032, 64 > 800. Benar.\n• Pernyataan 2. 10% dari 3.688 adalah 368,8 m, sedangkan kedalaman operasional\n350 m < 368, 8. Salah.\n• Pernyataan 3. 1.032, 64 − 400 = 632, 64 > 600. Benar.\nJadi, jawabannya adalah Benar-Salah-Benar.",
     "tingkat": "sedang",
-    "gambar": "./assets/question-images/pm_p362_q43_1.jpg"
+    "pernyataan": [
+      "Kedalaman kritis kapal selam kelas Alfa lebih dari dua kali kedalaman tesnya.",
+      "Kedalaman operasional kapal selam kelas Alfa lebih dari 10% rata-rata kedalaman laut.",
+      "Selisih antara kedalaman kritis dan kedalaman tes kapal selam kelas Alfa lebih dari 600 m."
+    ]
   },
   {
     "id": "kk-pena-aljabar_spl_dan_aritmetika_sosial-044",
@@ -643,14 +667,22 @@
     "id": "kk-pena-aljabar_spl_dan_aritmetika_sosial-046",
     "subtest": "penalaran_matematika",
     "topik": "Aljabar, SPL dan Aritmetika Sosial",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "Teks 13\nDi tengah tekanan biaya operasional dan ketidakpastian ekonomi, sebuah\nperusahaan penyedia layanan digital di Indonesia sedang mengevaluasi\npengeluaran gaji karyawannya. Perusahaan tersebut mempertimbangkan dua\nkebijakan untuk mengurangi total pengeluaran gaji bulanan, yaitu:\n• Kebijakan I: Mengurangi gaji setiap karyawan menjadi setengah dari gaji\nsemula.\n• Kebijakan II: Memberhentikan setengah dari jumlah karyawan pada setiap\ndivisi, dengan karyawan yang tersisa tetap menerima gaji seperti semula.\nManajemen ingin memahami dampak kedua kebijakan tersebut terhadap rata-\nrata gaji karyawan yang masih bekerja dan total pengeluaran gaji perusahaan.",
-    "soal": "Perusahaan tersebut memiliki 120 karyawan dengan rata-rata gaji\nRp8.000.000,00 per orang setiap bulan. Tentukan Benar atau Salah untuk\nsetiap pernyataan berikut.\nPernyataan B S\nSetelah Kebijakan I diterapkan, total pengeluaran gaji\nbulanan perusahaan adalah Rp480.000.000,00.\nSetelah Kebijakan II diterapkan, rata-rata gaji karyawan\nyang masih bekerja menjadi Rp4.000.000,00.\nTotal pengeluaran gaji bulanan setelah Kebijakan I sama\ndengan total pengeluaran gaji bulanan setelah Kebijakan\nII.",
+    "soal": "Perusahaan tersebut memiliki 120 karyawan dengan rata-rata gaji\nRp8.000.000,00 per orang setiap bulan. Tentukan Benar atau Salah untuk\nsetiap pernyataan berikut.",
     "opsi": [],
-    "jawaban_benar": "Benar-Salah-Benar",
+    "jawaban_benar": [
+      "Benar",
+      "Salah",
+      "Benar"
+    ],
     "pembahasan": "Jawaban: Benar-Salah-Benar\nSolusi. Total gaji awal 120 × 8 = 960 juta.\n• Pernyataan 1. Setelah kebijakan I, total =\n960\n2\n= 480 juta, yaitu Rp480.000.000,00.\nBenar.\n• Pernyataan 2. Setelah kebijakan II, tersisa 60 karyawan dengan gaji tetap,\nsehingga rata-rata tetap Rp8.000.000,00, bukan Rp4.000.000,00. Salah.\n• Pernyataan 3. Setelah kebijakan II, total = 60 × 8 = 480 juta, sama dengan setelah\nkebijakan I. Benar.\nJadi, jawabannya adalah Benar-Salah-Benar.",
     "tingkat": "sedang",
-    "gambar": "./assets/question-images/pm_p363_q46_1.jpg"
+    "pernyataan": [
+      "Setelah Kebijakan I diterapkan, total pengeluaran gaji bulanan perusahaan adalah Rp480.000.000,00.",
+      "Setelah Kebijakan II diterapkan, rata-rata gaji karyawan yang masih bekerja menjadi Rp4.000.000,00.",
+      "Total pengeluaran gaji bulanan setelah Kebijakan I sama dengan total pengeluaran gaji bulanan setelah Kebijakan II."
+    ]
   },
   {
     "id": "kk-pena-aljabar_spl_dan_aritmetika_sosial-047",
@@ -710,14 +742,22 @@
     "id": "kk-pena-aljabar_spl_dan_aritmetika_sosial-051",
     "subtest": "penalaran_matematika",
     "topik": "Aljabar, SPL dan Aritmetika Sosial",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "Teks 14\nSebuah kapal tanker pengangkut minyak berbendera Indonesia sedang\nmelintasi Selat Hormuz dengan panjang jalur pelayaran 160 km. Dalam\nkondisi normal, kapal melaju dengan kecepatan 20 km/jam. Namun, karena\nsituasi darurat, kapal dipacu hingga kecepatan 32 km/jam. Diketahui bahwa\npada kecepatan normal, kapal mengonsumsi 1.300 liter solar per jam. Saat\nkecepatan darurat, penggunaan bahan bakar menjadi dua kali lipat lebih boros\nper jamnya.",
-    "soal": "Berdasarkan teks, tentukan Benar atau Salah untuk setiap pernyataan\nberikut.\nPernyataan B S\nBanyak solar yang digunakan untuk setiap kilometer pada\nkecepatan darurat lebih banyak daripada pada kecepatan\nnormal.\nTotal solar yang dibutuhkan untuk melintasi seluruh jalur\npelayaran dengan kecepatan normal adalah 10.400 liter.\nWaktu tempuh pada kecepatan darurat kurang dari\nsetengah waktu tempuh pada kecepatan normal.",
+    "soal": "Berdasarkan teks, tentukan Benar atau Salah untuk setiap pernyataan\nberikut.",
     "opsi": [],
-    "jawaban_benar": "Benar-Benar-Salah",
+    "jawaban_benar": [
+      "Benar",
+      "Benar",
+      "Salah"
+    ],
     "pembahasan": "Jawaban: Benar-Benar-Salah\nSolusi.\n• Pernyataan 1. Solar per km pada kecepatan darurat\n2.600\n32\n= 81, 25 liter, sedangkan\npada kecepatan normal\n1.300\n20\n= 65 liter. Benar.\n• Pernyataan 2. Pada kecepatan normal, 8 × 1.300 = 10.400 liter. Benar.\n• Pernyataan 3. Setengah waktu normal adalah 4 jam, sedangkan waktu darurat\n5 jam > 4. Salah.\nJadi, jawabannya adalah Benar-Benar-Salah.",
     "tingkat": "sedang",
-    "gambar": "./assets/question-images/pm_p364_q51_1.jpg"
+    "pernyataan": [
+      "Banyak solar yang digunakan untuk setiap kilometer pada kecepatan darurat lebih banyak daripada pada kecepatan normal.",
+      "Total solar yang dibutuhkan untuk melintasi seluruh jalur pelayaran dengan kecepatan normal adalah 10.400 liter.",
+      "Waktu tempuh pada kecepatan darurat kurang dari setengah waktu tempuh pada kecepatan normal."
+    ]
   },
   {
     "id": "kk-pena-aljabar_spl_dan_aritmetika_sosial-052",
@@ -1147,14 +1187,22 @@
     "id": "kk-pena-barisan_dan_deret-018",
     "subtest": "penalaran_matematika",
     "topik": "Barisan dan Deret",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "Teks 5\nFemi berlatih untuk lomba lari 8 km selama 28 pekan. Pekan pertama ia\nberlari sejauh 2,3 km. Setiap pekan berikutnya, ia menambah jarak lari sebesar\n250 m lebih jauh dari pekan sebelumnya. Penambahan ini dilakukan sampai\nia melampaui jarak lomba (8 km). Setelah mencapai atau melampaui jarak\ntersebut, Femi tetap berlari setiap pekannya dengan jarak yang sama (tanpa\nmenambah jarak lagi) hingga pekan ke-28.",
-    "soal": "Tentukan Benar (B) atau Salah (S) pada pernyataan berikut!\nPernyataan B S\nJarak terjauh yang ditempuh Femi adalah 8,05 km.\nFemi tidak lagi menambah jarak setelah pekan ke-23.\nJumlah jarak sampai pekan ke-7 adalah 21,35 km.",
+    "soal": "Tentukan Benar (B) atau Salah (S) pada pernyataan berikut!",
     "opsi": [],
-    "jawaban_benar": "Benar-Salah-Benar",
+    "jawaban_benar": [
+      "Benar",
+      "Salah",
+      "Benar"
+    ],
     "pembahasan": "Jawaban: Benar-Salah-Benar\nSolusi.\n• Pernyataan 1. Jarak terjauh adalah 𝑈24 = 8, 05 km. Benar.\n• Pernyataan 2. Pada pekan ke-23 jaraknya 𝑈23 = 7, 8 km, masih kurang dari 8\nkm, sehingga Femi masih menambah jarak pada pekan ke-24. Ia baru berhenti\nmenambah setelah pekan ke-24. Salah.\n• Pernyataan 3. 𝑆7 =\n7\n2\n(2(2, 3) + 6(0, 25)) = 3, 5(4, 6 + 1, 5) = 21, 35 km. Benar.\nJadi, jawabannya adalah Benar-Salah-Benar.",
     "tingkat": "sedang",
-    "gambar": "./assets/question-images/pm_p371_q18_1.jpg"
+    "pernyataan": [
+      "Jarak terjauh yang ditempuh Femi adalah 8,05 km.",
+      "Femi tidak lagi menambah jarak setelah pekan ke-23.",
+      "Jumlah jarak sampai pekan ke-7 adalah 21,35 km."
+    ]
   },
   {
     "id": "kk-pena-barisan_dan_deret-019",
@@ -1283,14 +1331,23 @@
     "id": "kk-pena-barisan_dan_deret-027",
     "subtest": "penalaran_matematika",
     "topik": "Barisan dan Deret",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "Teks 7\nBapak K memulai sebuah perencanaan keuangan dengan menabung uang\nsebesar Rp200.000.000,00 di sebuah lembaga manajemen aset. Berbeda dengan\ntabungan konvensional, lembaga ini mengizinkan Bapak K untuk melakukan\npenarikan rutin setiap akhir bulan sebesar 4% dari total saldo akhir bulan\ntersebut untuk kebutuhan biaya operasional. Di sisi lain, untuk menjaga agar\nsaldo tidak tergerus terlalu cepat, Bapak K berkomitmen untuk memberikan\nsetoran tambahan setiap awal bulan tertentu.\nPada bulan kedua, Bapak K memutuskan untuk menambah setorannya. Besar\nsetoran tambahan ini ditentukan dengan aturan khusus, yaitu setoran harus\nmendekati nilai kelipatan 5 juta dari total saldo akhir pada bulan sebelumnya\n(Bulan ke-1). Skema ini bertujuan untuk menciptakan keseimbangan antara\nkonsumsi pribadi dan pertumbuhan aset jangka panjang. Penarikan 4%\ntersebut dilakukan setelah semua transaksi setoran atau bunga (jika ada)\ntercatat pada bulan berjalan. Perlu diperhatikan bahwa setiap pembulatan\nnilai setoran atau penarikan dilakukan ke satuan Rupiah terdekat.\nRUMUS SALDO: 𝑆𝑛 = 𝑆𝑛−1 × (1 − 0,04)\nSaldo Awal\n(200 Juta) Saldo Akhir Bulan 1\nSetoran Bulan 2\n(Kelipatan 5 Juta)Proses Berulang\nTarik 4%",
-    "soal": "Berdasarkan informasi tersebut, berikan tanda centang pada kolom\nberikut yang sesuai!\nPernyataan B S\nSaldo akhir bulan kedua (setelah penarikan) adalah\nRp187.200.000,00.\nTotal uang yang sudah diambil Bapak K selama dua bulan\nadalah Rp15.800.000,00.\nBesar penarikan akan selalu berkurang setiap bulan jika\ntidak ada setoran.",
+    "soal": "Berdasarkan informasi tersebut, berikan tanda centang pada kolom\nberikut yang sesuai!",
     "opsi": [],
-    "jawaban_benar": "Benar-Benar-Benar",
+    "jawaban_benar": [
+      "Benar",
+      "Benar",
+      "Benar"
+    ],
     "pembahasan": "Jawaban: Benar-Benar-Benar\nSolusi.\nBulan Saldo sebelum penarikan Penarikan 4% Saldo sesudah penarikan\n1 200.000.000 8.000.000 192.000.000\n2 195.000.000 7.800.000 187.200.000\n• Pernyataan 1. Saldo akhir bulan kedua = 195.000.000 − 7.800.000 = 187.200.000.\nBenar.\n• Pernyataan 2. Total penarikan 8.000.000 + 7.800.000 = 15.800.000. Benar.\n• Pernyataan 3. Tanpa setoran, saldo tiap bulan menjadi 0, 96 kali saldo\nsebelumnya, sehingga penarikan (4% dari saldo) juga selalu menjadi 0, 96 kali\npenarikan sebelumnya. Jadi penarikan selalu berkurang. Benar.\nJadi, jawabannya adalah Benar-Benar-Benar.\nTeks 8",
     "tingkat": "sedang",
-    "gambar": "./assets/question-images/pm_p372_teks_1.jpg"
+    "gambar": "./assets/question-images/pm_p372_teks_1.jpg",
+    "pernyataan": [
+      "Saldo akhir bulan kedua (setelah penarikan) adalah Rp187.200.000,00.",
+      "Total uang yang sudah diambil Bapak K selama dua bulan adalah Rp15.800.000,00.",
+      "Besar penarikan akan selalu berkurang setiap bulan jika tidak ada setoran."
+    ]
   },
   {
     "id": "kk-pena-barisan_dan_deret-028",
@@ -1550,14 +1607,22 @@
     "id": "kk-pena-barisan_dan_deret-047",
     "subtest": "penalaran_matematika",
     "topik": "Barisan dan Deret",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "Teks 13\nDi sebuah taman hiburan disusun beberapa kursi berbentuk balok dengan\ntinggi 50 cm, dan alasnya persegi disusun berderet. Lebar kursi pertama 200\ncm, lebar kursi kedua 120 cm, lebar kursi ketiga 80 cm, lebar kursi keempat 60\ncm, begitu seterusnya sampai 40 kursi.",
-    "soal": "Tentukan Benar atau Salah untuk setiap pernyataan berikut.\nPernyataan B S\nSelisih lebar kursi kelima dan kursi ketujuh adalah 10 cm\nLebar kursi keempat setengah dari lebar kursi kedua\nLebar kursi ketujuh adalah 42,5 cm",
+    "soal": "Tentukan Benar atau Salah untuk setiap pernyataan berikut.",
     "opsi": [],
-    "jawaban_benar": "Salah-Benar-Benar",
+    "jawaban_benar": [
+      "Salah",
+      "Benar",
+      "Benar"
+    ],
     "pembahasan": "Jawaban: Salah-Benar-Benar\nSolusi. Dari rumus, 𝑈4 = 60, 𝑈5 = 50, 𝑈7 = 40 +\n160\n64\n= 42, 5.\n• Pernyataan 1. Selisih 𝑈5 − 𝑈7 = 50 − 42, 5 = 7, 5 cm, bukan 10 cm. Salah.\n• Pernyataan 2. 𝑈4 = 60 =\n1\n2\n× 120 =\n1\n2\n𝑈2. Benar.\n• Pernyataan 3. 𝑈7 = 42, 5 cm. Benar.\nJadi, jawabannya adalah Salah-Benar-Benar.",
     "tingkat": "sedang",
-    "gambar": "./assets/question-images/pm_p376_q47_1.jpg"
+    "pernyataan": [
+      "Selisih lebar kursi kelima dan kursi ketujuh adalah 10 cm",
+      "Lebar kursi keempat setengah dari lebar kursi kedua",
+      "Lebar kursi ketujuh adalah 42,5 cm"
+    ]
   },
   {
     "id": "kk-pena-barisan_dan_deret-048",
@@ -1665,14 +1730,22 @@
     "id": "kk-pena-barisan_dan_deret-055",
     "subtest": "penalaran_matematika",
     "topik": "Barisan dan Deret",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "Teks 15\nSuatu pohon diketahui tumbuh sampai mencapai ketinggian 150 cm pada akhir\ntahun pertama, pada akhir tahun kedua tinggi pohon adalah 214 cm, pada akhir\ntahun ketiga tingginya 262 cm, pada akhir tahun keempat tingginya 298 cm,\nserta pada akhir tahun kelima tinggi pohon adalah 325 cm. Selanjutnya, pohon\ntumbuh dengan pola kenaikan tinggi yang sama.",
-    "soal": "Tentukan Benar atau Salah untuk setiap pernyataan berikut.\nPernyataan B S\nPenambahan tinggi pohon akhir tahun ke-6 adalah 20,25\ncm\nTinggi pohon pada akhir tahun ke-6 adalah 346,25 cm\nRasio pertumbuhan pohon setelah akhir tahun ke-2 adalah\n3\n4",
+    "soal": "Tentukan Benar atau Salah untuk setiap pernyataan berikut.",
     "opsi": [],
-    "jawaban_benar": "Benar-Salah-Benar",
+    "jawaban_benar": [
+      "Benar",
+      "Salah",
+      "Benar"
+    ],
     "pembahasan": "Jawaban: Benar-Salah-Benar\nSolusi.\n• Pernyataan 1. Kenaikan tahun ke-6 = 27 ×\n3\n4\n= 20, 25 cm. Benar.\n• Pernyataan 2. 𝑇6 = 325 + 20, 25 = 345, 25 cm, bukan 346,25 cm. Salah.\n• Pernyataan 3. Rasio kenaikan setelah tahun ke-2 tetap\n3\n4\n(48 → 36 → 27). Benar.\nJadi, jawabannya adalah Benar-Salah-Benar.",
     "tingkat": "sedang",
-    "gambar": "./assets/question-images/pm_p377_q55_1.jpg"
+    "pernyataan": [
+      "Penambahan tinggi pohon akhir tahun ke-6 adalah 20,25 cm",
+      "Tinggi pohon pada akhir tahun ke-6 adalah 346,25 cm",
+      "Rasio pertumbuhan pohon setelah akhir tahun ke-2 adalah 3 4"
+    ]
   },
   {
     "id": "kk-pena-barisan_dan_deret-056",
@@ -1732,14 +1805,22 @@
     "id": "kk-pena-barisan_dan_deret-059",
     "subtest": "penalaran_matematika",
     "topik": "Barisan dan Deret",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "Teks 16\nDua tangga yang masing-masing memiliki 10 anak tangga disandarkan di\ndinding pada sisi yang berlawanan. Pada setiap anak tangga digantungkan\nkotak yang diisi dengan kelereng berwarna hitam dan putih. Kelereng putih\ndiisi seperti berikut: anak tangga pertama setiap tangga diisi 2 kelereng, anak\ntangga kedua 3 kelereng, anak tangga ketiga 5 kelereng, anak tangga keempat 8\nkelereng, anak tangga kelima 12 kelereng, dan seterusnya sampai anak tangga\nkesepuluh. Kelereng hitam menggunakan pola yang sama dengan kelereng\nputih.",
-    "soal": "Tentukan Benar atau Salah untuk setiap pernyataan berikut.\nPernyataan B S\nBanyak kelereng hitam pada kotak anak tangga ke-9 adalah\n37\nJumlah kelereng hitam dan putih pada kotak anak tangga\nke-5 adalah 24\nSelisih banyak kelereng hitam pada kotak anak tangga ke-7\ndan banyak kelereng putih anak tangga ke-6 adalah 6",
+    "soal": "Tentukan Benar atau Salah untuk setiap pernyataan berikut.",
     "opsi": [],
-    "jawaban_benar": "Salah-Benar-Benar",
+    "jawaban_benar": [
+      "Salah",
+      "Benar",
+      "Benar"
+    ],
     "pembahasan": "Jawaban: Salah-Benar-Benar\nSolusi. Kelereng hitam memakai pola yang sama dengan kelereng putih, jadi\nbanyak kelereng hitam pada anak tangga ke-𝑛 juga 𝐾𝑛.\n• Pernyataan 1. Kelereng hitam anak tangga ke-9 adalah 𝐾9 =\n81\n2\n−\n9\n2\n+ 2 = 38, bukan",
     "tingkat": "sedang",
-    "gambar": "./assets/question-images/pm_p378_q59_1.jpg"
+    "pernyataan": [
+      "Banyak kelereng hitam pada kotak anak tangga ke-9 adalah 37",
+      "Jumlah kelereng hitam dan putih pada kotak anak tangga ke-5 adalah 24",
+      "Selisih banyak kelereng hitam pada kotak anak tangga ke-7 dan banyak kelereng putih anak tangga ke-6 adalah 6"
+    ]
   },
   {
     "id": "kk-pena-barisan_dan_deret-060",
@@ -2051,14 +2132,22 @@
     "id": "kk-pena-pola_rekursif_fraktal-008",
     "subtest": "penalaran_matematika",
     "topik": "Pola Rekursif / Fraktal",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "Teks 2\nTerdapat sebidang lahan berbentuk persegi dengan dimensi sisi 40 cm × 40\ncm. Di dalam lahan tersebut, direncanakan pembuatan beberapa area taman\nberbentuk segitiga siku-siku yang tersusun secara rekursif (fraktal). Segitiga\npertama (T1) dibentuk dengan kaki-kaki 40 cm dan 40 cm, menempati setengah\npersegi. Segitiga kedua (T2) dibentuk di area sisa persegi yang belum terpakai\noleh T1, dengan panjang kaki setengah kali panjang kaki T1 (20 cm).\nPola ini terus berlanjut ke segitiga ketiga (T3) dan keempat (T4), di mana setiap\nsegitiga baru memiliki kaki setengah kali panjang kaki segitiga sebelumnya,\nmenempati sisa ruang yang menyusut dan berjejer mengikuti sisi miring atau\nsisi tegak sisa dari segitiga sebelumnya. Analisis mengenai panjang sisi miring\ndan luas sisa lahan menjadi krusial dalam perencanaan tata ruang hijau ini.\nT1\nT2\nT3 T4\n40 cm\n40 cm\nData geometri kaki: 𝑆1 = 40, 𝑆2 = 20, 𝑆3 = 10, 𝑆4 = 5.",
-    "soal": "Tentukan kebenaran pernyataan berikut (B/S)!\nPernyataan B S\nLuas segitiga ketiga (T3) adalah 50 cm2.\nRasio perbandingan luas T2 dan T4 adalah 16 : 1.\nKeliling segitiga ketiga (T3) adalah (20 + 10√2) cm.",
+    "soal": "Tentukan kebenaran pernyataan berikut (B/S)!",
     "opsi": [],
-    "jawaban_benar": "Benar-Benar-Benar",
+    "jawaban_benar": [
+      "Benar",
+      "Benar",
+      "Benar"
+    ],
     "pembahasan": "Jawaban: Benar-Benar-Benar\nSolusi.\n• Pernyataan 1. Luas T3 =\n1\n2\n(10)2 = 50 cm². Benar.\n• Pernyataan 2. Luas T2 : luas T4 = 200 : 12,5 = 16 : 1. Benar.\n• Pernyataan 3. Keliling T3 = 10 + 10 + 10√2 = 20 + 10√2 cm. Benar.\nJadi, jawabannya adalah Benar-Benar-Benar.",
     "tingkat": "sedang",
-    "gambar": "./assets/question-images/pm_p384_q08_1.jpg"
+    "pernyataan": [
+      "Luas segitiga ketiga (T3) adalah 50 cm2.",
+      "Rasio perbandingan luas T2 dan T4 adalah 16 : 1.",
+      "Keliling segitiga ketiga (T3) adalah (20 + 10√2) cm."
+    ]
   },
   {
     "id": "kk-pena-pola_rekursif_fraktal-009",
@@ -4008,14 +4097,22 @@
     "id": "kk-pena-peluang_dan_kombinatorika-032",
     "subtest": "penalaran_matematika",
     "topik": "Peluang dan Kombinatorika",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "Teks 8\nDalam sebuah acara seminar edukasi, tercatat kehadiran 30 orang peserta yang\nterdiri dari 10 orang lajang (belum menikah) dan 10 pasang suami-istri (total 20\norang menikah). Berdasarkan data registrasi, diketahui bahwa 40% dari total\nseluruh peserta seminar tersebut berprofesi sebagai guru.\nSetengah dari total peserta lajang diketahui berprofesi sebagai guru. Panitia\nakan memilih secara acak beberapa peserta untuk menjadi perwakilan dalam\nsesi diskusi panel. Kondisi status pernikahan dan profesi menjadi variabel\nutama dalam penentuan peluang pemilihan peserta tersebut.",
-    "soal": "Berdasarkan teks, tentukan nilai kebenaran dari pernyataan-pernyataan\nberikut!\nPernyataan B S\nJumlah peserta yang bukan guru adalah 18 orang.\nRasio antara guru lajang dan guru menikah adalah 5 : 7.\nJika dipilih 2 orang lajang, peluang keduanya guru adalah\n2\n9\n.",
+    "soal": "Berdasarkan teks, tentukan nilai kebenaran dari pernyataan-pernyataan\nberikut!",
     "opsi": [],
-    "jawaban_benar": "Benar-Benar-Benar",
+    "jawaban_benar": [
+      "Benar",
+      "Benar",
+      "Benar"
+    ],
     "pembahasan": "Jawaban: Benar-Benar-Benar\nSolusi.\n• Bukan guru 18 orang. Benar.\n• Guru lajang : guru menikah = 5 : 7. Benar.\n•\n𝐶(5,2)\n𝐶(10,2)\n=\n10\n45\n=\n2\n9\n. Benar.\nJadi, jawabannya adalah Benar-Benar-Benar.\nTeks 9\nRuang sampel: 𝐶(25, 2) = 300.\nHasil 2 biru 1 biru 1 merah 2 merah\nBanyak cara 105 150 45\nPeluang\n7\n20\n1\n2\n3\n20",
     "tingkat": "sedang",
-    "gambar": "./assets/question-images/pm_p413_q32_1.jpg"
+    "pernyataan": [
+      "Jumlah peserta yang bukan guru adalah 18 orang.",
+      "Rasio antara guru lajang dan guru menikah adalah 5 : 7.",
+      "Jika dipilih 2 orang lajang, peluang keduanya guru adalah 2 9 ."
+    ]
   },
   {
     "id": "kk-pena-peluang_dan_kombinatorika-033",
@@ -4059,14 +4156,23 @@
     "id": "kk-pena-peluang_dan_kombinatorika-036",
     "subtest": "penalaran_matematika",
     "topik": "Peluang dan Kombinatorika",
-    "tipe": "isian_singkat",
+    "tipe": "benar_salah",
     "teks_stimulus": "Teks 9\nDalam sebuah kotak tertutup terdapat dua jenis bola dengan warna yang\nberbeda, yaitu bola biru sebanyak 15 unit dan bola merah sebanyak 10\nunit. Seluruh bola memiliki ukuran dan massa yang identik sehingga tidak\ndapat dibedakan melalui sentuhan. Dilakukan eksperimen pengambilan 2 bola\nsekaligus secara acak dari dalam kotak tersebut.\n: 10 Bola Merah\n: 15 Bola Biru",
-    "soal": "Jika pengambilan dilakukan sebanyak 120 kali eksperimen, tentukan\nkebenaran pernyataan berikut!\nPernyataan B S\nFrekuensi harapan terambil 1 biru dan 1 merah adalah 60\nkali.\nFrekuensi harapan terambil keduanya merah adalah 18\nkali.\nFrekuensi harapan terambil keduanya biru adalah 42 kali.",
+    "soal": "Jika pengambilan dilakukan sebanyak 120 kali eksperimen, tentukan\nkebenaran pernyataan berikut!",
     "opsi": [],
-    "jawaban_benar": "Benar-Benar-Benar",
+    "jawaban_benar": [
+      "Benar",
+      "Benar",
+      "Benar"
+    ],
     "pembahasan": "Jawaban: Benar-Benar-Benar\nSolusi. Frekuensi harapan:\n1\n2\n× 120 = 60,\n3\n20\n× 120 = 18, dan\n7\n20\n× 120 = 42.\nJadi, jawabannya adalah Benar-Benar-Benar.\nTeks 10\nKarakter pertama punya 5 + 5 = 10 pilihan (vokal kecil dan kapital).",
     "tingkat": "sedang",
-    "gambar": "./assets/question-images/pm_p414_teks_1.jpg"
+    "gambar": "./assets/question-images/pm_p414_teks_1.jpg",
+    "pernyataan": [
+      "Frekuensi harapan terambil 1 biru dan 1 merah adalah 60 kali.",
+      "Frekuensi harapan terambil keduanya merah adalah 18 kali.",
+      "Frekuensi harapan terambil keduanya biru adalah 42 kali."
+    ]
   },
   {
     "id": "kk-pena-peluang_dan_kombinatorika-037",

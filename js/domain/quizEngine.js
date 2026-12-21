@@ -20,6 +20,17 @@ export function normalizeTextAnswer(raw) {
 export function checkAnswerCorrect(question, userAnswer) {
   if (userAnswer == null) return false;
 
+  if (question.tipe === 'benar_salah') {
+    const expectedList = Array.isArray(question.jawaban_benar)
+      ? question.jawaban_benar.map((x) => normalizeTextAnswer(x))
+      : [];
+    const userList = Array.isArray(userAnswer)
+      ? userAnswer.map((x) => normalizeTextAnswer(x))
+      : [];
+    if (expectedList.length === 0 || userList.length !== expectedList.length) return false;
+    return expectedList.every((exp, idx) => userList[idx] === exp);
+  }
+
   if (question.tipe === 'pilihan_majemuk_kompleks') {
     const expectedList = Array.isArray(question.jawaban_benar)
       ? question.jawaban_benar.map((x) => normalizeTextAnswer(x))
@@ -65,6 +76,7 @@ export function prepareQuizItem(question) {
     gambar: question.gambar || '',
     soal: question.soal,
     shuffledOptions: hasOptions ? shuffleArray(question.opsi) : [],
+    pernyataan: Array.isArray(question.pernyataan) ? [...question.pernyataan] : [],
     jawaban_benar: question.jawaban_benar,
     pembahasan: question.pembahasan || '',
     tingkat: question.tingkat || 'sedang',
@@ -88,7 +100,13 @@ export function buildQuizSessionPayload({
   const answerChangedCount = {};
 
   for (const item of items) {
-    answers[item.questionId] = item.tipe === 'pilihan_majemuk_kompleks' ? [] : '';
+    if (item.tipe === 'benar_salah') {
+      answers[item.questionId] = Array(item.pernyataan.length).fill('');
+    } else if (item.tipe === 'pilihan_majemuk_kompleks') {
+      answers[item.questionId] = [];
+    } else {
+      answers[item.questionId] = '';
+    }
     flagged[item.questionId] = false;
     timeSpentMs[item.questionId] = 0;
     answerChangedCount[item.questionId] = 0;
@@ -145,7 +163,13 @@ export function buildTryoutSessionPayload({ subtests, allQuestions }) {
   const answerChangedCount = {};
 
   for (const item of items) {
-    answers[item.questionId] = item.tipe === 'pilihan_majemuk_kompleks' ? [] : '';
+    if (item.tipe === 'benar_salah') {
+      answers[item.questionId] = Array(item.pernyataan.length).fill('');
+    } else if (item.tipe === 'pilihan_majemuk_kompleks') {
+      answers[item.questionId] = [];
+    } else {
+      answers[item.questionId] = '';
+    }
     flagged[item.questionId] = false;
     timeSpentMs[item.questionId] = 0;
     answerChangedCount[item.questionId] = 0;

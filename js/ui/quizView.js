@@ -23,6 +23,10 @@ import {
 } from './components.js';
 
 function isQuestionAnswered(item, answer) {
+  if (item.tipe === 'benar_salah') {
+    const needed = Array.isArray(item.pernyataan) ? item.pernyataan.length : 0;
+    return needed > 0 && Array.isArray(answer) && answer.length === needed && answer.every((v) => v === 'Benar' || v === 'Salah');
+  }
   if (item.tipe === 'pilihan_majemuk_kompleks') {
     return Array.isArray(answer) && answer.length > 0;
   }
@@ -166,6 +170,7 @@ export async function renderQuizView(container, navigate) {
         soal: item.soal,
         teks_stimulus: item.teks_stimulus,
         gambar: item.gambar || '',
+        pernyataan: Array.isArray(item.pernyataan) ? item.pernyataan : [],
         userAnswer,
         correctAnswer: item.jawaban_benar,
         pembahasan: item.pembahasan,
@@ -436,6 +441,62 @@ export async function renderQuizView(container, navigate) {
           }).join('')}
         </div>
       `;
+    } else if (item.tipe === 'benar_salah') {
+      const statements = Array.isArray(item.pernyataan) ? item.pernyataan : [];
+      const userArr = Array.isArray(currentAnswer) ? currentAnswer : [];
+      const keyArr = Array.isArray(item.jawaban_benar) ? item.jawaban_benar : [];
+      answerInputHtml = `
+        <p class="form-hint" style="margin:0 0 10px;">Tentukan Benar atau Salah untuk setiap pernyataan.</p>
+        <div class="bs-table-wrap">
+          <table class="bs-table" aria-label="Tabel pernyataan Benar atau Salah">
+            <thead>
+              <tr>
+                <th scope="col">Pernyataan</th>
+                <th scope="col" class="bs-col-choice">Benar</th>
+                <th scope="col" class="bs-col-choice">Salah</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${statements.map((stmt, rowIdx) => {
+                const picked = userArr[rowIdx] || '';
+                const expected = keyArr[rowIdx] || '';
+                const rowRight = isRevealed && picked === expected;
+                const rowWrong = isRevealed && picked && picked !== expected;
+                const rowCls = rowRight ? 'bs-row-ok' : (rowWrong ? 'bs-row-bad' : '');
+                return `
+                  <tr class="${rowCls}">
+                    <td class="bs-stmt-cell">${escapeHtml(stmt)}</td>
+                    <td class="bs-radio-cell">
+                      <label class="bs-radio-hit ${picked === 'Benar' ? 'selected' : ''} ${isRevealed && expected === 'Benar' ? 'key-match' : ''}" aria-label="Pernyataan ${rowIdx + 1} Benar">
+                        <input
+                          type="radio"
+                          name="bs_row_${escapeHtml(item.questionId)}_${rowIdx}"
+                          value="Benar"
+                          data-bs-row="${rowIdx}"
+                          ${picked === 'Benar' ? 'checked' : ''}
+                        >
+                        <span class="bs-radio-dot" aria-hidden="true"></span>
+                      </label>
+                    </td>
+                    <td class="bs-radio-cell">
+                      <label class="bs-radio-hit ${picked === 'Salah' ? 'selected' : ''} ${isRevealed && expected === 'Salah' ? 'key-match' : ''}" aria-label="Pernyataan ${rowIdx + 1} Salah">
+                        <input
+                          type="radio"
+                          name="bs_row_${escapeHtml(item.questionId)}_${rowIdx}"
+                          value="Salah"
+                          data-bs-row="${rowIdx}"
+                          ${picked === 'Salah' ? 'checked' : ''}
+                        >
+                        <span class="bs-radio-dot" aria-hidden="true"></span>
+                      </label>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
     } else if (item.tipe === 'pilihan_majemuk_kompleks') {
       const selectedArr = Array.isArray(currentAnswer) ? currentAnswer : [];
       answerInputHtml = `
@@ -475,8 +536,9 @@ export async function renderQuizView(container, navigate) {
       `;
     }
 
+    const bsAllPicked = item.tipe !== 'benar_salah' || isQuestionAnswered(item, currentAnswer);
     const instantCheckBtn = (isInstant && !isRevealed && item.tipe !== 'pilihan_ganda')
-      ? `<button type="button" class="btn btn-primary btn-full" id="check-instant-btn" style="margin-top:12px;">Cek Jawaban & Pembahasan</button>`
+      ? `<button type="button" class="btn btn-primary btn-full" id="check-instant-btn" style="margin-top:12px;" ${!bsAllPicked && item.tipe === 'benar_salah' ? 'disabled' : ''}>Cek Jawaban & Pembahasan</button>`
       : '';
 
     const instantFeedbackHtml = isRevealed ? `
@@ -562,6 +624,26 @@ export async function renderQuizView(container, navigate) {
           } else {
             playTap();
           }
+          await persistState();
+          renderQuestion();
+        });
+      });
+    } else if (item.tipe === 'benar_salah') {
+      container.querySelectorAll('[data-bs-row]').forEach((radio) => {
+        radio.addEventListener('change', async () => {
+          const rowIdx = Number(radio.dataset.bsRow);
+          const nextVal = radio.value;
+          const totalRows = Array.isArray(item.pernyataan) ? item.pernyataan.length : 0;
+          const curArr = Array.isArray(state.answers[item.questionId])
+            ? [...state.answers[item.questionId]]
+            : Array(totalRows).fill('');
+          if (curArr[rowIdx] && curArr[rowIdx] !== nextVal) {
+            state.answerChangedCount[item.questionId] = (state.answerChangedCount[item.questionId] || 0) + 1;
+          }
+          curArr[rowIdx] = nextVal;
+          state.answers[item.questionId] = curArr;
+          vibrateTap();
+          playTap();
           await persistState();
           renderQuestion();
         });

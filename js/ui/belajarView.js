@@ -9,6 +9,7 @@ import {
 } from '../db/database.js';
 import { buildQuizSessionPayload, buildTryoutSessionPayload, shuffleArray } from '../domain/quizEngine.js';
 import { escapeHtml, renderEmptyState, renderErrorState, renderLoadingSkeleton, showToast } from './components.js';
+import { getIconSvg, getSubtestMeta } from './icons.js';
 
 export async function renderBelajarView(container, navigate) {
   container.innerHTML = renderLoadingSkeleton();
@@ -34,20 +35,37 @@ export async function renderBelajarView(container, navigate) {
     }
 
     const subtestNameMap = new Map(subtests.map((s) => [s.id, s.nama]));
-    let activeTab = sessionStorage.getItem('snbt_belajar_tab') || 'latihan';
-    if (!['latihan', 'tryout', 'materi'].includes(activeTab)) activeTab = 'latihan';
+    let activeTab = sessionStorage.getItem('snbt_belajar_tab') || '';
+    if (!['latihan', 'tryout', 'materi'].includes(activeTab)) activeTab = '';
+
+    const sectionMeta = {
+      latihan: { title: 'Latihan & Belajar Santai', subtitle: 'Pilih subtest, topik, tipe soal, dan mode pembahasan.' },
+      tryout: { title: 'Tryout Simulasi', subtitle: 'Simulasi berurutan dengan timer per subtest.' },
+      materi: { title: 'Materi Video (Coming Soon)', subtitle: 'Video pembelajaran sedang disiapkan. Kamu tetap bisa catat manual.' }
+    };
+
+    const animateSection = () => {
+      const root = container.querySelector('#belajar-tab-content') || container;
+      root.classList.remove('section-swap');
+      void root.offsetWidth;
+      root.classList.add('section-swap');
+    };
 
     const renderScreen = () => {
+      const totalMins = subtests.reduce((sum, s) => sum + (s.durasi_menit_default || 15), 0);
+      const isHub = !activeTab;
+
       container.innerHTML = `
         <header class="page-header">
           <div>
-            <h1 class="page-title">Belajar</h1>
-            <p class="page-subtitle">Latihan fokus, simulasi tryout, dan materi video.</p>
+            ${!isHub ? `<button type="button" class="btn btn-ghost" id="belajar-hub-back" style="min-height:36px;padding:4px 10px;font-size:13px;margin-bottom:8px;">Kembali ke Menu Belajar</button>` : ''}
+            <h1 class="page-title">${isHub ? 'Belajar' : escapeHtml(sectionMeta[activeTab].title)}</h1>
+            <p class="page-subtitle">${isHub ? 'Pilih mau mulai dari mana hari ini.' : escapeHtml(sectionMeta[activeTab].subtitle)}</p>
           </div>
         </header>
 
         ${activeQuiz ? `
-          <section class="card" style="border-color: var(--flame); margin-bottom: 12px;">
+          <section class="card" style="border-color: var(--flame); margin-bottom: 14px;">
             <div class="row-between">
               <div>
                 <span class="chip chip-flame">Sesi belum selesai</span>
@@ -62,13 +80,7 @@ export async function renderBelajarView(container, navigate) {
           </section>
         ` : ''}
 
-        <div class="segmented" role="tablist" aria-label="Mode belajar" style="margin-bottom:14px;">
-          <button type="button" role="tab" aria-selected="${activeTab === 'latihan'}" class="segmented-btn ${activeTab === 'latihan' ? 'active' : ''}" data-tab="latihan">Latihan</button>
-          <button type="button" role="tab" aria-selected="${activeTab === 'tryout'}" class="segmented-btn ${activeTab === 'tryout' ? 'active' : ''}" data-tab="tryout">Tryout</button>
-          <button type="button" role="tab" aria-selected="${activeTab === 'materi'}" class="segmented-btn ${activeTab === 'materi' ? 'active' : ''}" data-tab="materi">Materi</button>
-        </div>
-
-        <div id="belajar-tab-content"></div>
+        <div id="belajar-tab-content" class="stack-md"></div>
       `;
 
       container.querySelector('#resume-quiz-btn')?.addEventListener('click', () => navigate('#quiz'));
@@ -78,21 +90,76 @@ export async function renderBelajarView(container, navigate) {
         renderBelajarView(container, navigate);
       });
 
-      container.querySelectorAll('[data-tab]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeTab = btn.dataset.tab;
-          sessionStorage.setItem('snbt_belajar_tab', activeTab);
-          renderScreen();
-        });
+      container.querySelector('#belajar-hub-back')?.addEventListener('click', () => {
+        activeTab = '';
+        sessionStorage.removeItem('snbt_belajar_tab');
+        renderScreen();
+        animateSection();
       });
 
       const tabRoot = container.querySelector('#belajar-tab-content');
-      if (activeTab === 'latihan') {
+      if (isHub) {
+        tabRoot.innerHTML = `
+          <div class="hub-grid">
+            <button type="button" class="hub-card" data-open-section="latihan">
+              <div class="hub-card-left">
+                <span class="tile-icon-box" style="width:46px;height:46px;border-radius:14px;">${getIconSvg('pbm', 22)}</span>
+                <div class="hub-card-body">
+                  <div class="row-wrap" style="gap:8px;">
+                    <strong class="hub-card-title">Latihan Soal</strong>
+                    <span class="chip chip-primary tabular-nums">${allQuestions.length} soal</span>
+                  </div>
+                  <p class="hub-card-desc">Belajar santai (langsung bahas), latihan berwaktu, filter Benar/Salah, dan review kesalahan.</p>
+                </div>
+              </div>
+              <span class="hub-card-arrow">${getIconSvg('chevronRight', 20)}</span>
+            </button>
+
+            <button type="button" class="hub-card" data-open-section="tryout">
+              <div class="hub-card-left">
+                <span class="tile-icon-box tone-teal" style="width:46px;height:46px;border-radius:14px;">${getIconSvg('clock', 22)}</span>
+                <div class="hub-card-body">
+                  <div class="row-wrap" style="gap:8px;">
+                    <strong class="hub-card-title">Tryout Simulasi</strong>
+                    <span class="chip tabular-nums">${subtests.length} subtest, ${totalMins} mnt</span>
+                  </div>
+                  <p class="hub-card-desc">Ujian penuh berurutan dengan timer terpisah per subtest dan rincian skor di akhir.</p>
+                </div>
+              </div>
+              <span class="hub-card-arrow">${getIconSvg('chevronRight', 20)}</span>
+            </button>
+
+            <button type="button" class="hub-card hub-card-soon" data-open-section="materi">
+              <div class="hub-card-left">
+                <span class="tile-icon-box tone-amber" style="width:46px;height:46px;border-radius:14px;">${getIconSvg('ppu', 22)}</span>
+                <div class="hub-card-body">
+                  <div class="row-wrap" style="gap:8px;">
+                    <strong class="hub-card-title">Materi Video</strong>
+                    <span class="chip chip-flame">Coming Soon</span>
+                  </div>
+                  <p class="hub-card-desc">Daftar video YouTube per subtest sedang disiapkan. Sementara kamu bisa isi link video sendiri.</p>
+                </div>
+              </div>
+              <span class="hub-card-arrow">${getIconSvg('chevronRight', 20)}</span>
+            </button>
+          </div>
+        `;
+
+        tabRoot.querySelectorAll('[data-open-section]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeTab = btn.dataset.openSection;
+            sessionStorage.setItem('snbt_belajar_tab', activeTab);
+            renderScreen();
+            animateSection();
+          });
+        });
+      } else if (activeTab === 'latihan') {
         renderLatihanTab(tabRoot, subtests, allQuestions, reviewIds, subtestNameMap, navigate);
       } else if (activeTab === 'tryout') {
         renderTryoutTab(tabRoot, subtests, allQuestions, navigate);
       } else {
-        renderMateriTab(tabRoot, subtests, allMateri, subtestNameMap, navigate);
+        tabRoot.innerHTML = `<div class="reminder-banner" role="status"><strong>Coming Soon:</strong> Koleksi video materi pilihan masih disiapkan. Kamu tetap bisa membuka topik di bawah untuk menulis catatan atau menempel link YouTube sendiri.</div><div id="materi-inner-root"></div>`;
+        renderMateriTab(tabRoot.querySelector('#materi-inner-root'), subtests, allMateri, subtestNameMap, navigate);
       }
     };
 
@@ -147,6 +214,17 @@ function renderLatihanTab(tabRoot, subtests, allQuestions, reviewIds, subtestNam
 
       <div class="grid-2">
         <div class="form-group">
+          <label class="form-label" for="latihan-tipe">Tipe Soal</label>
+          <select id="latihan-tipe" class="select">
+            <option value="all">Semua Tipe</option>
+            <option value="pilihan_ganda">Pilihan Ganda</option>
+            <option value="benar_salah">Benar / Salah (Tabel)</option>
+            <option value="isian_singkat">Isian Singkat</option>
+            <option value="pilihan_majemuk_kompleks">Pilihan Majemuk</option>
+          </select>
+        </div>
+
+        <div class="form-group">
           <label class="form-label" for="latihan-jumlah">Jumlah Soal</label>
           <select id="latihan-jumlah" class="select">
             <option value="5">5 soal</option>
@@ -199,6 +277,7 @@ function renderLatihanTab(tabRoot, subtests, allQuestions, reviewIds, subtestNam
   const subtestSelect = tabRoot.querySelector('#latihan-subtest');
   const topikSelect = tabRoot.querySelector('#latihan-topik');
   const tingkatSelect = tabRoot.querySelector('#latihan-tingkat');
+  const tipeSelect = tabRoot.querySelector('#latihan-tipe');
   const jumlahSelect = tabRoot.querySelector('#latihan-jumlah');
   const modeSelect = tabRoot.querySelector('#latihan-mode');
   const timerSelect = tabRoot.querySelector('#latihan-timer');
@@ -209,10 +288,12 @@ function renderLatihanTab(tabRoot, subtests, allQuestions, reviewIds, subtestNam
     const subVal = subtestSelect.value;
     const topVal = topikSelect.value;
     const lvlVal = tingkatSelect.value;
+    const tipeVal = tipeSelect.value;
     return allQuestions.filter((q) => {
       if (subVal !== 'all' && q.subtest !== subVal) return false;
       if (topVal !== 'all' && q.topik !== topVal) return false;
       if (lvlVal !== 'all' && q.tingkat !== lvlVal) return false;
+      if (tipeVal !== 'all' && q.tipe !== tipeVal) return false;
       return true;
     });
   };
@@ -239,6 +320,7 @@ function renderLatihanTab(tabRoot, subtests, allQuestions, reviewIds, subtestNam
   });
   topikSelect.addEventListener('change', refreshCount);
   tingkatSelect.addEventListener('change', refreshCount);
+  tipeSelect.addEventListener('change', refreshCount);
   populateTopics();
   refreshCount();
 
@@ -390,18 +472,22 @@ function renderMateriTab(tabRoot, subtests, allMateri, subtestNameMap, navigate)
         <div class="stack-sm">
           ${filtered.map((m) => {
             const hasVideo = Boolean((m.youtube_video_id || '').trim());
+            const meta = getSubtestMeta(m.subtest, subtestNameMap.get(m.subtest));
             const statusClass = m.status === 'selesai' ? 'chip-correct' : m.status === 'sedang' ? 'chip-flame' : '';
             const statusLabel = m.status === 'selesai' ? 'Selesai' : m.status === 'sedang' ? 'Sedang' : 'Belum';
             return `
               <button type="button" class="card stack-sm" data-materi-id="${escapeHtml(m.id)}" style="text-align:left;cursor:pointer;width:100%;">
                 <div class="row-between">
-                  <span class="chip chip-primary">${escapeHtml(subtestNameMap.get(m.subtest) || m.subtest)}</span>
+                  <div class="row-wrap" style="gap:8px;">
+                    <span class="tile-icon-box tone-${meta.tone}" style="width:30px;height:30px;border-radius:8px;">${getIconSvg(meta.icon, 16)}</span>
+                    <span class="chip chip-primary">${escapeHtml(meta.short)}</span>
+                  </div>
                   <span class="chip ${statusClass}">${statusLabel}</span>
                 </div>
-                <strong style="font-size:16px;">${escapeHtml(m.judul)}</strong>
-                <div class="row-wrap">
-                  <span class="form-hint">${hasVideo ? `Video ID: ${escapeHtml(m.youtube_video_id)}` : 'Video belum diisi (isi video ID)'}</span>
-                  <span class="form-hint tabular-nums">(${(m.linked_question_ids || []).length} soal tertaut)</span>
+                <strong style="font-size:15px;line-height:1.35;">${escapeHtml(m.judul)}</strong>
+                <div class="row-between">
+                  <span class="form-hint" style="font-size:12px;">${hasVideo ? `Video siap (${escapeHtml(m.youtube_video_id)})` : 'Video belum diisi (isi video ID)'}</span>
+                  ${getIconSvg('chevronRight', 16)}
                 </div>
               </button>
             `;
