@@ -4288,36 +4288,18 @@ html[data-theme="dark"] .splash-ring-3 {
   border-color: rgba(254, 215, 170, 0.56);
 }
 
-/* Beat 2: Mini logo emblem + Brand wordmark lockup */
-.splash-brand-row {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  opacity: 0;
-  transform: translateY(20px) scale(0.88);
-  animation: splashPopUp 660ms cubic-bezier(0.34, 1.56, 0.64, 1) 620ms forwards;
-}
-
-.splash-mini-logo {
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  background: #0A0A0A;
-  border: 1px solid rgba(249, 115, 22, 0.34);
-  overflow: hidden;
-  flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
-}
-
+/* Beat 2: Brand wordmark bounce in */
 .splash-brand {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 31px;
+  font-size: 32px;
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.12;
   color: #1A1412;
+  opacity: 0;
+  transform: translateY(20px) scale(0.88);
+  animation: splashPopUp 660ms cubic-bezier(0.34, 1.56, 0.64, 1) 620ms forwards;
 }
 
 html[data-theme="dark"] .splash-brand {

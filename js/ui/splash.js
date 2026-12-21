@@ -12,7 +12,7 @@ function shouldShowLaunchSplash() {
 }
 
 /**
- * Plays a warm, mascot-led animated welcome splash on mobile / standalone launch.
+ * Plays a warm, animated welcome splash with the SNBT Kebut logo on mobile / standalone launch.
  * Returns a Promise that resolves once the splash finishes exiting.
  */
 export function playLaunchSplash() {
@@ -42,17 +42,12 @@ export function playLaunchSplash() {
           <span class="splash-ring splash-ring-2" aria-hidden="true"></span>
           <span class="splash-ring splash-ring-3" aria-hidden="true"></span>
           <div class="splash-mascot" aria-hidden="true">
-            <img src="./assets/icons/mascot-owl.png" alt="" class="splash-mascot-img" loading="eager" decoding="sync" />
+            <img src="./assets/icons/icon-512.png" alt="" class="splash-mascot-img" loading="eager" decoding="sync" />
             <span class="splash-sheen"></span>
           </div>
         </div>
 
-        <div class="splash-brand-row">
-          <span class="splash-mini-logo" aria-hidden="true">
-            <img src="./assets/icons/icon-192.png" alt="" class="splash-icon-img" loading="eager" decoding="sync" />
-          </span>
-          <h1 class="splash-brand">SNBT Kebut</h1>
-        </div>
+        <h1 class="splash-brand">SNBT Kebut</h1>
 
         <div class="splash-greeting">
           <p class="splash-greeting-title">${escapeHtml(greetingTitle)}</p>
