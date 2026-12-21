@@ -422,6 +422,24 @@ export async function renderPengaturanView(container, _navigate, focusSection = 
         </button>
       </section>
     </div>
+
+    <!-- Developer Credit at very bottom -->
+    <div class="settings-group settings-dev-group">
+      <section class="settings-list settings-dev-card">
+        <div class="settings-row">
+          <div class="row-wrap" style="gap:11px;flex-wrap:nowrap;min-width:0;flex:1;">
+            <div class="avatar-pill avatar-wrap brand-logo-wrap settings-dev-logo" aria-hidden="true">
+              <img src="./assets/icons/icon-192.png" alt="" class="avatar-img">
+            </div>
+            <div class="settings-row-copy">
+              <span class="settings-row-title">Zizou Almulki (Developer)</span>
+              <span class="settings-row-desc">Pembuat &amp; pengembang SNBT Kebut</span>
+            </div>
+          </div>
+          <span class="settings-dev-badge">DEV</span>
+        </div>
+      </section>
+    </div>
   `;
 
   // Profile live save

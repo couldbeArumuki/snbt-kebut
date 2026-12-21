@@ -1,4 +1,4 @@
-const CACHE_NAME = 'snbt-kebut-cache-v42';
+const CACHE_NAME = 'snbt-kebut-cache-v44';
 
 const PRECACHE_URLS = [
   './',
@@ -35,6 +35,7 @@ const PRECACHE_URLS = [
   './assets/icons/icon-maskable-512.png',
   './assets/icons/apple-touch-icon.png',
   './assets/icons/brand-logo.jpg',
+  './assets/icons/mascot-owl.png',
   './assets/icons/icon.svg',
   './assets/subtests.json',
   './assets/materi.json',

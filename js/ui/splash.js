@@ -12,7 +12,7 @@ function shouldShowLaunchSplash() {
 }
 
 /**
- * Plays a multi-beat animated welcome splash on mobile / standalone app launch.
+ * Plays a warm, mascot-led animated welcome splash on mobile / standalone launch.
  * Returns a Promise that resolves once the splash finishes exiting.
  */
 export function playLaunchSplash() {
@@ -36,18 +36,23 @@ export function playLaunchSplash() {
       </div>
 
       <div class="splash-stage">
-        <div class="splash-emblem-wrap">
+        <div class="splash-mascot-wrap">
           <span class="splash-emblem-glow" aria-hidden="true"></span>
           <span class="splash-ring splash-ring-1" aria-hidden="true"></span>
           <span class="splash-ring splash-ring-2" aria-hidden="true"></span>
           <span class="splash-ring splash-ring-3" aria-hidden="true"></span>
-          <div class="splash-emblem" aria-hidden="true">
-            <img src="./assets/icons/brand-logo.jpg" alt="" class="splash-icon-img" loading="eager" decoding="sync" />
+          <div class="splash-mascot" aria-hidden="true">
+            <img src="./assets/icons/mascot-owl.png" alt="" class="splash-mascot-img" loading="eager" decoding="sync" />
             <span class="splash-sheen"></span>
           </div>
         </div>
 
-        <h1 class="splash-brand">SNBT Kebut</h1>
+        <div class="splash-brand-row">
+          <span class="splash-mini-logo" aria-hidden="true">
+            <img src="./assets/icons/icon-192.png" alt="" class="splash-icon-img" loading="eager" decoding="sync" />
+          </span>
+          <h1 class="splash-brand">SNBT Kebut</h1>
+        </div>
 
         <div class="splash-greeting">
           <p class="splash-greeting-title">${escapeHtml(greetingTitle)}</p>
@@ -91,7 +96,7 @@ export function playLaunchSplash() {
 
     const autoTimer = setTimeout(finish, totalMs);
 
-    // Allow impatient users to tap-to-skip after the opening logo beats
+    // Allow impatient users to tap-to-skip after the opening beats
     const canSkipAt = Date.now() + (prefersReduced ? 100 : 900);
     overlay.addEventListener('click', () => {
       if (Date.now() >= canSkipAt) finish();
