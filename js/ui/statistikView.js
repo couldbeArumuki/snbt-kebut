@@ -94,9 +94,9 @@ function buildPraiseHeroCopy({ unlockedBadges, totalBadges, totalAnswered, mater
   if (earnedCount === totalBadges && totalBadges > 0) {
     return {
       tierKey: 'berlian',
-      eyebrow: 'Semua Lencana Tercapai',
-      title: 'Kamu Benar-Benar Luar Biasa!',
-      message: `Seluruh ${totalBadges} lencana pencapaian berhasil kamu koleksi. Disiplin dan kerja kerasmu layak mendapat tepuk tangan meriah—terus jaga ritme sampai hari H!`
+      eyebrow: 'Semua lencana terbuka',
+      title: 'Seluruh koleksi lencana selesai',
+      message: `${totalBadges} lencana sudah tercapai. Tinggal jaga ritme latihan sampai hari ujian.`
     };
   }
 
@@ -104,40 +104,40 @@ function buildPraiseHeroCopy({ unlockedBadges, totalBadges, totalAnswered, mater
     if (highestTier.key === 'berlian') {
       return {
         tierKey: 'berlian',
-        eyebrow: `Tingkat Tertinggi: ${highestTier.label}`,
-        title: 'Dedikasi Kelas Legenda!',
-        message: `Hebat banget! Kamu sudah mengoleksi ${earnedCount}/${totalBadges} lencana hingga tier Berlian dengan ${totalAnswered} soal & rekor streak ${longestStreak} hari.`
+        eyebrow: `Tier ${highestTier.label}`,
+        title: 'Konsistensi yang sangat solid',
+        message: `${earnedCount} dari ${totalBadges} lencana terbuka, ${totalAnswered} soal terjawab, rekor streak ${longestStreak} hari.`
       };
     }
     if (highestTier.key === 'emas') {
       return {
         tierKey: 'emas',
-        eyebrow: `Tingkat Tertinggi: ${highestTier.label}`,
-        title: 'Kualitas Juaramu Sudah Terlihat!',
-        message: `Keren maksimal! ${earnedCount}/${totalBadges} lencana sudah kamu raih hingga tier Emas. Akurasimu ${overallAccuracy}% membuktikan usahamu membuahkan hasil nyata.`
+        eyebrow: `Tier ${highestTier.label}`,
+        title: 'Ritme belajarmu stabil',
+        message: `${earnedCount} dari ${totalBadges} lencana terbuka dengan akurasi ${overallAccuracy}%.`
       };
     }
     if (highestTier.key === 'perak') {
       return {
         tierKey: 'perak',
-        eyebrow: `Tingkat Tertinggi: ${highestTier.label}`,
-        title: 'Konsistensimu Patut Dibanggakan!',
-        message: `Salut! Kamu sudah menembus tier Perak dengan ${earnedCount}/${totalBadges} lencana terbuka. Sedikit lagi melangkah ke deretan Emas!`
+        eyebrow: `Tier ${highestTier.label}`,
+        title: 'Progres berjalan baik',
+        message: `${earnedCount} dari ${totalBadges} lencana terbuka. Lanjutkan untuk naik ke tier Emas.`
       };
     }
     return {
       tierKey: 'perunggu',
-      eyebrow: `Tingkat Tertinggi: ${highestTier.label}`,
-      title: 'Awal yang Super Mantap!',
-      message: `Bangga banget kamu sudah berani memulai! ${earnedCount}/${totalBadges} lencana sudah di tangan dan ${materiDoneCount} materi tuntas. Lanjutkan perlahan tapi pasti!`
+      eyebrow: `Tier ${highestTier.label}`,
+      title: 'Awal yang rapi',
+      message: `${earnedCount} dari ${totalBadges} lencana terbuka dan ${materiDoneCount} materi selesai.`
     };
   }
 
   return {
     tierKey: 'none',
-    eyebrow: 'Setiap Langkah Berarti',
-    title: 'Progresmu Mulai Terlihat!',
-    message: 'Terima kasih sudah meluangkan waktu belajar hari ini. Satu sesi kecil lagi saja untuk membuka lencana Perunggu pertamamu!'
+    eyebrow: 'Ringkasan',
+    title: 'Progres mulai tercatat',
+    message: 'Selesaikan satu sesi lagi untuk membuka lencana Perunggu pertama.'
   };
 }
 
@@ -164,7 +164,6 @@ export async function renderStatistikView(container, navigate) {
         <header class="page-header">
           <div>
             <h1 class="page-title">Statistik</h1>
-            <p class="page-subtitle">Pantau progres, streak, dan koleksi lencana belajarmu.</p>
           </div>
         </header>
         ${renderEmptyState({
@@ -235,8 +234,9 @@ export async function renderStatistikView(container, navigate) {
       <header class="page-header">
         <div>
           <h1 class="page-title">Statistik</h1>
-          <p class="page-subtitle">Apresiasi progres, tren belajar, dan analisis topik.</p>
+          <p class="page-subtitle tabular-nums">${sessions.length} sesi · ${totalAnswered} soal</p>
         </div>
+        <span class="header-meta tabular-nums">${overallAccuracy}% benar</span>
       </header>
 
       <section class="stats-praise-hero tier-${heroCopy.tierKey}" aria-label="Apresiasi pencapaian">

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'snbt-kebut-cache-v37';
+const CACHE_NAME = 'snbt-kebut-cache-v42';
 
 const PRECACHE_URLS = [
   './',
@@ -17,9 +17,11 @@ const PRECACHE_URLS = [
   './js/services/geminiCoach.js',
   './js/services/backup.js',
   './js/services/pwaInstall.js',
+  './js/services/perfMonitor.js',
   './js/services/firebaseClient.js',
   './js/ui/components.js',
   './js/ui/icons.js',
+  './js/ui/splash.js',
   './js/ui/homeView.js',
   './js/ui/belajarView.js',
   './js/ui/onlineView.js',
@@ -32,6 +34,7 @@ const PRECACHE_URLS = [
   './assets/icons/icon-512.png',
   './assets/icons/icon-maskable-512.png',
   './assets/icons/apple-touch-icon.png',
+  './assets/icons/brand-logo.jpg',
   './assets/icons/icon.svg',
   './assets/subtests.json',
   './assets/materi.json',
@@ -64,8 +67,8 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  // Jangan cache request lintas origin (YouTube embed, Gemini API, dll)
-  if (url.origin !== self.location.origin) {
+  // Jangan cache request lintas origin (YouTube embed, Gemini API, dll) atau config Firebase
+  if (url.origin !== self.location.origin || url.pathname.endsWith('/firebase-applet-config.json')) {
     return;
   }
 

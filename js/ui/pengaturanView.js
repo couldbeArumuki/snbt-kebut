@@ -26,9 +26,9 @@ function syncThemeColorMeta() {
   const resolvedTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   const resolvedStyle = document.documentElement.getAttribute('data-style') === 'ringan' ? 'ringan' : 'glass';
   if (resolvedStyle === 'ringan') {
-    meta.setAttribute('content', resolvedTheme === 'light' ? '#F3F6FA' : '#0E141D');
+    meta.setAttribute('content', resolvedTheme === 'light' ? '#F3F6FA' : '#000000');
   } else {
-    meta.setAttribute('content', resolvedTheme === 'light' ? '#EAF0F7' : '#0A111B');
+    meta.setAttribute('content', resolvedTheme === 'light' ? '#EAF0F7' : '#000000');
   }
 }
 
@@ -167,7 +167,7 @@ export async function renderPengaturanView(container, _navigate, focusSection = 
     <div class="settings-group" style="margin-top:18px;">
       <span class="settings-group-label">Preferensi</span>
       <section class="settings-list">
-        <div class="settings-row settings-row-wrap">
+        <div class="settings-row settings-row-wrap" id="gaya-tema-row">
           <div class="settings-row-copy">
             <span class="settings-row-title">Gaya Tema</span>
             <span class="settings-row-desc">${settings.uiStyle === 'ringan' ? 'Ringan aktif — tanpa blur agar mulus & hemat baterai.' : 'Glassmorphism aktif — efek kaca frosted (default).'}</span>
@@ -452,6 +452,7 @@ export async function renderPengaturanView(container, _navigate, focusSection = 
       const nextStyle = btn.dataset.styleVal === 'ringan' ? 'ringan' : 'glass';
       saveSettings({ uiStyle: nextStyle });
       applyUiStyle(nextStyle);
+      window.dispatchEvent(new CustomEvent('snbt:style-changed', { detail: nextStyle }));
       showToast(nextStyle === 'ringan' ? 'Gaya Ringan aktif (lebih enteng & cepat).' : 'Gaya Glassmorphism aktif.');
       renderPengaturanView(container);
     });
@@ -725,7 +726,16 @@ export async function renderPengaturanView(container, _navigate, focusSection = 
     });
   });
 
-  if (focusSection === 'apikey') {
+  if (focusSection === 'tema') {
+    const temaRow = container.querySelector('#gaya-tema-row');
+    if (temaRow) {
+      setTimeout(() => {
+        temaRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        temaRow.classList.add('settings-highlight');
+        setTimeout(() => temaRow.classList.remove('settings-highlight'), 2400);
+      }, 120);
+    }
+  } else if (focusSection === 'apikey') {
     const aiDisc = container.querySelector('#ai-coach-disclosure');
     const aiInput = container.querySelector('#gemini-key-input');
     if (aiDisc) {

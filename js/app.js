@@ -11,6 +11,8 @@ import { renderMateriPlayerView } from './ui/materiPlayerView.js';
 import { renderOnlineView } from './ui/onlineView.js';
 import { initClickSfx } from './services/sound.js';
 import { initPwaInstall } from './services/pwaInstall.js';
+import { initRinganTipAndLagMonitor } from './services/perfMonitor.js';
+import { playLaunchSplash } from './ui/splash.js';
 
 const appShell = document.getElementById('app');
 const mainContent = document.getElementById('main-content');
@@ -88,11 +90,16 @@ async function initApp() {
   applyUiStyle(settings.uiStyle);
   mainContent.innerHTML = renderLoadingSkeleton();
 
+  const splashPromise = playLaunchSplash();
+
   try {
     await ensureSeeded();
     isReady = true;
     await handleRoute();
+    await splashPromise;
+    initRinganTipAndLagMonitor({ navigate });
   } catch (err) {
+    await splashPromise;
     mainContent.innerHTML = renderErrorState({
       title: 'Gagal menyiapkan data lokal',
       message: err.message || 'Pastikan aplikasi dibuka lewat server HTTP atau PWA.',

@@ -59,6 +59,8 @@ export async function renderOnlineView(container, navigate) {
   let cheers = [];
   let localStats = await computeLocalOnlineStats();
   let loadError = '';
+  let loginError = '';
+  let isUnauthorizedDomain = false;
   let user = getAuthSnapshot().user;
 
   const withTimeout = (promise, ms = 10000) => new Promise((resolve, reject) => {
@@ -186,11 +188,11 @@ export async function renderOnlineView(container, navigate) {
       <header class="page-header">
         <div>
           <h1 class="page-title">Online</h1>
-          <p class="page-subtitle">Leaderboard global, profil publik, semangat komunitas & sinkronisasi cloud.</p>
+          ${sorted.length > 0 ? `<p class="page-subtitle tabular-nums">${sorted.length} pelajar di peringkat</p>` : ''}
         </div>
-        <button type="button" class="btn btn-ghost" id="online-refresh-btn" style="min-height:40px;padding:8px 12px;">
-          ${getIconSvg('rotateCcw', 16)}
-          <span>Muat Ulang</span>
+        <button type="button" class="header-action-btn" id="online-refresh-btn" aria-label="Muat ulang leaderboard">
+          ${getIconSvg('rotateCcw', 15)}
+          <span>Muat ulang</span>
         </button>
       </header>
 
@@ -214,6 +216,16 @@ export async function renderOnlineView(container, navigate) {
             <button type="button" class="btn btn-primary btn-full" id="online-login-btn">
               Masuk dengan Google
             </button>
+            ${loginError ? `
+              <div class="reminder-banner stack-sm" role="alert" style="margin-top:4px;">
+                <div><strong>Gagal login Google:</strong> ${escapeHtml(loginError)}</div>
+                ${isUnauthorizedDomain ? `
+                  <button type="button" class="btn btn-secondary" id="online-copy-domain-btn" style="min-height:38px;align-self:flex-start;">
+                    Salin Domain (${escapeHtml(window.location.hostname)})
+                  </button>
+                ` : ''}
+              </div>
+            ` : ''}
           </div>
         ` : `
           <div class="row-between" style="flex-wrap:wrap;gap:12px;">
@@ -381,17 +393,32 @@ export async function renderOnlineView(container, navigate) {
       showToast('Data online diperbarui.');
     });
 
+    container.querySelector('#online-copy-domain-btn')?.addEventListener('click', async () => {
+      const host = window.location.hostname;
+      try {
+        await navigator.clipboard.writeText(host);
+        showToast(`Domain "${host}" disalin.`);
+      } catch {
+        showToast(`Domain: ${host}`);
+      }
+    });
+
     container.querySelector('#online-login-btn')?.addEventListener('click', async (e) => {
       const btn = e.currentTarget;
       btn.disabled = true;
+      loginError = '';
+      isUnauthorizedDomain = false;
       try {
         await signInWithGoogle();
         await loadData();
         renderScreen();
         showToast('Berhasil masuk dengan Google!');
       } catch (err) {
-        btn.disabled = false;
-        showToast(parseFriendlyError(err));
+        const raw = err instanceof Error ? err.message : String(err || '');
+        isUnauthorizedDomain = raw.includes('unauthorized-domain');
+        loginError = parseFriendlyError(err);
+        renderScreen();
+        showToast(loginError);
       }
     });
 

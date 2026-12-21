@@ -95,9 +95,20 @@ export function parseFriendlyError(err) {
   } catch {
     // bukan JSON error
   }
+  if (raw.includes('unauthorized-domain')) {
+    const host = typeof window !== 'undefined' ? window.location.hostname : '';
+    return `Domain "${host}" belum diizinkan di Firebase Auth (auth/unauthorized-domain). Tambahkan domain ini di Firebase Console → Authentication → Settings → Authorized domains.`;
+  }
+  if (raw.includes('operation-not-allowed')) {
+    return 'Login Google belum diaktifkan di Firebase Console (Authentication → Sign-in method → Google).';
+  }
   if (raw.includes('popup-closed-by-user')) return 'Jendela login ditutup sebelum selesai.';
+  if (raw.includes('cancelled-popup-request')) return 'Permintaan login sebelumnya dibatalkan. Silakan coba lagi.';
   if (raw.includes('popup-blocked')) return 'Popup login diblokir browser. Izinkan popup untuk situs ini.';
-  if (raw.includes('offline') || raw.includes('Failed to fetch')) return 'Koneksi internet diperlukan untuk fitur online.';
+  if (raw.includes('web-storage-unsupported')) return 'Browser memblokir penyimpanan/cookie yang dibutuhkan untuk login Google.';
+  if (raw.includes('network-request-failed') || raw.includes('offline') || raw.includes('Failed to fetch')) {
+    return 'Koneksi internet diperlukan untuk fitur online.';
+  }
   return raw || 'Terjadi kesalahan saat menghubungi server.';
 }
 
@@ -134,6 +145,7 @@ export async function ensureFirebase() {
     fbDb = fsMod.getFirestore(app, cfg.firestoreDatabaseId);
     fbAuth = authMod.getAuth(app);
     googleProvider = new authMod.GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
 
     sdk = {
       ...authMod,
@@ -185,9 +197,7 @@ export function subscribeAuth(cb) {
   return () => authListeners.delete(cb);
 }
 
-export async function signInWithGoogle() {
-  const { auth, sdk: mod } = await ensureFirebase();
-  const result = await mod.signInWithPopup(auth, googleProvider);
+function finalizeSignedInUser(result) {
   currentUser = result.user;
   authReady = true;
   const photo = safePhotoUrl(result.user?.photoURL);
@@ -195,6 +205,16 @@ export async function signInWithGoogle() {
     saveSettings({ profilePhotoUrl: photo });
   }
   return result.user;
+}
+
+export function signInWithGoogle() {
+  // Call signInWithPopup synchronously within the tap gesture when initialized to avoid mobile popup blockers
+  if (sdk && fbAuth && googleProvider) {
+    return sdk.signInWithPopup(fbAuth, googleProvider).then(finalizeSignedInUser);
+  }
+  return ensureFirebase().then(({ auth, sdk: mod }) =>
+    mod.signInWithPopup(auth, googleProvider).then(finalizeSignedInUser)
+  );
 }
 
 export async function signOutUser() {

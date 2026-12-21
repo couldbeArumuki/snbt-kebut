@@ -103,15 +103,17 @@ export async function renderHomeView(container, navigate) {
       : `${remainingDailyQ} soal lagi untuk target hari ini`;
 
     container.innerHTML = `
-      <header class="page-header">
-        <div class="row-wrap" style="gap:12px;flex-wrap:nowrap;min-width:0;">
-          ${renderAvatarHtml({ name: nickname || 'SNBT Kebut', photoUrl: settings.profilePhotoUrl, className: 'avatar-pill' })}
+      <header class="page-header page-header-home">
+        <div class="header-identity">
+          ${settings.profilePhotoUrl
+            ? renderAvatarHtml({ name: nickname || 'SNBT Kebut', photoUrl: settings.profilePhotoUrl, className: 'avatar-pill' })
+            : `<div class="avatar-pill avatar-wrap brand-logo-wrap" aria-hidden="true"><img src="./assets/icons/brand-logo.jpg" alt="SNBT Kebut" class="avatar-img"></div>`}
           <div style="min-width:0;">
             <h1 class="page-title">${nickname ? `Halo, ${escapeHtml(nickname)}` : 'SNBT Kebut'}</h1>
-            <p class="page-subtitle" style="margin:2px 0 0;font-size:13px;">${settings.profileTarget ? escapeHtml(settings.profileTarget) : 'Persiapan UTBK-SNBT 2027'}</p>
+            ${settings.profileTarget ? `<p class="page-subtitle">${escapeHtml(settings.profileTarget)}</p>` : ''}
           </div>
         </div>
-        <span class="header-level tabular-nums">${getIconSvg('trophy', 14)} Lv ${xpInfo.level}</span>
+        <span class="header-meta tabular-nums">Lv ${xpInfo.level}</span>
       </header>
 
       ${reminder.showInAppBanner ? `
@@ -127,12 +129,12 @@ export async function renderHomeView(container, navigate) {
       ` : ''}
 
       <div class="home-top-grid">
-        <section class="hero-card stack-md">
+        <section class="hero-card streak-hero-card stack-md">
           <div class="hero-top">
-            <div class="row-wrap" style="gap:12px;flex-wrap:nowrap;min-width:0;">
-              <div class="streak-badge-icon">${getIconSvg('flame', 26)}</div>
+            <div class="row-wrap" style="gap:13px;flex-wrap:nowrap;min-width:0;">
+              <span class="streak-flame-direct" aria-hidden="true">${getIconSvg('flameSolid', 38)}</span>
               <div style="min-width:0;">
-                <div class="stat-value tabular-nums" style="color:var(--flame);font-size:24px;">${profile.currentStreak || 0} hari</div>
+                <div class="stat-value tabular-nums streak-count-value">${profile.currentStreak || 0} hari</div>
                 <div class="meta-line tabular-nums">
                   <span>Streak</span>
                   <span class="meta-dot" aria-hidden="true">·</span>
@@ -210,7 +212,7 @@ export async function renderHomeView(container, navigate) {
                 ${cnt === 0 ? 'disabled style="opacity:0.54;cursor:not-allowed;"' : ''}
               >
                 <div class="quick-tile-top">
-                  <span class="tile-icon-box tone-${meta.tone}">${getIconSvg(meta.icon, 19)}</span>
+                  <span class="tile-icon-box quick-icon-uniform">${getIconSvg(meta.icon, 19)}</span>
                   <span class="quick-code">${escapeHtml(meta.code)}</span>
                 </div>
                 <div>
@@ -244,12 +246,9 @@ export async function renderHomeView(container, navigate) {
 
       <section class="card stack-md" style="margin-top:14px;" id="home-lb-preview-section" aria-labelledby="home-lb-heading">
         <div class="row-between" style="flex-wrap:wrap;gap:8px;">
-          <div>
-            <h2 id="home-lb-heading" style="margin:0;font-size:17.5px;">Leaderboard Teratas</h2>
-            <p class="page-subtitle" style="margin:2px 0 0;font-size:12.5px;">Peringkat sementara Level, XP & Streak pejuang SNBT.</p>
-          </div>
+          <h2 id="home-lb-heading" class="section-title" style="margin:0;">Leaderboard</h2>
           <button type="button" class="btn btn-ghost" id="home-open-online-btn" style="min-height:36px;padding:6px 10px;font-size:12.5px;">
-            <span>Lihat Semua</span>
+            <span>Semua</span>
             ${getIconSvg('chevronRight', 15)}
           </button>
         </div>

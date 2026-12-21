@@ -133,12 +133,17 @@ export function getNameInitials(name) {
 }
 
 export function renderAvatarHtml({ name = '', photoUrl = '', className = 'avatar-pill', id = '' } = {}) {
-  const initials = getNameInitials(name);
+  const cleanedName = String(name || '').trim();
+  const initials = getNameInitials(cleanedName);
   const raw = String(photoUrl || '').trim();
   const safeUrl = /^https:\/\/[a-zA-Z0-9._~:/?#@!$&'()*+,;=%-]+$/.test(raw) ? raw : '';
   const idAttr = id ? ` id="${escapeHtml(id)}"` : '';
+  const useBrandLogo = !safeUrl && (!cleanedName || cleanedName.toLowerCase() === 'snbt kebut');
+  if (useBrandLogo) {
+    return `<div${idAttr} class="${escapeHtml(className)} avatar-wrap brand-logo-wrap" aria-hidden="true"><img src="./assets/icons/brand-logo.jpg" alt="SNBT Kebut" class="avatar-img"></div>`;
+  }
   const imgHtml = safeUrl
-    ? `<img src="${escapeHtml(safeUrl)}" alt="${escapeHtml(name || 'Foto profil')}" class="avatar-img" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove();">`
+    ? `<img src="${escapeHtml(safeUrl)}" alt="${escapeHtml(cleanedName || 'Foto profil')}" class="avatar-img" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove();">`
     : '';
   return `<div${idAttr} class="${escapeHtml(className)} avatar-wrap" aria-hidden="true"><span class="avatar-initials">${escapeHtml(initials)}</span>${imgHtml}</div>`;
 }

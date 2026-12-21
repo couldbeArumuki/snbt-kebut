@@ -14,7 +14,8 @@ const DEFAULT_SETTINGS = {
   reminderEnabled: false,
   reminderTime: '19:30',
   lastReminderDate: '',
-  geminiApiKey: ''
+  geminiApiKey: '',
+  dismissedRinganTip: false
 };
 
 export function loadSettings() {

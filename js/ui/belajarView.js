@@ -54,10 +54,10 @@ export async function renderBelajarView(container, navigate) {
     let activeTab = '';
 
     const sectionMeta = {
-      latihan: { title: 'Latihan & Belajar Santai', subtitle: 'Pilih subtest, topik, tipe soal, dan mode pembahasan.' },
-      review: { title: 'Review & Bedah Soal', subtitle: 'Tinjau soal yang sudah dikerjakan, baca pembahasan, dan bedah mendalam dengan AI.' },
-      tryout: { title: 'Tryout Simulasi', subtitle: 'Simulasi berurutan dengan timer per subtest.' },
-      materi: { title: 'Materi & Konsep SNBT', subtitle: 'Daftar lengkap materi tiap subtest lengkap dengan ringkasan, contoh, dan slot video.' }
+      latihan: { title: 'Latihan Soal', subtitle: `${allQuestions.length} soal tersedia` },
+      review: { title: 'Review Soal', subtitle: `${uniqueAnsweredCount} soal pernah dikerjakan` },
+      tryout: { title: 'Tryout', subtitle: `${subtests.length} subtest berurutan` },
+      materi: { title: 'Materi', subtitle: `${allMateri.length} topik` }
     };
 
     const animateSection = () => {
@@ -74,10 +74,11 @@ export async function renderBelajarView(container, navigate) {
       container.innerHTML = `
         <header class="page-header">
           <div>
-            ${!isHub ? `<button type="button" class="back-link" id="belajar-hub-back">${getIconSvg('chevronLeft', 18)}<span>Menu Belajar</span></button>` : ''}
+            ${!isHub ? `<button type="button" class="back-link" id="belajar-hub-back">${getIconSvg('chevronLeft', 18)}<span>Belajar</span></button>` : ''}
             <h1 class="page-title">${isHub ? 'Belajar' : escapeHtml(sectionMeta[activeTab].title)}</h1>
-            <p class="page-subtitle">${isHub ? 'Pilih mau mulai dari mana hari ini.' : escapeHtml(sectionMeta[activeTab].subtitle)}</p>
+            ${!isHub ? `<p class="page-subtitle tabular-nums">${escapeHtml(sectionMeta[activeTab].subtitle)}</p>` : ''}
           </div>
+          ${isHub ? `<span class="header-meta tabular-nums">${allQuestions.length} soal</span>` : ''}
         </header>
 
         ${activeQuiz ? `
