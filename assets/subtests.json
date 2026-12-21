@@ -24,6 +24,12 @@
     "durasi_menit_default": 20
   },
   {
+    "id": "literasi_ilmu_pengetahuan",
+    "nama": "Literasi Ilmu Pengetahuan",
+    "jumlah_soal_default": 30,
+    "durasi_menit_default": 42
+  },
+  {
     "id": "literasi_bahasa_indonesia",
     "nama": "Literasi Bahasa Indonesia",
     "jumlah_soal_default": 30,

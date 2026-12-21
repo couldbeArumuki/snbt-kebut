@@ -1,4 +1,4 @@
-const CACHE_NAME = 'snbt-kebut-cache-v10';
+const CACHE_NAME = 'snbt-kebut-cache-v15';
 
 const PRECACHE_URLS = [
   './',
@@ -12,6 +12,7 @@ const PRECACHE_URLS = [
   './js/domain/quizEngine.js',
   './js/domain/motivation.js',
   './js/services/haptics.js',
+  './js/services/sound.js',
   './js/services/reminder.js',
   './js/services/geminiCoach.js',
   './js/services/backup.js',
@@ -26,18 +27,13 @@ const PRECACHE_URLS = [
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
   './assets/icons/icon.svg',
-  './assets/question-images/pkpm24_flowchart.jpg',
-  './assets/question-images/pkpm24_trapesium.jpg',
-  './assets/question-images/pkpm24_grafik_garis.jpg',
-  './assets/question-images/pkpm24_jajaran_genjang.jpg',
-  './assets/question-images/pkpm24_algoritma.jpg',
-  './assets/question-images/pkpm24_taman.jpg',
   './assets/subtests.json',
   './assets/materi.json',
   './assets/questions/penalaran_umum.json',
   './assets/questions/pengetahuan_pemahaman_umum.json',
   './assets/questions/pemahaman_bacaan_menulis.json',
   './assets/questions/pengetahuan_kuantitatif.json',
+  './assets/questions/literasi_ilmu_pengetahuan.json',
   './assets/questions/literasi_bahasa_indonesia.json',
   './assets/questions/literasi_bahasa_inggris.json',
   './assets/questions/penalaran_matematika.json'

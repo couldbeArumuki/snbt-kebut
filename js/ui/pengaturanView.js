@@ -33,16 +33,39 @@ export async function renderPengaturanView(container) {
       </div>
     </header>
 
+    <section class="card stack-md" style="margin-bottom:12px;">
+      <div>
+        <h2 style="margin:0;font-size:17px;">Profil Lokal</h2>
+        <p class="page-subtitle" style="margin:2px 0 0;">Profil ini hanya tersimpan di perangkat ini, tidak memengaruhi skor/peringkat, dan tidak bisa dicari pengguna lain.</p>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="profile-name-input">Nama Panggilan</label>
+        <input type="text" id="profile-name-input" class="input" maxlength="40" placeholder="Contoh: Raka" value="${escapeHtml(settings.profileName || '')}">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="profile-target-input">Target PTN / Jurusan</label>
+        <input type="text" id="profile-target-input" class="input" maxlength="80" placeholder="Contoh: Teknik Informatika ITB" value="${escapeHtml(settings.profileTarget || '')}">
+      </div>
+      <button type="button" class="btn btn-primary" id="save-profile-btn">Simpan Profil</button>
+    </section>
+
     <section class="card stack-md">
       <div class="row-between">
         <div>
-          <h2 style="margin:0;font-size:17px;">Tampilan</h2>
-          <p class="page-subtitle" style="margin:2px 0 0;">Pilih tema gelap (default) atau terang.</p>
+          <h2 style="margin:0;font-size:17px;">Tampilan & Suara</h2>
+          <p class="page-subtitle" style="margin:2px 0 0;">Pilih tema gelap atau terang, plus efek suara ringan saat menjawab.</p>
         </div>
         <div class="segmented" style="width:170px;">
           <button type="button" class="segmented-btn ${settings.theme === 'dark' ? 'active' : ''}" data-theme-val="dark">Gelap</button>
           <button type="button" class="segmented-btn ${settings.theme === 'light' ? 'active' : ''}" data-theme-val="light">Terang</button>
         </div>
+      </div>
+      <div class="row-between">
+        <div>
+          <strong style="font-size:14px;">Efek Suara Tombol & Jawaban</strong>
+          <div class="form-hint">Nada halus saat menjawab di mode Belajar Santai.</div>
+        </div>
+        <button type="button" class="btn ${settings.soundEnabled ? 'btn-primary' : 'btn-secondary'}" id="toggle-sound-btn">${settings.soundEnabled ? 'Aktif' : 'Nonaktif'}</button>
       </div>
     </section>
 
@@ -171,6 +194,20 @@ export async function renderPengaturanView(container) {
       <div id="backup-feedback" aria-live="polite"></div>
     </section>
   `;
+
+  container.querySelector('#save-profile-btn').addEventListener('click', () => {
+    const profileName = container.querySelector('#profile-name-input').value.trim();
+    const profileTarget = container.querySelector('#profile-target-input').value.trim();
+    saveSettings({ profileName, profileTarget });
+    showToast('Profil lokal tersimpan.');
+  });
+
+  container.querySelector('#toggle-sound-btn').addEventListener('click', () => {
+    const next = !loadSettings().soundEnabled;
+    saveSettings({ soundEnabled: next });
+    showToast(next ? 'Efek suara diaktifkan.' : 'Efek suara dimatikan.');
+    renderPengaturanView(container);
+  });
 
   container.querySelectorAll('[data-theme-val]').forEach((btn) => {
     btn.addEventListener('click', () => {

@@ -1,401 +1,794 @@
 [
   {
-    "id": "ppu-001",
+    "id": "kk-peng-main-001",
     "subtest": "pengetahuan_pemahaman_umum",
-    "topik": "Makna Kata & Imbuhan",
+    "topik": "Pengetahuan & Pemahaman Umum",
     "tipe": "pilihan_ganda",
-    "teks_stimulus": "Pemerintah kota mulai menata jalur pedestrian di kawasan pasar lama agar arus pejalan kaki tidak bercampur dengan kendaraan bermotor. Langkah ini diharapkan menghidupkan kembali aktivitas ekonomi warga setempat.",
-    "soal": "Makna kata 'pedestrian' pada paragraf tersebut adalah...",
+    "teks_stimulus": "Teks 1\n1Manisan Cianjur lahir pada tahun 1950-an. 2Bukan berasal dari orang-orang\npribumi, ide untuk membuat manisan buah khas Cianjur justru muncul dari orang-\norang keturunan Tionghoa yang hidup di Indonesia. 3Nyonya Tan-lah yang menjadi\npelopornya.\n4Dulunya Cianjur ditanami banyak pohon kapas. 5Namun, seiring berjalannya\nwaktu, orang-orang Tionghoa yang datang mulai menanami lahan-lahan kosong\ndengan pohon mangga dan murbei. 6Produksi buah yang melimpah menjadikan\nbuah mangga dan murbei banyak berjatuhan dan berakhir busuk di atas tanah.\n7Melihat hal tersebut, mereka kemudian mencoba untuk […] buah-buahan yang\nsudah […] dengan menggunakan campuran air, gula, dan garam, lalu dijadikan\nmanisan. 8Setelah sekian lama, barulah ada inovasi manisan dari berbagai buah,\nmulai dari buah pala, salak, dan sebagainya. 9Buah yang sudah dijadikan manisan\ndapat disimpan di suhu ruangan hingga seminggu lamanya.\nDiadaptasi dari https://www.gatra.com/",
+    "soal": "Kata yang tepat untuk menyimpulkan situasi dalam bacaan tersebut adalah ….",
     "opsi": [
-      "jalur khusus yang diperuntukkan bagi pejalan kaki",
-      "kawasan parkir sementara untuk kendaraan roda dua",
-      "pusat perdagangan tradisional di tepi jalan raya",
-      "penghubung antarkecamatan yang dilalui angkutan umum",
-      "taman terbuka hijau di tengah pemukiman padat"
+      "adaptif",
+      "kreatif",
+      "produktif",
+      "ekspresif",
+      "variatif"
     ],
-    "jawaban_benar": "jalur khusus yang diperuntukkan bagi pejalan kaki",
-    "pembahasan": "Dalam KBBI dan konteks kalimat ('agar arus pejalan kaki tidak bercampur dengan kendaraan bermotor'), kata pedestrian merujuk pada pejalan kaki atau jalur/trotoar bagi pejalan kaki.",
-    "tingkat": "mudah",
-    "contoh": true
-  },
-  {
-    "id": "ppu-002",
-    "subtest": "pengetahuan_pemahaman_umum",
-    "topik": "Hubungan Semantik & Sinonim Kontekstual",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "Penelitian awal menunjukkan bahwa teknik irigasi tetes mampu menghemat penggunaan air hingga setengahnya pada lahan berpasir yang mudah kering.",
-    "soal": "Kata 'mampu' pada kalimat di atas paling tepat berasosiasi makna dengan kata...",
-    "opsi": [
-      "sanggup",
-      "harus",
-      "sempat",
-      "wajib",
-      "berani"
-    ],
-    "jawaban_benar": "sanggup",
-    "pembahasan": "'Mampu' dalam konteks kemampuan teknis sistem irigasi memiliki arti dapat atau sanggup menjalankan suatu fungsi. Pilihan lain menunjukkan keharusan, kesempatan, atau sifat keberanian.",
-    "tingkat": "mudah",
-    "contoh": true
-  },
-  {
-    "id": "ppu-003",
-    "subtest": "pengetahuan_pemahaman_umum",
-    "topik": "Fungsi Kalimat dalam Paragraf",
-    "tipe": "pilihan_majemuk_kompleks",
-    "teks_stimulus": "(1) Penggunaan baterai berkapasitas besar pada sepeda listrik memerlukan pengelolaan limbah yang ketat. (2) Di dalam sel baterai bekas terdapat logam berat seperti nikel dan kobalt yang dapat mencemari air tanah jika dibuang sembarangan. (3) Oleh karena itu, beberapa produsen kini menyediakan titik pengumpulan baterai bekas di bengkel resmi. (4) Sayangnya, kesadaran pengguna untuk mengembalikan baterai rusak masih rendah.",
-    "soal": "Pilih SEMUA pernyataan yang benar mengenai struktur gagasan paragraf di atas.",
-    "opsi": [
-      "Kalimat (2) menjelaskan alasan mengapa pengelolaan limbah pada kalimat (1) diperlukan.",
-      "Kalimat (3) memuat solusi yang ditawarkan sebagai tindak lanjut masalah pada kalimat (1) dan (2).",
-      "Kalimat (4) menyatakan hambatan dalam pelaksanaan solusi pada kalimat (3).",
-      "Kalimat (1) merupakan kesimpulan akhir dari seluruh paragraf.",
-      "Kalimat (3) bertentangan secara langsung dengan isi kalimat (2)."
-    ],
-    "jawaban_benar": [
-      "Kalimat (2) menjelaskan alasan mengapa pengelolaan limbah pada kalimat (1) diperlukan.",
-      "Kalimat (3) memuat solusi yang ditawarkan sebagai tindak lanjut masalah pada kalimat (1) dan (2).",
-      "Kalimat (4) menyatakan hambatan dalam pelaksanaan solusi pada kalimat (3)."
-    ],
-    "pembahasan": "Kalimat (1) adalah gagasan utama. Kalimat (2) memberi penjelasan sebab/risiko pencemaran. Kalimat (3) memberi solusi ('Oleh karena itu...'). Kalimat (4) memberi kendala nyata ('Sayangnya...').",
-    "tingkat": "sedang",
-    "contoh": true
-  },
-  {
-    "id": "ppu-004",
-    "subtest": "pengetahuan_pemahaman_umum",
-    "topik": "Bentuk Kata & Morfologi",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "Kelompok relawan itu menggalang dana untuk memulihkan ekosistem terumbu karang yang rusak akibat penangkapan ikan ilegal.",
-    "soal": "Imbuhan meN-kan pada kata 'memulihkan' bermakna sama dengan imbuhan meN-kan pada kalimat...",
-    "opsi": [
-      "Petugas dinas membersihkan saluran air di sekitar terminal.",
-      "Ayah membelikan adik sebuah tas ransel baru.",
-      "Sari membacakan puisi karya penyair favoritnya di panggung.",
-      "Mereka menanyakan jadwal keberangkatan kereta malam.",
-      "Pak Budi memarkirkan sepedanya di halaman depan."
-    ],
-    "jawaban_benar": "Petugas dinas membersihkan saluran air di sekitar terminal.",
-    "pembahasan": "Pada kata 'memulihkan' (dari dasar 'pulih', kata sifat), meN-kan bermakna kausatif: 'membuat menjadi pulih'. Pola yang sama muncul pada 'membersihkan' (membuat menjadi bersih). Pada 'membelikan' dan 'membacakan', imbuhan bermakna benefaktif (untuk orang lain).",
-    "tingkat": "sulit",
-    "contoh": true
-  },
-  {
-    "id": "ppu-005",
-    "subtest": "pengetahuan_pemahaman_umum",
-    "topik": "Gagasan Pokok & Rujukan Kata",
-    "tipe": "isian_singkat",
-    "teks_stimulus": "Perpustakaan keliling yang beroperasi setiap akhir pekan di alun-alun kota menarik minat anak-anak usia sekolah dasar. Layanan tersebut menyediakan lebih dari empat ratus judul buku cerita bergambar dan ensiklopedia ringan.",
-    "soal": "Tuliskan dua kata yang dirujuk oleh frasa 'Layanan tersebut' pada kalimat kedua.",
-    "opsi": [],
-    "jawaban_benar": "perpustakaan keliling",
-    "pembahasan": "Frasa 'Layanan tersebut' merujuk kembali pada subjek yang diperkenalkan di kalimat pertama, yaitu 'Perpustakaan keliling'.",
-    "tingkat": "mudah",
-    "contoh": true
-  },
-  {
-    "id": "ppu-drive-to1403-32",
-    "subtest": "pengetahuan_pemahaman_umum",
-    "topik": "Pola Frasa",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "(2) Indonesia dapat berada di ambang epidemi apabila tidak ada kebijakan dan kontrol khusus untuk penyakit tidak menular (PTM).",
-    "soal": "Frasa yang sebentuk dengan 'pertemuan khusus' adalah...",
-    "opsi": [
-      "peringkat dua.",
-      "masih bersifat.",
-      "penyakit kronis.",
-      "masa mendatang.",
-      "pemerintah pusat."
-    ],
-    "jawaban_benar": "penyakit kronis.",
-    "pembahasan": "Frasa 'pertemuan khusus' berpola Nomina (kata benda: pertemuan) + Adjektiva (kata sifat: khusus). Pola yang sama terdapat pada 'penyakit kronis' (Nomina: penyakit + Adjektiva: kronis).",
-    "tingkat": "mudah"
-  },
-  {
-    "id": "ppu-drive-to1403-33",
-    "subtest": "pengetahuan_pemahaman_umum",
-    "topik": "Morfologi & Imbuhan",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "(6) Namun, sebagian besar dari program yang sudah ada belum menyeluruh dan pelaksanaannya sering kali masih bersifat sektoral.",
-    "soal": "Imbuhan me- yang sebentuk seperti pada kata 'menyeluruh' di kalimat (6) adalah...",
-    "opsi": [
-      "memesona.",
-      "mengkritik.",
-      "memproses.",
-      "merangkum.",
-      "mentransfer."
-    ],
-    "jawaban_benar": "memesona.",
-    "pembahasan": "'Menyeluruh' berasal dari meN- + seluruh (huruf awal s luluh menjadi meny-, bentuk adjektiva/sifat). Proses peluluhan KTSP yang sama terjadi pada 'memesona' (meN- + pesona -> memesona).",
+    "jawaban_benar": "kreatif",
+    "pembahasan": "B. Kreatif — Teks menggambarkan kreativitas orang-orang Tionghoa dalam\nmengolah buah yang melimpah dan mudah busuk menjadi manisan agar lebih\nawet.",
     "tingkat": "sedang"
   },
   {
-    "id": "ppu-drive-to1403-34",
+    "id": "kk-peng-main-002",
     "subtest": "pengetahuan_pemahaman_umum",
-    "topik": "Sinonim Kontekstual",
+    "topik": "Pengetahuan & Pemahaman Umum",
     "tipe": "pilihan_ganda",
-    "teks_stimulus": "(5) Selama dekade terakhir ini, pemerintah berfokus pada tujuh bidang strategis yang meliputi peraturan, pengawasan, deteksi dini faktor risiko, informasi, pendidikan dan komunikasi, peningkatan manajemen kasus, peningkatan partisipasi masyarakat, serta replika program PTM.",
-    "soal": "Sinonim kata 'replika' berdasarkan bacaan tersebut, KECUALI...",
+    "teks_stimulus": "Teks 1\n1Manisan Cianjur lahir pada tahun 1950-an. 2Bukan berasal dari orang-orang\npribumi, ide untuk membuat manisan buah khas Cianjur justru muncul dari orang-\norang keturunan Tionghoa yang hidup di Indonesia. 3Nyonya Tan-lah yang menjadi\npelopornya.\n4Dulunya Cianjur ditanami banyak pohon kapas. 5Namun, seiring berjalannya\nwaktu, orang-orang Tionghoa yang datang mulai menanami lahan-lahan kosong\ndengan pohon mangga dan murbei. 6Produksi buah yang melimpah menjadikan\nbuah mangga dan murbei banyak berjatuhan dan berakhir busuk di atas tanah.\n7Melihat hal tersebut, mereka kemudian mencoba untuk […] buah-buahan yang\nsudah […] dengan menggunakan campuran air, gula, dan garam, lalu dijadikan\nmanisan. 8Setelah sekian lama, barulah ada inovasi manisan dari berbagai buah,\nmulai dari buah pala, salak, dan sebagainya. 9Buah yang sudah dijadikan manisan\ndapat disimpan di suhu ruangan hingga seminggu lamanya.\nDiadaptasi dari https://www.gatra.com/",
+    "soal": "Kalimat (7) dalam bacaan tersebut akan menjadi bermakna bila dilengkapi dengan\nkata-kata ….",
     "opsi": [
-      "tiruan.",
-      "salinan.",
-      "gambar.",
-      "jiplakan.",
-      "duplikat."
+      "menyimpan; matang",
+      "mengemas; ranum",
+      "mengawetkan; masak",
+      "membersihkan; mengkal",
+      "memotong; tua"
     ],
-    "jawaban_benar": "gambar.",
-    "pembahasan": "Dalam KBBI, replika bersinonim dengan duplikat, tiruan, salinan, atau jiplakan (model tiruan). Kata 'gambar' tidak sepadan maknanya dengan replika.",
-    "tingkat": "mudah"
-  },
-  {
-    "id": "ppu-drive-to1403-35",
-    "subtest": "pengetahuan_pemahaman_umum",
-    "topik": "Makna Imbuhan me-kan",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "(6) Kematian akibat polusi udara terjadi setelah racun-racun yang terbawa udara kita hirup lalu mengendap di dalam tubuh kita dan memunculkan berbagai penyakit...",
-    "soal": "Makna imbuhan me-kan pada kata 'memunculkan' kalimat (6) sama dengan makna imbuhan me-kan pada kata...",
-    "opsi": [
-      "Memaafkan kesalahan orang lain dapat membantu menghilangkan stres.",
-      "Dialah yang memendamkan senjata itu di belakang rumah.",
-      "Pengawas memastikan peserta ujian membawa persyaratan yang sudah ditentukan.",
-      "Pemerintah membuat program literasi untuk meningkatkan minat membaca siswa.",
-      "Selain harga bawang, harga cabai juga memperlihatkan tren kenaikan."
-    ],
-    "jawaban_benar": "Pemerintah membuat program literasi untuk meningkatkan minat membaca siswa.",
-    "pembahasan": "'Memunculkan' bermakna kausatif: menyebabkan/membuat jadi muncul. Makna yang sama terdapat pada 'meningkatkan' (membuat menjadi meningkat).",
+    "jawaban_benar": "mengawetkan; masak",
+    "pembahasan": "C. Mengawetkan; masak — Kata mengawetkan sesuai dengan tujuan pembuatan\nmanisan, sedangkan masak berarti buah sudah matang.",
     "tingkat": "sedang"
   },
   {
-    "id": "ppu-drive-to1403-36",
+    "id": "kk-peng-main-003",
     "subtest": "pengetahuan_pemahaman_umum",
-    "topik": "Kelengkapan Frasa",
+    "topik": "Pengetahuan & Pemahaman Umum",
     "tipe": "pilihan_ganda",
-    "teks_stimulus": "(2) Orang tua yang terkena polusi udara mengakibatkan risiko serangan jantung dan strok.",
-    "soal": "Kata yang tepat untuk melengkapi '... otak' yang berkaitan dengan kata 'strok' pada kalimat (2) adalah...",
+    "teks_stimulus": "Teks 1\n1Manisan Cianjur lahir pada tahun 1950-an. 2Bukan berasal dari orang-orang\npribumi, ide untuk membuat manisan buah khas Cianjur justru muncul dari orang-\norang keturunan Tionghoa yang hidup di Indonesia. 3Nyonya Tan-lah yang menjadi\npelopornya.\n4Dulunya Cianjur ditanami banyak pohon kapas. 5Namun, seiring berjalannya\nwaktu, orang-orang Tionghoa yang datang mulai menanami lahan-lahan kosong\ndengan pohon mangga dan murbei. 6Produksi buah yang melimpah menjadikan\nbuah mangga dan murbei banyak berjatuhan dan berakhir busuk di atas tanah.\n7Melihat hal tersebut, mereka kemudian mencoba untuk […] buah-buahan yang\nsudah […] dengan menggunakan campuran air, gula, dan garam, lalu dijadikan\nmanisan. 8Setelah sekian lama, barulah ada inovasi manisan dari berbagai buah,\nmulai dari buah pala, salak, dan sebagainya. 9Buah yang sudah dijadikan manisan\ndapat disimpan di suhu ruangan hingga seminggu lamanya.\nDiadaptasi dari https://www.gatra.com/",
+    "soal": "Kalimat Pegawai tersebut tertidur tadi pagi selama dua jam memiliki pola kalimat\nyang sama dengan kalimat ….",
     "opsi": [
-      "aliran.",
-      "serangan.",
-      "pembuluh.",
-      "penyakit.",
-      "dorongan."
+      "(2)",
+      "(5)",
+      "(6)",
+      "(8)",
+      "(9)"
     ],
-    "jawaban_benar": "pembuluh.",
-    "pembahasan": "Strok terjadi akibat terganggunya atau pecahnya pembuluh darah di otak ('pembuluh otak').",
-    "tingkat": "mudah"
-  },
-  {
-    "id": "ppu-drive-to1403-37",
-    "subtest": "pengetahuan_pemahaman_umum",
-    "topik": "Pemahaman Isi Teks",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "(10) Ini juga akan meningkatkan daya saing Indonesia di pasar global, selain mempunyai peran penting dalam menyerap pasar tenaga kerja, khususnya generasi muda, kata Bamsoet.",
-    "soal": "Berdasarkan teks tersebut, pernyataan yang paling tepat adalah...",
-    "opsi": [
-      "Kementerian BUMN (Badan Usaha Milik Negara) berencana mendirikan Indonesia Battery Corporation (IBC) agar harga kendaraan listrik dapat berkurang.",
-      "Kendaraan listrik menggunakan satu pertiga komponen inti sehingga membuat harga kendaraan tersebut menjadi sangat mahal.",
-      "Selain mempunyai peran penting dalam menyerap pasar tenaga kerja, adanya pabrik baterai di Indonesia akan meningkatkan daya saing Indonesia di pasar global.",
-      "Ketua DPR RI, Bambang Soesatyo (Bamsoet), menyebut satu di antara komponen penting yang membuat harga kendaraan listrik mahal adalah baterai.",
-      "Seluruh masyarakat, pada awalnya, enggan beralih ke kendaraan listrik karena harga kendaraan listrik yang terhitung mahal."
-    ],
-    "jawaban_benar": "Selain mempunyai peran penting dalam menyerap pasar tenaga kerja, adanya pabrik baterai di Indonesia akan meningkatkan daya saing Indonesia di pasar global.",
-    "pembahasan": "Pernyataan tersebut sesuai dengan isi kalimat (9) dan (10). Opsi lain keliru pada fakta jabatan (Ketua MPR, bukan DPR), persentase harga baterai (1/3 harga jual, bukan 1/3 komponen), atau generalisasi ('Seluruh masyarakat').",
-    "tingkat": "mudah"
-  },
-  {
-    "id": "ppu-drive-to1403-38",
-    "subtest": "pengetahuan_pemahaman_umum",
-    "topik": "Pola Kalimat",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "(1) Ketua MPR RI, Bamsoet (Bambang Soesatyo), menyebutkan bahwa satu di antara komponen penting yang membuat harga kendaraan listrik mahal adalah baterai. (8) Holding yang dibentuk empat BUMN tersebut akan mengelola industri baterai yang terintegrasi dari hulu sampai ke hilir.",
-    "soal": "Kalimat yang sepola dalam teks tersebut adalah...",
-    "opsi": [
-      "kalimat (1) dan (3).",
-      "kalimat (1) dan (8).",
-      "kalimat (2) dan (5).",
-      "kalimat (3) dan (7).",
-      "kalimat (8) dan (10)."
-    ],
-    "jawaban_benar": "kalimat (1) dan (8).",
-    "pembahasan": "Baik kalimat (1) maupun kalimat (8) memiliki pola dasar kalimat aktif transitif S - P - O (Subjek perluasan diikuti verba aktif transitif + Objek).",
-    "tingkat": "sulit"
-  },
-  {
-    "id": "ppu-drive-to1403-39",
-    "subtest": "pengetahuan_pemahaman_umum",
-    "topik": "Makna Kelompok Kata",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "(6) Bahkan, dalam laporan itu diungkapkan pola konsumsi gim secara keseluruhan meningkat 75% di Amerika Serikat.",
-    "soal": "Makna kelompok kata 'pola konsumsi gim' pada kalimat (6) teks tersebut adalah...",
-    "opsi": [
-      "pola pemakaian hasil dalam negeri.",
-      "pola pemakaian barang hasil produksi.",
-      "pola tentang cara, usaha, dan sistem permainan.",
-      "pola yang langsung dipenuhi keperluan hidup kita.",
-      "pola informasi yang berkaitan dengan sejenis permainan."
-    ],
-    "jawaban_benar": "pola pemakaian barang hasil produksi.",
-    "pembahasan": "Menurut KBBI, kata 'konsumsi' bermakna pemakaian barang hasil produksi (pakaian, makanan, produk hiburan seperti gim, dsb.).",
+    "jawaban_benar": "(9)",
+    "pembahasan": "E. (9) — Pegawai tersebut (S) tertidur (P) tadi pagi (K) selama dua jam (K) sama\ndengan pola kalimat (9) yakni Buah yang sudah dijadikan manisan (S) dapat\ndisimpan (P) di suhu ruangan (K) hingga seminggu lamanya (K).",
     "tingkat": "sedang"
   },
   {
-    "id": "ppu-drive-to1403-40",
+    "id": "kk-peng-main-004",
     "subtest": "pengetahuan_pemahaman_umum",
-    "topik": "Sinonim",
+    "topik": "Pengetahuan & Pemahaman Umum",
     "tipe": "pilihan_ganda",
-    "teks_stimulus": "(4) Bersama Bahlil, Presiden juga melantik Nadiem Makarim sebagai Menteri Pendidikan, Kebudayaan, Riset, dan Teknologi.",
-    "soal": "Sinonim kata 'melantik' pada kalimat (4) teks tersebut adalah...",
+    "teks_stimulus": "Teks 1\n1Manisan Cianjur lahir pada tahun 1950-an. 2Bukan berasal dari orang-orang\npribumi, ide untuk membuat manisan buah khas Cianjur justru muncul dari orang-\norang keturunan Tionghoa yang hidup di Indonesia. 3Nyonya Tan-lah yang menjadi\npelopornya.\n4Dulunya Cianjur ditanami banyak pohon kapas. 5Namun, seiring berjalannya\nwaktu, orang-orang Tionghoa yang datang mulai menanami lahan-lahan kosong\ndengan pohon mangga dan murbei. 6Produksi buah yang melimpah menjadikan\nbuah mangga dan murbei banyak berjatuhan dan berakhir busuk di atas tanah.\n7Melihat hal tersebut, mereka kemudian mencoba untuk […] buah-buahan yang\nsudah […] dengan menggunakan campuran air, gula, dan garam, lalu dijadikan\nmanisan. 8Setelah sekian lama, barulah ada inovasi manisan dari berbagai buah,\nmulai dari buah pala, salak, dan sebagainya. 9Buah yang sudah dijadikan manisan\ndapat disimpan di suhu ruangan hingga seminggu lamanya.\nDiadaptasi dari https://www.gatra.com/",
+    "soal": "Kalimat yang mengandung makna lain dari yang tertulis adalah ….",
     "opsi": [
-      "menyetujui.",
-      "mendukung.",
-      "meresmikan.",
-      "mengucapkan.",
-      "memperkenalkan."
+      "kalimat (1)",
+      "kalimat (3)",
+      "kalimat (4)",
+      "kalimat (8)",
+      "kalimat (9)"
     ],
-    "jawaban_benar": "meresmikan.",
-    "pembahasan": "Dalam konteks pengangkatan pejabat negara, 'melantik' berarti meresmikan pengangkatan seseorang ke dalam jabatan tertentu.",
-    "tingkat": "mudah"
-  },
-  {
-    "id": "ppu-drive-to1403-41",
-    "subtest": "pengetahuan_pemahaman_umum",
-    "topik": "Melengkapi Paragraf",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "(1) Indonesia merupakan negara kepulauan yang memiliki keanekaragaman hayati yang sangat tinggi, baik keanekaragaman ekosistem, jenis, maupun genetik. (2) ... (3) Beberapa dari jenis flora dan fauna tersebut merupakan jenis endemik atau hanya tersebar pada areal tertentu.",
-    "soal": "Kalimat pasif yang tepat melengkapi paragraf rumpang tersebut adalah...",
-    "opsi": [
-      "Kerusakan tersebut dimulai dari penebangan hutan yang terjadi di mana-mana yang dialihkan menjadi perkebunan, penebangan pohon secara liar, ataupun menjadi tempat pembangunan kawasan perumahan serta penggundulan hutan secara ekstrem.",
-      "Ketika musim penghujan, bencana banjir pun tidak dapat dihindari karena pepohonan sudah tidak mampu lagi menyerap debit air hujan yang banyak karena pepohonan sudah banyak yang ditebangi sehingga air pun menggenangi pemukiman penduduk.",
-      "Menurut data Kementerian Perencanaan Nasional/BAPPENAS, tercatat 720 jenis mamalia (13% dari jumlah jenis dunia), 1.605 jenis burung (16% dari jumlah jenis dunia), 1.900 jenis kupu-kupu (10% dari jumlah jenis dunia), dan 91.251 jenis tumbuhan berspora (6% dari jumlah jenis dunia).",
-      "Selain itu, kerusakan hutan tentu saja berdampak juga pada kerusakan flora dan fauna karena hutan sebagai habitat asli mereka tumbuh dan berkembang.",
-      "Kita sebagai manusia yang diberi akal dan pikiran lebih mampu menjaga titipan Tuhan Yang Maha Esa."
-    ],
-    "jawaban_benar": "Menurut data Kementerian Perencanaan Nasional/BAPPENAS, tercatat 720 jenis mamalia (13% dari jumlah jenis dunia), 1.605 jenis burung (16% dari jumlah jenis dunia), 1.900 jenis kupu-kupu (10% dari jumlah jenis dunia), dan 91.251 jenis tumbuhan berspora (6% dari jumlah jenis dunia).",
-    "pembahasan": "Kalimat (3) merujuk kembali pada 'jenis flora dan fauna tersebut'. Kalimat yang mengandung verba pasif 'tercatat' sekaligus merinci jenis fauna dan flora adalah opsi data BAPPENAS tersebut.",
+    "jawaban_benar": "kalimat (1)",
+    "pembahasan": "A. Kalimat (1) — Kata lahir di sini bukan berarti manisan Cianjur benar-benar\ndilahirkan seperti manusia, melainkan mulai muncul atau mulai dibuat pada\ntahun 1950-an.",
     "tingkat": "sedang"
   },
   {
-    "id": "ppu-drive-to1403-42",
+    "id": "kk-peng-main-005",
     "subtest": "pengetahuan_pemahaman_umum",
-    "topik": "Kesamaan Makna Kalimat",
+    "topik": "Pengetahuan & Pemahaman Umum",
     "tipe": "pilihan_ganda",
-    "teks_stimulus": "Sekitar 20 tahun yang lalu, penyakit ini banyak menyerang masyarakat kota besar dengan pola makan yang salah dan umur di atas 45 tahun.",
-    "soal": "Makna kalimat 'Kini, penyakit ini sudah semakin merata bukan hanya masyarakat di kota besar, melainkan juga banyak masyarakat daerah yang terserang penyakit ini dengan rentang umur yang lebih muda.' adalah...",
+    "teks_stimulus": "Teks 2\nPerjalanan menuju kawasan wisata pegunungan itu kini jauh lebih nyaman\nsetelah jalannya diperbaiki. Pemerintah daerah juga menyediakan pusat informasi,\npenginapan, dan jalur pendakian yang aman bagi pengunjung. Pemandu lokal\ndilatih agar mampu memberikan layanan yang ramah dan menjelaskan kekayaan\nbudaya setempat. Berbagai upaya tersebut dilakukan agar setiap kunjungan terasa\nberkesan bagi para wisatawan.",
+    "soal": "Makna imbuhan pe-an pada kata perjalanan tidak sama dengan makna imbuhan\npe-an pada kata ….",
     "opsi": [
-      "Pada penyakit ini sudah semakin merata bukan hanya masyarakat di kota besar, melainkan juga banyak masyarakat daerah yang terserang penyakit ini dengan rentang umur yang lebih muda.",
-      "Masa ini penyakit ini sudah semakin meluas bukan hanya masyarakat di kota besar, melainkan juga banyak masyarakat daerah yang terserang penyakit ini dengan rentang umur yang lebih muda.",
-      "Saat penyakit ini sudah semakin meluas bukan hanya masyarakat di kota besar, melainkan juga banyak masyarakat daerah yang terserang penyakit ini dengan rentang umur yang lebih muda.",
-      "Terkini penyakit ini sudah semakin seimbang bukan hanya masyarakat di kota besar, melainkan juga banyak masyarakat daerah yang terserang penyakit ini dengan rentang umur yang lebih muda.",
-      "Saat ini, penyakit ini sudah semakin seimbang bukan hanya masyarakat di kota besar, melainkan juga banyak masyarakat daerah yang terserang penyakit ini dengan batas jangkauan umur yang lebih muda."
+      "Pertemuan antara kedua tokoh itu berlangsung secara tertutup.",
+      "Perubahan iklim mulai dirasakan di berbagai wilayah dunia.",
+      "Permintaan pasar terhadap produk lokal terus meningkat.",
+      "Perjuangan para atlet membuahkan hasil membanggakan.",
+      "Perkembangan teknologi digital berlangsung sangat pesat."
     ],
-    "jawaban_benar": "Masa ini penyakit ini sudah semakin meluas bukan hanya masyarakat di kota besar, melainkan juga banyak masyarakat daerah yang terserang penyakit ini dengan rentang umur yang lebih muda.",
-    "pembahasan": "'Kini' bermakna 'Masa ini', dan 'merata' dalam konteks penyebaran penyakit ke daerah lain bermakna 'meluas' (bukan 'seimbang').",
+    "jawaban_benar": "Permintaan pasar terhadap produk lokal terus meningkat.",
+    "pembahasan": "C. Permintaan pasar terhadap produk lokal terus meningkat — Perjalanan\nmenyatakan Proses. Pertemuan menyatakan Proses. Perubahan menyatakan\nProses. Permintaan menyatakan Perihal. Perjuangan menyatakan Proses.\nPerkembangan menyatakan Proses.",
     "tingkat": "sedang"
   },
   {
-    "id": "ppu-drive-to1403-43",
+    "id": "kk-peng-main-006",
     "subtest": "pengetahuan_pemahaman_umum",
-    "topik": "Kesesuaian Pernyataan",
+    "topik": "Pengetahuan & Pemahaman Umum",
     "tipe": "pilihan_ganda",
-    "teks_stimulus": "(4) Sebagai gambaran, realisasi kunjungan wisatawan mancanegara selama 2019 mencapai 16,3 juta dari target 18 juta. (5) Dari total kunjungan itu, sebanyak 12% wisatawan berasal dari China atau setara dengan 1,95 juta orang.",
-    "soal": "Berdasarkan teks tersebut, pernyataan yang TIDAK SESUAI adalah...",
+    "teks_stimulus": "Teks 3\n1Teknologi informasi dan komunikasi (TIK) dalam dunia pendidikan saat ini\nmemiliki peran yang sangat penting. 2Sebagai infrastruktur pembelajaran,\nteknologi membantu mengubah materi pembelajaran konvensional menjadi\nformat digital. 3Hal ini membuat proses pembelajaran dapat dilakukan di\nmana saja, kapan saja, dan memungkinkan siswa untuk belajar mandiri. 4Saat\nsenggang dan berada di tempat umum, mereka masih bisa belajar melalui ponsel\npintar maupun gawai lainnya. 5Mereka dapat dengan mudah mengakses sumber\nbelajarnya.\n6Selain itu, TIK memungkinkan pengembangan pembelajaran yang interaktif,\nmenarik, dan efektif. 7Peserta didik dapat mengakses aplikasi, simulasi, dan\npermainan edukatif untuk memahami konsep dengan cara yang lebih praktis dan\nmenyenangkan. 8Adanya platform e-learning memungkinkan peserta didik untuk\nmengikuti berbagai kursus daring, mengakses materi pembelajaran dan sumber\nbelajar lain, dan konsultasi dengan guru dapat dilakukan tanpa dibatasi ruang dan\nwaktu.\nDiadaptasi dari https://www.kumparan.com/",
+    "soal": "Kata yang memiliki makna lebih sempit dari kata teknologi dalam kalimat (2)\nadalah ….",
     "opsi": [
-      "Dari total kunjungan wisatawan mancanegara tahun 2019, sebanyak 12% wisatawan berasal dari China, yaitu 16,3 juta orang.",
-      "Pada masa pandemi corona, untuk mengantisipasi penurunan kinerja pariwisata, pemerintah menyiapkan tiga strategi.",
-      "Kunjungan wisatawan China mengalami penurunan, baik sektor pariwisata, investasi, maupun perdagangan.",
-      "Virus corona memberi pengaruh pada industri pariwisata Indonesia.",
-      "Nilai investasi China terus meningkat dan menjadi kedua terbesar pada tahun 2019."
+      "komputer",
+      "modern",
+      "ilmu",
+      "teknis",
+      "prosedur"
     ],
-    "jawaban_benar": "Dari total kunjungan wisatawan mancanegara tahun 2019, sebanyak 12% wisatawan berasal dari China, yaitu 16,3 juta orang.",
-    "pembahasan": "Pada kalimat (4) dan (5), angka 16,3 juta adalah total seluruh wisatawan mancanegara, sedangkan 12% wisatawan asal China berjumlah 1,95 juta orang.",
-    "tingkat": "mudah"
-  },
-  {
-    "id": "ppu-drive-to1403-44",
-    "subtest": "pengetahuan_pemahaman_umum",
-    "topik": "Penulisan Kata Berimbuhan",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "Cermati penulisan kata berimbuhan me-kan pada kalimat-kalimat berikut.",
-    "soal": "Penulisan kata berimbuhan me-kan yang TIDAK TEPAT terdapat pada kalimat...",
-    "opsi": [
-      "Mematahkan leher saat pegal memang akan membuat sensasi ringan pada daerah sekitar leher dan pundak, tetapi sangat berbahaya.",
-      "Generasi muda harus mampu melahirkan inovasi yang bermanfaat, bukan hanya untuk dirinya, melainkan juga negara.",
-      "Pilot mengambil keputusan yang benar dengan kembali dan mendaratkan pesawat di bandara.",
-      "Setiap hari Jumat, Rendra membuatkan tetangganya makanan.",
-      "Semua pihak harus turut serta memromosikan penerapan pola hidup sehat dan mematuhi prokes."
-    ],
-    "jawaban_benar": "Semua pihak harus turut serta memromosikan penerapan pola hidup sehat dan mematuhi prokes.",
-    "pembahasan": "Kata dasar 'promosi' diawali gugus konsonan 'pr'. Menurut kaidah EYD, kata dasar berawalan gugus konsonan (pr, tr, kr, st) tidak luluh saat diberi awalan meN-, sehingga bentuk bakunya adalah 'mempromosikan', bukan 'memromosikan'.",
-    "tingkat": "mudah"
-  },
-  {
-    "id": "ppu-drive-to1403-45",
-    "subtest": "pengetahuan_pemahaman_umum",
-    "topik": "Makna Kalimat",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "(2) Sebagai orang tua ataupun pendidik harus memiliki peran yang maksimal untuk mendukung proses pertumbuhan dan perkembangan anak.",
-    "soal": "Makna kalimat yang bercetak miring pada bacaan tersebut adalah...",
-    "opsi": [
-      "Hanya orang tua dan pendidik yang mampu mendukung proses pertumbuhan dan perkembangan anak.",
-      "Pendidik mengharapkan orang tua memiliki peran secara maksimal dalam mendukung proses pertumbuhan dan perkembangan anak.",
-      "Proses pertumbuhan atau perkembangan anak dapat mendukung oleh peran yang maksimal dari orang tua atau pendidik.",
-      "Orang tua akan mendukung proses pertumbuhan dan perkembangan anak jika mendapat peran yang maksimal dari pendidik.",
-      "Proses pertumbuhan dan perkembangan anak dapat didukung oleh peran yang maksimal dari orang tua atau pendidik."
-    ],
-    "jawaban_benar": "Proses pertumbuhan dan perkembangan anak dapat didukung oleh peran yang maksimal dari orang tua atau pendidik.",
-    "pembahasan": "Bentuk pasif yang tepat dan sepadan maknanya dengan kalimat aktif tersebut adalah 'Proses pertumbuhan dan perkembangan anak dapat didukung oleh peran yang maksimal dari orang tua atau pendidik.'",
-    "tingkat": "mudah"
-  },
-  {
-    "id": "ppu-drive-to1403-46",
-    "subtest": "pengetahuan_pemahaman_umum",
-    "topik": "Pemecahan Paragraf",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "(1)-(3) membahas definisi perkembangan anak dan peran fondasi keluarga. (4) Kedudukan keluarga sangat penting. (5) Perkembangan anak usia dini dicapai bertahap. (6) Peran orang tua saat ini kurang maksimal. (7) Orang tua memprioritaskan pekerjaan. (8) Partisipasi orang tua membuat anak berkembang maksimal.",
-    "soal": "Paragraf tersebut dapat dibuat dua paragraf. Penguraian paragraf yang tepat adalah...",
-    "opsi": [
-      "{1, 2} dan {3, 4, 5, 6, 7, 8}.",
-      "{1, 2, 3} dan {4, 5, 6, 7, 8}.",
-      "{1, 2, 3, 4} dan {5, 6, 7, 8}.",
-      "{1, 2, 3, 4, 5} dan {6, 7, 8}.",
-      "{1, 2, 3, 4, 5, 6} dan {7, 8}."
-    ],
-    "jawaban_benar": "{1, 2, 3, 4, 5} dan {6, 7, 8}.",
-    "pembahasan": "Kalimat (1)-(5) membahas konsep ideal perkembangan anak dan pentingnya keluarga, sedangkan mulai kalimat (6)-(8) bergeser ke kondisi aktual bahwa peran orang tua saat ini kurang maksimal karena kesibukan kerja.",
+    "jawaban_benar": "komputer",
+    "pembahasan": "A. Komputer — Kata teknologi memiliki makna luas, sedangkan komputer\nmerupakan salah satu bentuk teknologi. Komputer memiliki makna yang lebih\nsempit daripada teknologi.",
     "tingkat": "sedang"
   },
   {
-    "id": "ppu-drive-to1403-47",
+    "id": "kk-peng-main-007",
     "subtest": "pengetahuan_pemahaman_umum",
-    "topik": "Kalimat Pembuka Paragraf",
+    "topik": "Pengetahuan & Pemahaman Umum",
     "tipe": "pilihan_ganda",
-    "teks_stimulus": "(1) ... (2) Meskipun penuh dengan keragaman budaya dan lain sebagainya, Indonesia tetap satu sesuai dengan semboyan bangsa Indonesia, yaitu Bhineka Tunggal Ika yang artinya 'meskipun berbeda-beda, tetap satu jua'.",
-    "soal": "Kalimat yang tepat untuk melengkapi kalimat pertama paragraf tersebut adalah...",
+    "teks_stimulus": "Teks 3\n1Teknologi informasi dan komunikasi (TIK) dalam dunia pendidikan saat ini\nmemiliki peran yang sangat penting. 2Sebagai infrastruktur pembelajaran,\nteknologi membantu mengubah materi pembelajaran konvensional menjadi\nformat digital. 3Hal ini membuat proses pembelajaran dapat dilakukan di\nmana saja, kapan saja, dan memungkinkan siswa untuk belajar mandiri. 4Saat\nsenggang dan berada di tempat umum, mereka masih bisa belajar melalui ponsel\npintar maupun gawai lainnya. 5Mereka dapat dengan mudah mengakses sumber\nbelajarnya.\n6Selain itu, TIK memungkinkan pengembangan pembelajaran yang interaktif,\nmenarik, dan efektif. 7Peserta didik dapat mengakses aplikasi, simulasi, dan\npermainan edukatif untuk memahami konsep dengan cara yang lebih praktis dan\nmenyenangkan. 8Adanya platform e-learning memungkinkan peserta didik untuk\nmengikuti berbagai kursus daring, mengakses materi pembelajaran dan sumber\nbelajar lain, dan konsultasi dengan guru dapat dilakukan tanpa dibatasi ruang dan\nwaktu.\nDiadaptasi dari https://www.kumparan.com/",
+    "soal": "Kata mandiri dalam kalimat (3) berasosiasi dengan ….",
     "opsi": [
-      "Berkembangnya agama-agama di Indonesia turut membantu perkembangan kebudayaan di Indonesia sehingga tercipta kebudayaan-kebudayaan agama yang berbeda.",
-      "Indonesia merupakan negara kepulauan yang penuh dengan kekayaan dan keragaman budaya, ras, bahasa daerah, suku bangsa, agama dan kepercayaan, serta masih banyak lainnya.",
-      "Bisa dikatakan bahwa Indonesia adalah negara dengan tingkat keanekaragaman yang tinggi, yang dikenal dengan heterogenitas tinggi.",
-      "Keanekaragaman yang ada bukan hanya berasal dari keanekaragaman budaya dari suku bangsa atau kelompok masyarakat saja, melainkan juga berasal dari peradaban tradisional dan modern serta kewilayahan.",
-      "Sebagaimana diketahui bahwa Indonesia begitu unggul bila dibandingkan dengan negara-negara lain yang juga memiliki budaya yang penuh beraneka ragam."
+      "efisiensi",
+      "autodidak",
+      "kemudahan",
+      "individu",
+      "otonomi"
     ],
-    "jawaban_benar": "Indonesia merupakan negara kepulauan yang penuh dengan kekayaan dan keragaman budaya, ras, bahasa daerah, suku bangsa, agama dan kepercayaan, serta masih banyak lainnya.",
-    "pembahasan": "Kalimat pembuka ini memperkenalkan kekayaan keragaman Indonesia secara umum sebelum kalimat (2) menyambung dengan 'Meskipun penuh dengan keragaman budaya dan lain sebagainya, Indonesia tetap satu...'.",
-    "tingkat": "mudah"
+    "jawaban_benar": "autodidak",
+    "pembahasan": "B. Autodidak — Kata mandiri merujuk pada kegiatan belajar yang dilakukan oleh\ndiri sendiri. Di dunia pendidikan, proses belajar yang dilakukan secara mandiri\ntanpa bantuan pengajar dikenal dengan istilah autodidak.",
+    "tingkat": "sedang"
   },
   {
-    "id": "ppu-drive-to1403-48",
+    "id": "kk-peng-main-008",
     "subtest": "pengetahuan_pemahaman_umum",
-    "topik": "Makna Frasa",
+    "topik": "Pengetahuan & Pemahaman Umum",
     "tipe": "pilihan_ganda",
-    "teks_stimulus": "(1) Pengamat pendidikan, Mohammad Abduhzen, menilai pendidikan di Indonesia terlalu kaku, birokratis, dan seperti hampa makna.",
-    "soal": "Frasa yang semakna dengan 'hampa makna' pada kalimat (1) adalah...",
+    "teks_stimulus": "Teks 3\n1Teknologi informasi dan komunikasi (TIK) dalam dunia pendidikan saat ini\nmemiliki peran yang sangat penting. 2Sebagai infrastruktur pembelajaran,\nteknologi membantu mengubah materi pembelajaran konvensional menjadi\nformat digital. 3Hal ini membuat proses pembelajaran dapat dilakukan di\nmana saja, kapan saja, dan memungkinkan siswa untuk belajar mandiri. 4Saat\nsenggang dan berada di tempat umum, mereka masih bisa belajar melalui ponsel\npintar maupun gawai lainnya. 5Mereka dapat dengan mudah mengakses sumber\nbelajarnya.\n6Selain itu, TIK memungkinkan pengembangan pembelajaran yang interaktif,\nmenarik, dan efektif. 7Peserta didik dapat mengakses aplikasi, simulasi, dan\npermainan edukatif untuk memahami konsep dengan cara yang lebih praktis dan\nmenyenangkan. 8Adanya platform e-learning memungkinkan peserta didik untuk\nmengikuti berbagai kursus daring, mengakses materi pembelajaran dan sumber\nbelajar lain, dan konsultasi dengan guru dapat dilakukan tanpa dibatasi ruang dan\nwaktu.\nDiadaptasi dari https://www.kumparan.com/",
+    "soal": "Hubungan kata pembelajaran dan kata teknologi sama dengan hubungan kata\npenerangan dan kata ….",
     "opsi": [
-      "tidak berisi.",
-      "bulan pertama.",
-      "akan dibangun.",
-      "tanaman perdu.",
-      "hak dan kewajiban."
+      "cahaya",
+      "jalan",
+      "mobil",
+      "sinar",
+      "lampu"
     ],
-    "jawaban_benar": "tidak berisi.",
-    "pembahasan": "'Hampa makna' berarti kosong dari isi atau makna ('tidak berisi').",
-    "tingkat": "mudah"
+    "jawaban_benar": "lampu",
+    "pembahasan": "E. Lampu — Pembelajaran (suatu proses) memanfaatkan Teknologi (media/alat).\nPenerangan (suatu proses) memanfaatkan Lampu (media/alat).",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-009",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 3\n1Teknologi informasi dan komunikasi (TIK) dalam dunia pendidikan saat ini\nmemiliki peran yang sangat penting. 2Sebagai infrastruktur pembelajaran,\nteknologi membantu mengubah materi pembelajaran konvensional menjadi\nformat digital. 3Hal ini membuat proses pembelajaran dapat dilakukan di\nmana saja, kapan saja, dan memungkinkan siswa untuk belajar mandiri. 4Saat\nsenggang dan berada di tempat umum, mereka masih bisa belajar melalui ponsel\npintar maupun gawai lainnya. 5Mereka dapat dengan mudah mengakses sumber\nbelajarnya.\n6Selain itu, TIK memungkinkan pengembangan pembelajaran yang interaktif,\nmenarik, dan efektif. 7Peserta didik dapat mengakses aplikasi, simulasi, dan\npermainan edukatif untuk memahami konsep dengan cara yang lebih praktis dan\nmenyenangkan. 8Adanya platform e-learning memungkinkan peserta didik untuk\nmengikuti berbagai kursus daring, mengakses materi pembelajaran dan sumber\nbelajar lain, dan konsultasi dengan guru dapat dilakukan tanpa dibatasi ruang dan\nwaktu.\nDiadaptasi dari https://www.kumparan.com/",
+    "soal": "Frasa mengikuti berbagai kursus daring, mengakses materi pembelajaran dan\nsumber belajar lain, dan konsultasi dengan guru dapat dilakukan pada kalimat (8)\ndapat diperbaiki menjadi ….",
+    "opsi": [
+      "mengikuti berbagai kursus daring, materi pembelajaran dan sumber belajar lain dapat diakses, dan konsultasi dengan guru dapat dilakukan",
+      "berbagai kursus daring dapat diikuti, mengakses materi pembelajaran dan sumber belajar lain, dan konsultasi dengan guru dapat dilakukan",
+      "mengikuti berbagai kursus daring, materi pembelajaran dan sumber belajar lain dapat diakses, dan melakukan konsultasi dengan guru",
+      "berbagai kursus daring dapat diikuti, materi pembelajaran dan sumber belajar lain dapat diakses, dan melakukan konsultasi dengan guru",
+      "mengikuti berbagai kursus daring, mengakses materi pembelajaran dan sumber belajar lain, dan melakukan konsultasi dengan guru"
+    ],
+    "jawaban_benar": "mengikuti berbagai kursus daring, mengakses materi pembelajaran dan sumber belajar lain, dan melakukan konsultasi dengan guru",
+    "pembahasan": "E. Mengikuti berbagai kursus daring, mengakses materi pembelajaran dan\nsumber belajar lain, dan melakukan konsultasi dengan guru — Agar struktur\nkalimat rinciannya sejajar, semua unsur harus menggunakan bentuk kata kerja\naktif yang sama (me-), yaitu: mengikuti, mengakses, dan melakukan konsultasi.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-010",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 4\n1Seseorang dapat menemukan kenikmatan hidup dengan cara sederhana. 2Sebagai\ncontoh, dalam kehidupan sehari-hari kita dapat menikmati berjalan tanpa\ngangguan dari ponsel. 3Menikmati hal-hal kecil seperti itu terdengar sepele.\n4Namun, sebenarnya hal tersebut sangat sulit dilakukan karena selalu ada\ndorongan untuk melakukan kegiatan yang produktif.\n5Sayangnya, keberadaan teknologi, seperti ponsel pintar dan internet,\nmenghambat banyak orang untuk menikmati kegiatan sederhana tersebut.\n6Meskipun banyak yang menganggap bermain media sosial termasuk kategori\nkegiatan sederhana, kegiatan tersebut tidak membuat otak berhenti bekerja.\n7Alasannya adalah informasi yang masuk ke otak juga tidak berhenti. 8Hal itu tentu\nsaja berbeda dengan berjalan keliling kompleks atau sekedar duduk menikmati\nmatahari terbenam.",
+    "soal": "Kelompok kata menikmati hal-hal kecil dalam kalimat (3) memiliki makna paling\ndekat dengan kelompok kata …",
+    "opsi": [
+      "menyukai kegiatan penting",
+      "merasakan pengalaman biasa",
+      "memiliki pekerjaan ringan",
+      "mengalami suasana bersahaja",
+      "menghayati arti hidup"
+    ],
+    "jawaban_benar": "merasakan pengalaman biasa",
+    "pembahasan": "B. Merasakan pengalaman biasa — Frasa menikmati hal-hal kecil berarti\nmerasakan atau menghargai pengalaman sederhana dalam kehidupan sehari-\nhari.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-011",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 5\n1Tempe adalah makanan khas Jawa yang terbuat dari fermentasi kedelai atau\nbeberapa bahan lain yang menggunakan beberapa jenis kapang Rhizopus,\nseperti Rhizopus oligosporus, Rhizopus oryzae, Rhizopus stolonifer (kapang roti),\natau Rhizopus arrhizus. 2Pangan fermentasi ini secara umum dikenal dengan\n“ragi tempe”. 3Tempe yang banyak dikonsumsi masyarakat Indonesia ini telah\nmendunia sebagai pengganti daging. 4Akibatnya, saat ini tempe tidak hanya\ndiproduksi di Indonesia, tetapi juga di banyak tempat di dunia. 5Berbagai\npenelitian dikembangkan di sejumlah negara, seperti Jerman, Jepang, dan Amerika\nSerikat. 6Indonesia juga sekarang berusaha mengembangkan galur (strain)\nunggul Rhizopus untuk menghasilkan tempe yang lebih cepat, berkualitas, atau\nmemperbaiki kandungan gizi tempe.\n7Beberapa pihak mulai membicarakan dampak dari kegiatan pengembangan\ngalur (strain). 8Kegiatan tersebut dapat mengancam keberadaan tempe sebagai\npangan milik umum. 9Karena galur-galur ragi tempe unggul dapat didaftarkan\nhak patennya sehingga penggunaannya dilindungi undang-undang (memerlukan\nlisensi dari pemegang hak paten). 10Bahkan, Jepang sudah mematenkan ragi jenis\nRhizopus. 11Mereka mengeklaim yang menemukan ragi Rhizopus oligosporus\nterbaru adalah seorang Jepang bernama T. Yokotsuka.\nDiadaptasi dari https://www.kompasiana.com/",
+    "soal": "Pandangan penulis terhadap pengembangan galur (strain) adalah ….",
+    "opsi": [
+      "sangat me-nginspirasi",
+      "penuh harap",
+      "lumayan cemas",
+      "lebih netral",
+      "turut memprovokasi"
+    ],
+    "jawaban_benar": "lumayan cemas",
+    "pembahasan": "C. Lumayan cemas — Pengembangan galur unggul (strain) dapat mengancam\nstatus tempe sebagai bahan pangan milik umum karena galur tersebut bisa\ndipatenkan. Hal ini menunjukkan kekhawatiran penulis.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-012",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 5\n1Tempe adalah makanan khas Jawa yang terbuat dari fermentasi kedelai atau\nbeberapa bahan lain yang menggunakan beberapa jenis kapang Rhizopus,\nseperti Rhizopus oligosporus, Rhizopus oryzae, Rhizopus stolonifer (kapang roti),\natau Rhizopus arrhizus. 2Pangan fermentasi ini secara umum dikenal dengan\n“ragi tempe”. 3Tempe yang banyak dikonsumsi masyarakat Indonesia ini telah\nmendunia sebagai pengganti daging. 4Akibatnya, saat ini tempe tidak hanya\ndiproduksi di Indonesia, tetapi juga di banyak tempat di dunia. 5Berbagai\npenelitian dikembangkan di sejumlah negara, seperti Jerman, Jepang, dan Amerika\nSerikat. 6Indonesia juga sekarang berusaha mengembangkan galur (strain)\nunggul Rhizopus untuk menghasilkan tempe yang lebih cepat, berkualitas, atau\nmemperbaiki kandungan gizi tempe.\n7Beberapa pihak mulai membicarakan dampak dari kegiatan pengembangan\ngalur (strain). 8Kegiatan tersebut dapat mengancam keberadaan tempe sebagai\npangan milik umum. 9Karena galur-galur ragi tempe unggul dapat didaftarkan\nhak patennya sehingga penggunaannya dilindungi undang-undang (memerlukan\nlisensi dari pemegang hak paten). 10Bahkan, Jepang sudah mematenkan ragi jenis\nRhizopus. 11Mereka mengeklaim yang menemukan ragi Rhizopus oligosporus\nterbaru adalah seorang Jepang bernama T. Yokotsuka.\nDiadaptasi dari https://www.kompasiana.com/",
+    "soal": "Kalimat yang tidak logis terdapat pada ….",
+    "opsi": [
+      "Kalimat (7)",
+      "Kalimat (8)",
+      "Kalimat (9)",
+      "Kalimat (10)",
+      "Kalimat (11)"
+    ],
+    "jawaban_benar": "Kalimat (9)",
+    "pembahasan": "C. Kalimat (9) — Tidak logis secara tata bahasa, kalimat (9) diawali kata Karena,\ntetapi tidak memiliki induk kalimat. Kalimat tersebut seharusnya digabungkan\ndengan kalimat sebelumnya atau disusun ulang.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-013",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 5\n1Tempe adalah makanan khas Jawa yang terbuat dari fermentasi kedelai atau\nbeberapa bahan lain yang menggunakan beberapa jenis kapang Rhizopus,\nseperti Rhizopus oligosporus, Rhizopus oryzae, Rhizopus stolonifer (kapang roti),\natau Rhizopus arrhizus. 2Pangan fermentasi ini secara umum dikenal dengan\n“ragi tempe”. 3Tempe yang banyak dikonsumsi masyarakat Indonesia ini telah\nmendunia sebagai pengganti daging. 4Akibatnya, saat ini tempe tidak hanya\ndiproduksi di Indonesia, tetapi juga di banyak tempat di dunia. 5Berbagai\npenelitian dikembangkan di sejumlah negara, seperti Jerman, Jepang, dan Amerika\nSerikat. 6Indonesia juga sekarang berusaha mengembangkan galur (strain)\nunggul Rhizopus untuk menghasilkan tempe yang lebih cepat, berkualitas, atau\nmemperbaiki kandungan gizi tempe.\n7Beberapa pihak mulai membicarakan dampak dari kegiatan pengembangan\ngalur (strain). 8Kegiatan tersebut dapat mengancam keberadaan tempe sebagai\npangan milik umum. 9Karena galur-galur ragi tempe unggul dapat didaftarkan\nhak patennya sehingga penggunaannya dilindungi undang-undang (memerlukan\nlisensi dari pemegang hak paten). 10Bahkan, Jepang sudah mematenkan ragi jenis\nRhizopus. 11Mereka mengeklaim yang menemukan ragi Rhizopus oligosporus\nterbaru adalah seorang Jepang bernama T. Yokotsuka.\nDiadaptasi dari https://www.kompasiana.com/",
+    "soal": "Tujuan penggunaan kata seperti pada kalimat (5) adalah …",
+    "opsi": [
+      "memberikan rincian.",
+      "perluasan uraian.",
+      "menjelaskan perumpamaan.",
+      "menggambarkan ungkapan.",
+      "menguatkan pernyataan."
+    ],
+    "jawaban_benar": "memberikan rincian.",
+    "pembahasan": "A. Memberikan rincian — Kata seperti pada kalimat (5) digunakan untuk\nmemberikan contoh negara yang mengembangkan penelitian tempe, yaitu\nJerman, Jepang, dan Amerika Serikat.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-014",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 5\n1Tempe adalah makanan khas Jawa yang terbuat dari fermentasi kedelai atau\nbeberapa bahan lain yang menggunakan beberapa jenis kapang Rhizopus,\nseperti Rhizopus oligosporus, Rhizopus oryzae, Rhizopus stolonifer (kapang roti),\natau Rhizopus arrhizus. 2Pangan fermentasi ini secara umum dikenal dengan\n“ragi tempe”. 3Tempe yang banyak dikonsumsi masyarakat Indonesia ini telah\nmendunia sebagai pengganti daging. 4Akibatnya, saat ini tempe tidak hanya\ndiproduksi di Indonesia, tetapi juga di banyak tempat di dunia. 5Berbagai\npenelitian dikembangkan di sejumlah negara, seperti Jerman, Jepang, dan Amerika\nSerikat. 6Indonesia juga sekarang berusaha mengembangkan galur (strain)\nunggul Rhizopus untuk menghasilkan tempe yang lebih cepat, berkualitas, atau\nmemperbaiki kandungan gizi tempe.\n7Beberapa pihak mulai membicarakan dampak dari kegiatan pengembangan\ngalur (strain). 8Kegiatan tersebut dapat mengancam keberadaan tempe sebagai\npangan milik umum. 9Karena galur-galur ragi tempe unggul dapat didaftarkan\nhak patennya sehingga penggunaannya dilindungi undang-undang (memerlukan\nlisensi dari pemegang hak paten). 10Bahkan, Jepang sudah mematenkan ragi jenis\nRhizopus. 11Mereka mengeklaim yang menemukan ragi Rhizopus oligosporus\nterbaru adalah seorang Jepang bernama T. Yokotsuka.\nDiadaptasi dari https://www.kompasiana.com/",
+    "soal": "Kelompok kata dalam bacaan tersebut yang memiliki pola makna yang sama\ndengan gerobak dorong adalah …",
+    "opsi": [
+      "makanan khas (kalimat 1).",
+      "pangan fermentasi (kalimat 2).",
+      "masyarakat indonesia (kalimat 3).",
+      "pengganti daging (kalimat 3).",
+      "kandungan gizi (kalimat 6)."
+    ],
+    "jawaban_benar": "pangan fermentasi (kalimat 2).",
+    "pembahasan": "B. Pangan Fermentasi (Kalimat 2) — Gerobak (Benda/Nomena) + dorong\n(Tindakan/Verba). Pangan (Nomena) + fermentasi (Proses/Verba).",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-015",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 5\n1Tempe adalah makanan khas Jawa yang terbuat dari fermentasi kedelai atau\nbeberapa bahan lain yang menggunakan beberapa jenis kapang Rhizopus,\nseperti Rhizopus oligosporus, Rhizopus oryzae, Rhizopus stolonifer (kapang roti),\natau Rhizopus arrhizus. 2Pangan fermentasi ini secara umum dikenal dengan\n“ragi tempe”. 3Tempe yang banyak dikonsumsi masyarakat Indonesia ini telah\nmendunia sebagai pengganti daging. 4Akibatnya, saat ini tempe tidak hanya\ndiproduksi di Indonesia, tetapi juga di banyak tempat di dunia. 5Berbagai\npenelitian dikembangkan di sejumlah negara, seperti Jerman, Jepang, dan Amerika\nSerikat. 6Indonesia juga sekarang berusaha mengembangkan galur (strain)\nunggul Rhizopus untuk menghasilkan tempe yang lebih cepat, berkualitas, atau\nmemperbaiki kandungan gizi tempe.\n7Beberapa pihak mulai membicarakan dampak dari kegiatan pengembangan\ngalur (strain). 8Kegiatan tersebut dapat mengancam keberadaan tempe sebagai\npangan milik umum. 9Karena galur-galur ragi tempe unggul dapat didaftarkan\nhak patennya sehingga penggunaannya dilindungi undang-undang (memerlukan\nlisensi dari pemegang hak paten). 10Bahkan, Jepang sudah mematenkan ragi jenis\nRhizopus. 11Mereka mengeklaim yang menemukan ragi Rhizopus oligosporus\nterbaru adalah seorang Jepang bernama T. Yokotsuka.\nDiadaptasi dari https://www.kompasiana.com/",
+    "soal": "Kata yang tepat di awal paragraf dua untuk menghubungkan kedua paragraf pada\nbacaan adalah ….",
+    "opsi": [
+      "Sementara itu",
+      "Lebih jauh lagi",
+      "Oleh karena itu",
+      "Berbeda dengan hal di atas",
+      "Berkaitan dengan hal tersebut"
+    ],
+    "jawaban_benar": "Berkaitan dengan hal tersebut",
+    "pembahasan": "E. Berkaitan dengan hal tersebut — Paragraf pertama membahas perkembangan\ntempe dan penelitian galur unggul, sedangkan paragraf kedua membahas\ndampak pengembangan galur tersebut. Frasa tersebut menghubungkan kedua\nparagraf secara logis dan melanjutkan topik.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-016",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 6\n1Apa itu sekolah ramah anak? 2Berdasarkan buku berjudul Sekolah Ramah Anak,\nDr. Jumakir, M.Pd., (2024:14), sekolah yang ramah anak merupakan institusi yang\nmengenal dan menghargai hak anak untuk memperoleh pendidikan, kesehatan,\nkesempatan bermain, dan melindungi dari kekerasan dan pelecehan. 3Sekolah\nyang secara sadar berupaya menjamin dan memenuhi hak-hak anak dalam setiap\naspek kehidupan secara terencana dan bertanggung jawab. 4Selain itu, sekolah\nramah anak menyediakan pendidikan inklusif, memperhatikan berbagai latar\nbelakang dan kebutuhan setiap anak. 5Institusi ini juga memberikan dukungan\nbagi anak-anak dengan kebutuhan khusus serta mengajarkan pentingnya\npenghargaan dan pemahaman terhadap perbedaan di antara siswa. 6Kurikulum\ndi sekolah ramah anak harus relevan, menarik, dan sesuai dengan tahap\nperkembangan anak. 7Metode pembelajaran juga harus mampu menarik perhatian\nanak-anak. 8Tujuannya adalah untuk memicu minat dan semangat untuk belajar\ntanpa menguras waktu siswa. 9Informasi harus disampaikan dengan cara yang\nteratur.\nDiadaptasi dari https://kumparan.com/",
+    "soal": "Kelompok kata kebutuhan khusus dalam kalimat (5) memiliki variasi kata\ndengan ….",
+    "opsi": [
+      "kebutuhan spesial",
+      "keterbatasan perkembangan",
+      "risiko pertumbuhan",
+      "kondisi fisik",
+      "keadaan tertentu"
+    ],
+    "jawaban_benar": "keadaan tertentu",
+    "pembahasan": "E. Keadaan tertentu — Anak dengan kebutuhan khusus (special needs) merujuk\npada anak yang mengalami hambatan atau keadaan tertentu dalam fisik, mental,\natau emosionalnya.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-017",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 6\n1Apa itu sekolah ramah anak? 2Berdasarkan buku berjudul Sekolah Ramah Anak,\nDr. Jumakir, M.Pd., (2024:14), sekolah yang ramah anak merupakan institusi yang\nmengenal dan menghargai hak anak untuk memperoleh pendidikan, kesehatan,\nkesempatan bermain, dan melindungi dari kekerasan dan pelecehan. 3Sekolah\nyang secara sadar berupaya menjamin dan memenuhi hak-hak anak dalam setiap\naspek kehidupan secara terencana dan bertanggung jawab. 4Selain itu, sekolah\nramah anak menyediakan pendidikan inklusif, memperhatikan berbagai latar\nbelakang dan kebutuhan setiap anak. 5Institusi ini juga memberikan dukungan\nbagi anak-anak dengan kebutuhan khusus serta mengajarkan pentingnya\npenghargaan dan pemahaman terhadap perbedaan di antara siswa. 6Kurikulum\ndi sekolah ramah anak harus relevan, menarik, dan sesuai dengan tahap\nperkembangan anak. 7Metode pembelajaran juga harus mampu menarik perhatian\nanak-anak. 8Tujuannya adalah untuk memicu minat dan semangat untuk belajar\ntanpa menguras waktu siswa. 9Informasi harus disampaikan dengan cara yang\nteratur.\nDiadaptasi dari https://kumparan.com/",
+    "soal": "Kata yang memiliki makna lebih luas dari kata sekolah dalam bacaan tersebut\nadalah ….",
+    "opsi": [
+      "lembaga",
+      "formal",
+      "siswa",
+      "pendidikan",
+      "bangunan"
+    ],
+    "jawaban_benar": "lembaga",
+    "pembahasan": "A. Lembaga — Lembaga memiliki makna lebih luas daripada sekolah karena\nmencakup berbagai jenis organisasi atau institusi.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-018",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 6\n1Apa itu sekolah ramah anak? 2Berdasarkan buku berjudul Sekolah Ramah Anak,\nDr. Jumakir, M.Pd., (2024:14), sekolah yang ramah anak merupakan institusi yang\nmengenal dan menghargai hak anak untuk memperoleh pendidikan, kesehatan,\nkesempatan bermain, dan melindungi dari kekerasan dan pelecehan. 3Sekolah\nyang secara sadar berupaya menjamin dan memenuhi hak-hak anak dalam setiap\naspek kehidupan secara terencana dan bertanggung jawab. 4Selain itu, sekolah\nramah anak menyediakan pendidikan inklusif, memperhatikan berbagai latar\nbelakang dan kebutuhan setiap anak. 5Institusi ini juga memberikan dukungan\nbagi anak-anak dengan kebutuhan khusus serta mengajarkan pentingnya\npenghargaan dan pemahaman terhadap perbedaan di antara siswa. 6Kurikulum\ndi sekolah ramah anak harus relevan, menarik, dan sesuai dengan tahap\nperkembangan anak. 7Metode pembelajaran juga harus mampu menarik perhatian\nanak-anak. 8Tujuannya adalah untuk memicu minat dan semangat untuk belajar\ntanpa menguras waktu siswa. 9Informasi harus disampaikan dengan cara yang\nteratur.\nDiadaptasi dari https://kumparan.com/",
+    "soal": "Perumpamaan pada bacaan tersebut dapat ditemukan pada kalimat …",
+    "opsi": [
+      "(4)",
+      "(5)",
+      "(6)",
+      "(7)",
+      "(8)"
+    ],
+    "jawaban_benar": "(8)",
+    "pembahasan": "E. (8) — Frasa menguras waktu merupakan bentuk perumpamaan/majas (kiasan).",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-019",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 6\n1Apa itu sekolah ramah anak? 2Berdasarkan buku berjudul Sekolah Ramah Anak,\nDr. Jumakir, M.Pd., (2024:14), sekolah yang ramah anak merupakan institusi yang\nmengenal dan menghargai hak anak untuk memperoleh pendidikan, kesehatan,\nkesempatan bermain, dan melindungi dari kekerasan dan pelecehan. 3Sekolah\nyang secara sadar berupaya menjamin dan memenuhi hak-hak anak dalam setiap\naspek kehidupan secara terencana dan bertanggung jawab. 4Selain itu, sekolah\nramah anak menyediakan pendidikan inklusif, memperhatikan berbagai latar\nbelakang dan kebutuhan setiap anak. 5Institusi ini juga memberikan dukungan\nbagi anak-anak dengan kebutuhan khusus serta mengajarkan pentingnya\npenghargaan dan pemahaman terhadap perbedaan di antara siswa. 6Kurikulum\ndi sekolah ramah anak harus relevan, menarik, dan sesuai dengan tahap\nperkembangan anak. 7Metode pembelajaran juga harus mampu menarik perhatian\nanak-anak. 8Tujuannya adalah untuk memicu minat dan semangat untuk belajar\ntanpa menguras waktu siswa. 9Informasi harus disampaikan dengan cara yang\nteratur.\nDiadaptasi dari https://kumparan.com/",
+    "soal": "Kata dalam bacaan tersebut yang mengacu pada makna sebenarnya adalah ….",
+    "opsi": [
+      "mengenal (kalimat 2)",
+      "menghargai (kalimat 2)",
+      "memberikan (kalimat 5)",
+      "menarik (kalimat 7)",
+      "memicu (kalimat 8)"
+    ],
+    "jawaban_benar": "memberikan (kalimat 5)",
+    "pembahasan": "C. Memberikan (Kalimat 5) — Kata memberikan pada kalimat tersebut\nbermakna sebenarnya, yaitu menyediakan atau menyalurkan dukungan bagi\nanak-anak berkebutuhan khusus.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-020",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 6\n1Apa itu sekolah ramah anak? 2Berdasarkan buku berjudul Sekolah Ramah Anak,\nDr. Jumakir, M.Pd., (2024:14), sekolah yang ramah anak merupakan institusi yang\nmengenal dan menghargai hak anak untuk memperoleh pendidikan, kesehatan,\nkesempatan bermain, dan melindungi dari kekerasan dan pelecehan. 3Sekolah\nyang secara sadar berupaya menjamin dan memenuhi hak-hak anak dalam setiap\naspek kehidupan secara terencana dan bertanggung jawab. 4Selain itu, sekolah\nramah anak menyediakan pendidikan inklusif, memperhatikan berbagai latar\nbelakang dan kebutuhan setiap anak. 5Institusi ini juga memberikan dukungan\nbagi anak-anak dengan kebutuhan khusus serta mengajarkan pentingnya\npenghargaan dan pemahaman terhadap perbedaan di antara siswa. 6Kurikulum\ndi sekolah ramah anak harus relevan, menarik, dan sesuai dengan tahap\nperkembangan anak. 7Metode pembelajaran juga harus mampu menarik perhatian\nanak-anak. 8Tujuannya adalah untuk memicu minat dan semangat untuk belajar\ntanpa menguras waktu siswa. 9Informasi harus disampaikan dengan cara yang\nteratur.\nDiadaptasi dari https://kumparan.com/",
+    "soal": "Kelompok kata berpasangan tetap dalam bacaan tersebut adalah …",
+    "opsi": [
+      "ramah anak (kalimat 1).",
+      "kesempatan bermain (kalimat 2).",
+      "secara sadar (kalimat 3).",
+      "aspek kehidupan (kalimat 3).",
+      "harus relevan (kalimat 6)."
+    ],
+    "jawaban_benar": "ramah anak (kalimat 1).",
+    "pembahasan": "A. Ramah anak (Kalimat 1) — Kata ramah dan kata anak jika berdiri sendiri\nmemiliki makna masing-masing. Namun ketika digabungkan menjadi “ramah\nanak”, keduanya menyatu membentuk satu istilah khusus.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-021",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 7\n1Aliran sungai di Desa Jalo dijadikan sebagai lubuk larangan untuk melindungi\nikan lampam (Osteochilus harrisoni). 2Keberadaan ikan lampam di sungai\ntersebut merupakan ciri khas Desa Jalo. 3Ikan lampam termasuk ikan perairan\numum yang mempunyai nilai ekonomi tinggi dan layak dibudidayakan. 4Selain\nuntuk konsumsi, masyarakat juga memanfaatkan ikan lampam sebagai ikan\nhias. 5Hasil penelitian menunjukkan bahwa ikan lampam merupakan salah satu\nikan yang mempunyai nilai ekonomis. 6Lubuk larangan merupakan kawasan\nterlarang karena merupakan tempat berkumpulnya ikan. 7Lubuk larangan\ndidirikan atas kesepakatan bersama untuk membentuk kearifan lingkungan. 8Pada\ndasarnya, alam telah menyediakan material yang dapat digunakan manusia untuk\nmelanjutkan kehidupannya dari generasi ke generasi. 9Memang, pengelolaan\nlingkungan hidup harus dilakukan secara sistematis untuk mencegah kerusakan\nlingkungan.\nDiadaptasi dari https://www.journal.unpak.aca.id/",
+    "soal": "Apabila gagasan pada bacaan tersebut dipisahkan menjadi dua paragraf yang\npadu dan utuh, pengelompokan kalimatnya adalah …",
+    "opsi": [
+      "(1-2) dan (3-4-5-6-7-8-9)",
+      "(1-2-3) dan (4-5-6-7-8-9)",
+      "(1-2-3-4) dan (5-6-7-8-9)",
+      "(1-2-3-4-5) dan (6-7-8-9)",
+      "(1-2-3-4-5-6) dan (7-8-9)"
+    ],
+    "jawaban_benar": "(1-2-3-4-5) dan (6-7-8-9)",
+    "pembahasan": "D. (1-2-3-4-5) dan (6-7-8-9) — Kalimat (1) s.d. (5) membahas ikan lampam. Kalimat\n(6) s.d. (9) beralih fokus membahas lubuk larangan.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-022",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 7\n1Aliran sungai di Desa Jalo dijadikan sebagai lubuk larangan untuk melindungi\nikan lampam (Osteochilus harrisoni). 2Keberadaan ikan lampam di sungai\ntersebut merupakan ciri khas Desa Jalo. 3Ikan lampam termasuk ikan perairan\numum yang mempunyai nilai ekonomi tinggi dan layak dibudidayakan. 4Selain\nuntuk konsumsi, masyarakat juga memanfaatkan ikan lampam sebagai ikan\nhias. 5Hasil penelitian menunjukkan bahwa ikan lampam merupakan salah satu\nikan yang mempunyai nilai ekonomis. 6Lubuk larangan merupakan kawasan\nterlarang karena merupakan tempat berkumpulnya ikan. 7Lubuk larangan\ndidirikan atas kesepakatan bersama untuk membentuk kearifan lingkungan. 8Pada\ndasarnya, alam telah menyediakan material yang dapat digunakan manusia untuk\nmelanjutkan kehidupannya dari generasi ke generasi. 9Memang, pengelolaan\nlingkungan hidup harus dilakukan secara sistematis untuk mencegah kerusakan\nlingkungan.\nDiadaptasi dari https://www.journal.unpak.aca.id/",
+    "soal": "Bentuk ke-an pada kata kerusakan dalam kalimat (9) mempunyai makna yang\nsama dengan bentuk ke-an pada kalimat ….",
+    "opsi": [
+      "Beberapa kali dia menggosok-gosokkan tangannya karena kedinginan.",
+      "Ketika bersama ibunya, sifat kekanak-kanakannya sering ditunjukkannya.",
+      "Pagi ini dia tetap sehat sekalipun tadi malam sempat kehujanan.",
+      "Banyak celananya menjadi kebesaran sehingga harus divermak.",
+      "Standar kesejahteraan seseorang sering berbeda dengan orang lain."
+    ],
+    "jawaban_benar": "Standar kesejahteraan seseorang sering berbeda dengan orang lain.",
+    "pembahasan": "E. Standar kesejahteraan seseorang sering berbeda dengan orang lain — Kata\nkerusakan menyatakan keadaan. Kata kesejahteraan juga menyatakan keadaan.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-023",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 7\n1Aliran sungai di Desa Jalo dijadikan sebagai lubuk larangan untuk melindungi\nikan lampam (Osteochilus harrisoni). 2Keberadaan ikan lampam di sungai\ntersebut merupakan ciri khas Desa Jalo. 3Ikan lampam termasuk ikan perairan\numum yang mempunyai nilai ekonomi tinggi dan layak dibudidayakan. 4Selain\nuntuk konsumsi, masyarakat juga memanfaatkan ikan lampam sebagai ikan\nhias. 5Hasil penelitian menunjukkan bahwa ikan lampam merupakan salah satu\nikan yang mempunyai nilai ekonomis. 6Lubuk larangan merupakan kawasan\nterlarang karena merupakan tempat berkumpulnya ikan. 7Lubuk larangan\ndidirikan atas kesepakatan bersama untuk membentuk kearifan lingkungan. 8Pada\ndasarnya, alam telah menyediakan material yang dapat digunakan manusia untuk\nmelanjutkan kehidupannya dari generasi ke generasi. 9Memang, pengelolaan\nlingkungan hidup harus dilakukan secara sistematis untuk mencegah kerusakan\nlingkungan.\nDiadaptasi dari https://www.journal.unpak.aca.id/",
+    "soal": "Kata lubuk dalam kalimat (1) paling dekat maknanya dengan kata ….",
+    "opsi": [
+      "kolam",
+      "relung",
+      "kawasan",
+      "balai",
+      "parit"
+    ],
+    "jawaban_benar": "relung",
+    "pembahasan": "B. Relung — Lubuk bermakna bagian sungai yang dalam atau cekungan pada\ndasar sungai. Kata relung paling dekat karena sama-sama merujuk pada bagian\nyang menjorok atau cekung.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-024",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 7\n1Aliran sungai di Desa Jalo dijadikan sebagai lubuk larangan untuk melindungi\nikan lampam (Osteochilus harrisoni). 2Keberadaan ikan lampam di sungai\ntersebut merupakan ciri khas Desa Jalo. 3Ikan lampam termasuk ikan perairan\numum yang mempunyai nilai ekonomi tinggi dan layak dibudidayakan. 4Selain\nuntuk konsumsi, masyarakat juga memanfaatkan ikan lampam sebagai ikan\nhias. 5Hasil penelitian menunjukkan bahwa ikan lampam merupakan salah satu\nikan yang mempunyai nilai ekonomis. 6Lubuk larangan merupakan kawasan\nterlarang karena merupakan tempat berkumpulnya ikan. 7Lubuk larangan\ndidirikan atas kesepakatan bersama untuk membentuk kearifan lingkungan. 8Pada\ndasarnya, alam telah menyediakan material yang dapat digunakan manusia untuk\nmelanjutkan kehidupannya dari generasi ke generasi. 9Memang, pengelolaan\nlingkungan hidup harus dilakukan secara sistematis untuk mencegah kerusakan\nlingkungan.\nDiadaptasi dari https://www.journal.unpak.aca.id/",
+    "soal": "Ungkapan masyarakat juga memanfaatkan ikan lampam sebagai ikan hias pada\nkalimat (4) dapat disempurnakan menjadi ….",
+    "opsi": [
+      "manfaat ikan lampam bagi masyarakat adalah sebagai ikan hias",
+      "ikan lampam juga dimanfaatkan oleh masyarakat sebagai ikan hias",
+      "ikan hias yang juga dimanfaatkan oleh masyarakat adalah ikan lampam",
+      "dimanfaatkan juga ikan lampam oleh masyarakat sebagai ikan hias",
+      "bagi masyarakat, ikan lampam juga dimanfaatkan sebagai ikan hias"
+    ],
+    "jawaban_benar": "ikan lampam juga dimanfaatkan oleh masyarakat sebagai ikan hias",
+    "pembahasan": "B. Ikan lampam juga dimanfaatkan oleh masyarakat sebagai ikan hias —\nKalimat ini lebih efektif karena susunan subjek dan predikatnya jelas dan tidak\nmengubah makna kalimat asli.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-025",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 8\n1Perpustakaan sekolah memiliki peran penting dalam meningkatkan budaya\nliterasi peserta didik. 2Selain menyediakan buku pelajaran perpustakaan juga\nmenghadirkan berbagai bacaan popular yang menarik minat siswa. 3Namun,\nsebagian siswa masih jarang berkunjung karena lebih tertarik menggunakan\ngawai pada waktu luang. 4Oleh karena itu, sekolah mulai mengadakan program\nwajib membaca selama lima belas menit sebelum pelajaran dimulai. 5Program\ntersebut diharapkan mampu menumbuhkan kebiasaan membaca dan memperluas\nwawasan siswa. 6Jika dilaksanakan secara konsisten, kegiatan itu dapat memberi\ndampak positif bagi seluruh warga sekolah.",
+    "soal": "Kalimat yang tidak efektif pada paragraf tersebut terdapat pada ….",
+    "opsi": [
+      "Kalimat 1",
+      "Kalimat 2",
+      "Kalimat 4",
+      "Kalimat 5",
+      "Kalimat 6"
+    ],
+    "jawaban_benar": "Kalimat 2",
+    "pembahasan": "B. Kalimat (2) — Kalimat (2) kurang efektif karena tidak memiliki tanda koma\nsebelum kata perpustakaan, penulisan popular juga sebaiknya ditulis populer.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-026",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 9\n1Menurut buku Ilmu Hara, dikatakan bahwa manfaat nitrogen bagi\ntumbuhan adalah memperbaiki pertumbuhan vegetatif yang berpengaruh dalam\npembentukan protein. 2Dalam bidang industri, nitrogen bermanfaat sebagai gas\npendingin dalam pembuatan baja dan mencegah terjadinya deformasi. 3Gas\nnitrogen juga digunakan dalam memproduksi pupuk, pengolahan minyak dan\ngas, dan dalam produksi industri petrokimia. 4Nitrogen juga digunakan dalam\nteknologi pemrosesan semikonduktor untuk memproduksi chip komputer dan\nperangkat elektronik lainnya. 5Nitrogen juga unsur penting dalam udara yang kita\nhirup, dengan perbandingan 78% nitrogen:21% oksigen. 6Pernapasan memerlukan\noksigen pada manusia.\n7Pada bidang medis, cairan pendingin nitrogen sering digunakan dalam mesin MRI\ndan penyimpanan sel-sel manusia untuk kebutuhan transplantasi.\nDiadaptasi dari https://kumparan.com/",
+    "soal": "Ungkapan hambatan udaranya sangat besar pada awan pada kalimat (1) dapat\ndisempurnakan menjadi ….",
+    "opsi": [
+      "Pada manusia, memerlukan oksigen untuk pernapasan.",
+      "Oksigen diperlukan dalam proses pernapasan pada manusia.",
+      "Manusia memerlukan oksigen untuk proses pernapasan",
+      "Pada manusia, proses pernapasan memerlukan oksigen.",
+      "Diperlukan oksigen pada manusia dalam proses pernapasan."
+    ],
+    "jawaban_benar": "Manusia memerlukan oksigen untuk proses pernapasan",
+    "pembahasan": "C. Manusia memerlukan oksigen untuk proses pernapasan — Kalimat ini\nmemiliki susunan (Subjek) manusia, (Predikat) memerlukan, dan (Objek)\noksigen.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-027",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 9\n1Menurut buku Ilmu Hara, dikatakan bahwa manfaat nitrogen bagi\ntumbuhan adalah memperbaiki pertumbuhan vegetatif yang berpengaruh dalam\npembentukan protein. 2Dalam bidang industri, nitrogen bermanfaat sebagai gas\npendingin dalam pembuatan baja dan mencegah terjadinya deformasi. 3Gas\nnitrogen juga digunakan dalam memproduksi pupuk, pengolahan minyak dan\ngas, dan dalam produksi industri petrokimia. 4Nitrogen juga digunakan dalam\nteknologi pemrosesan semikonduktor untuk memproduksi chip komputer dan\nperangkat elektronik lainnya. 5Nitrogen juga unsur penting dalam udara yang kita\nhirup, dengan perbandingan 78% nitrogen:21% oksigen. 6Pernapasan memerlukan\noksigen pada manusia.\n7Pada bidang medis, cairan pendingin nitrogen sering digunakan dalam mesin MRI\ndan penyimpanan sel-sel manusia untuk kebutuhan transplantasi.\nDiadaptasi dari https://kumparan.com/",
+    "soal": "Frasa memproduksi pupuk, pengolahan minyak dan gas, dan dalam produksi\nindustri petrokimia pada kalimat (3) dapat diperbaiki menjadi …",
+    "opsi": [
+      "memproduksi pupuk, mengolah minyak dan gas, dan dalam produksi industri petrokimia",
+      "memproduksi pupuk, mengolah minyak dan gas, dan dalam memproduksi industri petrokimia",
+      "produksi pupuk, olahan minyak dan gas, dan dalam produksi industri petrokimia",
+      "produksi pupuk, pengolahan minyak dan gas, dan dalam memproduksi industri petrokimia",
+      "memproduksi pupuk, pengolahan minyak dan gas, dan dalam memproduksi industri petrokimia"
+    ],
+    "jawaban_benar": "memproduksi pupuk, mengolah minyak dan gas, dan dalam memproduksi industri petrokimia",
+    "pembahasan": "B. Memproduksi pupuk, mengolah minyak dan gas, dan dalam memproduksi\nindustri petrokimia — Selaraskan rincian menjadi kata kerja aktif transitif\n(me-) memproduksi pupuk, mengolah minyak dan gas, dan dalam memproduksi\nindustri petrokimia.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-028",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 9\n1Menurut buku Ilmu Hara, dikatakan bahwa manfaat nitrogen bagi\ntumbuhan adalah memperbaiki pertumbuhan vegetatif yang berpengaruh dalam\npembentukan protein. 2Dalam bidang industri, nitrogen bermanfaat sebagai gas\npendingin dalam pembuatan baja dan mencegah terjadinya deformasi. 3Gas\nnitrogen juga digunakan dalam memproduksi pupuk, pengolahan minyak dan\ngas, dan dalam produksi industri petrokimia. 4Nitrogen juga digunakan dalam\nteknologi pemrosesan semikonduktor untuk memproduksi chip komputer dan\nperangkat elektronik lainnya. 5Nitrogen juga unsur penting dalam udara yang kita\nhirup, dengan perbandingan 78% nitrogen:21% oksigen. 6Pernapasan memerlukan\noksigen pada manusia.\n7Pada bidang medis, cairan pendingin nitrogen sering digunakan dalam mesin MRI\ndan penyimpanan sel-sel manusia untuk kebutuhan transplantasi.\nDiadaptasi dari https://kumparan.com/",
+    "soal": "Kalimat Hasil pembentukan nitrogen sangat kaya akan senyawa yang beragam,\nseperti hidrogen, oksigen, dan karbon. memiliki pola kalimat yang sama dengan\nkalimat ….",
+    "opsi": [
+      "(1)",
+      "(2)",
+      "(3)",
+      "(4)",
+      "(5)"
+    ],
+    "jawaban_benar": "(5)",
+    "pembahasan": "E. (5) — Hasil pembentukan nitrogen (S) sangat kaya (P) akan senyawa yang\nberagam, seperti hidrogen, oksigen, dan karbon (Pel). Kalimat (5) memiliki pola\nkalimat yang sama, “Nitrogen (S) juga unsur penting (P) dalam udara yang kita\nhirup (Pel/K)…”",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-029",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 9\n1Menurut buku Ilmu Hara, dikatakan bahwa manfaat nitrogen bagi\ntumbuhan adalah memperbaiki pertumbuhan vegetatif yang berpengaruh dalam\npembentukan protein. 2Dalam bidang industri, nitrogen bermanfaat sebagai gas\npendingin dalam pembuatan baja dan mencegah terjadinya deformasi. 3Gas\nnitrogen juga digunakan dalam memproduksi pupuk, pengolahan minyak dan\ngas, dan dalam produksi industri petrokimia. 4Nitrogen juga digunakan dalam\nteknologi pemrosesan semikonduktor untuk memproduksi chip komputer dan\nperangkat elektronik lainnya. 5Nitrogen juga unsur penting dalam udara yang kita\nhirup, dengan perbandingan 78% nitrogen:21% oksigen. 6Pernapasan memerlukan\noksigen pada manusia.\n7Pada bidang medis, cairan pendingin nitrogen sering digunakan dalam mesin MRI\ndan penyimpanan sel-sel manusia untuk kebutuhan transplantasi.\nDiadaptasi dari https://kumparan.com/",
+    "soal": "Bentuk per-an pada kata pernapasan dalam kalimat Pernapasan memerlukan\noksigen pada manusia. mempunyai makna yang sama dengan bentuk per-an\npada kalimat ….",
+    "opsi": [
+      "Perkampungan Betawi memiliki akar sejarah yang panjang yang berhubungan langsung dengan kehidupan masyarakatnya.",
+      "Akan ada pergeseran anggota kabinet dalam periode kedua pemerintahan Presiden Prabowo.",
+      "Angkutan pengumpan merupakan layanan angkutan umum yang melayani titik perhentian di luar jaringan jalur BRT trans-Jakarta.",
+      "Peristirahatan terakhir raja dan bangsawan Mataram Islam berada di wilayah Imogiri, Daerah Istimewa Yogyakarta.",
+      "Ikan segar ditawarkan di pelelangan ikan Jakarta yang sudah modern sehingga membuat nyaman pengunjung."
+    ],
+    "jawaban_benar": "Akan ada pergeseran anggota kabinet dalam periode kedua pemerintahan Presiden Prabowo.",
+    "pembahasan": "B. Akan ada pergeseran anggota kabinet dalam periode kedua pemerintahan\nPresiden Prabowo — Kata pernapasan bermakna proses atau kegiatan bernapas.\nKata pergeseran juga bermakna proses atau peristiwa bergeser.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-030",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 9\n1Menurut buku Ilmu Hara, dikatakan bahwa manfaat nitrogen bagi\ntumbuhan adalah memperbaiki pertumbuhan vegetatif yang berpengaruh dalam\npembentukan protein. 2Dalam bidang industri, nitrogen bermanfaat sebagai gas\npendingin dalam pembuatan baja dan mencegah terjadinya deformasi. 3Gas\nnitrogen juga digunakan dalam memproduksi pupuk, pengolahan minyak dan\ngas, dan dalam produksi industri petrokimia. 4Nitrogen juga digunakan dalam\nteknologi pemrosesan semikonduktor untuk memproduksi chip komputer dan\nperangkat elektronik lainnya. 5Nitrogen juga unsur penting dalam udara yang kita\nhirup, dengan perbandingan 78% nitrogen:21% oksigen. 6Pernapasan memerlukan\noksigen pada manusia.\n7Pada bidang medis, cairan pendingin nitrogen sering digunakan dalam mesin MRI\ndan penyimpanan sel-sel manusia untuk kebutuhan transplantasi.\nDiadaptasi dari https://kumparan.com/",
+    "soal": "Fungsi kata penghubung bahwa dalam kalimat (1) adalah …",
+    "opsi": [
+      "menambahkan informasi.",
+      "menyimpulkan pernyataan.",
+      "memberikan alasan.",
+      "menjelaskan gagasan.",
+      "menggambarkan gagasan."
+    ],
+    "jawaban_benar": "menjelaskan gagasan.",
+    "pembahasan": "D. Menjelaskan gagasan — Kata bahwa dalam kalimat (1) menghubungkan\npernyataan “dikatakan” dengan isi yang dijelaskan.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-031",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 10\n1Makan sambil berbicara atau makan terburu-buru dapat menyebabkan seseorang\ntersedak. 2Kondisi tersebut bisa membuat sulit bernapas karena kekurangan\noksigen. 3Jika tidak segera ditangani, tersedak dapat membahayakan nyawa orang\nyang mengalaminya. 4Sebagai upaya penanganan darurat untuk kondisi tersedak,\nmanuver Heimlich dapat dilakukan secara mandiri dalam beberapa langkah.\n5Pertama, tangan dikepalkan dan diletakkan di atas pusar. 6Kemudian, kepalan\ntangan didorong ke dalam perut dan digerakkan ke atas sebanyak 10 kali atau\nhingga benda yang tersangkut keluar dari tenggorokan. 7Selain kepalan tangan,\npunggung kursi juga dapat digunakan untuk menekan perut. 8Manuver Heimlich\ndapat membuat cadangan udara di paru-paru dapat didorong ke atas sehingga\nbenda asing yang menjadi pemicu tersedak dapat dikeluarkan dan membuka\nkembali napasnya. 9Dengan demikian, nyawa dapat terselamatkan.\nDiadaptasi dari https://www.alodokter.com/",
+    "soal": "Gagasan dalam kalimat (2) dapat diungkapkan kembali dengan kalimat ….",
+    "opsi": [
+      "Tersedak akan menyebabkan kesulitan bernapas karena minimnya oksigen.",
+      "Tersedak selalu menyebabkan kesulitan bernapas karena berkurangnya oksigen.",
+      "Tersedak dipastikan menyebabkan kesulitan bernapas karena terbatasnya oksigen.",
+      "Tersedak berpotensi menyebabkan kesulitan bernapas karena kurangnya oksigen.",
+      "Tersedak seharusnya menyebabkan kesulitan bernapas karena menurunnya oksigen."
+    ],
+    "jawaban_benar": "Tersedak berpotensi menyebabkan kesulitan bernapas karena kurangnya oksigen.",
+    "pembahasan": "D. Tersedak berpotensi menyebabkan kesulitan bernapas karena kurangnya\noksigen — Kalimat (2) menyatakan bahwa kondisi tersedak bisa membuat\nseseorang sulit bernapas karena kekurangan oksigen. Kata berpotensi\nmempertahankan makna kemungkinan, bukan kepastian.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-032",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 10\n1Makan sambil berbicara atau makan terburu-buru dapat menyebabkan seseorang\ntersedak. 2Kondisi tersebut bisa membuat sulit bernapas karena kekurangan\noksigen. 3Jika tidak segera ditangani, tersedak dapat membahayakan nyawa orang\nyang mengalaminya. 4Sebagai upaya penanganan darurat untuk kondisi tersedak,\nmanuver Heimlich dapat dilakukan secara mandiri dalam beberapa langkah.\n5Pertama, tangan dikepalkan dan diletakkan di atas pusar. 6Kemudian, kepalan\ntangan didorong ke dalam perut dan digerakkan ke atas sebanyak 10 kali atau\nhingga benda yang tersangkut keluar dari tenggorokan. 7Selain kepalan tangan,\npunggung kursi juga dapat digunakan untuk menekan perut. 8Manuver Heimlich\ndapat membuat cadangan udara di paru-paru dapat didorong ke atas sehingga\nbenda asing yang menjadi pemicu tersedak dapat dikeluarkan dan membuka\nkembali napasnya. 9Dengan demikian, nyawa dapat terselamatkan.\nDiadaptasi dari https://www.alodokter.com/",
+    "soal": "Kelompok kata yang berpasangan tetap dalam bacaan tersebut adalah ….",
+    "opsi": [
+      "sambil berbicara (kalimat 1)",
+      "membahayakan nyawa (kalimat 3)",
+      "kondisi tersedak (kalimat 4)",
+      "kepalan tangan (kalimat 7)",
+      "benda asing (kalimat 8)"
+    ],
+    "jawaban_benar": "benda asing (kalimat 8)",
+    "pembahasan": "E. Benda asing (kalimat 8) — benda asing merupakan istilah medis. Pasangan\nkata ini tidak dapat dibongkar pasang atau diganti sinonimnya secara\nsembarangan (misal: benda aneh atau benda luar).",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-033",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 10\n1Makan sambil berbicara atau makan terburu-buru dapat menyebabkan seseorang\ntersedak. 2Kondisi tersebut bisa membuat sulit bernapas karena kekurangan\noksigen. 3Jika tidak segera ditangani, tersedak dapat membahayakan nyawa orang\nyang mengalaminya. 4Sebagai upaya penanganan darurat untuk kondisi tersedak,\nmanuver Heimlich dapat dilakukan secara mandiri dalam beberapa langkah.\n5Pertama, tangan dikepalkan dan diletakkan di atas pusar. 6Kemudian, kepalan\ntangan didorong ke dalam perut dan digerakkan ke atas sebanyak 10 kali atau\nhingga benda yang tersangkut keluar dari tenggorokan. 7Selain kepalan tangan,\npunggung kursi juga dapat digunakan untuk menekan perut. 8Manuver Heimlich\ndapat membuat cadangan udara di paru-paru dapat didorong ke atas sehingga\nbenda asing yang menjadi pemicu tersedak dapat dikeluarkan dan membuka\nkembali napasnya. 9Dengan demikian, nyawa dapat terselamatkan.\nDiadaptasi dari https://www.alodokter.com/",
+    "soal": "Fungsi kata hubung dengan demikian dalam kalimat (9) adalah ….",
+    "opsi": [
+      "mengungkap alasan sebelumnya",
+      "memperluas gagasan sebelumnya",
+      "menambahkan informasi sebelumnya",
+      "menyimpulkan akibat sebelumnya",
+      "menjelaskan keterangan sebelumnya Bacalah kalimat berikut Kota itu dikenal sebagai pusat perdagangan karena memiliki pasar tradisional yang ramai setiap hari."
+    ],
+    "jawaban_benar": "menyimpulkan akibat sebelumnya",
+    "pembahasan": "D. Menyimpulkan akibat sebelumnya — Kata hubung dengan demikian\nmenunjukkan simpulan, yaitu Manuver Heimlich bisa membantu mengeluarkan\nbenda yang menyumbat pernapasan sehingga nyawa dapat terselamatkan.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-034",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 10\n1Makan sambil berbicara atau makan terburu-buru dapat menyebabkan seseorang\ntersedak. 2Kondisi tersebut bisa membuat sulit bernapas karena kekurangan\noksigen. 3Jika tidak segera ditangani, tersedak dapat membahayakan nyawa orang\nyang mengalaminya. 4Sebagai upaya penanganan darurat untuk kondisi tersedak,\nmanuver Heimlich dapat dilakukan secara mandiri dalam beberapa langkah.\n5Pertama, tangan dikepalkan dan diletakkan di atas pusar. 6Kemudian, kepalan\ntangan didorong ke dalam perut dan digerakkan ke atas sebanyak 10 kali atau\nhingga benda yang tersangkut keluar dari tenggorokan. 7Selain kepalan tangan,\npunggung kursi juga dapat digunakan untuk menekan perut. 8Manuver Heimlich\ndapat membuat cadangan udara di paru-paru dapat didorong ke atas sehingga\nbenda asing yang menjadi pemicu tersedak dapat dikeluarkan dan membuka\nkembali napasnya. 9Dengan demikian, nyawa dapat terselamatkan.\nDiadaptasi dari https://www.alodokter.com/",
+    "soal": "Frasa yang memiliki pola makna sama dengan frasa pasar tradisional adalah ….",
+    "opsi": [
+      "Meja kayu",
+      "Siswa teladan",
+      "Rumah sakit",
+      "Kopi panas",
+      "Jalan raya"
+    ],
+    "jawaban_benar": "Kopi panas",
+    "pembahasan": "D. Kopi panas — Frasa pasar tradisional memiliki pola N + Adj, begitupun dengan\nKopi (N) Panas (Adj).",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-035",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 12\n1Sekolah-sekolah di Jepang kesulitan menemukan guru yang fasih berbahasa\nInggris. 2Mereka juga kekurangan dana untuk menyewa pengajar bahasa Inggris\nyang terlatih. 3Oleh karena itu, beberapa sekolah dasar dan menengah di Jepang\nberalih ke teknologi untuk meningkatkan kemampuan bahasa Inggris murid-\nmurid mereka. 4Salah satunya bagi yang memperkenalkan robot pintar di kelas.\n5Robot yang mampu berbicara bahasa Inggris akan ditempatkan di dalam 500\nkelas di Jepang untuk meningkatkan kemampuan bahasa Inggris siswa dan\nguru. 6Kementerian Pendidikan Jepang telah merencanakan proyek percontohan\ndengan dana sekitar Rp32 miliar. 7Robot dengan kecerdasan buatan sudah tersedia\ndi pasaran dengan bermacam-macam fungsi. 8Sebagai contoh, mereka dapat\nmengecek pelafalan bahasa Inggris setiap murid. 9Langkah tersebut dilakukan\nmenjelang perubahan kurikulum nasional Jepang yang mengharuskan anak-anak\nberusia sepuluh tahun belajar bahasa Inggris. 10Saat ini kelas Bahasa Inggris hanya\nwajib untuk siswa berusia 12 – 15 tahun.\nDiadaptasi dari https://www.nationalgeografic.grid.id/",
+    "soal": "Kata wajib dalam kalimat (10) memiliki makna yang berlawanan dengan kata ….",
+    "opsi": [
+      "temporer",
+      "sukarela",
+      "semua",
+      "tuntas",
+      "pilihan"
+    ],
+    "jawaban_benar": "sukarela",
+    "pembahasan": "B. Sukarela — Kata wajib berarti harus dilakukan atau bersifat mengharuskan,\nsedangkan sukarela berarti dilakukan atas kemauan sendiri tanpa paksaan.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-036",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 12\n1Sekolah-sekolah di Jepang kesulitan menemukan guru yang fasih berbahasa\nInggris. 2Mereka juga kekurangan dana untuk menyewa pengajar bahasa Inggris\nyang terlatih. 3Oleh karena itu, beberapa sekolah dasar dan menengah di Jepang\nberalih ke teknologi untuk meningkatkan kemampuan bahasa Inggris murid-\nmurid mereka. 4Salah satunya bagi yang memperkenalkan robot pintar di kelas.\n5Robot yang mampu berbicara bahasa Inggris akan ditempatkan di dalam 500\nkelas di Jepang untuk meningkatkan kemampuan bahasa Inggris siswa dan\nguru. 6Kementerian Pendidikan Jepang telah merencanakan proyek percontohan\ndengan dana sekitar Rp32 miliar. 7Robot dengan kecerdasan buatan sudah tersedia\ndi pasaran dengan bermacam-macam fungsi. 8Sebagai contoh, mereka dapat\nmengecek pelafalan bahasa Inggris setiap murid. 9Langkah tersebut dilakukan\nmenjelang perubahan kurikulum nasional Jepang yang mengharuskan anak-anak\nberusia sepuluh tahun belajar bahasa Inggris. 10Saat ini kelas Bahasa Inggris hanya\nwajib untuk siswa berusia 12 – 15 tahun.\nDiadaptasi dari https://www.nationalgeografic.grid.id/",
+    "soal": "Kelompok kata dalam bacaan tersebut yang memiliki pola makna yang sama\ndengan penyanyi terkenal adalah ….",
+    "opsi": [
+      "robot pintar (kalimat 4)",
+      "kemampuan bahasa (kalimat 5)",
+      "proyek percontohan (kalimat 6)",
+      "kecerdasan buatan (kalimat 7)",
+      "kurikulum nasional (kalimat 9)"
+    ],
+    "jawaban_benar": "robot pintar (kalimat 4)",
+    "pembahasan": "A. Robot pintar (kalimat 4) — Frasa penyanyi terkenal berpola nomina (kata\nbenda) + adjektiva (kata sifat). Frasa robot pintar memiliki pola yang sama.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-037",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 12\n1Sekolah-sekolah di Jepang kesulitan menemukan guru yang fasih berbahasa\nInggris. 2Mereka juga kekurangan dana untuk menyewa pengajar bahasa Inggris\nyang terlatih. 3Oleh karena itu, beberapa sekolah dasar dan menengah di Jepang\nberalih ke teknologi untuk meningkatkan kemampuan bahasa Inggris murid-\nmurid mereka. 4Salah satunya bagi yang memperkenalkan robot pintar di kelas.\n5Robot yang mampu berbicara bahasa Inggris akan ditempatkan di dalam 500\nkelas di Jepang untuk meningkatkan kemampuan bahasa Inggris siswa dan\nguru. 6Kementerian Pendidikan Jepang telah merencanakan proyek percontohan\ndengan dana sekitar Rp32 miliar. 7Robot dengan kecerdasan buatan sudah tersedia\ndi pasaran dengan bermacam-macam fungsi. 8Sebagai contoh, mereka dapat\nmengecek pelafalan bahasa Inggris setiap murid. 9Langkah tersebut dilakukan\nmenjelang perubahan kurikulum nasional Jepang yang mengharuskan anak-anak\nberusia sepuluh tahun belajar bahasa Inggris. 10Saat ini kelas Bahasa Inggris hanya\nwajib untuk siswa berusia 12 – 15 tahun.\nDiadaptasi dari https://www.nationalgeografic.grid.id/",
+    "soal": "Kalimat yang tidak logis dalam bacaan tersebut adalah …",
+    "opsi": [
+      "(4)",
+      "(5)",
+      "(8)",
+      "(9)",
+      "(10)"
+    ],
+    "jawaban_benar": "(4)",
+    "pembahasan": "A. (4) — Kalimat (4) tidak logis karena susunannya tidak membentuk gagasan\nyang utuh. Kalimat tersebut bisa diperbaiki menjadi “Salah satunya adalah\ndengan memperkenalkan robot pintar di kelas.”",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-038",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 12\n1Sekolah-sekolah di Jepang kesulitan menemukan guru yang fasih berbahasa\nInggris. 2Mereka juga kekurangan dana untuk menyewa pengajar bahasa Inggris\nyang terlatih. 3Oleh karena itu, beberapa sekolah dasar dan menengah di Jepang\nberalih ke teknologi untuk meningkatkan kemampuan bahasa Inggris murid-\nmurid mereka. 4Salah satunya bagi yang memperkenalkan robot pintar di kelas.\n5Robot yang mampu berbicara bahasa Inggris akan ditempatkan di dalam 500\nkelas di Jepang untuk meningkatkan kemampuan bahasa Inggris siswa dan\nguru. 6Kementerian Pendidikan Jepang telah merencanakan proyek percontohan\ndengan dana sekitar Rp32 miliar. 7Robot dengan kecerdasan buatan sudah tersedia\ndi pasaran dengan bermacam-macam fungsi. 8Sebagai contoh, mereka dapat\nmengecek pelafalan bahasa Inggris setiap murid. 9Langkah tersebut dilakukan\nmenjelang perubahan kurikulum nasional Jepang yang mengharuskan anak-anak\nberusia sepuluh tahun belajar bahasa Inggris. 10Saat ini kelas Bahasa Inggris hanya\nwajib untuk siswa berusia 12 – 15 tahun.\nDiadaptasi dari https://www.nationalgeografic.grid.id/",
+    "soal": "Kata dalam bacaan tersebut yang memiliki makna yang sebenarnya adalah …",
+    "opsi": [
+      "menemukan (kalimat 1)",
+      "meningkatkan (kalimat 3)",
+      "ditempatkan (kalimat 5)",
+      "merencanakan (kalimat 6)",
+      "belajar (kalimat 9)"
+    ],
+    "jawaban_benar": "belajar (kalimat 9)",
+    "pembahasan": "E. Belajar (kalimat 9) — Kata belajar bermakna sebenarnya/harfiah, yaitu\nmelakukan kegiatan untuk memperoleh pengetahuan.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-039",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 13\n1Kondisi dehidrasi dapat menyebabkan efek jangka panjang pada manusia. 2Tubuh\nmanusia memerlukan air yang cukup. 3Orang dewasa mengonsumsi delapan gelas\nberukuran 230 mililiter per hari. 4Bukan hanya dari air minum, manusia juga\nmemerlukan asupan cairan melalui makanan. 5Salah satu efek dehidrasi yang tidak\ndirasakan adalah timbulnya stres. 6Stres yang dipicu dehidrasi dapat membuat\nseseorang kesulitan dalam berkonsentrasi, cemas, dan bahkan mengalami depresi.\n7Tubuh manusia seperti wadah penampung air yang besar dan kompleks. 8Setiap\nhari, melakukan aktivitas yang membutuhkan banyak energi dan mengeluarkan\nair sehingga menguras air yang ada di dalamnya. 9Jika asupan air tidak mencukupi,\ntubuh akan bereaksi seperti […] energi sehingga aktivitas yang dilakukan […]\nmelambat.\nDiadaptasi dari https://national.geographic.grid.id/",
+    "soal": "Sesuai dengan konteks dalam bacaan tersebut, kata kompleks (kalimat 7)\nmemiliki makna yang berlawanan dengan kata ….",
+    "opsi": [
+      "pelik",
+      "kuno",
+      "himpunan",
+      "kesatuan",
+      "sederhana"
+    ],
+    "jawaban_benar": "sederhana",
+    "pembahasan": "E. Sederhana — Kata kompleks berarti rumit atau terdiri atas banyak bagian.\nLawan katanya adalah sederhana.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-040",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 13\n1Kondisi dehidrasi dapat menyebabkan efek jangka panjang pada manusia. 2Tubuh\nmanusia memerlukan air yang cukup. 3Orang dewasa mengonsumsi delapan gelas\nberukuran 230 mililiter per hari. 4Bukan hanya dari air minum, manusia juga\nmemerlukan asupan cairan melalui makanan. 5Salah satu efek dehidrasi yang tidak\ndirasakan adalah timbulnya stres. 6Stres yang dipicu dehidrasi dapat membuat\nseseorang kesulitan dalam berkonsentrasi, cemas, dan bahkan mengalami depresi.\n7Tubuh manusia seperti wadah penampung air yang besar dan kompleks. 8Setiap\nhari, melakukan aktivitas yang membutuhkan banyak energi dan mengeluarkan\nair sehingga menguras air yang ada di dalamnya. 9Jika asupan air tidak mencukupi,\ntubuh akan bereaksi seperti […] energi sehingga aktivitas yang dilakukan […]\nmelambat.\nDiadaptasi dari https://national.geographic.grid.id/",
+    "soal": "Kata kesulitan pada kalimat (6) dalam bacaan tersebut paling dekat maknanya\ndengan kata ….",
+    "opsi": [
+      "kesusahan",
+      "batasan",
+      "urusan",
+      "masalah",
+      "penyakit"
+    ],
+    "jawaban_benar": "kesusahan",
+    "pembahasan": "A. Kesusahan — Kata kesulitan (kalimat 6) berarti keadaan sulit atau mengalami\nkesusahan.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-041",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 13\n1Kondisi dehidrasi dapat menyebabkan efek jangka panjang pada manusia. 2Tubuh\nmanusia memerlukan air yang cukup. 3Orang dewasa mengonsumsi delapan gelas\nberukuran 230 mililiter per hari. 4Bukan hanya dari air minum, manusia juga\nmemerlukan asupan cairan melalui makanan. 5Salah satu efek dehidrasi yang tidak\ndirasakan adalah timbulnya stres. 6Stres yang dipicu dehidrasi dapat membuat\nseseorang kesulitan dalam berkonsentrasi, cemas, dan bahkan mengalami depresi.\n7Tubuh manusia seperti wadah penampung air yang besar dan kompleks. 8Setiap\nhari, melakukan aktivitas yang membutuhkan banyak energi dan mengeluarkan\nair sehingga menguras air yang ada di dalamnya. 9Jika asupan air tidak mencukupi,\ntubuh akan bereaksi seperti […] energi sehingga aktivitas yang dilakukan […]\nmelambat.\nDiadaptasi dari https://national.geographic.grid.id/",
+    "soal": "Kalimat (9) dalam bacaan tersebut akan menjadi bermakna bila dilengkapi\ndengan kata-kata ….",
+    "opsi": [
+      "kehabisan; sungguh",
+      "kebutuhan; harus",
+      "ketiadaan; mungkin",
+      "kehilangan; akan",
+      "kekurangan; pasti"
+    ],
+    "jawaban_benar": "kehilangan; akan",
+    "pembahasan": "D. Kehilangan; akan — Kata kehilangan tepat digunakan karena dehidrasi\ndapat membuat tubuh kehilangan cairan dan energi. Sementara itu, kata akan\nmenunjukkan akibat yang dapat terjadi.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-042",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 13\n1Kondisi dehidrasi dapat menyebabkan efek jangka panjang pada manusia. 2Tubuh\nmanusia memerlukan air yang cukup. 3Orang dewasa mengonsumsi delapan gelas\nberukuran 230 mililiter per hari. 4Bukan hanya dari air minum, manusia juga\nmemerlukan asupan cairan melalui makanan. 5Salah satu efek dehidrasi yang tidak\ndirasakan adalah timbulnya stres. 6Stres yang dipicu dehidrasi dapat membuat\nseseorang kesulitan dalam berkonsentrasi, cemas, dan bahkan mengalami depresi.\n7Tubuh manusia seperti wadah penampung air yang besar dan kompleks. 8Setiap\nhari, melakukan aktivitas yang membutuhkan banyak energi dan mengeluarkan\nair sehingga menguras air yang ada di dalamnya. 9Jika asupan air tidak mencukupi,\ntubuh akan bereaksi seperti […] energi sehingga aktivitas yang dilakukan […]\nmelambat.\nDiadaptasi dari https://national.geographic.grid.id/",
+    "soal": "Hubungan kata dehidrasi dan kata stres sama dengan hubungan kata tidur dan\nkata ….",
+    "opsi": [
+      "segar",
+      "konsentrasi",
+      "obesitas",
+      "antibodi",
+      "rileks Perhatikan pola bahasa berikut Kami belajar soal PBM “Wo pashi berde ka te” Mereka berdiskusi soal PPU “Le haride saar ka re” Apakah kami berdiskusi soal PBM? “Wo ka pashi saar re?”"
+    ],
+    "jawaban_benar": "obesitas",
+    "pembahasan": "C. Obesitas — Pada narasi membahas tentang hal negatif, negatif dari makanan\nadalah obesitas.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-043",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 13\n1Kondisi dehidrasi dapat menyebabkan efek jangka panjang pada manusia. 2Tubuh\nmanusia memerlukan air yang cukup. 3Orang dewasa mengonsumsi delapan gelas\nberukuran 230 mililiter per hari. 4Bukan hanya dari air minum, manusia juga\nmemerlukan asupan cairan melalui makanan. 5Salah satu efek dehidrasi yang tidak\ndirasakan adalah timbulnya stres. 6Stres yang dipicu dehidrasi dapat membuat\nseseorang kesulitan dalam berkonsentrasi, cemas, dan bahkan mengalami depresi.\n7Tubuh manusia seperti wadah penampung air yang besar dan kompleks. 8Setiap\nhari, melakukan aktivitas yang membutuhkan banyak energi dan mengeluarkan\nair sehingga menguras air yang ada di dalamnya. 9Jika asupan air tidak mencukupi,\ntubuh akan bereaksi seperti […] energi sehingga aktivitas yang dilakukan […]\nmelambat.\nDiadaptasi dari https://national.geographic.grid.id/",
+    "soal": "Bagaimana mengatakan “Apakah mereka belajar soal PPU?” dengan bahasa\ntersebut?",
+    "opsi": [
+      "Le ka haride berde te?",
+      "Le ka pashi berde te?",
+      "Wo ka haride berde re?",
+      "Wo ka pashi saar re?",
+      "Le ka haride berde re? Perhatikan pola bahasa berikut Dia mendengar musik “Mbele kupapa haua-haua” Mereka memutar lagu “Njema tundu tupa-tupa” Apa dia memutar lagu? “Haua njema haua tundu ne?”"
+    ],
+    "jawaban_benar": "Le ka haride berde te?",
+    "pembahasan": "A. Le ka haride berde te? — Le = mereka, wo = kami, ka = apakah, haride = soal\nPPU, pashi = soal PBM, berde = belajar, saar = berdiskusi.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-peng-main-044",
+    "subtest": "pengetahuan_pemahaman_umum",
+    "topik": "Pengetahuan & Pemahaman Umum",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 13\n1Kondisi dehidrasi dapat menyebabkan efek jangka panjang pada manusia. 2Tubuh\nmanusia memerlukan air yang cukup. 3Orang dewasa mengonsumsi delapan gelas\nberukuran 230 mililiter per hari. 4Bukan hanya dari air minum, manusia juga\nmemerlukan asupan cairan melalui makanan. 5Salah satu efek dehidrasi yang tidak\ndirasakan adalah timbulnya stres. 6Stres yang dipicu dehidrasi dapat membuat\nseseorang kesulitan dalam berkonsentrasi, cemas, dan bahkan mengalami depresi.\n7Tubuh manusia seperti wadah penampung air yang besar dan kompleks. 8Setiap\nhari, melakukan aktivitas yang membutuhkan banyak energi dan mengeluarkan\nair sehingga menguras air yang ada di dalamnya. 9Jika asupan air tidak mencukupi,\ntubuh akan bereaksi seperti […] energi sehingga aktivitas yang dilakukan […]\nmelambat.\nDiadaptasi dari https://national.geographic.grid.id/",
+    "soal": "Bagaimana mengatakan “Apa mereka mendengar musik?” dengan bahasa\ntersebut.",
+    "opsi": [
+      "Haua njema haua kupapa ne?",
+      "Haua mbele haua tundu ne?",
+      "Tupa njema tupa tundu ne?",
+      "Tupa mbele tupa kupapa ne?",
+      "Tupa kupapa tupa njema ne?"
+    ],
+    "jawaban_benar": "Tupa mbele tupa kupapa ne?",
+    "pembahasan": "D. Tupa mbele tupa kupapa ne? — Tupa = mereka, kupapa = mendengar, mbele\n= musik.",
+    "tingkat": "sedang"
   }
 ]

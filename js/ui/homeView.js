@@ -21,6 +21,17 @@ import { checkDailyReminder } from '../services/reminder.js';
 import { loadSettings } from '../state/settings.js';
 import { escapeHtml, formatDuration, renderErrorState, renderLoadingSkeleton } from './components.js';
 
+const SUBTEST_CODES = {
+  penalaran_umum: 'PU',
+  pengetahuan_pemahaman_umum: 'PPU',
+  pemahaman_bacaan_menulis: 'PBM',
+  pengetahuan_kuantitatif: 'PK',
+  literasi_ilmu_pengetahuan: 'LIP',
+  literasi_bahasa_indonesia: 'LBI',
+  literasi_bahasa_inggris: 'LBE',
+  penalaran_matematika: 'PM'
+};
+
 export async function renderHomeView(container, navigate) {
   container.innerHTML = renderLoadingSkeleton();
 
@@ -85,12 +96,17 @@ export async function renderHomeView(container, navigate) {
     const circumference = 2 * Math.PI * radius;
     const strokeOffset = circumference * (1 - comparison.goalPercent / 100);
     const lastSession = sessions[0] || null;
+    const nickname = (settings.profileName || '').trim();
+    const qCountBySub = new Map();
+    for (const q of allQuestions) {
+      qCountBySub.set(q.subtest, (qCountBySub.get(q.subtest) || 0) + 1);
+    }
 
     container.innerHTML = `
       <header class="page-header">
         <div>
-          <h1 class="page-title">SNBT Kebut</h1>
-          <p class="page-subtitle">Target UTBK-SNBT 2027, konsisten tiap hari.</p>
+          <h1 class="page-title">${nickname ? `Halo, ${escapeHtml(nickname)}` : 'SNBT Kebut'}</h1>
+          <p class="page-subtitle">${settings.profileTarget ? `Target: ${escapeHtml(settings.profileTarget)}` : 'Target UTBK-SNBT 2027, konsisten tiap hari.'}</p>
         </div>
         <span class="chip chip-primary tabular-nums">Lv ${xpInfo.level}</span>
       </header>
@@ -157,7 +173,35 @@ export async function renderHomeView(container, navigate) {
         <p style="margin:0;font-size:15px;font-weight:500;">${escapeHtml(microcopy)}</p>
       </section>
 
-      <section class="card stack-md" style="margin-top:12px;">
+      <section class="stack-sm" style="margin-top:14px;">
+        <div class="row-between">
+          <h2 class="section-title" style="margin:0;">Mulai Cepat (Belajar Santai)</h2>
+          <span class="form-hint">Tanpa timer, bahas langsung</span>
+        </div>
+        <div class="quick-grid">
+          ${subtests.map((s, idx) => {
+            const code = SUBTEST_CODES[s.id] || s.id.slice(0, 3).toUpperCase();
+            const cnt = qCountBySub.get(s.id) || 0;
+            const accentClass = idx % 3 === 1 ? 'accent' : '';
+            return `
+              <button
+                type="button"
+                class="quick-tile ${accentClass}"
+                data-quick-subtest="${escapeHtml(s.id)}"
+                ${cnt === 0 ? 'disabled style="opacity:0.55;cursor:not-allowed;"' : ''}
+              >
+                <span class="quick-code">${escapeHtml(code)}</span>
+                <div>
+                  <div class="quick-name">${escapeHtml(s.nama)}</div>
+                  <div class="quick-meta tabular-nums">${cnt} soal</div>
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </section>
+
+      <section class="card stack-md" style="margin-top:14px;">
         <div>
           <h2 style="margin:0;font-size:18px;">Lanjutkan Belajar</h2>
           <p class="page-subtitle" style="margin:2px 0 0;">${escapeHtml(smartAction.subtitle)}</p>
@@ -209,6 +253,24 @@ export async function renderHomeView(container, navigate) {
         </div>
       </section>
     `;
+
+    container.querySelectorAll('[data-quick-subtest]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const subId = btn.dataset.quickSubtest;
+        const pool = allQuestions.filter((q) => q.subtest === subId);
+        if (pool.length === 0) return;
+        const payload = buildQuizSessionPayload({
+          mode: 'belajar_santai',
+          title: `Belajar Santai: ${subtestMap.get(subId) || subId}`,
+          questions: shuffleArray(pool).slice(0, Math.min(10, pool.length)),
+          timerMinutes: 0,
+          subtestId: subId,
+          instantFeedback: true
+        });
+        await saveActiveQuiz(payload);
+        navigate('#quiz');
+      });
+    });
 
     container.querySelector('#home-smart-cta')?.addEventListener('click', async () => {
       if (smartAction.type === 'resume') {

@@ -1,365 +1,758 @@
 [
   {
-    "id": "pbm-001",
+    "id": "kk-pema-main-001",
     "subtest": "pemahaman_bacaan_menulis",
-    "topik": "Ejaan & Tanda Baca (EYD V)",
+    "topik": "Pemahaman Bacaan & Menulis",
     "tipe": "pilihan_ganda",
-    "teks_stimulus": "Perhatikan kalimat berikut: 'Di samping itu, peserta ujian diwajibkan membawa kartu identitas, alat tulis dan papan jalan.'",
-    "soal": "Perbaikan tanda baca yang paling tepat untuk kalimat tersebut sesuai kaidah EYD V adalah...",
+    "teks_stimulus": "Teks 1\nBacalah teks berikut untuk menjawab soal nomor 1 sampai dengan 3!\n1Pada waktu luang, banyak orang senang membuat kerajinan tangan merajut.\n2Namun, banyak yang tidak mengira bahwa merajut ternyata memiliki efek\nkesehatan bagi otak. 3Berdasarkan penelitian, aktivitas kerajinan tangan ini dapat\nmeningkatkan fungsi neurologis. 4Kerajinan tangan merajut dapat memicu hormon\ndopamin yang menstimulasi kebahagiaan. 5Kegiatan tersebut dapat merangsang\nsistem saraf yang membantu untuk mengurangi stres dan berpotensi besar dalam\nmengurangi risiko demensia. 6Efek yang dihasilkan dari aktivitas ini sama dengan\nmeditasi, yakni memberi ketenangan. 7Studi lain menelusuri efek kesehatan merajut\nmelalui pengamatan pada ribuan pengrajin rajutan di suatu negara. 8Studi tersebut\nmelaporkan bahwa para pengrajin memiliki koordinasi yang baik antara mata,\npersepsi spasial, dan keterampilan motorik. 9Koordinasi tubuh tersebutlah yang\nmenjelaskan mengapa merajut dapat memberi efek kesehatan fisik dan mental.\n(Diadaptasi dari https://www.liputan6.com/)",
+    "soal": "Kelompok kata yang berpasangan tepat dalam bacaan tersebut adalah …",
     "opsi": [
-      "Di samping itu, peserta ujian diwajibkan membawa kartu identitas, alat tulis, dan papan jalan.",
-      "Di samping itu peserta ujian diwajibkan membawa kartu identitas, alat tulis dan papan jalan.",
-      "Di samping itu, peserta ujian diwajibkan membawa: kartu identitas, alat tulis, dan papan jalan.",
-      "Di samping itu; peserta ujian diwajibkan membawa kartu identitas, alat tulis, dan papan jalan.",
-      "Di samping itu, peserta ujian, diwajibkan membawa kartu identitas, alat tulis, dan papan jalan."
+      "waktu luang (kalimat 1)",
+      "efek kesehatan (kalimat 2)",
+      "fungsi neurologis (kalimat 3)",
+      "risiko demensia (kalimat 5)",
+      "pengrajin rajutan (kalimat 7)"
     ],
-    "jawaban_benar": "Di samping itu, peserta ujian diwajibkan membawa kartu identitas, alat tulis, dan papan jalan.",
-    "pembahasan": "Perincian lebih dari dua unsur menggunakan tanda koma sebelum kata 'dan' (koma serial/Oxford comma dalam EYD V). Tidak boleh ada tanda titik dua setelah verba transitif 'membawa' sebelum perincian langsung.",
-    "tingkat": "mudah",
-    "contoh": true
+    "jawaban_benar": "risiko demensia (kalimat 5)",
+    "pembahasan": "D. Risiko demensia (kalimat 5) — Opsi (D) tepat karena kata risiko dan demensia\nmemiliki hubungan makna yang sesuai. Kata risiko merujuk pada kemungkinan\nterjadinya suatu kondisi yang tidak diinginkan, sedangkan demensia merupakan\nkondisi penurunan fungsi kognitif. Frasa risiko demensia digunakan secara tepat\nuntuk menjelaskan isi teks.",
+    "tingkat": "sedang"
   },
   {
-    "id": "pbm-002",
+    "id": "kk-pema-main-002",
     "subtest": "pemahaman_bacaan_menulis",
-    "topik": "Kalimat Efektif",
+    "topik": "Pemahaman Bacaan & Menulis",
     "tipe": "pilihan_ganda",
-    "teks_stimulus": "Kalimat: 'Bagi semua para siswa-siswi yang berminat mengikuti lomba karya ilmiah harap segera mendaftarkan diri ke ruang OSIS.'",
-    "soal": "Manakah bentuk perbaikan agar kalimat tersebut menjadi efektif dan baku?",
+    "teks_stimulus": "Teks 1\nBacalah teks berikut untuk menjawab soal nomor 1 sampai dengan 3!\n1Pada waktu luang, banyak orang senang membuat kerajinan tangan merajut.\n2Namun, banyak yang tidak mengira bahwa merajut ternyata memiliki efek\nkesehatan bagi otak. 3Berdasarkan penelitian, aktivitas kerajinan tangan ini dapat\nmeningkatkan fungsi neurologis. 4Kerajinan tangan merajut dapat memicu hormon\ndopamin yang menstimulasi kebahagiaan. 5Kegiatan tersebut dapat merangsang\nsistem saraf yang membantu untuk mengurangi stres dan berpotensi besar dalam\nmengurangi risiko demensia. 6Efek yang dihasilkan dari aktivitas ini sama dengan\nmeditasi, yakni memberi ketenangan. 7Studi lain menelusuri efek kesehatan merajut\nmelalui pengamatan pada ribuan pengrajin rajutan di suatu negara. 8Studi tersebut\nmelaporkan bahwa para pengrajin memiliki koordinasi yang baik antara mata,\npersepsi spasial, dan keterampilan motorik. 9Koordinasi tubuh tersebutlah yang\nmenjelaskan mengapa merajut dapat memberi efek kesehatan fisik dan mental.\n(Diadaptasi dari https://www.liputan6.com/)",
+    "soal": "Gagasan dalam kalimat (4) dapat diungkapkan kembali dengan kalimat …",
     "opsi": [
-      "Siswa yang berminat mengikuti lomba karya ilmiah harap segera mendaftarkan diri di ruang OSIS.",
-      "Bagi semua siswa-siswi yang berminat mengikuti lomba karya ilmiah harap segera mendaftar ke ruang OSIS.",
-      "Para seluruh siswa yang berminat mengikuti lomba karya ilmiah agar segera mendaftarkan diri ke ruang OSIS.",
-      "Semua para siswa yang berminat mengikuti lomba karya ilmiah harap mendaftarkan diri ke ruang OSIS.",
-      "Bagi siswa-siswi yang berminat mengikuti lomba karya ilmiah diharapkan untuk segera mendaftar."
+      "Hormon dopamin yang berguna untuk menstimulasi kebahagiaan biasanya diperoleh melalui kegiatan merajut.",
+      "Hormon dopamin yang bermanfaat untuk menstimulasi kebahagiaan pasti diperoleh melalui kegiatan merajut.",
+      "Hormon dopamin yang berfungsi untuk menstimulasi kebahagiaan berpotensi diperoleh melalui kegiatan merajut.",
+      "Hormon dopamin yang fungsional untuk menstimulasi kebahagiaan sewajarnya diperoleh melalui kegiatan merajut.",
+      "Hormon dopamin yang memiliki fungsi untuk menstimulasi kebahagiaan sepertinya diperoleh melalui kegiatan merajut."
     ],
-    "jawaban_benar": "Siswa yang berminat mengikuti lomba karya ilmiah harap segera mendaftarkan diri di ruang OSIS.",
-    "pembahasan": "Kesalahan kalimat awal: (1) kata depan 'Bagi' menghilangkan fungsi subjek, (2) pleonasme/berlebihan 'semua para siswa-siswi', dan (3) 'ke ruang OSIS' kurang tepat karena pendaftaran dilakukan di tempat ('di ruang OSIS'). Bentuk yang ringkas dan baku memakai subjek langsung 'Siswa yang berminat...'.",
-    "tingkat": "sedang",
-    "contoh": true
+    "jawaban_benar": "Hormon dopamin yang berfungsi untuk menstimulasi kebahagiaan berpotensi diperoleh melalui kegiatan merajut.",
+    "pembahasan": "C. Hormon dopamin yang berfungsi untuk menstimulasi kebahagiaan\nberpotensi diperoleh melalui kegiatan merajut — Opsi (A) Kurang tepat karena\nkata biasanya menunjukkan sesuatu yang umum terjadi, bukan kemungkinan,\nopsi (B) Kurang tepat karena kata pasti menyatakan kepastian, sedangkan di\nkalimat asli hanya menyatakan bahwa merajut dapat memicu hormon dopamin,\nopsi (C) Tepat karena kata berpotensi menunjukkan kemungkinan, sesuai dengan\nmakna kata dapat di kalimat aslinya, opsi (D) Kurang tepat karena kata sewajarnya\nmenunjukkan sesuatu yang dianggap memang semestinya terjadi, opsi (E) Kurang\ntepat karena kata sepertinya menunjukkan dugaan, sedangkan di kalimat asli\nsudah menyampaikan informasi secara langsung.",
+    "tingkat": "sedang"
   },
   {
-    "id": "pbm-003",
+    "id": "kk-pema-main-003",
     "subtest": "pemahaman_bacaan_menulis",
-    "topik": "Penulisan Kata Baku",
-    "tipe": "pilihan_majemuk_kompleks",
-    "teks_stimulus": "Cermati daftar kata berikut yang sering keliru ditulis dalam esai akademik.",
-    "soal": "Pilih SEMUA kata yang penulisannya SUDAH BAKU sesuai KBBI.",
-    "opsi": [
-      "analisis",
-      "risiko",
-      "praktik",
-      "apotik",
-      "kwalitas"
-    ],
-    "jawaban_benar": [
-      "analisis",
-      "risiko",
-      "praktik"
-    ],
-    "pembahasan": "Kata baku menurut KBBI: analisis (bukan analisa), risiko (bukan resiko), dan praktik (bukan praktek). Adapun 'apotik' tidak baku (bakunya apotek) dan 'kwalitas' tidak baku (bakunya kualitas).",
-    "tingkat": "mudah",
-    "contoh": true
-  },
-  {
-    "id": "pbm-004",
-    "subtest": "pemahaman_bacaan_menulis",
-    "topik": "Konjungsi Antarkalimat",
+    "topik": "Pemahaman Bacaan & Menulis",
     "tipe": "pilihan_ganda",
-    "teks_stimulus": "Tim peneliti sudah menguji prototipe panel surya lipat di laboratorium selama dua bulan. ..., mereka masih perlu mengujinya di lapangan terbuka untuk melihat ketahanannya terhadap hujan dan debu.",
-    "soal": "Konjungsi antarkalimat yang paling tepat untuk melengkapi bagian rumpang adalah...",
+    "teks_stimulus": "Teks 1\nBacalah teks berikut untuk menjawab soal nomor 1 sampai dengan 3!\n1Pada waktu luang, banyak orang senang membuat kerajinan tangan merajut.\n2Namun, banyak yang tidak mengira bahwa merajut ternyata memiliki efek\nkesehatan bagi otak. 3Berdasarkan penelitian, aktivitas kerajinan tangan ini dapat\nmeningkatkan fungsi neurologis. 4Kerajinan tangan merajut dapat memicu hormon\ndopamin yang menstimulasi kebahagiaan. 5Kegiatan tersebut dapat merangsang\nsistem saraf yang membantu untuk mengurangi stres dan berpotensi besar dalam\nmengurangi risiko demensia. 6Efek yang dihasilkan dari aktivitas ini sama dengan\nmeditasi, yakni memberi ketenangan. 7Studi lain menelusuri efek kesehatan merajut\nmelalui pengamatan pada ribuan pengrajin rajutan di suatu negara. 8Studi tersebut\nmelaporkan bahwa para pengrajin memiliki koordinasi yang baik antara mata,\npersepsi spasial, dan keterampilan motorik. 9Koordinasi tubuh tersebutlah yang\nmenjelaskan mengapa merajut dapat memberi efek kesehatan fisik dan mental.\n(Diadaptasi dari https://www.liputan6.com/)",
+    "soal": "Fungsi kata penghubung bahwa dalam kalimat (8) adalah …",
     "opsi": [
-      "Meskipun demikian",
-      "Oleh karena itu",
-      "Selain itu",
-      "Dengan demikian",
-      "Akibatnya"
+      "menjelaskan gagasan",
+      "menambahkan informasi",
+      "menyimpulkan pernyataan",
+      "memberikan alasan",
+      "menggambarkan gagasan"
     ],
-    "jawaban_benar": "Meskipun demikian",
-    "pembahasan": "Kalimat pertama menyatakan hal yang sudah berhasil dilakukan di lab, sedangkan kalimat kedua menyatakan hal yang masih kurang/perlu diuji di lapangan. Hubungan pertentangan lunak antarkalimat tepat dihubungkan dengan 'Meskipun demikian'.",
-    "tingkat": "mudah",
-    "contoh": true
+    "jawaban_benar": "menjelaskan gagasan",
+    "pembahasan": "A. Menjelaskan gagasan — Kata bahwa dalam kalimat (8) berfungsi\nmenghubungkan kata melaporkan dengan informasi yang dilaporkan.",
+    "tingkat": "sedang"
   },
   {
-    "id": "pbm-005",
+    "id": "kk-pema-main-004",
     "subtest": "pemahaman_bacaan_menulis",
-    "topik": "Penulisan Kata Depan vs Awalan",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 2\nBacalah teks berikut untuk menjawab soal nomor 4!\n1Kota Batu memiliki luas wilayah 202,30 km2. 2Wilayah kota ini berada di\nketinggian 680–1.200 meter dari permukaan laut dan diapit oleh Gunung Panderman,\nArjuna, dan Welirang. 3Kota Batu bersuhu udara rata-rata 15–19 derajat celsius.\n4Dengan berdasar UU Nomor 11 Tahun 2001 tentang Pembentukan Kota Batu, wilayah\nadministratif Kota Batu terdiri atas tiga Kecamatan. 5Kecamatan tersebut terdiri atas\n20 desa dan 4 kelurahan yang awalnya merupakan bagian Kabupaten Malang.",
+    "soal": "Penulisan huruf kapital yang salah terdapat pada kalimat nomor …",
+    "opsi": [
+      "(1)",
+      "(2)",
+      "(3)",
+      "(4)",
+      "(5)"
+    ],
+    "jawaban_benar": "(4)",
+    "pembahasan": "D. (4) — Kesalahan penulisan huruf kapital terdapat pada kata Kecamatan dalam\nkalimat (4) karena pada kalimat, kata kecamatan hanya menyebut jenis wilayah,\nbukan nama kecamatan tertentu sehingga penulisan yang benar adalah tiga\nkecamatan bukan tiga Kecamatan.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-005",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 3\nBacalah teks berikut untuk menjawab soal nomor 5 sampai dengan 9!\n1Tempe akhir-akhir ini menjadi bahan pembicaraan para tokoh nasional hingga\ngolongan akar rumput. 2Tempe bahkan dijadikan bahan kampanye dan counter\nkampanye itu sendiri. 3Sejatinya, tempe difermentasikan dengan kapang Rhizopus\nyang secara umum dikenal dengan ragi tempe. 4Tapi, makanan khas masyarakat\nIndonesia ini ternyata tidak dimiliki bangsa ini. 5Sebanyak 35 hak paten pembuatan\ndan produk yang berhubungan dengan tempe dimiliki Amerika Serikat dan 6 hak\npaten dimiliki Jepang. 6Indonesia sendiri baru mempunyai 2 yang didaftarkan, itu\npun belum dianggap sebagai hak paten. 7Ini bisa menjadi bumerang bagi perajin\ntempe di Indonesia untuk berhati-hati ketika memproduksi tempe.\n8Bisa jadi, […]. 9Bahkan, Jepang sudah mematenkan ragi jenis Rhizopus. 10Mereka\nmengeklaim yang menemukan ragi Rhizopus oligosporus terbaru adalah seorang\nJepang bernama T. Yokotsuka.\n(Diadaptasi dari https://www.kompasiana.com/)",
+    "soal": "Penulisan yang tepat sebagai nama ilmiah dan ungkapan dalam kalimat (3)\nadalah …",
+    "opsi": [
+      "rhizopus dan Ragi Tempe",
+      "Rhizopus dan “Ragi Tempe”",
+      "Rhizopus dan ragi tempe",
+      "rhizopus dan “ragi tempe”",
+      "“rhizopus” dan “ragi tempe”"
+    ],
+    "jawaban_benar": "Rhizopus dan ragi tempe",
+    "pembahasan": "C. Rhizopus dan ragi tempe — Opsi (C) tepat karena nama ilmiah Rhizopus harus\ndiawali dengan huruf kapital dan dicetak miring, serta ragi tempe tidak perlu\nmenggunakan huruf kapital dan diapit tanda petik.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-006",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 3\nBacalah teks berikut untuk menjawab soal nomor 5 sampai dengan 9!\n1Tempe akhir-akhir ini menjadi bahan pembicaraan para tokoh nasional hingga\ngolongan akar rumput. 2Tempe bahkan dijadikan bahan kampanye dan counter\nkampanye itu sendiri. 3Sejatinya, tempe difermentasikan dengan kapang Rhizopus\nyang secara umum dikenal dengan ragi tempe. 4Tapi, makanan khas masyarakat\nIndonesia ini ternyata tidak dimiliki bangsa ini. 5Sebanyak 35 hak paten pembuatan\ndan produk yang berhubungan dengan tempe dimiliki Amerika Serikat dan 6 hak\npaten dimiliki Jepang. 6Indonesia sendiri baru mempunyai 2 yang didaftarkan, itu\npun belum dianggap sebagai hak paten. 7Ini bisa menjadi bumerang bagi perajin\ntempe di Indonesia untuk berhati-hati ketika memproduksi tempe.\n8Bisa jadi, […]. 9Bahkan, Jepang sudah mematenkan ragi jenis Rhizopus. 10Mereka\nmengeklaim yang menemukan ragi Rhizopus oligosporus terbaru adalah seorang\nJepang bernama T. Yokotsuka.\n(Diadaptasi dari https://www.kompasiana.com/)",
+    "soal": "Kalimat (10) dapat disempurnakan dengan cara …",
+    "opsi": [
+      "mengganti mengeklaim menjadi mengklaim.",
+      "menambah bahwa setelah mengeklaim.",
+      "menulis Rhizopus menjadi rhizopus.",
+      "menulis oligosporus menjadi Oligosporus.",
+      "menambah yang sebelum bernama."
+    ],
+    "jawaban_benar": "menambah bahwa setelah mengeklaim.",
+    "pembahasan": "B. Menambah bahwa setelah mengeklaim — Kalimat (10) akan lebih efektif jika\nditambahkan kata bahwa setelah kata mengeklaim. Kata bahwa akan memperjelas\nhubungan antarklausa kalimat tersebut.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-007",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 3\nBacalah teks berikut untuk menjawab soal nomor 5 sampai dengan 9!\n1Tempe akhir-akhir ini menjadi bahan pembicaraan para tokoh nasional hingga\ngolongan akar rumput. 2Tempe bahkan dijadikan bahan kampanye dan counter\nkampanye itu sendiri. 3Sejatinya, tempe difermentasikan dengan kapang Rhizopus\nyang secara umum dikenal dengan ragi tempe. 4Tapi, makanan khas masyarakat\nIndonesia ini ternyata tidak dimiliki bangsa ini. 5Sebanyak 35 hak paten pembuatan\ndan produk yang berhubungan dengan tempe dimiliki Amerika Serikat dan 6 hak\npaten dimiliki Jepang. 6Indonesia sendiri baru mempunyai 2 yang didaftarkan, itu\npun belum dianggap sebagai hak paten. 7Ini bisa menjadi bumerang bagi perajin\ntempe di Indonesia untuk berhati-hati ketika memproduksi tempe.\n8Bisa jadi, […]. 9Bahkan, Jepang sudah mematenkan ragi jenis Rhizopus. 10Mereka\nmengeklaim yang menemukan ragi Rhizopus oligosporus terbaru adalah seorang\nJepang bernama T. Yokotsuka.\n(Diadaptasi dari https://www.kompasiana.com/)",
+    "soal": "Apa judul yang paling tepat untuk teks tersebut?",
+    "opsi": [
+      "Tempe yang Bukan Milik Orang Indonesia",
+      "Ironi tempe: Hak Paten yang Hilang",
+      "Hak Paten Tempe",
+      "Tempe Indonesia Diklaim Negara Lain",
+      "Amerika dan Jepang Pemilik Tempe"
+    ],
+    "jawaban_benar": "Ironi tempe: Hak Paten yang Hilang",
+    "pembahasan": "B. Ironi tempe: Hak Paten yang Hilang — Teks menceritakan tentang tempe yang\nsangat lekat dengan Indonesia, ironisnya hak paten pembuatan dan ragi tempenya\nmalah dikuasai oleh negara asing, sehingga mengancam perajin lokal. Opsi (B)\nmerangkum keseluruhan isi teks dan mewakili gagasan utama.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-008",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 3\nBacalah teks berikut untuk menjawab soal nomor 5 sampai dengan 9!\n1Tempe akhir-akhir ini menjadi bahan pembicaraan para tokoh nasional hingga\ngolongan akar rumput. 2Tempe bahkan dijadikan bahan kampanye dan counter\nkampanye itu sendiri. 3Sejatinya, tempe difermentasikan dengan kapang Rhizopus\nyang secara umum dikenal dengan ragi tempe. 4Tapi, makanan khas masyarakat\nIndonesia ini ternyata tidak dimiliki bangsa ini. 5Sebanyak 35 hak paten pembuatan\ndan produk yang berhubungan dengan tempe dimiliki Amerika Serikat dan 6 hak\npaten dimiliki Jepang. 6Indonesia sendiri baru mempunyai 2 yang didaftarkan, itu\npun belum dianggap sebagai hak paten. 7Ini bisa menjadi bumerang bagi perajin\ntempe di Indonesia untuk berhati-hati ketika memproduksi tempe.\n8Bisa jadi, […]. 9Bahkan, Jepang sudah mematenkan ragi jenis Rhizopus. 10Mereka\nmengeklaim yang menemukan ragi Rhizopus oligosporus terbaru adalah seorang\nJepang bernama T. Yokotsuka.\n(Diadaptasi dari https://www.kompasiana.com/)",
+    "soal": "Agar sesuai dengan konteks bacaan, pernyataan yang paling tepat untuk\nmelengkapi kalimat (8) adalah …",
+    "opsi": [
+      "mereka dituntut pemilik hak paten dari Jepang atau Amerika Serikat",
+      "para perajin tempe tidak bisa mendapatkan bahan baku",
+      "produksi mereka kalah dari Jepang dan Amerika Serikat dari segi kualitas dan higienis",
+      "Jepang dan Amerika tidak suka dengan produksi dalam negeri",
+      "hak paten yang dimiliki Indonesia akan berbenturan dengan Jepang dan Amerika Serikat"
+    ],
+    "jawaban_benar": "mereka dituntut pemilik hak paten dari Jepang atau Amerika Serikat",
+    "pembahasan": "A. Mereka dituntut pemilik hak paten dari Jepang atau Amerika Serikat —\nKalimat (8) merupakan akibat logis dari Kalimat (7). Jika hak paten dikuasai\nasing dan perajin tidak berhati-hati, maka ancaman utamanya adalah mereka bisa\nberhadapan dengan tuntutan hak paten dari pemegang hak paten di luar negeri\n(Jepang/Amerika Serikat) yang sudah mematenkan proses dan ragi tempe.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-009",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 3\nBacalah teks berikut untuk menjawab soal nomor 5 sampai dengan 9!\n1Tempe akhir-akhir ini menjadi bahan pembicaraan para tokoh nasional hingga\ngolongan akar rumput. 2Tempe bahkan dijadikan bahan kampanye dan counter\nkampanye itu sendiri. 3Sejatinya, tempe difermentasikan dengan kapang Rhizopus\nyang secara umum dikenal dengan ragi tempe. 4Tapi, makanan khas masyarakat\nIndonesia ini ternyata tidak dimiliki bangsa ini. 5Sebanyak 35 hak paten pembuatan\ndan produk yang berhubungan dengan tempe dimiliki Amerika Serikat dan 6 hak\npaten dimiliki Jepang. 6Indonesia sendiri baru mempunyai 2 yang didaftarkan, itu\npun belum dianggap sebagai hak paten. 7Ini bisa menjadi bumerang bagi perajin\ntempe di Indonesia untuk berhati-hati ketika memproduksi tempe.\n8Bisa jadi, […]. 9Bahkan, Jepang sudah mematenkan ragi jenis Rhizopus. 10Mereka\nmengeklaim yang menemukan ragi Rhizopus oligosporus terbaru adalah seorang\nJepang bernama T. Yokotsuka.\n(Diadaptasi dari https://www.kompasiana.com/)",
+    "soal": "Kata yang paling tepat menggantikan frasa akar rumput dalam kalimat (1)\nadalah …",
+    "opsi": [
+      "masyarakat lemah",
+      "orang miskin",
+      "rakyat kecil",
+      "orang awam",
+      "mayoritas"
+    ],
+    "jawaban_benar": "rakyat kecil",
+    "pembahasan": "C. Rakyat Kecil — Frasa akar rumput mengacu pada masyarakat umum lapisan\nbawah yang bukan berasal dari kalangan elite atau pemegang kekuasaan.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-010",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 3\nBacalah teks berikut untuk menjawab soal nomor 5 sampai dengan 9!\n1Tempe akhir-akhir ini menjadi bahan pembicaraan para tokoh nasional hingga\ngolongan akar rumput. 2Tempe bahkan dijadikan bahan kampanye dan counter\nkampanye itu sendiri. 3Sejatinya, tempe difermentasikan dengan kapang Rhizopus\nyang secara umum dikenal dengan ragi tempe. 4Tapi, makanan khas masyarakat\nIndonesia ini ternyata tidak dimiliki bangsa ini. 5Sebanyak 35 hak paten pembuatan\ndan produk yang berhubungan dengan tempe dimiliki Amerika Serikat dan 6 hak\npaten dimiliki Jepang. 6Indonesia sendiri baru mempunyai 2 yang didaftarkan, itu\npun belum dianggap sebagai hak paten. 7Ini bisa menjadi bumerang bagi perajin\ntempe di Indonesia untuk berhati-hati ketika memproduksi tempe.\n8Bisa jadi, […]. 9Bahkan, Jepang sudah mematenkan ragi jenis Rhizopus. 10Mereka\nmengeklaim yang menemukan ragi Rhizopus oligosporus terbaru adalah seorang\nJepang bernama T. Yokotsuka.\n(Diadaptasi dari https://www.kompasiana.com/)",
+    "soal": "Perhatikan kalimat berikut!\n(1) Paragraf eksposisi tidak memiliki kemampuan mengubah pola pikir, pilihan\ndan pendapat pembaca.\n(2) Ciri khas dari paragraf eksposisi adalah sifat penjelasan yang objektif.\n(3) Selain itu, sifat objektif dan kredibel digunakan dalam penyusunan paragraf\neksposisi harus netral dan berisi fakta yang bisa dibuktikan.\n(4) Jenis paragraf ini juga tidak memberi pengaruh apa pun kepada pembaca.\n(5) Penjelasan yang ada di dalam jenis paragraf ini sesuai dengan data yang\ndihimpun di lapangan.\nJika kalimat tersebut disusun menjadi paragraf, urutan kalimat yang tepat\nadalah …",
+    "opsi": [
+      "2-5-3-1-4",
+      "2-3-1-5-4",
+      "2-5-1-4-3",
+      "2-1-3-5-4",
+      "2-4-5-3-1"
+    ],
+    "jawaban_benar": "2-5-3-1-4",
+    "pembahasan": "A. (2-5-3-1-4) — Trik: Semua opsi ABCDE diawali dengan angka 2, maka kalimat\n(2) pasti kalimat pertamanya. Setelah kalimat pertama, lihat angka kedua pada\nsetiap pilihan, pasangan 2-5 muncul dua kali (di opsi A dan C). Kemudian cari\nkata transisi (selain itu, bahkan, namun, dll) yang mana berada di kalimat (3)\ndan tidak mungkin diletakkan di awal kalimat. Selanjutnya cari kata rujukan\n(juga, paragraf ini, kegiatan tersebut, dll) seperti di kalimat (4) “Jenis paragraf ini\njuga…”. Kata juga menandakan bahwa kalimat ini adalah penjelasan tambahan\ndari kalimat sebelumnya, pada opsi ABD juga kalimat (4) muncul di susunan\nterakhir.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-011",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 4\nBacalah teks berikut untuk menjawab soal nomor 11 sampai dengan 14!\n1Kalangan milenial dan generasi Z memiliki sikap keterbukaan yang tinggi\nterhadap informasi ataupun hal-hal baru dan sedang trend yang belum mereka\nketahui. 2Dua kelompok ini juga memiliki rasa penasaran terhadap topik terkait\nsains dan teknologi. 3Hal tersebut merupakan salah satu hasil penelitian budaya\nilmiah di kalangan milenial dan generasi Z yang menjadi rekomendasi Badan Riset\ndan Inovasi Nasional (BRIN). 4Menurut Kepala BRIN menyampaikan, tema riset ini\nberawal dari pembahasan mengenai disrupsi pada milenial dan generasi Z yang di\ndalamnya mencakup sikap ataupun persepsi terhadap teknologi dan inovasi. 5[…],\nriset ini sekaligus mengonstruksi situasi budaya ilmiah pada milenial dan generasi Z\nyang selama ini belum pernah dilakukan. 6Penelitian yang dilakukan ini melibatkan\n1.038 responden dengan kriteria usia 18 – 43 tahun dan pendidikan minimal sekolah\nmenengah atas (SMA).\n(Diadaptasi dari https://www.kompas.id/)",
+    "soal": "Kalimat manakah yang isinya sama dengan kalimat (3)?",
+    "opsi": [
+      "Hal tersebut adalah salah satu hasil penelitian budaya ilmiah yang direkomendasikan oleh Badan Riset dan Inovasi Nasional (BRIN) di kalangan milenial dan generasi Z.",
+      "Hal tersebut merupakan salah satu hasil penelitian budaya ilmiah di kalangan milenial dan generasi Z yang direkomendasikan Badan Riset dan Inovasi Nasional (BRIN).",
+      "Hal tersebut yang merupakan salah satu hasil penelitian budaya ilmiah di kalangan milenial dan generasi Z direkomendasikan oleh Badan Riset dan Inovasi Nasional (BRIN).",
+      "Badan Riset dan Inovasi Nasional (BRIN) merekomendasikan hal tersebut yang merupakan salah satu hasil penelitian budaya ilmiah di kalangan milenial dan generasi Z.",
+      "Badan Riset dan Inovasi Nasional (BRIN) diberi rekomendasi salah satu dari hal tersebut yang merupakan salah satu hasil penelitian budaya ilmiah di kalangan milenial dan generasi Z."
+    ],
+    "jawaban_benar": "Hal tersebut merupakan salah satu hasil penelitian budaya ilmiah di kalangan milenial dan generasi Z yang direkomendasikan Badan Riset dan Inovasi Nasional (BRIN).",
+    "pembahasan": "B. Hal tersebut merupakan salah satu hasil penelitian budaya ilmiah di\nkalangan milenial dan generasi Z yang direkomendasikan Badan Riset dan\nInovasi Nasional (BRIN) — Klausa “yang menjadi rekomendasi BRIN” bermakna\npasif sama dengan “yang direkomendasikan BRIN”. Opsi B juga mempertahankan\nmakna dan hubungan antarkata dalam kalimat asli.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-012",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
     "tipe": "isian_singkat",
-    "teks_stimulus": "Perhatikan kalimat: 'Buku catatan praktikum itu diletakkan diatas meja laboratorium oleh Dinda.'",
-    "soal": "Tuliskan perbaikan penulisan kata yang salah pada kalimat di atas.",
+    "teks_stimulus": "Teks 4\nBacalah teks berikut untuk menjawab soal nomor 11 sampai dengan 14!\n1Kalangan milenial dan generasi Z memiliki sikap keterbukaan yang tinggi\nterhadap informasi ataupun hal-hal baru dan sedang trend yang belum mereka\nketahui. 2Dua kelompok ini juga memiliki rasa penasaran terhadap topik terkait\nsains dan teknologi. 3Hal tersebut merupakan salah satu hasil penelitian budaya\nilmiah di kalangan milenial dan generasi Z yang menjadi rekomendasi Badan Riset\ndan Inovasi Nasional (BRIN). 4Menurut Kepala BRIN menyampaikan, tema riset ini\nberawal dari pembahasan mengenai disrupsi pada milenial dan generasi Z yang di\ndalamnya mencakup sikap ataupun persepsi terhadap teknologi dan inovasi. 5[…],\nriset ini sekaligus mengonstruksi situasi budaya ilmiah pada milenial dan generasi Z\nyang selama ini belum pernah dilakukan. 6Penelitian yang dilakukan ini melibatkan\n1.038 responden dengan kriteria usia 18 – 43 tahun dan pendidikan minimal sekolah\nmenengah atas (SMA).\n(Diadaptasi dari https://www.kompas.id/)",
+    "soal": "Penulisan kata bercetak tebal yang salah pada teks tersebut terdapat pada\nkalimat nomor .",
     "opsi": [],
-    "jawaban_benar": "di atas",
-    "pembahasan": "'Di' sebagai kata depan (preposisi) yang menunjukkan tempat atau posisi harus ditulis terpisah dari kata yang mengikutinya: 'di atas'. Berbeda dengan 'diletakkan' yang merupakan awalan verba pasif sehingga ditulis serangkai.",
-    "tingkat": "mudah",
-    "contoh": true
-  },
-  {
-    "id": "pbm-drive-to1403-49",
-    "subtest": "pemahaman_bacaan_menulis",
-    "topik": "Rujukan Kata",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "(6) Bahkan, K-Drama yang diproduksi di Korea dan menyebar di berbagai negara menjadi bagian diskursus penting yang menjadi identitas negara tersebut. (7) Hal ini juga menjadi jalan sebagai diplomasi lunak ke berbagai negara dan secara tidak langsung menerima produk-produk dari Korea tanpa ada resistensi.",
-    "soal": "Kata 'ini' pada kalimat (7) merujuk pada...",
-    "opsi": [
-      "K-Drama yang menyebar di berbagai negara.",
-      "bagian diskursus penting sebagai identitas.",
-      "K-Drama yang diproduksi di Korea.",
-      "studi K-Drama yang semakin komersial.",
-      "K-Drama yang diproduksi sebagai identitas negara."
-    ],
-    "jawaban_benar": "K-Drama yang diproduksi sebagai identitas negara.",
-    "pembahasan": "Frasa 'Hal ini' pada kalimat (7) merujuk pada gagasan kalimat (6) sebelumnya, yakni fenomena K-Drama yang diproduksi Korea dan menjadi identitas negara tersebut sehingga berperan sebagai diplomasi lunak.",
+    "jawaban_benar": "Nomor (1) trend",
+    "pembahasan": "Nomor (1) trend — Kata baku dari trend adalah tren.",
     "tingkat": "sedang"
   },
   {
-    "id": "pbm-drive-to1403-50",
+    "id": "kk-pema-main-013",
     "subtest": "pemahaman_bacaan_menulis",
-    "topik": "Penggabungan Kalimat & Konjungsi",
+    "topik": "Pemahaman Bacaan & Menulis",
     "tipe": "pilihan_ganda",
-    "teks_stimulus": "(9) Media sosial juga sangat memengaruhi budaya pop di Indonesia. (10) Budaya pop menjanjikan individualisme dalam kebebasan berkreasi hingga terkenal dan menjadi makroselebritas.",
-    "soal": "Kalimat manakah yang paling tepat sebagai penggabungan kalimat (9) dan (10)?",
+    "teks_stimulus": "Teks 4\nBacalah teks berikut untuk menjawab soal nomor 11 sampai dengan 14!\n1Kalangan milenial dan generasi Z memiliki sikap keterbukaan yang tinggi\nterhadap informasi ataupun hal-hal baru dan sedang trend yang belum mereka\nketahui. 2Dua kelompok ini juga memiliki rasa penasaran terhadap topik terkait\nsains dan teknologi. 3Hal tersebut merupakan salah satu hasil penelitian budaya\nilmiah di kalangan milenial dan generasi Z yang menjadi rekomendasi Badan Riset\ndan Inovasi Nasional (BRIN). 4Menurut Kepala BRIN menyampaikan, tema riset ini\nberawal dari pembahasan mengenai disrupsi pada milenial dan generasi Z yang di\ndalamnya mencakup sikap ataupun persepsi terhadap teknologi dan inovasi. 5[…],\nriset ini sekaligus mengonstruksi situasi budaya ilmiah pada milenial dan generasi Z\nyang selama ini belum pernah dilakukan. 6Penelitian yang dilakukan ini melibatkan\n1.038 responden dengan kriteria usia 18 – 43 tahun dan pendidikan minimal sekolah\nmenengah atas (SMA).\n(Diadaptasi dari https://www.kompas.id/)",
+    "soal": "Kata penghubung yang paling tepat untuk melengkapi kalimat (5) adalah …",
     "opsi": [
-      "Media sosial juga sangat memengaruhi budaya pop di Indonesia sehingga budaya pop menjanjikan individualisme dalam kebebasan berkreasi hingga terkenal dan menjadi makroselebritas.",
-      "Media sosial juga sangat memengaruhi budaya pop di Indonesia apabila budaya pop menjanjikan individualisme dalam kebebasan berkreasi hingga terkenal dan menjadi makroselebritas.",
-      "Media sosial juga sangat memengaruhi budaya pop di Indonesia karena budaya pop menjanjikan individualisme dalam kebebasan berkreasi hingga terkenal dan menjadi makroselebritas.",
-      "Budaya pop menjanjikan individualisme dalam kebebasan berkreasi hingga terkenal dan menjadi makroselebritas jadi media sosial juga sangat memengaruhi budaya pop di Indonesia.",
-      "Budaya pop menjanjikan individualisme dalam kebebasan berkreasi hingga terkenal dan menjadi makroselebritas karena itu media sosial juga sangat memengaruhi budaya pop di Indonesia."
+      "sebaliknya",
+      "oleh karena itu",
+      "dengan demikian",
+      "akan tetapi",
+      "bahkan"
     ],
-    "jawaban_benar": "Media sosial juga sangat memengaruhi budaya pop di Indonesia karena budaya pop menjanjikan individualisme dalam kebebasan berkreasi hingga terkenal dan menjadi makroselebritas.",
-    "pembahasan": "Hubungan antara pengaruh media sosial terhadap budaya pop (kalimat 9) dan daya tarik kebebasan berkreasi individu (kalimat 10) tepat dihubungkan secara kausal dengan konjungsi 'karena'.",
+    "jawaban_benar": "bahkan",
+    "pembahasan": "E. Bahkan — Kalimat (4) menjelaskan asal mula tema riset, Kalimat (5)\nmenambahkan informasi bahwa riset tersebut juga mengonstruksi situasi\nbudaya ilmiah yang sebelumnya belum pernah diteliti. Kata bahkan cocok\nkarena informasi pada kalimat (5) memperkuat penjelasan dari kalimat\nsebelumnya.",
     "tingkat": "sedang"
   },
   {
-    "id": "pbm-drive-to1403-51",
+    "id": "kk-pema-main-014",
     "subtest": "pemahaman_bacaan_menulis",
-    "topik": "Kesamaan Makna Kalimat",
+    "topik": "Pemahaman Bacaan & Menulis",
     "tipe": "pilihan_ganda",
-    "teks_stimulus": "Kalimat (5): Korean Drama (K-Drama), awalnya sekitar tahun 2000-an di Indonesia, dianggap hanya sebuah hiburan, tetapi kalau dilihat perkembangannya, ternyata studinya semakin komersial.",
-    "soal": "Kalimat yang semakna dengan kalimat (5) pada teks tersebut adalah...",
+    "teks_stimulus": "Teks 4\nBacalah teks berikut untuk menjawab soal nomor 11 sampai dengan 14!\n1Kalangan milenial dan generasi Z memiliki sikap keterbukaan yang tinggi\nterhadap informasi ataupun hal-hal baru dan sedang trend yang belum mereka\nketahui. 2Dua kelompok ini juga memiliki rasa penasaran terhadap topik terkait\nsains dan teknologi. 3Hal tersebut merupakan salah satu hasil penelitian budaya\nilmiah di kalangan milenial dan generasi Z yang menjadi rekomendasi Badan Riset\ndan Inovasi Nasional (BRIN). 4Menurut Kepala BRIN menyampaikan, tema riset ini\nberawal dari pembahasan mengenai disrupsi pada milenial dan generasi Z yang di\ndalamnya mencakup sikap ataupun persepsi terhadap teknologi dan inovasi. 5[…],\nriset ini sekaligus mengonstruksi situasi budaya ilmiah pada milenial dan generasi Z\nyang selama ini belum pernah dilakukan. 6Penelitian yang dilakukan ini melibatkan\n1.038 responden dengan kriteria usia 18 – 43 tahun dan pendidikan minimal sekolah\nmenengah atas (SMA).\n(Diadaptasi dari https://www.kompas.id/)",
+    "soal": "Kalimat manakah yang merupakan perbaikan kalimat (4)?",
     "opsi": [
-      "Korean Drama (K-Drama) dianggap sebuah hiburan saja, tetapi kalau dilihat perkembangannya, ternyata studinya semakin komersial di awal sekitar tahun 2000-an di Indonesia.",
-      "Pada awalnya, sekitar tahun 2000-an, Korean Drama (K-Drama) dianggap hanya sebuah hiburan oleh masyarakat Indonesia, tetapi dalam perkembangannya, studi mengenai K-Drama ternyata semakin komersial.",
-      "Korean Drama (K-Drama) dianggap hanya sebuah hiburan, tetapi kalau dilihat perkembangannya di awal sekitar tahun 2000-an di Indonesia, ternyata studinya semakin komersial.",
-      "Pada awal perkembangannya sekitar tahun 2000-an di Indonesia, Korean Drama (K-Drama) dianggap hanya sebuah hiburan, tetapi jika makin dilihat, ternyata studinya semakin komersial.",
-      "Korean Drama (K-Drama) dianggap hanya sebuah hiburan pada awal perkembangannya sekitar tahun 2000-an di Indonesia, tetapi ternyata studi komersial mengenai K-Drama ini semakin terlihat."
+      "Kepala BRIN menyampaikan tentang tema riset ini berawal dari pembahasan mengenai disrupsi pada milenial dan generasi Z yang di dalamnya mencakup sikap ataupun persepsi terhadap teknologi dan inovasi.",
+      "Kepala BRIN menyampaikan berkait tema riset ini berawal dari pembahasan mengenai disrupsi pada milenial dan generasi Z yang di dalamnya mencakup sikap ataupun persepsi terhadap teknologi dan inovasi.",
+      "Kepala BRIN menyampaikan bahwa tema riset ini berawal dari pembahasan mengenai disrupsi pada milenial dan generasi Z yang di dalamnya mencakup sikap ataupun persepsi terhadap teknologi dan inovasi.",
+      "Menurut Kepala BRIN menyampaikan bahwa tema riset ini berawal dari pembahasan mengenai disrupsi pada milenial dan generasi Z yang di dalamnya mencakup sikap ataupun persepsi terhadap teknologi dan inovasi.",
+      "Menurut Kepala BRIN menyampaikan tentang tema riset ini berawal dari pembahasan mengenai disrupsi pada milenial dan generasi Z yang di dalamnya mencakup sikap ataupun persepsi terhadap teknologi dan inovasi."
     ],
-    "jawaban_benar": "Pada awalnya, sekitar tahun 2000-an, Korean Drama (K-Drama) dianggap hanya sebuah hiburan oleh masyarakat Indonesia, tetapi dalam perkembangannya, studi mengenai K-Drama ternyata semakin komersial.",
-    "pembahasan": "Kalimat tersebut mempertahankan proposisi waktu ('awalnya sekitar tahun 2000-an'), tempat ('masyarakat Indonesia'), serta pertentangan ('dianggap hanya hiburan' vs 'dalam perkembangannya studi mengenai K-Drama semakin komersial') dengan struktur efektif.",
-    "tingkat": "mudah"
-  },
-  {
-    "id": "pbm-drive-to1403-52",
-    "subtest": "pemahaman_bacaan_menulis",
-    "topik": "Inti Bacaan",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "(1) Tumpeng merupakan hidangan khas Indonesia yang biasanya disajikan dengan meletakkan nasi berbentuk kerucut di bagian tengah kemudian dikelilingi lauk-pauk dan sayuran untuk merayakan hari spesial. (2) Namun, jika dipahami lebih jauh, tumpeng ternyata memiliki filosofi yang mendalam. ... (11) Secara garis besar, tumpeng merupakan wujud dari nilai toleransi dan kekaguman atas kebesaran Tuhan Yang Maha Esa.",
-    "soal": "Apa inti bacaan pada teks tersebut?",
-    "opsi": [
-      "Tumpeng adalah hidangan khas Indonesia yang menggambarkan kondisi geografis Indonesia yang dipenuhi gunung berapi.",
-      "Tumpeng merupakan hidangan khas Indonesia yang merupakan wujud dari toleransi dan kekaguman atas kebesaran Tuhan.",
-      "Tumpeng bermakna agar kita senantiasa keluar dengan sungguh-sungguh dan selalu memohon pertolongan pada Tuhan.",
-      "Tumpeng memiliki filosofi mendalam yang merupakan wujud dari nilai toleransi dan kekaguman atas kebesaran Tuhan.",
-      "Tumpeng sengaja dibentuk kerucut sebagai perwujudan gunung berapi tempat bersemayam para Hyang atau arwah leluhur."
-    ],
-    "jawaban_benar": "Tumpeng memiliki filosofi mendalam yang merupakan wujud dari nilai toleransi dan kekaguman atas kebesaran Tuhan.",
-    "pembahasan": "Inti bacaan merangkum gagasan pokok paragraf pertama (kalimat 2: tumpeng memiliki filosofi mendalam) dan kesimpulan paragraf kedua (kalimat 11: wujud nilai toleransi dan kekaguman atas kebesaran Tuhan).",
-    "tingkat": "mudah"
-  },
-  {
-    "id": "pbm-drive-to1403-53",
-    "subtest": "pemahaman_bacaan_menulis",
-    "topik": "Diksi & Sinonim",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "Namun, jika dipahami lebih jauh, tumpeng ternyata memiliki filosofi yang mendalam.",
-    "soal": "Kata yang paling tepat menggantikan kata 'filosofi' dalam kalimat (2) adalah...",
-    "opsi": [
-      "definisi.",
-      "hakikat.",
-      "konsep.",
-      "batasan.",
-      "makna."
-    ],
-    "jawaban_benar": "makna.",
-    "pembahasan": "Dalam konteks kalimat bahwa tumpeng melambangkan nilai-nilai dan pesan kehidupan yang mendalam, kata yang paling tepat menggantikan 'filosofi' adalah 'makna'.",
-    "tingkat": "mudah"
-  },
-  {
-    "id": "pbm-drive-to1403-54",
-    "subtest": "pemahaman_bacaan_menulis",
-    "topik": "Koherensi Paragraf",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "(8) Kerucut nasi yang menjulang tinggi berkembang menjadi lambang dari keagungan Tuhan Sang Maha Pencipta. (9) Lauk-pauk dan sayuran di sekeliling nasi menjadi simbol isi alam.",
-    "soal": "Kalimat 'Selain itu, warna putih pada nasi tumpeng melambangkan kesucian, sedangkan kuning melambangkan kekayaan dan moral yang luhur.' paling tepat ditempatkan setelah kalimat...",
-    "opsi": [
-      "(11).",
-      "(10).",
-      "(9).",
-      "(8).",
-      "(7)."
-    ],
-    "jawaban_benar": "(8).",
-    "pembahasan": "Kalimat (8) membahas simbol dari kerucut nasi, sementara kalimat (9) berpindah membahas lauk-pauk dan sayuran. Penjelasan tentang warna nasi paling koheren ditempatkan tepat setelah kalimat (8).",
-    "tingkat": "mudah"
-  },
-  {
-    "id": "pbm-drive-to1403-55",
-    "subtest": "pemahaman_bacaan_menulis",
-    "topik": "Kepaduan Paragraf",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "(7) Ruit memulai pekerjaannya pada 1984 sewaktu operasi katarak masih dilakukan dengan mengangkat seluruh katarak yang keruh dan memberikan pasien kacamata tebal. (8) Katarak adalah gangguan penglihatan yang diakibatkan munculnya selaput putih yang menutupi lensa mata. (9) Dia menemukan bahwa kebanyakan orang tidak akan memakai kacamata itu dan operasi tersebut bisa menimbulkan komplikasi parah. (10) Ia kemudian yang memelopori teknik sederhana dengan menghilangkan katarak tanpa jahitan...",
-    "soal": "Kalimat yang tidak berkaitan dengan gagasan utama bacaan adalah...",
-    "opsi": [
-      "(6).",
-      "(7).",
-      "(8).",
-      "(9).",
-      "(10)."
-    ],
-    "jawaban_benar": "(8).",
-    "pembahasan": "Gagasan utama teks adalah kiprah dan inovasi operasi katarak oleh dr. Sanduk Ruit. Kalimat (8) berisi definisi umum penyakit katarak yang memutus alur cerita antara kalimat (7) dan (9).",
-    "tingkat": "mudah"
-  },
-  {
-    "id": "pbm-drive-to1403-56",
-    "subtest": "pemahaman_bacaan_menulis",
-    "topik": "Kehematan Kalimat",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "Kalimat (7): Ruit memulai pekerjaannya pada 1984 sewaktu operasi katarak masih dilakukan dengan mengangkat seluruh katarak yang keruh dan memberikan pasien kacamata tebal.",
-    "soal": "Kata yang dapat dihilangkan tanpa mengubah makna secara keseluruhan pada kalimat (7) adalah...",
-    "opsi": [
-      "pada.",
-      "masih.",
-      "dengan.",
-      "yang.",
-      "pasien."
-    ],
-    "jawaban_benar": "yang.",
-    "pembahasan": "Menghilangkan kata penghubung 'yang' pada frasa 'katarak yang keruh' menjadi 'katarak keruh' tetap mempertahankan makna keseluruhan kalimat.",
+    "jawaban_benar": "Kepala BRIN menyampaikan bahwa tema riset ini berawal dari pembahasan mengenai disrupsi pada milenial dan generasi Z yang di dalamnya mencakup sikap ataupun persepsi terhadap teknologi dan inovasi.",
+    "pembahasan": "C. Kepala BRIN menyampaikan bahwa tema riset ini berawal dari pembahasan\nmengenai disrupsi pada milenial dan generasi Z yang di dalamnya\nmencakup sikap ataupun persepsi terhadap teknologi dan inovasi — Kalimat\n(4) tidak efektif karena menggunakan kata menurut dan menyampaikan\nsecara bersamaan. Perbaikannya adalah menghilangkan kata menurut dan\nmenambahkan kata bahwa setelah menyampaikan.",
     "tingkat": "sedang"
   },
   {
-    "id": "pbm-drive-to1403-57",
+    "id": "kk-pema-main-015",
     "subtest": "pemahaman_bacaan_menulis",
-    "topik": "Kalimat Efektif",
+    "topik": "Pemahaman Bacaan & Menulis",
     "tipe": "pilihan_ganda",
-    "teks_stimulus": "Kalimat (10): Ia kemudian yang memelopori teknik sederhana dengan menghilangkan katarak tanpa jahitan, tetapi melalui sayatan kecil dan menggantinya dengan lensa buatan berbiaya rendah.",
-    "soal": "Kalimat (10) perlu disempurnakan dengan cara...",
+    "teks_stimulus": "Teks 5\nBacalah teks berikut untuk menjawab soal nomor 15 sampai dengan 19!\n1Sejak digulirkan pertama kali pada Februari 2025, Program Makan Bergizi\nGratis (salah satu program yang dibilang1 cukup mentereng dan program utama\npemerintah) menjadi salah satu sorotan publik. 2Saat berpidato di Pertemuan\nTahunan World Economic Forum (WEF) pada 22 Februari 2026 di Davos, Swiss,\nPresiden Prabowo Subianto menargetkan 82,9 juta makanan per hari tahun ini.\n3Program ini menyasar kepada2 banyak kalangan, seperti 1) para pelajar, 2) kelompok\nibu hamil dan menyusui, dan 3) kalangan lanjut usia yang digunakan guna\nmemenuhi kebutuhan gizinya. 4Program MBG diselenggarakan3 oleh Badan Gizi\nNasional (lembaga yang dibentuk berdasarkan Peraturan Presiden No. 83 Tahun 2024\ntentang Badan Gizi Nasional). 4BGN dibentuk oleh Presiden untuk melaksanakan\ntugas pemenuhan gizi nasional. 5Alokasi anggaran untuk mendukung Program MBG\nsangat besar. 6Dalam keterangan pers yang dirilis4 pada 30 Maret 2026, Kepala BGN,\nDadan Hindayana, mengatakan bahwa alokasi anggaran pendapatan dan belanja5\nnegara (APBN) yang dikelola BGN senilai Rp268 triliun.\n6Program MBG yang telah berjalan selama setahun memperoleh respons positif\ndari publik. 7Hal ini tecermin dari temuan yang menyatakan kepuasannya dengan\nperbandingan 70% puas dan 30% tidak puas. 8[…], kendati kepuasan publik terhadap\nProgram MBG cukup tinggi, survei Indikator Politik Indonesia menunjukkan\nketidakpercayaan publik terhadap praktik tata kelola anggaran Program MBG juga\ncukup besar. 9Sebanyak 61% responden tidak memercayai tata kelola anggaran MBG\nkarena adanya indikasi praktik korupsi.\n(Diadaptasi dari https://kabar24.bisnis.com/)",
+    "soal": "Apa informasi utama kalimat (9)?",
     "opsi": [
-      "menghilangkan kata yang.",
-      "menghilangkan kemudian.",
-      "menghilangkan kata dengan.",
-      "menambahkan yang sebelum kecil.",
-      "mengganti dan menjadi kata atau."
+      "Sebanyak 61% responden tidak memercayai tata kelola anggaran MBG.",
+      "Tata kelola anggaran MBG tidak dipercaya karena adanya indikasi praktik korupsi.",
+      "Responden tidak memercayai MBG karena indikasi praktik korupsi.",
+      "Sebanyak 61% responden tidak memercayai MBG karena adanya indikasi praktik korupsi.",
+      "Responden tidak memercayai tata kelola anggaran MBG terindikasi praktik korupsi."
     ],
-    "jawaban_benar": "menghilangkan kata yang.",
-    "pembahasan": "Kata 'yang' setelah 'Ia kemudian' membuat kalimat kehilangan predikat utama (semua verba masuk ke dalam klausa perluasan subjek). Menghilangkan 'yang' menjadikan 'memelopori' sebagai predikat aktif yang jelas.",
-    "tingkat": "mudah"
-  },
-  {
-    "id": "pbm-drive-to1403-58",
-    "subtest": "pemahaman_bacaan_menulis",
-    "topik": "Tanda Baca",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "(1) Deputi Bidang Koordinasi Ekonomi Makro dan Keuangan Kemenko Perekonomian, Iskandar Simorangkir, mengungkap rencana subsidi e-commerce... (6) Menteri Pariwisata dan Ekonomi Kreatif (Menparekraf), Sandiaga Uno pun sempat memastikan aturan subsidi ongkir akan terbit dua pekan sebelum Lebaran...",
-    "soal": "Kalimat yang memiliki kesalahan tanda baca adalah...",
-    "opsi": [
-      "kalimat (1).",
-      "kalimat (5).",
-      "kalimat (6).",
-      "kalimat (11).",
-      "kalimat (12)."
-    ],
-    "jawaban_benar": "kalimat (6).",
-    "pembahasan": "Pada kalimat (6), aposisi/keterangan jabatan 'Menteri Pariwisata dan Ekonomi Kreatif (Menparekraf)' tidak memerlukan tanda koma tunggal sebelum nama pejabat jika tidak diapit dua koma (atau seharusnya tanpa koma).",
+    "jawaban_benar": "Sebanyak 61% responden tidak memercayai tata kelola anggaran MBG.",
+    "pembahasan": "A. Sebanyak 61% responden tidak memercayai tata kelola anggaran MBG —\nInformasi utama cukup berisi Subjek, Predikat, Objek. Subjek: Sebanyak 61%\nresponden. Predikat: tidak memercayai. Objek: tata kelola anggaran MBG.",
     "tingkat": "sedang"
   },
   {
-    "id": "pbm-drive-to1403-59",
+    "id": "kk-pema-main-016",
     "subtest": "pemahaman_bacaan_menulis",
-    "topik": "Konjungsi Antarkalimat",
+    "topik": "Pemahaman Bacaan & Menulis",
     "tipe": "pilihan_ganda",
-    "teks_stimulus": "(1) Deputi Bidang Koordinasi Ekonomi Makro dan Keuangan Kemenko Perekonomian, Iskandar Simorangkir, mengungkap rencana subsidi e-commerce dari pemerintah tetap berjalan. (2) ..., dia menuturkan bahwa pihak Kementerian Perdagangan yang akan memberikan rincian lebih lanjut soal ini.",
-    "soal": "Kata sambung yang paling tepat melengkapi kalimat (2) adalah...",
+    "teks_stimulus": "Teks 5\nBacalah teks berikut untuk menjawab soal nomor 15 sampai dengan 19!\n1Sejak digulirkan pertama kali pada Februari 2025, Program Makan Bergizi\nGratis (salah satu program yang dibilang1 cukup mentereng dan program utama\npemerintah) menjadi salah satu sorotan publik. 2Saat berpidato di Pertemuan\nTahunan World Economic Forum (WEF) pada 22 Februari 2026 di Davos, Swiss,\nPresiden Prabowo Subianto menargetkan 82,9 juta makanan per hari tahun ini.\n3Program ini menyasar kepada2 banyak kalangan, seperti 1) para pelajar, 2) kelompok\nibu hamil dan menyusui, dan 3) kalangan lanjut usia yang digunakan guna\nmemenuhi kebutuhan gizinya. 4Program MBG diselenggarakan3 oleh Badan Gizi\nNasional (lembaga yang dibentuk berdasarkan Peraturan Presiden No. 83 Tahun 2024\ntentang Badan Gizi Nasional). 4BGN dibentuk oleh Presiden untuk melaksanakan\ntugas pemenuhan gizi nasional. 5Alokasi anggaran untuk mendukung Program MBG\nsangat besar. 6Dalam keterangan pers yang dirilis4 pada 30 Maret 2026, Kepala BGN,\nDadan Hindayana, mengatakan bahwa alokasi anggaran pendapatan dan belanja5\nnegara (APBN) yang dikelola BGN senilai Rp268 triliun.\n6Program MBG yang telah berjalan selama setahun memperoleh respons positif\ndari publik. 7Hal ini tecermin dari temuan yang menyatakan kepuasannya dengan\nperbandingan 70% puas dan 30% tidak puas. 8[…], kendati kepuasan publik terhadap\nProgram MBG cukup tinggi, survei Indikator Politik Indonesia menunjukkan\nketidakpercayaan publik terhadap praktik tata kelola anggaran Program MBG juga\ncukup besar. 9Sebanyak 61% responden tidak memercayai tata kelola anggaran MBG\nkarena adanya indikasi praktik korupsi.\n(Diadaptasi dari https://kabar24.bisnis.com/)",
+    "soal": "Kalimat berikut perlu dimasukkan dalam bacaan tersebut.\nIni yang harus menjadi catatan kritis bahwa program ini harus terus dievaluasi\nsehingga tidak terjadi dampak terhadap stabilitas ekonomi dan sosial-politik.\nKalimat tersebut paling tepat ditempatkan setelah kalimat nomor …",
     "opsi": [
-      "Jadi.",
-      "Bahkan.",
-      "Oleh karena itu.",
-      "Dengan demikian.",
-      "Meskipun demikian."
+      "(5)",
+      "(6)",
+      "(7)",
+      "(8)",
+      "(9)"
     ],
-    "jawaban_benar": "Meskipun demikian.",
-    "pembahasan": "Kalimat (1) menjelaskan bahwa program tetap berjalan dari Kemenko Perekonomian, sedangkan kalimat (2) memberi keterangan kontras ringan bahwa rincian teknisnya berada di pihak Kementerian Perdagangan, sehingga tepat memakai 'Meskipun demikian'.",
+    "jawaban_benar": "(9)",
+    "pembahasan": "E. (9) — Kalimat ini paling tepat ditempatkan setelah kalimat (9), karena kalimat\n(9) menjelaskan adanya ketidakpercayaan publik terhadap tata kelola anggaran\nMBG dengan indikasi korupsi. Setelah masalah tersebut dijelaskan, kalimat\ntambahan tadi dapat menjadi penegasan mengenai pentingnya evaluasi program\nMBG.",
     "tingkat": "sedang"
   },
   {
-    "id": "pbm-drive-to1403-60",
+    "id": "kk-pema-main-017",
     "subtest": "pemahaman_bacaan_menulis",
-    "topik": "Simpulan Teks",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "Pemerintah memastikan rencana subsidi ongkir belanja daring tetap berjalan dengan anggaran Rp500 miliar untuk mengompensasi larangan mudik dan meringankan beban ongkos kirim produk sektor ekonomi kreatif.",
-    "soal": "Simpulan yang tepat atas teks tersebut adalah...",
-    "opsi": [
-      "Rencana subsidi ongkir dari pemerintah bagi e-commerce akan diterbitkan dua minggu sebelum Lebaran.",
-      "Pemerintah menyiapkan Rp500 miliar untuk subsidi ongkos kirim belanja secara daring untuk meringankan beban ekonomi masyarakat.",
-      "Subsidi ongkir sebesar Rp500 miliar dari pemerintah akan tetap berjalan untuk mendukung program di rumah saja.",
-      "Rencana subsidi ongkir e-commerce pemerintah tetap berjalan dan diharapkan dapat mengurangi beban sektor ekonomi kreatif.",
-      "Rencana subsidi ongkos kirim untuk belanja secara daring pada e-commerce tetap berjalan demi berlangsungnya hari belanja online."
-    ],
-    "jawaban_benar": "Rencana subsidi ongkir e-commerce pemerintah tetap berjalan dan diharapkan dapat mengurangi beban sektor ekonomi kreatif.",
-    "pembahasan": "Simpulan mencakup gagasan utama paragraf 1 (rencana subsidi ongkir tetap berjalan) dan penegasan tujuan pada paragraf 2 (mengurangi beban ongkir sektor ekonomi kreatif).",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "isian_singkat",
+    "teks_stimulus": "Teks 5\nBacalah teks berikut untuk menjawab soal nomor 15 sampai dengan 19!\n1Sejak digulirkan pertama kali pada Februari 2025, Program Makan Bergizi\nGratis (salah satu program yang dibilang1 cukup mentereng dan program utama\npemerintah) menjadi salah satu sorotan publik. 2Saat berpidato di Pertemuan\nTahunan World Economic Forum (WEF) pada 22 Februari 2026 di Davos, Swiss,\nPresiden Prabowo Subianto menargetkan 82,9 juta makanan per hari tahun ini.\n3Program ini menyasar kepada2 banyak kalangan, seperti 1) para pelajar, 2) kelompok\nibu hamil dan menyusui, dan 3) kalangan lanjut usia yang digunakan guna\nmemenuhi kebutuhan gizinya. 4Program MBG diselenggarakan3 oleh Badan Gizi\nNasional (lembaga yang dibentuk berdasarkan Peraturan Presiden No. 83 Tahun 2024\ntentang Badan Gizi Nasional). 4BGN dibentuk oleh Presiden untuk melaksanakan\ntugas pemenuhan gizi nasional. 5Alokasi anggaran untuk mendukung Program MBG\nsangat besar. 6Dalam keterangan pers yang dirilis4 pada 30 Maret 2026, Kepala BGN,\nDadan Hindayana, mengatakan bahwa alokasi anggaran pendapatan dan belanja5\nnegara (APBN) yang dikelola BGN senilai Rp268 triliun.\n6Program MBG yang telah berjalan selama setahun memperoleh respons positif\ndari publik. 7Hal ini tecermin dari temuan yang menyatakan kepuasannya dengan\nperbandingan 70% puas dan 30% tidak puas. 8[…], kendati kepuasan publik terhadap\nProgram MBG cukup tinggi, survei Indikator Politik Indonesia menunjukkan\nketidakpercayaan publik terhadap praktik tata kelola anggaran Program MBG juga\ncukup besar. 9Sebanyak 61% responden tidak memercayai tata kelola anggaran MBG\nkarena adanya indikasi praktik korupsi.\n(Diadaptasi dari https://kabar24.bisnis.com/)",
+    "soal": "Penggunaan tanda kurung yang salah terdapat pada kalimat nomor .",
+    "opsi": [],
+    "jawaban_benar": "Nomor (1)",
+    "pembahasan": "Nomor (1) — Penggunaan tanda kurung (salah satu program yang dibilang cukup\nmentereng dan program utama pemerintah) merusak struktur utama kalimat\ndan tidak sesuai kaidah fungsi tanda kurung, seharusnya menggunakan tanda\nhubung/koma.",
     "tingkat": "sedang"
   },
   {
-    "id": "pbm-drive-to1403-61",
+    "id": "kk-pema-main-018",
     "subtest": "pemahaman_bacaan_menulis",
-    "topik": "Kata Baku",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "(2) Intensitas hujan membuat sungai meluap. (3) Tim kebencanaan JQR... (4) pendistribusian dukungan logistik... (5) warga yang peduli. (6) Hal ini membuat akselerasi respon lebih cepat bagi laporan yang bersifat darurat di lapangan.",
-    "soal": "Penulisan kata bercetak tebal pada teks tersebut yang tidak baku terdapat pada kalimat...",
-    "opsi": [
-      "(2).",
-      "(3).",
-      "(4).",
-      "(5).",
-      "(6)."
-    ],
-    "jawaban_benar": "(6).",
-    "pembahasan": "Pada kalimat (6) tertulis kata 'respon', padahal bentuk baku menurut KBBI adalah 'respons' (berakhiran huruf s).",
-    "tingkat": "mudah"
-  },
-  {
-    "id": "pbm-drive-to1403-62",
-    "subtest": "pemahaman_bacaan_menulis",
-    "topik": "Perluasan Kalimat & Kepaduan",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "(1) Selama sepekan, terhitung dari 7-14 Februari 2021, Jabar Quick Response (JQR) menanggapi kejadian banjir di empat kota dan kabupaten yang ada di Jawa Barat. (2) Intensitas hujan membuat sungai meluap.",
-    "soal": "Kalimat manakah yang paling tepat sebagai perluasan kalimat (2) agar padu dengan kalimat yang lain?",
-    "opsi": [
-      "Akan tetapi, intensitas hujan yang membuat sungai-sungai besar meluap ternyata berakibat pada terendamnya permukiman warga di sekitar lokasi sungai.",
-      "Sungai-sungai yang meluap disebabkan oleh intensitas hujan yang tinggi dan berakibat juga pada terendamnya permukiman warga di sekitar lokasi sungai.",
-      "Intensitas hujan yang tinggi beberapa hari terakhir membuat sungai-sungai besar di kota/kabupaten tersebut meluap dan merendam pemukiman warga di sekitar lokasi sungai.",
-      "Meskipun demikian, intensitas hujan beberapa hari terakhir yang membuat sungai-sungai besar di Indonesia menjadi meluap dan merendam permukiman warga di sekitar sungai.",
-      "Intensitas hujan beberapa hari terakhir yang menjadikan sungai-sungai meluap merendam permukiman warga di sekitar lokasi banjir."
-    ],
-    "jawaban_benar": "Intensitas hujan yang tinggi beberapa hari terakhir membuat sungai-sungai besar di kota/kabupaten tersebut meluap dan merendam pemukiman warga di sekitar lokasi sungai.",
-    "pembahasan": "Perluasan ini mempertahankan subjek awal ('Intensitas hujan...'), mengacu kembali ke 'kota/kabupaten tersebut' pada kalimat (1), serta menjelaskan akibat banjir secara langsung tanpa konjungsi pertentangan yang keliru.",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "isian_singkat",
+    "teks_stimulus": "Teks 5\nBacalah teks berikut untuk menjawab soal nomor 15 sampai dengan 19!\n1Sejak digulirkan pertama kali pada Februari 2025, Program Makan Bergizi\nGratis (salah satu program yang dibilang1 cukup mentereng dan program utama\npemerintah) menjadi salah satu sorotan publik. 2Saat berpidato di Pertemuan\nTahunan World Economic Forum (WEF) pada 22 Februari 2026 di Davos, Swiss,\nPresiden Prabowo Subianto menargetkan 82,9 juta makanan per hari tahun ini.\n3Program ini menyasar kepada2 banyak kalangan, seperti 1) para pelajar, 2) kelompok\nibu hamil dan menyusui, dan 3) kalangan lanjut usia yang digunakan guna\nmemenuhi kebutuhan gizinya. 4Program MBG diselenggarakan3 oleh Badan Gizi\nNasional (lembaga yang dibentuk berdasarkan Peraturan Presiden No. 83 Tahun 2024\ntentang Badan Gizi Nasional). 4BGN dibentuk oleh Presiden untuk melaksanakan\ntugas pemenuhan gizi nasional. 5Alokasi anggaran untuk mendukung Program MBG\nsangat besar. 6Dalam keterangan pers yang dirilis4 pada 30 Maret 2026, Kepala BGN,\nDadan Hindayana, mengatakan bahwa alokasi anggaran pendapatan dan belanja5\nnegara (APBN) yang dikelola BGN senilai Rp268 triliun.\n6Program MBG yang telah berjalan selama setahun memperoleh respons positif\ndari publik. 7Hal ini tecermin dari temuan yang menyatakan kepuasannya dengan\nperbandingan 70% puas dan 30% tidak puas. 8[…], kendati kepuasan publik terhadap\nProgram MBG cukup tinggi, survei Indikator Politik Indonesia menunjukkan\nketidakpercayaan publik terhadap praktik tata kelola anggaran Program MBG juga\ncukup besar. 9Sebanyak 61% responden tidak memercayai tata kelola anggaran MBG\nkarena adanya indikasi praktik korupsi.\n(Diadaptasi dari https://kabar24.bisnis.com/)",
+    "soal": "Penggunaan kata bercetak tebal yang tidak tepat terdapat pada kata\nnomor .",
+    "opsi": [],
+    "jawaban_benar": "Kepada (Kalimat 3)",
+    "pembahasan": "Kepada (Kalimat 3) — Karena kata menyasar sudah langsung diikuti objek\nsehingga tidak perlu menggunakan kata kepada.",
     "tingkat": "sedang"
   },
   {
-    "id": "pbm-drive-to1403-63",
+    "id": "kk-pema-main-019",
     "subtest": "pemahaman_bacaan_menulis",
-    "topik": "Urutan Kalimat Paragraf",
+    "topik": "Pemahaman Bacaan & Menulis",
     "tipe": "pilihan_ganda",
-    "teks_stimulus": "(7) Menurut Fayzal, beberapa tantangan di lapangan adalah warga enggan meninggalkan rumah saat dievakuasi. (8) Selain membantu proses evakuasi, tim JQR turut mendistribusikan bantuan. (9) Banyak warga yang tidak memahami tujuan evakuasi. (10) Bantuan berasal dari berbagai lembaga mitra. (11) Tentu saja itu menjadi tantangan berkomunikasi agar warga mau dievakuasi. (12) Berbagai bantuan seperti sembako dan alat kebersihan didistribusikan.",
-    "soal": "Urutan kalimat acak yang tepat untuk paragraf 2 teks tersebut adalah...",
+    "teks_stimulus": "Teks 5\nBacalah teks berikut untuk menjawab soal nomor 15 sampai dengan 19!\n1Sejak digulirkan pertama kali pada Februari 2025, Program Makan Bergizi\nGratis (salah satu program yang dibilang1 cukup mentereng dan program utama\npemerintah) menjadi salah satu sorotan publik. 2Saat berpidato di Pertemuan\nTahunan World Economic Forum (WEF) pada 22 Februari 2026 di Davos, Swiss,\nPresiden Prabowo Subianto menargetkan 82,9 juta makanan per hari tahun ini.\n3Program ini menyasar kepada2 banyak kalangan, seperti 1) para pelajar, 2) kelompok\nibu hamil dan menyusui, dan 3) kalangan lanjut usia yang digunakan guna\nmemenuhi kebutuhan gizinya. 4Program MBG diselenggarakan3 oleh Badan Gizi\nNasional (lembaga yang dibentuk berdasarkan Peraturan Presiden No. 83 Tahun 2024\ntentang Badan Gizi Nasional). 4BGN dibentuk oleh Presiden untuk melaksanakan\ntugas pemenuhan gizi nasional. 5Alokasi anggaran untuk mendukung Program MBG\nsangat besar. 6Dalam keterangan pers yang dirilis4 pada 30 Maret 2026, Kepala BGN,\nDadan Hindayana, mengatakan bahwa alokasi anggaran pendapatan dan belanja5\nnegara (APBN) yang dikelola BGN senilai Rp268 triliun.\n6Program MBG yang telah berjalan selama setahun memperoleh respons positif\ndari publik. 7Hal ini tecermin dari temuan yang menyatakan kepuasannya dengan\nperbandingan 70% puas dan 30% tidak puas. 8[…], kendati kepuasan publik terhadap\nProgram MBG cukup tinggi, survei Indikator Politik Indonesia menunjukkan\nketidakpercayaan publik terhadap praktik tata kelola anggaran Program MBG juga\ncukup besar. 9Sebanyak 61% responden tidak memercayai tata kelola anggaran MBG\nkarena adanya indikasi praktik korupsi.\n(Diadaptasi dari https://kabar24.bisnis.com/)",
+    "soal": "Kata penghubung yang paling tepat untuk melengkapi kalimat (8) adalah …",
     "opsi": [
-      "7-9-12-8-11-10.",
-      "7-9-11-8-12-10.",
-      "7-9-11-12-8-10.",
-      "9-7-12-8-10-11.",
-      "9-7-10-8-12-11."
+      "Tetapi",
+      "Sementara itu",
+      "Oleh karena itu",
+      "Dengan demikian",
+      "Selain itu"
     ],
-    "jawaban_benar": "7-9-11-8-12-10.",
-    "pembahasan": "Alur yang runtut: tantangan evakuasi (7) -> alasan warga enggan (9) -> tantangan komunikasi tim (11) -> transisi 'Selain membantu evakuasi, distribusi bantuan' (8) -> jenis bantuan (12) -> daftar penyumbang bantuan (10).",
+    "jawaban_benar": "Sementara itu",
+    "pembahasan": "B. Sementara itu — Kata penghubung ini paling tepat karena berfungsi\nmenunjukkan hubungan pertentangan dari kalimat sebelumnya. Opsi A kurang\ntepat karena kata tetapi adalah konjungsi intrakalimat yang tidak boleh\ndiletakkan di awal kalimat.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-020",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 5\nBacalah teks berikut untuk menjawab soal nomor 15 sampai dengan 19!\n1Sejak digulirkan pertama kali pada Februari 2025, Program Makan Bergizi\nGratis (salah satu program yang dibilang1 cukup mentereng dan program utama\npemerintah) menjadi salah satu sorotan publik. 2Saat berpidato di Pertemuan\nTahunan World Economic Forum (WEF) pada 22 Februari 2026 di Davos, Swiss,\nPresiden Prabowo Subianto menargetkan 82,9 juta makanan per hari tahun ini.\n3Program ini menyasar kepada2 banyak kalangan, seperti 1) para pelajar, 2) kelompok\nibu hamil dan menyusui, dan 3) kalangan lanjut usia yang digunakan guna\nmemenuhi kebutuhan gizinya. 4Program MBG diselenggarakan3 oleh Badan Gizi\nNasional (lembaga yang dibentuk berdasarkan Peraturan Presiden No. 83 Tahun 2024\ntentang Badan Gizi Nasional). 4BGN dibentuk oleh Presiden untuk melaksanakan\ntugas pemenuhan gizi nasional. 5Alokasi anggaran untuk mendukung Program MBG\nsangat besar. 6Dalam keterangan pers yang dirilis4 pada 30 Maret 2026, Kepala BGN,\nDadan Hindayana, mengatakan bahwa alokasi anggaran pendapatan dan belanja5\nnegara (APBN) yang dikelola BGN senilai Rp268 triliun.\n6Program MBG yang telah berjalan selama setahun memperoleh respons positif\ndari publik. 7Hal ini tecermin dari temuan yang menyatakan kepuasannya dengan\nperbandingan 70% puas dan 30% tidak puas. 8[…], kendati kepuasan publik terhadap\nProgram MBG cukup tinggi, survei Indikator Politik Indonesia menunjukkan\nketidakpercayaan publik terhadap praktik tata kelola anggaran Program MBG juga\ncukup besar. 9Sebanyak 61% responden tidak memercayai tata kelola anggaran MBG\nkarena adanya indikasi praktik korupsi.\n(Diadaptasi dari https://kabar24.bisnis.com/)",
+    "soal": "Perhatikan kalimat berikut.\n(1) Situs ini mewartakan kearifan dunia menuju terciptanya gaya hidup yang\nramah lingkungan dan sistem ekonomi berkelanjutan.\n(2) Tanpa pengetahuan dan kesadaran tentang suatu hal, tidak akan ada aksi.\n(3) Ada banyak situs lingkungan yang tidak hanya informatif, tetapi juga aplikatif\nuntuk kehidupan sehari-hari.\n(4) Begitupula dalam hal menjaga lingkungan, diperlukan pengetahuan dan\nkesadaran.\n(5) Situs ramah lingkungan itu konsisten memberikan inspirasi hijau dan solusi\nramah lingkungan bagi masyarakat Indonesia.\nJika lima kalimat tersebut disusun menjadi paragraf, urutan kalimat yang tepat\nadalah …",
+    "opsi": [
+      "2, 3, 4, 5, 1",
+      "2, 3, 1, 5, 4",
+      "2, 3, 5, 4, 1",
+      "2, 4, 3, 5, 1",
+      "2, 4, 1, 5, 3"
+    ],
+    "jawaban_benar": "2, 4, 3, 5, 1",
+    "pembahasan": "D. (2-4-3-5-1) — Semua opsi ABCDE diawali angka 2, berarti kalimat pembukanya\nadalah kalimat (2). Kalimat (4) langsung melanjutkan konteks kalimat (2)\nmenggunakan frasa “Begitupula”. Kalimat (3) mengenalkan keberadaan situs\nlingkungan. Kalimat (5) mengarah ke situs tersebut dengan kata “Situs ramah\nlingkungan itu…”. Kalimat (1) menjelaskan tindakan/fungsi situs secara spesifik.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-021",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 6\nBacalah teks berikut untuk menjawab soal nomor 21 sampai dengan 25!\n1Ikan sapu-sapu selama ini dikenal sebagai pembersih akuarium. 2Namun,\ndi alam liar, ikan ini justru menjadi ancaman serius yang sulit dikendalikan.\n3Populasinya terus meningkat di berbagai sungai di Indonesia dan mulai mengusik\nkeseimbangan ekosistem. 4Ikan sapu-sapu melalui Permen KP No. 19 Tahun 2020\ndikategorikan sebagai spesies asing invasif. 5Kemampuan adaptifnya menjadikan\nikan ini mampu bertahan di perairan miskin oksigen dan tercemar limbah yang\ntidak ditemui ikan lokal. 6Ikan ini mampu mengonsumsi alga dan bahan organik\ndalam jumlah besar. 7Selain kompetisi pakan dan ruang, ikan ini juga sering\nmemangsa telur ikan lain. 8Ini berdampak pada terganggunya regenerasi ikan lokal.\n9Kebiasaan ikan ini menggali lubang untuk bersarang di dasar atau tepi sungai\n(bisa mencapai kedalaman 150 meter) memicu erosi tebing sungai, meningkatkan\nkekeruhan air, serta mempercepat pendangkalan. 10Belum lagi, karena tubuhnya\nyang keras dan siripnya yang […] yang sering merusak jaring nelayan, ikan ini\njuga menjadi penyebab menurunnya […]. 11Fenomena ini memunculkan mengenai\nkekhawatiran terhadap masa depan keanekaragaman hayati di perairan Indonesia\ndan perekonomian masyarakat.\n(Diadaptasi dari https://www.kompas.com/)",
+    "soal": "Kata manakah yang paling tepat untuk melengkapi kalimat (10)?",
+    "opsi": [
+      "keras; hasil",
+      "runcing; pendapatan",
+      "lancip; produk",
+      "tajam; tangkapan",
+      "pipih; ikan"
+    ],
+    "jawaban_benar": "tajam; tangkapan",
+    "pembahasan": "D. Tajam; tangkapan — Sirip ikan yang merusak jaring nelayan adalah sirip yang\ntajam. Kerusakan jaring akan berakibat pada menurunnya tangkapan.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-022",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 6\nBacalah teks berikut untuk menjawab soal nomor 21 sampai dengan 25!\n1Ikan sapu-sapu selama ini dikenal sebagai pembersih akuarium. 2Namun,\ndi alam liar, ikan ini justru menjadi ancaman serius yang sulit dikendalikan.\n3Populasinya terus meningkat di berbagai sungai di Indonesia dan mulai mengusik\nkeseimbangan ekosistem. 4Ikan sapu-sapu melalui Permen KP No. 19 Tahun 2020\ndikategorikan sebagai spesies asing invasif. 5Kemampuan adaptifnya menjadikan\nikan ini mampu bertahan di perairan miskin oksigen dan tercemar limbah yang\ntidak ditemui ikan lokal. 6Ikan ini mampu mengonsumsi alga dan bahan organik\ndalam jumlah besar. 7Selain kompetisi pakan dan ruang, ikan ini juga sering\nmemangsa telur ikan lain. 8Ini berdampak pada terganggunya regenerasi ikan lokal.\n9Kebiasaan ikan ini menggali lubang untuk bersarang di dasar atau tepi sungai\n(bisa mencapai kedalaman 150 meter) memicu erosi tebing sungai, meningkatkan\nkekeruhan air, serta mempercepat pendangkalan. 10Belum lagi, karena tubuhnya\nyang keras dan siripnya yang […] yang sering merusak jaring nelayan, ikan ini\njuga menjadi penyebab menurunnya […]. 11Fenomena ini memunculkan mengenai\nkekhawatiran terhadap masa depan keanekaragaman hayati di perairan Indonesia\ndan perekonomian masyarakat.\n(Diadaptasi dari https://www.kompas.com/)",
+    "soal": "Kata yang harus dihilangkan dalam kalimat (11) adalah …",
+    "opsi": [
+      "mengenai",
+      "terhadap",
+      "keanekaragaman",
+      "di",
+      "masyarakat"
+    ],
+    "jawaban_benar": "mengenai",
+    "pembahasan": "A. Mengenai — Penggunaan kata mengenai membuat struktur kalimat menjadi\ntidak efektif dan merusak hubungan predikat-objek.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-023",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 6\nBacalah teks berikut untuk menjawab soal nomor 21 sampai dengan 25!\n1Ikan sapu-sapu selama ini dikenal sebagai pembersih akuarium. 2Namun,\ndi alam liar, ikan ini justru menjadi ancaman serius yang sulit dikendalikan.\n3Populasinya terus meningkat di berbagai sungai di Indonesia dan mulai mengusik\nkeseimbangan ekosistem. 4Ikan sapu-sapu melalui Permen KP No. 19 Tahun 2020\ndikategorikan sebagai spesies asing invasif. 5Kemampuan adaptifnya menjadikan\nikan ini mampu bertahan di perairan miskin oksigen dan tercemar limbah yang\ntidak ditemui ikan lokal. 6Ikan ini mampu mengonsumsi alga dan bahan organik\ndalam jumlah besar. 7Selain kompetisi pakan dan ruang, ikan ini juga sering\nmemangsa telur ikan lain. 8Ini berdampak pada terganggunya regenerasi ikan lokal.\n9Kebiasaan ikan ini menggali lubang untuk bersarang di dasar atau tepi sungai\n(bisa mencapai kedalaman 150 meter) memicu erosi tebing sungai, meningkatkan\nkekeruhan air, serta mempercepat pendangkalan. 10Belum lagi, karena tubuhnya\nyang keras dan siripnya yang […] yang sering merusak jaring nelayan, ikan ini\njuga menjadi penyebab menurunnya […]. 11Fenomena ini memunculkan mengenai\nkekhawatiran terhadap masa depan keanekaragaman hayati di perairan Indonesia\ndan perekonomian masyarakat.\n(Diadaptasi dari https://www.kompas.com/)",
+    "soal": "Kalimat manakah yang paling efektif sebagai hasil penggabungan kalimat (7) dan\n(8)?",
+    "opsi": [
+      "Selain kompetisi pakan dan ruang, ikan ini juga sering memangsa telur ikan lain yang berdampak pada terganggunya regenerasi ikan lokal.",
+      "Selain kompetisi pakan dan ruang, ikan ini juga sering memangsa telur ikan lain dan berdampak pada terganggunya regenerasi ikan lokal.",
+      "Selain kompetisi pakan dan ruang, ikan ini juga sering memangsa telur ikan lain sehingga berdampak pada terganggunya regenerasi ikan lokal.",
+      "Selain kompetisi pakan dan ruang, ikan ini juga sering memangsa telur ikan lain bukan hanya berdampak pada terganggunya regenerasi ikan lokal.",
+      "Selain kompetisi pakan dan ruang, ikan ini juga sering memangsa telur ikan lain lalu berdampak pada terganggunya regenerasi ikan lokal."
+    ],
+    "jawaban_benar": "Selain kompetisi pakan dan ruang, ikan ini juga sering memangsa telur ikan lain sehingga berdampak pada terganggunya regenerasi ikan lokal.",
+    "pembahasan": "C. Selain kompetisi pakan dan ruang, ikan ini juga sering memangsa telur\nikan lain sehingga berdampak pada terganggunya regenerasi ikan lokal — Kata\npenghubung “sehingga” menunjukkan hubungan sebab-akibat secara jelas.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-024",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 6\nBacalah teks berikut untuk menjawab soal nomor 21 sampai dengan 25!\n1Ikan sapu-sapu selama ini dikenal sebagai pembersih akuarium. 2Namun,\ndi alam liar, ikan ini justru menjadi ancaman serius yang sulit dikendalikan.\n3Populasinya terus meningkat di berbagai sungai di Indonesia dan mulai mengusik\nkeseimbangan ekosistem. 4Ikan sapu-sapu melalui Permen KP No. 19 Tahun 2020\ndikategorikan sebagai spesies asing invasif. 5Kemampuan adaptifnya menjadikan\nikan ini mampu bertahan di perairan miskin oksigen dan tercemar limbah yang\ntidak ditemui ikan lokal. 6Ikan ini mampu mengonsumsi alga dan bahan organik\ndalam jumlah besar. 7Selain kompetisi pakan dan ruang, ikan ini juga sering\nmemangsa telur ikan lain. 8Ini berdampak pada terganggunya regenerasi ikan lokal.\n9Kebiasaan ikan ini menggali lubang untuk bersarang di dasar atau tepi sungai\n(bisa mencapai kedalaman 150 meter) memicu erosi tebing sungai, meningkatkan\nkekeruhan air, serta mempercepat pendangkalan. 10Belum lagi, karena tubuhnya\nyang keras dan siripnya yang […] yang sering merusak jaring nelayan, ikan ini\njuga menjadi penyebab menurunnya […]. 11Fenomena ini memunculkan mengenai\nkekhawatiran terhadap masa depan keanekaragaman hayati di perairan Indonesia\ndan perekonomian masyarakat.\n(Diadaptasi dari https://www.kompas.com/)",
+    "soal": "Kata miskin dalam kalimat (5) seharusnya …",
+    "opsi": [
+      "dihilangkan.",
+      "dibiarkan saja (sudah benar).",
+      "diganti sedikit.",
+      "didahului yang.",
+      "diikuti akan."
+    ],
+    "jawaban_benar": "dibiarkan saja (sudah benar).",
+    "pembahasan": "B. Dibiarkan saja (sudah benar) — Istilah miskin oksigen adalah frasa yang\nlazim, tepat, dan baku untuk menggambarkan perairan yang kadar oksigennya\nsangat rendah.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-025",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 6\nBacalah teks berikut untuk menjawab soal nomor 21 sampai dengan 25!\n1Ikan sapu-sapu selama ini dikenal sebagai pembersih akuarium. 2Namun,\ndi alam liar, ikan ini justru menjadi ancaman serius yang sulit dikendalikan.\n3Populasinya terus meningkat di berbagai sungai di Indonesia dan mulai mengusik\nkeseimbangan ekosistem. 4Ikan sapu-sapu melalui Permen KP No. 19 Tahun 2020\ndikategorikan sebagai spesies asing invasif. 5Kemampuan adaptifnya menjadikan\nikan ini mampu bertahan di perairan miskin oksigen dan tercemar limbah yang\ntidak ditemui ikan lokal. 6Ikan ini mampu mengonsumsi alga dan bahan organik\ndalam jumlah besar. 7Selain kompetisi pakan dan ruang, ikan ini juga sering\nmemangsa telur ikan lain. 8Ini berdampak pada terganggunya regenerasi ikan lokal.\n9Kebiasaan ikan ini menggali lubang untuk bersarang di dasar atau tepi sungai\n(bisa mencapai kedalaman 150 meter) memicu erosi tebing sungai, meningkatkan\nkekeruhan air, serta mempercepat pendangkalan. 10Belum lagi, karena tubuhnya\nyang keras dan siripnya yang […] yang sering merusak jaring nelayan, ikan ini\njuga menjadi penyebab menurunnya […]. 11Fenomena ini memunculkan mengenai\nkekhawatiran terhadap masa depan keanekaragaman hayati di perairan Indonesia\ndan perekonomian masyarakat.\n(Diadaptasi dari https://www.kompas.com/)",
+    "soal": "Kata yang paling tepat untuk menggantikan kata mengusik kalimat (3) adalah …",
+    "opsi": [
+      "mengganggu",
+      "merusak",
+      "menghambat",
+      "merintangi",
+      "membendung"
+    ],
+    "jawaban_benar": "mengganggu",
+    "pembahasan": "A. Mengganggu — Kata mengusik pada kalimat (3) bermakna mengganggu.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-026",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 7\nBacalah teks berikut untuk menjawab soal nomor 26 sampai dengan 30!\n1Kecepatan dan skala dampak pemanasan global saat ini melampaui peristiwa\nserupa dalam dua milenium terakhir. 2Hasil penelitian menunjukkan bahwa tingkat\npemanasan global saat ini lebih tinggi daripada yang diamati sebelumnya. 3Fakta\nmenunjukkan masih banyak orang yang skeptis mengenai perubahan iklim global.\n4Kelompok […] ini melakukan survei sejarah iklim dunia selama berabad-abad\nterakhir. 5Mereka menyebutkan sejumlah era penting mulai dari “Roman Warm\nPeriod” yang memperlihatkan cuaca hangat yang tidak biasa di Eropa hingga era\n“Little Ice Age” yang menunjukkan penurunan suhu selama berabad-abad dari tahun\n1300-an. 6Peristiwa-peristiwa itu mereka anggap sebagai bukti bahwa dunia memanas\ndan mendingin berkali-kali selama berabad-abad. 7Pemanasan bumi yang terjadi\nsejak masa revolusi industri juga mereka anggap sebagai bagian dari pola tersebut\ndan karenanya tidak ada yang perlu dikhawatirkan. 8Namun, tiga makalah penelitian\nbaru menunjukkan bahwa argumen tersebut dapat dengan mudah dipatahkan.\n(Diadaptasi dari https://www.bbc.com/)",
+    "soal": "Apa judul yang paling tepat untuk teks tersebut?",
+    "opsi": [
+      "Sejarah Pemanasan Global",
+      "Pola Iklim dari Masa ke Masa",
+      "Kontroversi Isu Pemanasan Global",
+      "Dampak Pemanasan Global",
+      "Survei Sejarah Iklim"
+    ],
+    "jawaban_benar": "Kontroversi Isu Pemanasan Global",
+    "pembahasan": "C. Kontroversi Isu Pemanasan Global — Teks membahas di satu sisi ada hasil\npenelitian yang menunjukkan pemanasan global makin parah, namun di sisi lain\nada kelompok skeptis yang menganggap ini hanya pola iklim biasa. Perdebatan\npandangan itu kemudian dipatahkan oleh tiga makalah penelitian baru. Hal ini\nmenggambarkan sebuah kontroversi.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-027",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 7\nBacalah teks berikut untuk menjawab soal nomor 26 sampai dengan 30!\n1Kecepatan dan skala dampak pemanasan global saat ini melampaui peristiwa\nserupa dalam dua milenium terakhir. 2Hasil penelitian menunjukkan bahwa tingkat\npemanasan global saat ini lebih tinggi daripada yang diamati sebelumnya. 3Fakta\nmenunjukkan masih banyak orang yang skeptis mengenai perubahan iklim global.\n4Kelompok […] ini melakukan survei sejarah iklim dunia selama berabad-abad\nterakhir. 5Mereka menyebutkan sejumlah era penting mulai dari “Roman Warm\nPeriod” yang memperlihatkan cuaca hangat yang tidak biasa di Eropa hingga era\n“Little Ice Age” yang menunjukkan penurunan suhu selama berabad-abad dari tahun\n1300-an. 6Peristiwa-peristiwa itu mereka anggap sebagai bukti bahwa dunia memanas\ndan mendingin berkali-kali selama berabad-abad. 7Pemanasan bumi yang terjadi\nsejak masa revolusi industri juga mereka anggap sebagai bagian dari pola tersebut\ndan karenanya tidak ada yang perlu dikhawatirkan. 8Namun, tiga makalah penelitian\nbaru menunjukkan bahwa argumen tersebut dapat dengan mudah dipatahkan.\n(Diadaptasi dari https://www.bbc.com/)",
+    "soal": "Pernyataan yang tepat untuk melengkapi kalimat (4) adalah …",
+    "opsi": [
+      "peneliti yang membuktikan terjadinya pemanasan global",
+      "yang meragukan kebenaran isu perubahan iklim global",
+      "yang mempelajari sejarah perubahan iklim global",
+      "masyarakat yang terdampak pemanasan global",
+      "ilmuwan yang meneliti masalah perubahan iklim"
+    ],
+    "jawaban_benar": "yang meragukan kebenaran isu perubahan iklim global",
+    "pembahasan": "B. Yang meragukan kebenaran isu perubahan iklim global — Kalimat (3)\nmenyebutkan bahwa masih banyak orang yang skeptis terhadap perubahan\niklim global. Jadi, kelompok yang dimaksud pada kalimat (4) adalah kelompok\nyang meragukan kebenaran isu tersebut.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-028",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 7\nBacalah teks berikut untuk menjawab soal nomor 26 sampai dengan 30!\n1Kecepatan dan skala dampak pemanasan global saat ini melampaui peristiwa\nserupa dalam dua milenium terakhir. 2Hasil penelitian menunjukkan bahwa tingkat\npemanasan global saat ini lebih tinggi daripada yang diamati sebelumnya. 3Fakta\nmenunjukkan masih banyak orang yang skeptis mengenai perubahan iklim global.\n4Kelompok […] ini melakukan survei sejarah iklim dunia selama berabad-abad\nterakhir. 5Mereka menyebutkan sejumlah era penting mulai dari “Roman Warm\nPeriod” yang memperlihatkan cuaca hangat yang tidak biasa di Eropa hingga era\n“Little Ice Age” yang menunjukkan penurunan suhu selama berabad-abad dari tahun\n1300-an. 6Peristiwa-peristiwa itu mereka anggap sebagai bukti bahwa dunia memanas\ndan mendingin berkali-kali selama berabad-abad. 7Pemanasan bumi yang terjadi\nsejak masa revolusi industri juga mereka anggap sebagai bagian dari pola tersebut\ndan karenanya tidak ada yang perlu dikhawatirkan. 8Namun, tiga makalah penelitian\nbaru menunjukkan bahwa argumen tersebut dapat dengan mudah dipatahkan.\n(Diadaptasi dari https://www.bbc.com/)",
+    "soal": "Manakah yang paling tepat sebagai kalimat inti dari kalimat (7)?",
+    "opsi": [
+      "Pemanasan mereka anggap sebagai bagian dari pola tersebut dan tidak perlu dikhawatirkan.",
+      "Pemanasan mereka anggap sebagai bagian pola tersebut dan tidak perlu dikhawatirkan.",
+      "Pemanasan mereka anggap sebagai bagian dari pola tersebut.",
+      "Pemanasan bumi mereka anggap sebagai bagian dari pola tersebut.",
+      "Pemanasan bumi mereka anggap sebagai bagian dari pola tersebut dan tidak dikhawatirkan."
+    ],
+    "jawaban_benar": "Pemanasan bumi mereka anggap sebagai bagian dari pola tersebut.",
+    "pembahasan": "D. Pemanasan bumi mereka anggap sebagai bagian dari pola tersebut — Subjek\n(S): Pemanasan bumi, Pelengkap: mereka anggap, Objek: sebagai bagian dari pola\ntersebut.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-029",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 7\nBacalah teks berikut untuk menjawab soal nomor 26 sampai dengan 30!\n1Kecepatan dan skala dampak pemanasan global saat ini melampaui peristiwa\nserupa dalam dua milenium terakhir. 2Hasil penelitian menunjukkan bahwa tingkat\npemanasan global saat ini lebih tinggi daripada yang diamati sebelumnya. 3Fakta\nmenunjukkan masih banyak orang yang skeptis mengenai perubahan iklim global.\n4Kelompok […] ini melakukan survei sejarah iklim dunia selama berabad-abad\nterakhir. 5Mereka menyebutkan sejumlah era penting mulai dari “Roman Warm\nPeriod” yang memperlihatkan cuaca hangat yang tidak biasa di Eropa hingga era\n“Little Ice Age” yang menunjukkan penurunan suhu selama berabad-abad dari tahun\n1300-an. 6Peristiwa-peristiwa itu mereka anggap sebagai bukti bahwa dunia memanas\ndan mendingin berkali-kali selama berabad-abad. 7Pemanasan bumi yang terjadi\nsejak masa revolusi industri juga mereka anggap sebagai bagian dari pola tersebut\ndan karenanya tidak ada yang perlu dikhawatirkan. 8Namun, tiga makalah penelitian\nbaru menunjukkan bahwa argumen tersebut dapat dengan mudah dipatahkan.\n(Diadaptasi dari https://www.bbc.com/)",
+    "soal": "Kalimat manakah yang paling efektif sebagai hasil penggabungan kalimat (2) dan\n(3)?",
+    "opsi": [
+      "Hasil penelitian menunjukkan bahwa tingkat pemanasan global saat ini lebih tinggi daripada yang diamati sebelumnya, dan fakta menunjukkan masih banyak orang yang skeptis mengenai perubahan iklim global.",
+      "Hasil penelitian menunjukkan bahwa tingkat pemanasan global saat ini lebih tinggi daripada yang diamati sebelumnya walaupun masih banyak orang yang skeptis mengenai perubahan iklim global.",
+      "Hasil penelitian menunjukkan bahwa tingkat pemanasan global saat ini lebih tinggi daripada yang diamati sebelumnya padahal masih banyak orang yang skeptis mengenai perubahan iklim global.",
+      "Hasil penelitian menunjukkan bahwa tingkat pemanasan global saat ini lebih tinggi daripada yang diamati sebelumnya, tetapi masih banyak orang yang skeptis mengenai perubahan iklim global.",
+      "Hasil penelitian menunjukkan bahwa tingkat pemanasan global saat ini lebih tinggi daripada yang diamati sebelumnya ketika fakta menunjukkan masih banyak orang yang skeptis mengenai perubahan iklim global."
+    ],
+    "jawaban_benar": "Hasil penelitian menunjukkan bahwa tingkat pemanasan global saat ini lebih tinggi daripada yang diamati sebelumnya, tetapi masih banyak orang yang skeptis mengenai perubahan iklim global.",
+    "pembahasan": "D. Hasil penelitian menunjukkan bahwa tingkat pemanasan global saat ini\nlebih tinggi daripada yang diamati sebelumnya, tetapi masih banyak orang\nyang skeptis mengenai perubahan iklim global — Kalimat (2) dan kalimat (3)\nmenunjukkan pertentangan (fakta ilmiah vs keraguan masyarakat). Konjungsi\npertentangan antarklausa yang paling tepat adalah tetapi.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-030",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 7\nBacalah teks berikut untuk menjawab soal nomor 26 sampai dengan 30!\n1Kecepatan dan skala dampak pemanasan global saat ini melampaui peristiwa\nserupa dalam dua milenium terakhir. 2Hasil penelitian menunjukkan bahwa tingkat\npemanasan global saat ini lebih tinggi daripada yang diamati sebelumnya. 3Fakta\nmenunjukkan masih banyak orang yang skeptis mengenai perubahan iklim global.\n4Kelompok […] ini melakukan survei sejarah iklim dunia selama berabad-abad\nterakhir. 5Mereka menyebutkan sejumlah era penting mulai dari “Roman Warm\nPeriod” yang memperlihatkan cuaca hangat yang tidak biasa di Eropa hingga era\n“Little Ice Age” yang menunjukkan penurunan suhu selama berabad-abad dari tahun\n1300-an. 6Peristiwa-peristiwa itu mereka anggap sebagai bukti bahwa dunia memanas\ndan mendingin berkali-kali selama berabad-abad. 7Pemanasan bumi yang terjadi\nsejak masa revolusi industri juga mereka anggap sebagai bagian dari pola tersebut\ndan karenanya tidak ada yang perlu dikhawatirkan. 8Namun, tiga makalah penelitian\nbaru menunjukkan bahwa argumen tersebut dapat dengan mudah dipatahkan.\n(Diadaptasi dari https://www.bbc.com/)",
+    "soal": "Kata yang paling tepat menggantikan kata dipatahkan dalam kalimat (8) adalah …",
+    "opsi": [
+      "didiskusikan",
+      "disanggah",
+      "diprotes",
+      "dilemahkan",
+      "diperdebatkan"
+    ],
+    "jawaban_benar": "disanggah",
+    "pembahasan": "B. Disanggah — Kata dipatahkan dalam kalimat (8) bermakna dibantah atau\ndisanggah.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-031",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 8\nBacalah teks berikut untuk menjawab soal nomor 31!\n1Bengawan Solo adalah sungai terpanjang di Pulau Jawa yang mengalirkan air dari\ndaerah aliran sungai (DAS) seluas ±16.100 km2. 2Terlepas dari pentingnya sebagai jalur\nair bagi penduduk dan lahan pertanian di bagian Timur dan Utara Pulau Jawa, alur\nsungai ini juga terkenal. 3Banyak penemuan sisa-sisa hominid awal (berasal dari 100\nhingga 1,5 juta tahun yang lalu) yang telah dilakukan di situs Sangiran. 4Anak sungai\nyang mendasari Bengawan Solo adalah Sungai Dengkeng yang berhulu di Gunung\nMerapi. 5Setelah melewati Surakarta, sungai mengalir mengitari Gunung Lawu.",
+    "soal": "Penulisan huruf kapital yang salah terdapat pada kalimat nomor …",
+    "opsi": [
+      "(1)",
+      "(2)",
+      "(3)",
+      "(4)",
+      "(5)"
+    ],
+    "jawaban_benar": "(2)",
+    "pembahasan": "B. (2) — Kata “Timur” dan “Utara” seharusnya ditulis dengan huruf kecil, yaitu\n“timur” dan “utara”.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-032",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "isian_singkat",
+    "teks_stimulus": "Teks 9\nBacalah teks berikut untuk menjawab soal nomor 32 sampai dengan 35!\n1Munculnya kasus kekerasan seksual di berbagai lembaga perguruan tinggi\nmenjadi sorotan tajam dan memicu diskusi panjang mengenai keamanan ruang\nakademik. 2Rangkaian kasus ini membuka tabir bahwa kekerasan seksual di kampus\ntelah bergeser ke ruang digital. 3Dan tidak lagi membutuhkan kontak fisik untuk\nmenghancurkan harkat dan martabat manusia. 4Apa yang dilakukan bukan lagi\nsekadar masalah etika dan candaan internal kelompok, melainkan sudah masuk ke\nranah tindak pidana. 5Mayoritas korban merupakan kelompok usia produktif. 6Pola\nyang sama terlihat pada usia pelaku yang berada di rentang yang sama, yakni usia\npascasekolah menengah atas antara 18 sampai 24 tahun.\n7Fakta ini juga menegaskan fenomena sistemis yang mencerminkan […] dari\nkekerasan berbasis gender yang menampilkan masalah kecil saja dari masalah yang\nkian mengkhawatirkan di tingkat nasional. 8Hal ini berkaitan erat dengan budaya\npemerkosaan atau rape culture yang dinormalisasikan serta dibenarkan dalam\nmedia dan budaya populer. 9Bahkan, pada titik tertentu, budaya ini justru seringnya\nmenyalahkan korban yang seharusnya bertanggungjawab dalam menjaga dirinya\nsendiri. 10Langgengnya kultur patriaki juga merupakan alasan utama masyarakat\npercaya bahwa wanita, melalui objektifikasi tubuh, disalahartikan sebagai hal\nbiasa. 11Sikap ini sangat berbahaya karena menyudutkan penyintas dan mempersulit\nmereka untuk melaporkan kejadian yang dialami.\n12Banyak penyintas yang merasa tidak aman untuk berbicara. 13Ini secara\nlangsung memperkuat posisi pelaku dan membiarkan mereka menghindari\ntanggung jawab atas tindakannya.\n(Diadaptasi dari https://periskop.id/)",
+    "soal": "Penulisan kata yang bercetak tebal yang salah terdapat pada kalimat\nnomor .",
+    "opsi": [],
+    "jawaban_benar": "Nomor (9)",
+    "pembahasan": "Nomor (9) — Menurut aturan KBBI, jika bentuk dasar gabungan (ber- + tanggung\njawab), maka penulisan harus dipisah. Gabungan kata baru ditulis serangkai jika\nmendapat awalan dan akhiran sekaligus, seperti pertanggungjawaban.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-033",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 9\nBacalah teks berikut untuk menjawab soal nomor 32 sampai dengan 35!\n1Munculnya kasus kekerasan seksual di berbagai lembaga perguruan tinggi\nmenjadi sorotan tajam dan memicu diskusi panjang mengenai keamanan ruang\nakademik. 2Rangkaian kasus ini membuka tabir bahwa kekerasan seksual di kampus\ntelah bergeser ke ruang digital. 3Dan tidak lagi membutuhkan kontak fisik untuk\nmenghancurkan harkat dan martabat manusia. 4Apa yang dilakukan bukan lagi\nsekadar masalah etika dan candaan internal kelompok, melainkan sudah masuk ke\nranah tindak pidana. 5Mayoritas korban merupakan kelompok usia produktif. 6Pola\nyang sama terlihat pada usia pelaku yang berada di rentang yang sama, yakni usia\npascasekolah menengah atas antara 18 sampai 24 tahun.\n7Fakta ini juga menegaskan fenomena sistemis yang mencerminkan […] dari\nkekerasan berbasis gender yang menampilkan masalah kecil saja dari masalah yang\nkian mengkhawatirkan di tingkat nasional. 8Hal ini berkaitan erat dengan budaya\npemerkosaan atau rape culture yang dinormalisasikan serta dibenarkan dalam\nmedia dan budaya populer. 9Bahkan, pada titik tertentu, budaya ini justru seringnya\nmenyalahkan korban yang seharusnya bertanggungjawab dalam menjaga dirinya\nsendiri. 10Langgengnya kultur patriaki juga merupakan alasan utama masyarakat\npercaya bahwa wanita, melalui objektifikasi tubuh, disalahartikan sebagai hal\nbiasa. 11Sikap ini sangat berbahaya karena menyudutkan penyintas dan mempersulit\nmereka untuk melaporkan kejadian yang dialami.\n12Banyak penyintas yang merasa tidak aman untuk berbicara. 13Ini secara\nlangsung memperkuat posisi pelaku dan membiarkan mereka menghindari\ntanggung jawab atas tindakannya.\n(Diadaptasi dari https://periskop.id/)",
+    "soal": "Kalimat manakah yang tepat sebagai perbaikan kalimat (3)?",
+    "opsi": [
+      "Serta, tidak lagi membutuhkan kontak fisik untuk menghancurkan harkat dan martabat manusia.",
+      "Selain itu, yang tidak lagi membutuhkan kontak fisik untuk menghancurkan harkat dan martabat manusia.",
+      "Bahkan, hal itu tidak lagi membutuhkan kontak fisik untuk menghancurkan harkat dan martabat manusia.",
+      "Juga tidak lagi butuh kontak fisik untuk menghancurkan harkat dan martabat manusia.",
+      "Yang tidak lagi membutuhkan kontak fisik untuk menghancurkan harkat dan martabat manusia."
+    ],
+    "jawaban_benar": "Bahkan, hal itu tidak lagi membutuhkan kontak fisik untuk menghancurkan harkat dan martabat manusia.",
+    "pembahasan": "C. Bahkan, hal itu tidak lagi membutuhkan kontak fisik untuk\nmenghancurkan harkat dan martabat manusia — Kata “Bahkan” mempertegas\ninformasi pada kalimat sebelumnya. Konjungsi Dan tidak boleh diletakkan di\nawal kalimat.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-034",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 9\nBacalah teks berikut untuk menjawab soal nomor 32 sampai dengan 35!\n1Munculnya kasus kekerasan seksual di berbagai lembaga perguruan tinggi\nmenjadi sorotan tajam dan memicu diskusi panjang mengenai keamanan ruang\nakademik. 2Rangkaian kasus ini membuka tabir bahwa kekerasan seksual di kampus\ntelah bergeser ke ruang digital. 3Dan tidak lagi membutuhkan kontak fisik untuk\nmenghancurkan harkat dan martabat manusia. 4Apa yang dilakukan bukan lagi\nsekadar masalah etika dan candaan internal kelompok, melainkan sudah masuk ke\nranah tindak pidana. 5Mayoritas korban merupakan kelompok usia produktif. 6Pola\nyang sama terlihat pada usia pelaku yang berada di rentang yang sama, yakni usia\npascasekolah menengah atas antara 18 sampai 24 tahun.\n7Fakta ini juga menegaskan fenomena sistemis yang mencerminkan […] dari\nkekerasan berbasis gender yang menampilkan masalah kecil saja dari masalah yang\nkian mengkhawatirkan di tingkat nasional. 8Hal ini berkaitan erat dengan budaya\npemerkosaan atau rape culture yang dinormalisasikan serta dibenarkan dalam\nmedia dan budaya populer. 9Bahkan, pada titik tertentu, budaya ini justru seringnya\nmenyalahkan korban yang seharusnya bertanggungjawab dalam menjaga dirinya\nsendiri. 10Langgengnya kultur patriaki juga merupakan alasan utama masyarakat\npercaya bahwa wanita, melalui objektifikasi tubuh, disalahartikan sebagai hal\nbiasa. 11Sikap ini sangat berbahaya karena menyudutkan penyintas dan mempersulit\nmereka untuk melaporkan kejadian yang dialami.\n12Banyak penyintas yang merasa tidak aman untuk berbicara. 13Ini secara\nlangsung memperkuat posisi pelaku dan membiarkan mereka menghindari\ntanggung jawab atas tindakannya.\n(Diadaptasi dari https://periskop.id/)",
+    "soal": "Pernyataan yang tepat untuk melengkapi kalimat (7) adalah …",
+    "opsi": [
+      "keadaan masyarakat",
+      "penurunan moral",
+      "kemunduran etik",
+      "puncak gunung es",
+      "pengempisan nilai"
+    ],
+    "jawaban_benar": "puncak gunung es",
+    "pembahasan": "D. Puncak Gunung Es — Kalimat (7) menyatakan “…yang menampilkan masalah\nkecil saja dari masalah yang kian mengkhawatirkan…”. Maka idiomnya adalah\npuncak gunung es yang berarti sesuatu yang terlihat hanya sebagian kecil dari\nmasalah yang jauh lebih besar.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-035",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 9\nBacalah teks berikut untuk menjawab soal nomor 32 sampai dengan 35!\n1Munculnya kasus kekerasan seksual di berbagai lembaga perguruan tinggi\nmenjadi sorotan tajam dan memicu diskusi panjang mengenai keamanan ruang\nakademik. 2Rangkaian kasus ini membuka tabir bahwa kekerasan seksual di kampus\ntelah bergeser ke ruang digital. 3Dan tidak lagi membutuhkan kontak fisik untuk\nmenghancurkan harkat dan martabat manusia. 4Apa yang dilakukan bukan lagi\nsekadar masalah etika dan candaan internal kelompok, melainkan sudah masuk ke\nranah tindak pidana. 5Mayoritas korban merupakan kelompok usia produktif. 6Pola\nyang sama terlihat pada usia pelaku yang berada di rentang yang sama, yakni usia\npascasekolah menengah atas antara 18 sampai 24 tahun.\n7Fakta ini juga menegaskan fenomena sistemis yang mencerminkan […] dari\nkekerasan berbasis gender yang menampilkan masalah kecil saja dari masalah yang\nkian mengkhawatirkan di tingkat nasional. 8Hal ini berkaitan erat dengan budaya\npemerkosaan atau rape culture yang dinormalisasikan serta dibenarkan dalam\nmedia dan budaya populer. 9Bahkan, pada titik tertentu, budaya ini justru seringnya\nmenyalahkan korban yang seharusnya bertanggungjawab dalam menjaga dirinya\nsendiri. 10Langgengnya kultur patriaki juga merupakan alasan utama masyarakat\npercaya bahwa wanita, melalui objektifikasi tubuh, disalahartikan sebagai hal\nbiasa. 11Sikap ini sangat berbahaya karena menyudutkan penyintas dan mempersulit\nmereka untuk melaporkan kejadian yang dialami.\n12Banyak penyintas yang merasa tidak aman untuk berbicara. 13Ini secara\nlangsung memperkuat posisi pelaku dan membiarkan mereka menghindari\ntanggung jawab atas tindakannya.\n(Diadaptasi dari https://periskop.id/)",
+    "soal": "Kalimat manakah yang maknanya sama dengan kalimat (9)?",
+    "opsi": [
+      "Korban malah sering disalahkan karena tidak bertanggungjawab dalam menjaga dirinya sendiri dalam budaya ini.",
+      "Justru seringnya korban menyalahkan budaya pemerkosaan yang seharusnya bertanggungjawab dalam menjaga dirinya sendiri.",
+      "Di titik tertentu, budaya pemerkosaan yang justru menyalahkan korban yang tidak bertanggungjawab menjaga dirinya sendiri.",
+      "Bahkan, korban tidak bertanggunjawab dalam budaya pemerkosaan sehingga korban seringnya disalahkan.",
+      "Dalam budaya pemerkosaan, korban kerap disalahkan sebagai orang yang bertanggungjawab dalam menjaga dirinya sendiri."
+    ],
+    "jawaban_benar": "Dalam budaya pemerkosaan, korban kerap disalahkan sebagai orang yang bertanggungjawab dalam menjaga dirinya sendiri.",
+    "pembahasan": "E. Dalam budaya pemerkosaan, korban kerap disalahkan sebagai orang yang\nbertanggung jawab dalam menjaga dirinya sendiri — Opsi E mempertahankan\nmakna kalimat (9), yaitu budaya pemerkosaan kerap menyalahkan korban atas\nkejadian yang dialaminya.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-036",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 10\nBacalah teks berikut untuk menjawab soal nomor 36 sampai dengan 39!\n1Pencemar udara di suatu kota berupa emisi kendaraan bermotor, industri,\nkegiatan rumah tangga, perkantoran, sekolah, kawasan bisnis, dan pusat\npemerintahan. 2Pencemar udara juga dapat berupa gunung berapi, area\npertambangan, pelabuhan, dan terminal. 3Semua sarana atau fasilitas yang\nmempunyai mesin, membakar BBM, atau mengoperasikan tungku pembakaran,\nmenghasilkan polutan. 4Dalam hasil penelitian menyebutkan bahwa angin\nmempunyai peran yang penting dalam memindahkan polutan dari tempat asalnya\nke udara bebas di kota-kota. 5Pada sisi lain, makin tinggi […] angin, makin rendah\nkonsentrasi polutan dalam udara bebas karena tiupan angin yang kuat […] proses\npengadukan polutan dalam udara bebas makin hebat. 6Akibatnya adalah konsentrasi\npolutan dalam udara bebas makin rendah. 7Oleh karena itu, masyarakat harus\nmenjaga lingkungannya.\n(Diadaptasi dari https://www.mediaindonesia.com/)",
+    "soal": "Kata yang paling tepat untuk melengkapi kalimat (5) adalah …",
+    "opsi": [
+      "embusan; menyebabkan",
+      "perputaran; memunculkan",
+      "pusaran; memengaruhi",
+      "pergerakan; menimbulkan",
+      "kecepatan; mengakibatkan"
+    ],
+    "jawaban_benar": "kecepatan; mengakibatkan",
+    "pembahasan": "E. Kecepatan; mengakibatkan — Kata kecepatan sesuai dengan konteks\nhubungan antara laju angin dan konsentrasi polutan. Kata mengakibatkan\nmenyatakan hubungan sebab-akibat.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-037",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "isian_singkat",
+    "teks_stimulus": "Teks 10\nBacalah teks berikut untuk menjawab soal nomor 36 sampai dengan 39!\n1Pencemar udara di suatu kota berupa emisi kendaraan bermotor, industri,\nkegiatan rumah tangga, perkantoran, sekolah, kawasan bisnis, dan pusat\npemerintahan. 2Pencemar udara juga dapat berupa gunung berapi, area\npertambangan, pelabuhan, dan terminal. 3Semua sarana atau fasilitas yang\nmempunyai mesin, membakar BBM, atau mengoperasikan tungku pembakaran,\nmenghasilkan polutan. 4Dalam hasil penelitian menyebutkan bahwa angin\nmempunyai peran yang penting dalam memindahkan polutan dari tempat asalnya\nke udara bebas di kota-kota. 5Pada sisi lain, makin tinggi […] angin, makin rendah\nkonsentrasi polutan dalam udara bebas karena tiupan angin yang kuat […] proses\npengadukan polutan dalam udara bebas makin hebat. 6Akibatnya adalah konsentrasi\npolutan dalam udara bebas makin rendah. 7Oleh karena itu, masyarakat harus\nmenjaga lingkungannya.\n(Diadaptasi dari https://www.mediaindonesia.com/)",
+    "soal": "Penggunaan tanda koma (,) yang salah terdapat pada kalimat nomor .",
+    "opsi": [],
+    "jawaban_benar": "Nomor (3)",
+    "pembahasan": "Nomor (3) — Kalimat (3) menyatakan “Semua sarana atau fasilitas yang\nmempunyai mesin, membakar BBM, atau mengoperasikan tungku pembakaran,\nmenghasilkan polutan.” Tanda koma sebelum kata kerja “menghasilkan”\nmemisahkan Subjek dengan Predikat utama (Subjek tidak boleh dipisahkan oleh\ntanda koma sebelum Predikat).",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-038",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "isian_singkat",
+    "teks_stimulus": "Teks 10\nBacalah teks berikut untuk menjawab soal nomor 36 sampai dengan 39!\n1Pencemar udara di suatu kota berupa emisi kendaraan bermotor, industri,\nkegiatan rumah tangga, perkantoran, sekolah, kawasan bisnis, dan pusat\npemerintahan. 2Pencemar udara juga dapat berupa gunung berapi, area\npertambangan, pelabuhan, dan terminal. 3Semua sarana atau fasilitas yang\nmempunyai mesin, membakar BBM, atau mengoperasikan tungku pembakaran,\nmenghasilkan polutan. 4Dalam hasil penelitian menyebutkan bahwa angin\nmempunyai peran yang penting dalam memindahkan polutan dari tempat asalnya\nke udara bebas di kota-kota. 5Pada sisi lain, makin tinggi […] angin, makin rendah\nkonsentrasi polutan dalam udara bebas karena tiupan angin yang kuat […] proses\npengadukan polutan dalam udara bebas makin hebat. 6Akibatnya adalah konsentrasi\npolutan dalam udara bebas makin rendah. 7Oleh karena itu, masyarakat harus\nmenjaga lingkungannya.\n(Diadaptasi dari https://www.mediaindonesia.com/)",
+    "soal": "Kalimat berikut perlu dimasukkan dalam bacaan tersebut.\nMakin tinggi kecepatan angin, makin cepat transportasi polutan dari sumber ke\nudara bebas kota.\nKalimat tersebut paling tepat ditempatkan setelah kalimat nomor .",
+    "opsi": [],
+    "jawaban_benar": "Nomor (4)",
+    "pembahasan": "Nomor (4) — Kalimat masukan menjelaskan secara spesifik mekanisme\nhubungan kecepatan angin dengan kecepatan pemindahan polutan tersebut.\nMaka, kalimat ini paling tepat disisipkan setelah kalimat (4).",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-039",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 10\nBacalah teks berikut untuk menjawab soal nomor 36 sampai dengan 39!\n1Pencemar udara di suatu kota berupa emisi kendaraan bermotor, industri,\nkegiatan rumah tangga, perkantoran, sekolah, kawasan bisnis, dan pusat\npemerintahan. 2Pencemar udara juga dapat berupa gunung berapi, area\npertambangan, pelabuhan, dan terminal. 3Semua sarana atau fasilitas yang\nmempunyai mesin, membakar BBM, atau mengoperasikan tungku pembakaran,\nmenghasilkan polutan. 4Dalam hasil penelitian menyebutkan bahwa angin\nmempunyai peran yang penting dalam memindahkan polutan dari tempat asalnya\nke udara bebas di kota-kota. 5Pada sisi lain, makin tinggi […] angin, makin rendah\nkonsentrasi polutan dalam udara bebas karena tiupan angin yang kuat […] proses\npengadukan polutan dalam udara bebas makin hebat. 6Akibatnya adalah konsentrasi\npolutan dalam udara bebas makin rendah. 7Oleh karena itu, masyarakat harus\nmenjaga lingkungannya.\n(Diadaptasi dari https://www.mediaindonesia.com/)",
+    "soal": "Manakah yang merupakan kalimat efektif dari kalimat (4)?",
+    "opsi": [
+      "Dalam hasil penelitian menyebutkan angin mempunyai peran yang penting dalam memindahkan polutan dari tempat asalnya ke udara bebas di kota- kota.",
+      "Dalam hasil penelitian disebutkan angin mempunyai peran penting dalam memindahkan polutan dari tempat asal ke udara bebas di kota-kota.",
+      "Hasil penelitian disebutkan tentang angin mempunyai peran yang penting dalam memindahkan polutan dari tempat asal ke udara bebas di kota-kota.",
+      "Hasil penelitian menyebutkan bahwa angin mempunyai peran penting dalam memindahkan polutan dari tempat asal ke udara bebas di kota-kota.",
+      "Dalam hasil penelitian menyebutkan bahwa angin mempunyai peran penting dalam memindahkan polutan dari tempat asal ke udara bebas di kota-kota."
+    ],
+    "jawaban_benar": "Hasil penelitian menyebutkan bahwa angin mempunyai peran penting dalam memindahkan polutan dari tempat asal ke udara bebas di kota-kota.",
+    "pembahasan": "D. Hasil penelitian menyebutkan bahwa angin mempunyai peran penting\ndalam memindahkan polutan dari tempat asal ke udara bebas di kota-kota\n— Hilangkan preposisi Dalam sehingga “Hasil penelitian” menjadi Subjek yang\njelas, dan hilangkan pemborosan kata yang.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-040",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 11\nBacalah teks berikut untuk menjawab soal nomor 40 sampai dengan 43!\n1Selain kejujuran, masih ada pilar karakter lain yang harus diajarkan kepada\npara siswa, yakni perilaku keadilan. 2Dewasa ini, perilaku keadilan semakin\ndipertanyakan. 3Ada berbagai macam kasus di negeri ini yang tidak berpihak pada\nkeadilan. 4Selain keadilan, masih ada pilar karakter lain yang harus diajarkan pada\nanak. 5Karakter tersebut adalah rasa hormat. 6Dengan adanya rasa hormat, anak-\nanak dan juga kita akan lebih menghargai dan menghormati orang lain. 7Bukan\nhanya sifat egois yang dikedepankan. 8Sebagai contoh, anak-anak akan menghormati\norang yang lebih tua dan orang tua menyayangi yang lebih muda, bukan malah\nmenindasnya.\n9Selain merupakan bagian dari proses pembentukan akhlak anak bangsa,\npendidikan karakter ini pun yang diharapkan mampu menjadi fondasi utama dalam\nmenyukseskan Indonesia Emas 2045. 10Oleh karena itu, […].\n(Diadaptasi dari https://www.jurnal.uns.ac.id/)",
+    "soal": "Pernyataan yang paling tepat untuk melengkapi kalimat (10) adalah …",
+    "opsi": [
+      "masih ada pilar karakter lain yang harus diajarkan kepada para siswa",
+      "pembentukan akhlak anak bangsa merupakan bagian pendidikan karakter",
+      "karakter jujur, adil, dan rasa hormat perlu diajarkan kepada siswa",
+      "melalui pendidikan karakter anak akan menghormati orang yang lebih tua",
+      "karakter menjadi fondasi utama dalam menyukseskan Indonesia Emas 2045"
+    ],
+    "jawaban_benar": "karakter jujur, adil, dan rasa hormat perlu diajarkan kepada siswa",
+    "pembahasan": "C. Karakter jujur, adil, dan rasa hormat perlu diajarkan kepada siswa —\nKesimpulan ini sesuai dengan isi paragraf yang membahas pendidikan karakter,\nkhususnya kejujuran, keadilan, dan rasa hormat.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-041",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 11\nBacalah teks berikut untuk menjawab soal nomor 40 sampai dengan 43!\n1Selain kejujuran, masih ada pilar karakter lain yang harus diajarkan kepada\npara siswa, yakni perilaku keadilan. 2Dewasa ini, perilaku keadilan semakin\ndipertanyakan. 3Ada berbagai macam kasus di negeri ini yang tidak berpihak pada\nkeadilan. 4Selain keadilan, masih ada pilar karakter lain yang harus diajarkan pada\nanak. 5Karakter tersebut adalah rasa hormat. 6Dengan adanya rasa hormat, anak-\nanak dan juga kita akan lebih menghargai dan menghormati orang lain. 7Bukan\nhanya sifat egois yang dikedepankan. 8Sebagai contoh, anak-anak akan menghormati\norang yang lebih tua dan orang tua menyayangi yang lebih muda, bukan malah\nmenindasnya.\n9Selain merupakan bagian dari proses pembentukan akhlak anak bangsa,\npendidikan karakter ini pun yang diharapkan mampu menjadi fondasi utama dalam\nmenyukseskan Indonesia Emas 2045. 10Oleh karena itu, […].\n(Diadaptasi dari https://www.jurnal.uns.ac.id/)",
+    "soal": "Kata pilar dalam kalimat (4) seharusnya …",
+    "opsi": [
+      "dibiarkan saja (sudah benar)",
+      "dihilangkan",
+      "diganti dengan unsur",
+      "didahului kata sejumlah",
+      "diikuti kata pendidikan"
+    ],
+    "jawaban_benar": "dibiarkan saja (sudah benar)",
+    "pembahasan": "A. Dibiarkan saja (sudah benar) — Kata pilar bermakna penopang. Dalam\nkonteks pendidikan karakter, kata tersebut sudah tepat untuk menggambarkan\nunsur penting yang harus diajarkan kepada anak.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-042",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 11\nBacalah teks berikut untuk menjawab soal nomor 40 sampai dengan 43!\n1Selain kejujuran, masih ada pilar karakter lain yang harus diajarkan kepada\npara siswa, yakni perilaku keadilan. 2Dewasa ini, perilaku keadilan semakin\ndipertanyakan. 3Ada berbagai macam kasus di negeri ini yang tidak berpihak pada\nkeadilan. 4Selain keadilan, masih ada pilar karakter lain yang harus diajarkan pada\nanak. 5Karakter tersebut adalah rasa hormat. 6Dengan adanya rasa hormat, anak-\nanak dan juga kita akan lebih menghargai dan menghormati orang lain. 7Bukan\nhanya sifat egois yang dikedepankan. 8Sebagai contoh, anak-anak akan menghormati\norang yang lebih tua dan orang tua menyayangi yang lebih muda, bukan malah\nmenindasnya.\n9Selain merupakan bagian dari proses pembentukan akhlak anak bangsa,\npendidikan karakter ini pun yang diharapkan mampu menjadi fondasi utama dalam\nmenyukseskan Indonesia Emas 2045. 10Oleh karena itu, […].\n(Diadaptasi dari https://www.jurnal.uns.ac.id/)",
+    "soal": "Kalimat (9) perlu disempurnakan dengan cara …",
+    "opsi": [
+      "mengganti kata menjadi dengan jadi",
+      "mengganti kata fondasi dengan pilar",
+      "menghilangkan kata dari",
+      "menghilangkan kata yang",
+      "menambah kata akan setelah diharapkan"
+    ],
+    "jawaban_benar": "menghilangkan kata yang",
+    "pembahasan": "D. Menghilangkan kata yang — Kata yang harus dihilangkan agar diharapkan\ndapat berfungsi secara utuh sebagai Predikat.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-043",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 11\nBacalah teks berikut untuk menjawab soal nomor 40 sampai dengan 43!\n1Selain kejujuran, masih ada pilar karakter lain yang harus diajarkan kepada\npara siswa, yakni perilaku keadilan. 2Dewasa ini, perilaku keadilan semakin\ndipertanyakan. 3Ada berbagai macam kasus di negeri ini yang tidak berpihak pada\nkeadilan. 4Selain keadilan, masih ada pilar karakter lain yang harus diajarkan pada\nanak. 5Karakter tersebut adalah rasa hormat. 6Dengan adanya rasa hormat, anak-\nanak dan juga kita akan lebih menghargai dan menghormati orang lain. 7Bukan\nhanya sifat egois yang dikedepankan. 8Sebagai contoh, anak-anak akan menghormati\norang yang lebih tua dan orang tua menyayangi yang lebih muda, bukan malah\nmenindasnya.\n9Selain merupakan bagian dari proses pembentukan akhlak anak bangsa,\npendidikan karakter ini pun yang diharapkan mampu menjadi fondasi utama dalam\nmenyukseskan Indonesia Emas 2045. 10Oleh karena itu, […].\n(Diadaptasi dari https://www.jurnal.uns.ac.id/)",
+    "soal": "Kata yang harus dihilangkan pada kalimat (1) adalah …",
+    "opsi": [
+      "masih",
+      "karakter",
+      "lain",
+      "para",
+      "keadilan"
+    ],
+    "jawaban_benar": "para",
+    "pembahasan": "D. Para — Kata para bermakna jamak. Namun kata siswa dalam konteks ini\nsudah bermakna representatif jamak, sehingga pemakaian kata para merupakan\nbentuk mubazir/pemborosan kata.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pema-main-044",
+    "subtest": "pemahaman_bacaan_menulis",
+    "topik": "Pemahaman Bacaan & Menulis",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "Teks 12\nBacalah teks berikut untuk menjawab soal nomor 44!\n1Setiap instansi memiliki tata kerja yang berbeda-beda. 2Perbedaan itu adakalanya\nterjadi karena perbedaan bidang garap instansi tersebut. 3Instansi tertentu menuntut\nkaryawannya bekerja ekstrakeras. 4Instansi yang lain barangkali tidak menuntut\nkerja keras kepada karyawannya. 5Semua instansi memang tidak menghendaki pola\nkerja yang selalu sama.",
+    "soal": "Penulisan kata yang salah terdapat pada kalimat nomor …",
+    "opsi": [
+      "(1)",
+      "(2)",
+      "(3)",
+      "(4)",
+      "(5)"
+    ],
+    "jawaban_benar": "(3)",
+    "pembahasan": "C. (3) — Berdasarkan KBBI, ekstrakeras harus ditulis terpisah, karena ekstra di\nsini bermakna “sangat”, contoh: ekstra keras, ekstra hati-hati.",
     "tingkat": "sedang"
   }
 ]

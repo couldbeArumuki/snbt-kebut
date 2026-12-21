@@ -72,6 +72,24 @@
     "linked_question_ids": ["pk-002", "pk-004"]
   },
   {
+    "id": "mat-lip-01",
+    "subtest": "literasi_ilmu_pengetahuan",
+    "judul": "LIP Saintek: Sains, Kimia, Fisika, Biologi (isi video ID)",
+    "youtube_video_id": "",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": []
+  },
+  {
+    "id": "mat-lip-02",
+    "subtest": "literasi_ilmu_pengetahuan",
+    "judul": "LIP Soshum: Ekonomi, Sosiologi, Sejarah, Geografi (isi video ID)",
+    "youtube_video_id": "",
+    "catatan": "",
+    "status": "belum",
+    "linked_question_ids": []
+  },
+  {
     "id": "mat-lbi-01",
     "subtest": "literasi_bahasa_indonesia",
     "judul": "Menemukan Gagasan Utama dan Inferensi Teks (isi video ID)",

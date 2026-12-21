@@ -8,9 +8,10 @@ import {
   getAllAttempts,
   getLocalDateString
 } from '../db/database.js';
-import { checkAnswerCorrect } from '../domain/quizEngine.js';
+import { checkAnswerCorrect, formatAnswerForDisplay } from '../domain/quizEngine.js';
 import { reconcileMotivationState } from '../domain/motivation.js';
 import { vibrateTap, vibrateSuccess } from '../services/haptics.js';
+import { playTap, playCorrect, playWrong } from '../services/sound.js';
 import {
   escapeHtml,
   formatDuration,
@@ -56,6 +57,8 @@ export async function renderQuizView(container, navigate) {
   }
 
   const isTryout = state.mode === 'tryout' && Array.isArray(state.subtestStages) && state.subtestStages.length > 0;
+  const isInstant = Boolean(state.instantFeedback);
+  if (!state.revealed) state.revealed = {};
   let activeLastTick = Date.now();
   let timerIntervalId = null;
   let isFinishing = false;
@@ -393,9 +396,12 @@ export async function renderQuizView(container, navigate) {
     const currentAnswer = state.answers[item.questionId];
     const isFlagged = Boolean(state.flagged[item.questionId]);
 
-    const timerText = state.totalDurationSeconds > 0
-      ? formatDuration(state.remainingSeconds)
-      : 'Tanpa Timer';
+    const timerText = isInstant
+      ? 'Mode Belajar'
+      : (state.totalDurationSeconds > 0 ? formatDuration(state.remainingSeconds) : 'Tanpa Timer');
+
+    const isRevealed = isInstant && Boolean(state.revealed[item.questionId]);
+    const isCurCorrect = isRevealed ? checkAnswerCorrect(item, currentAnswer) : false;
 
     const headerTitle = isTryout
       ? `Tryout (${stageNumber}/${totalStages}): ${stage.nama}`
@@ -407,10 +413,18 @@ export async function renderQuizView(container, navigate) {
         <div class="option-list" role="radiogroup" aria-label="Pilihan jawaban">
           ${item.shuffledOptions.map((opt, idx) => {
             const isSelected = currentAnswer === opt;
+            const isRightOpt = isRevealed && opt === item.jawaban_benar;
+            const isWrongPick = isRevealed && isSelected && !isRightOpt;
+            const cls = [
+              'option-btn',
+              isSelected && !isRevealed ? 'selected' : '',
+              isRightOpt ? 'is-correct' : '',
+              isWrongPick ? 'is-wrong' : ''
+            ].filter(Boolean).join(' ');
             return `
               <button
                 type="button"
-                class="option-btn ${isSelected ? 'selected' : ''}"
+                class="${cls}"
                 role="radio"
                 aria-checked="${isSelected}"
                 data-opt-idx="${idx}"
@@ -461,6 +475,21 @@ export async function renderQuizView(container, navigate) {
       `;
     }
 
+    const instantCheckBtn = (isInstant && !isRevealed && item.tipe !== 'pilihan_ganda')
+      ? `<button type="button" class="btn btn-primary btn-full" id="check-instant-btn" style="margin-top:12px;">Cek Jawaban & Pembahasan</button>`
+      : '';
+
+    const instantFeedbackHtml = isRevealed ? `
+      <div class="instant-feedback-box ${isCurCorrect ? 'ok' : 'bad'}">
+        <div class="row-between" style="margin-bottom:6px;">
+          <strong>${isCurCorrect ? 'Benar!' : 'Kurang tepat'}</strong>
+          <span class="chip ${isCurCorrect ? 'chip-correct' : 'chip-wrong'}">${isCurCorrect ? 'Tepat' : 'Cek Pembahasan'}</span>
+        </div>
+        <div style="margin-bottom:6px;"><strong>Kunci jawaban:</strong> ${escapeHtml(formatAnswerForDisplay(item.jawaban_benar))}</div>
+        <div style="white-space:pre-line;"><strong>Pembahasan:</strong>\n${escapeHtml(item.pembahasan || 'Belum ada pembahasan.')}</div>
+      </div>
+    ` : '';
+
     const finishBtnLabel = hasNextStage ? 'Selesai Subtest' : 'Selesai';
     const nextBtnLabel = state.currentIndex === endIndex
       ? (hasNextStage ? 'Lanjut Subtest' : 'Cek & Selesai')
@@ -497,6 +526,8 @@ export async function renderQuizView(container, navigate) {
         <p class="question-text">${escapeHtml(item.soal)}</p>
 
         ${answerInputHtml}
+        ${instantCheckBtn}
+        ${instantFeedbackHtml}
       </article>
 
       <footer class="quiz-footer">
@@ -524,6 +555,13 @@ export async function renderQuizView(container, navigate) {
           }
           state.answers[item.questionId] = chosen;
           vibrateTap();
+          if (isInstant) {
+            state.revealed[item.questionId] = true;
+            if (checkAnswerCorrect(item, chosen)) playCorrect();
+            else playWrong();
+          } else {
+            playTap();
+          }
           await persistState();
           renderQuestion();
         });
@@ -564,6 +602,15 @@ export async function renderQuizView(container, navigate) {
         await persistState();
       });
     }
+
+    container.querySelector('#check-instant-btn')?.addEventListener('click', async () => {
+      state.revealed[item.questionId] = true;
+      if (checkAnswerCorrect(item, state.answers[item.questionId])) playCorrect();
+      else playWrong();
+      vibrateTap();
+      await persistState();
+      renderQuestion();
+    });
 
     container.querySelector('#flag-btn').addEventListener('click', async () => {
       state.flagged[item.questionId] = !state.flagged[item.questionId];

@@ -78,7 +78,8 @@ export function buildQuizSessionPayload({
   questions,
   timerMinutes = 0,
   subtestId = 'campuran',
-  subtestStages = null
+  subtestStages = null,
+  instantFeedback = false
 }) {
   const items = questions.map((q) => prepareQuizItem(q));
   const answers = {};
@@ -98,6 +99,8 @@ export function buildQuizSessionPayload({
     mode,
     title,
     subtestId,
+    instantFeedback: Boolean(instantFeedback),
+    revealed: {},
     startedAt: Date.now(),
     currentIndex: 0,
     items,

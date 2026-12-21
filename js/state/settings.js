@@ -2,6 +2,10 @@ const SETTINGS_KEY = 'snbt_kebut_settings_v1';
 
 const DEFAULT_SETTINGS = {
   theme: 'dark',
+  soundEnabled: true,
+  profileName: '',
+  profileTarget: '',
+  profileBio: '',
   dailyGoalQuestions: 10,
   dailyGoalMateri: 1,
   utbkDate: '2027-05-15',

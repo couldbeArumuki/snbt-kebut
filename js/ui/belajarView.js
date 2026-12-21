@@ -22,10 +22,10 @@ export async function renderBelajarView(container, navigate) {
       getActiveQuiz()
     ]);
 
-    if (subtests.length === 0 || allQuestions.length === 0) {
+    if (subtests.length === 0) {
       container.innerHTML = renderEmptyState({
-        title: 'Bank soal masih kosong',
-        description: 'Belum ada subtest atau soal yang termuat di penyimpanan lokal.',
+        title: 'Konfigurasi subtest belum dimuat',
+        description: 'Pastikan assets/subtests.json tersedia lalu muat ulang.',
         actionLabel: 'Muat Ulang',
         actionId: 'reload-belajar-btn'
       });
@@ -158,6 +158,14 @@ function renderLatihanTab(tabRoot, subtests, allQuestions, reviewIds, subtestNam
         </div>
 
         <div class="form-group">
+          <label class="form-label" for="latihan-mode">Mode Belajar</label>
+          <select id="latihan-mode" class="select">
+            <option value="belajar_santai" selected>Belajar Santai (langsung bahas tiap soal, tanpa timer)</option>
+            <option value="latihan">Latihan Fokus (pembahasan di akhir)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
           <label class="form-label" for="latihan-timer">Timer (opsional)</label>
           <select id="latihan-timer" class="select">
             <option value="0">Tanpa batas waktu</option>
@@ -192,6 +200,7 @@ function renderLatihanTab(tabRoot, subtests, allQuestions, reviewIds, subtestNam
   const topikSelect = tabRoot.querySelector('#latihan-topik');
   const tingkatSelect = tabRoot.querySelector('#latihan-tingkat');
   const jumlahSelect = tabRoot.querySelector('#latihan-jumlah');
+  const modeSelect = tabRoot.querySelector('#latihan-mode');
   const timerSelect = tabRoot.querySelector('#latihan-timer');
   const countChip = tabRoot.querySelector('#available-count-chip');
   const startBtn = tabRoot.querySelector('#start-latihan-btn');
@@ -242,13 +251,17 @@ function renderLatihanTab(tabRoot, subtests, allQuestions, reviewIds, subtestNam
     const requested = Number(jumlahSelect.value);
     const picked = shuffleArray(pool).slice(0, Math.min(requested, pool.length));
     const subVal = subtestSelect.value;
-    const title = subVal === 'all' ? 'Latihan Campuran' : `Latihan ${subtestNameMap.get(subVal) || subVal}`;
+    const isSantai = modeSelect?.value === 'belajar_santai';
+    const title = subVal === 'all'
+      ? (isSantai ? 'Belajar Santai Campuran' : 'Latihan Campuran')
+      : `${isSantai ? 'Belajar Santai' : 'Latihan'}: ${subtestNameMap.get(subVal) || subVal}`;
     const payload = buildQuizSessionPayload({
-      mode: 'latihan',
+      mode: isSantai ? 'belajar_santai' : 'latihan',
       title,
       questions: picked,
-      timerMinutes: Number(timerSelect.value),
-      subtestId: subVal
+      timerMinutes: isSantai ? 0 : Number(timerSelect.value),
+      subtestId: subVal,
+      instantFeedback: isSantai
     });
     await saveActiveQuiz(payload);
     navigate('#quiz');

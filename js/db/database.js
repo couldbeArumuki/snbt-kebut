@@ -11,7 +11,7 @@ import {
 
 const DB_NAME = 'snbt-kebut-db';
 const DB_VERSION = 1;
-const SEED_BANK_VERSION = '2026-12-14-drive-v2';
+const SEED_BANK_VERSION = '2026-12-21-katkiel-v3-imgs';
 const SEED_BANK_KEY = 'snbt_kebut_seed_bank_ver';
 
 export const STORES = {
@@ -94,19 +94,34 @@ export async function ensureSeeded() {
     });
   }
 
+  const loadedSeedVer = localStorage.getItem(SEED_BANK_KEY);
   let subtests = await getAllRecords(db, STORES.SUBTESTS);
-  if (subtests.length === 0) {
+  if (subtests.length === 0 || loadedSeedVer !== SEED_BANK_VERSION) {
     const res = await fetch('./assets/subtests.json');
     if (!res.ok) throw new Error('Gagal memuat konfigurasi subtest (assets/subtests.json)');
     const rawSubtests = await res.json();
     subtests = rawSubtests.map((item, idx) => ({ ...item, order: idx }));
+    await clearStore(db, STORES.SUBTESTS);
     await putManyRecords(db, STORES.SUBTESTS, subtests);
   }
 
   const existingQuestions = await getAllRecords(db, STORES.QUESTIONS);
-  const loadedSeedVer = localStorage.getItem(SEED_BANK_KEY);
-  if (existingQuestions.length === 0 || loadedSeedVer !== SEED_BANK_VERSION) {
-    const existingIds = new Set(existingQuestions.map((q) => q.id));
+  if (loadedSeedVer !== SEED_BANK_VERSION) {
+    // Hapus soal seed lama saat versi bank soal berubah (pertahankan soal hasil impor manual)
+    for (const q of existingQuestions) {
+      if (q.source !== 'imported') {
+        await deleteRecord(db, STORES.QUESTIONS, q.id);
+      }
+    }
+    await deleteRecord(db, STORES.ACTIVE_QUIZ, 'current');
+  }
+
+  const remainingQuestions = loadedSeedVer !== SEED_BANK_VERSION
+    ? await getAllRecords(db, STORES.QUESTIONS)
+    : existingQuestions;
+
+  if (remainingQuestions.length === 0 || loadedSeedVer !== SEED_BANK_VERSION) {
+    const existingIds = new Set(remainingQuestions.map((q) => q.id));
     const allSeedQuestions = [];
     for (const subtest of subtests) {
       try {
@@ -134,19 +149,26 @@ export async function ensureSeeded() {
   }
 
   const existingMateri = await getAllRecords(db, STORES.MATERI);
-  if (existingMateri.length === 0) {
+  if (existingMateri.length === 0 || loadedSeedVer !== SEED_BANK_VERSION) {
     try {
       const mRes = await fetch('./assets/materi.json');
       if (mRes.ok) {
         const materiList = await mRes.json();
-        const normalizedMateri = materiList.map((m, idx) => ({
-          status: 'belum',
-          catatan: '',
-          youtube_video_id: '',
-          linked_question_ids: [],
-          ...m,
-          order: idx
-        }));
+        const existingMateriMap = new Map(existingMateri.map((m) => [m.id, m]));
+        const normalizedMateri = materiList.map((m, idx) => {
+          const prev = existingMateriMap.get(m.id);
+          if (prev) {
+            return { ...prev, order: idx };
+          }
+          return {
+            status: 'belum',
+            catatan: '',
+            youtube_video_id: '',
+            linked_question_ids: [],
+            ...m,
+            order: idx
+          };
+        });
         await putManyRecords(db, STORES.MATERI, normalizedMateri);
       }
     } catch (err) {

@@ -1,239 +1,1466 @@
 [
   {
-    "id": "pu-001",
+    "id": "kk-pena-main-001",
     "subtest": "penalaran_umum",
-    "topik": "Silogisme & Penalaran Deduktif",
+    "topik": "Penalaran Deduktif",
     "tipe": "pilihan_ganda",
-    "teks_stimulus": "Semua siswa yang mengikuti klub robotika di SMA Nusantara wajib membuat satu proyek sensor otomatis. Sebagian anggota tim olimpiade fisika mengikuti klub robotika.",
-    "soal": "Manakah simpulan yang paling tepat berdasarkan informasi di atas?",
+    "teks_stimulus": "",
+    "soal": "Konsistensi latihan musik Rani bergantung pada waktu luang dan suasana\nhatinya. Pada hari-hari tertentu, Rani tidak berlatih gitar dan tidak membuat\naransemen lagu bahagia, biasanya Rani akan berlatih gitar. Jika hari ini Rani tidak\nberlatih gitar, kesimpulan yang PALING TEPAT adalah …",
     "opsi": [
-      "Sebagian anggota tim olimpiade fisika wajib membuat satu proyek sensor otomatis.",
-      "Semua anggota tim olimpiade fisika wajib membuat satu proyek sensor otomatis.",
-      "Semua pembuat proyek sensor otomatis adalah anggota tim olimpiade fisika.",
-      "Tidak ada anggota tim olimpiade fisika yang mengikuti klub robotika.",
-      "Sebagian siswa klub robotika bukan siswa SMA Nusantara."
+      "Rani mempunyai waktu luang atau sedang bahagia.",
+      "Jika Rani mempunyai waktu luang, ia sedang bahagia.",
+      "Jika suasana hati Rani sedang bahagia, ia tidak berlatih gitar.",
+      "Rani tidak mempunyai waktu luang atau ia sedang tidak bahagia.",
+      "Jika Rani tidak mempunyai waktu luang, ia sedang bahagia."
     ],
-    "jawaban_benar": "Sebagian anggota tim olimpiade fisika wajib membuat satu proyek sensor otomatis.",
-    "pembahasan": "Langkah 1: Premis 1 menyatakan semua anggota klub robotika wajib membuat proyek sensor otomatis. Langkah 2: Premis 2 menyatakan sebagian anggota tim olimpiade fisika masuk klub robotika. Kesimpulan deduktif yang sah adalah sebagian anggota tim olimpiade fisika tersebut ikut terkena kewajiban membuat satu proyek sensor otomatis.",
-    "tingkat": "mudah",
-    "contoh": true
+    "jawaban_benar": "Rani tidak mempunyai waktu luang atau ia sedang tidak bahagia.",
+    "pembahasan": "Jawaban: D. Rani tidak mempunyai waktu luang atau sedang tidak bahagia.\nSolusi. Misalkan 𝑙: punya waktu luang, 𝑏: bahagia, 𝑔: berlatih gitar. Premisnya\n(𝑙 ∧ 𝑏) → 𝑔, dan diketahui ¬𝑔. Dengan modus tollens dan De Morgan:\n¬(𝑙 ∧ 𝑏) ≡ ¬𝑙 ∨ ¬𝑏\nJadi, jawabannya adalah D .",
+    "tingkat": "sedang"
   },
   {
-    "id": "pu-002",
+    "id": "kk-pena-main-002",
     "subtest": "penalaran_umum",
-    "topik": "Penalaran Induktif & Kausalitas",
+    "topik": "Penalaran Deduktif",
     "tipe": "pilihan_ganda",
-    "teks_stimulus": "Dalam tiga bulan terakhir, koperasi sekolah mencatat penurunan penjualan minuman kemasan manis sebesar 35%, bertepatan dengan pemasangan tiga dispenser air minum isi ulang gratis di koridor utama dan kampanye membawa botol minum sendiri.",
-    "soal": "Pernyataan mana yang PALING MEMPERLEMAH dugaan bahwa penurunan penjualan minuman manis disebabkan oleh tersedianya dispenser air gratis?",
+    "teks_stimulus": "",
+    "soal": "Televisi di rumah Jono perlu diperbaiki karena sudah rusak. Jono sudah\nmembuat rencana untuk mendatangkan teknisi ke rumahnya. Namun, jika\nteknisi membatalkan janjinya untuk datang ke rumah Jono, televisi tidak bisa\ndiperbaiki karena Jono tidak bisa melakukannya sendiri. Selain itu, anaknya\nsedang mengerjakan tugas sekolah sehingga tidak bisa membantu. Jika rencana\nJono berjalan lancar, kesimpulan yang PALING TEPAT adalah …",
     "opsi": [
-      "Kantin sekolah di sebelah koperasi mulai menjual jus buah segar dengan harga promo di periode yang sama.",
-      "Siswa lebih menyukai botol minum berwarna netral dibanding botol plastik sekali pakai.",
-      "Biaya perawatan dispenser air isi ulang ditanggung oleh kas OSIS setiap akhir bulan.",
-      "Penjualan alat tulis di koperasi tetap stabil sepanjang tiga bulan tersebut.",
-      "Sebagian besar siswa kelas XII mulai mengikuti bimbingan belajar sore di luar sekolah."
+      "Anak Jono tidak bisa membantu dan teknisi menepati janjinya.",
+      "Teknisi membatalkan janjinya dan televisi Jono tidak bisa diperbaiki.",
+      "Televisi Jono tidak bisa diperbaiki dan anak Jono tidak bisa membantu.",
+      "Anak Jono bisa membantu Jono untuk memperbaiki televisi di rumahnya.",
+      "Televisi Jono berhasil diperbaiki meskipun teknisi membatalkan janjinya."
     ],
-    "jawaban_benar": "Kantin sekolah di sebelah koperasi mulai menjual jus buah segar dengan harga promo di periode yang sama.",
-    "pembahasan": "Untuk memperlemah hubungan sebab-akibat, cari faktor alternatif yang juga dapat menjelaskan turunnya penjualan minuman manis. Adanya pesaing langsung (kantin menjual jus buah harga promo di waktu yang sama) menawarkan penyebab alternatif yang kuat.",
-    "tingkat": "sedang",
-    "contoh": true
+    "jawaban_benar": "Anak Jono tidak bisa membantu dan teknisi menepati janjinya.",
+    "pembahasan": "Jawaban: A. Anak Jono tidak bisa membantu dan teknisi menepati janjinya.\nSolusi. “Rencana berjalan lancar” berarti teknisi datang (menepati janji).\nInformasi bahwa anaknya sedang mengerjakan tugas adalah fakta, sehingga\nanaknya tidak bisa membantu. Keduanya digabung dengan konjungsi.\nJadi, jawabannya adalah A .",
+    "tingkat": "sedang"
   },
   {
-    "id": "pu-003",
+    "id": "kk-pena-main-003",
     "subtest": "penalaran_umum",
-    "topik": "Logika Proposisi & Ekuivalensi",
-    "tipe": "pilihan_majemuk_kompleks",
-    "teks_stimulus": "Aturan peminjaman ruang studio musik sekolah: Jika ruangan dipesan setelah pukul 15.00, peminjam harus didampingi guru pembina dan mengisi buku log alat.",
-    "soal": "Pilih SEMUA pernyataan yang secara logis sesuai dengan aturan tersebut (bisa lebih dari satu).",
+    "topik": "Penalaran Deduktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Setiap menyelesaikan tugas bersama tim, Adi dan Dito memiliki tugas masing-\nmasing. Biasanya, jika Adi memimpin diskusi atau mengungkapkan idenya\ndalam kelompok, Dito mencatat semua hasil diskusi secara detail agar semuanya\ntersimpan dengan baik. Sementara itu, Budi mencari bahan referensi dan\nmembagi beban kerja agar anggota tim merasa nyaman dalam mengerjakan tugas.\nJika saat ini Adi memimpin diskusi atau mengungkapkan idenya, kesimpulan\nyang PALING TEPAT adalah …",
     "opsi": [
-      "Raka meminjam studio pukul 15.30 tanpa didampingi guru pembina, berarti ia melanggar aturan.",
-      "Jika peminjam tidak mengisi buku log alat, maka ia tidak boleh meminjam studio setelah pukul 15.00.",
-      "Sinta meminjam studio pukul 13.00 tanpa guru pembina, berarti ia melanggar aturan.",
-      "Jika peminjam didampingi guru pembina, maka pasti ia meminjam setelah pukul 15.00.",
-      "Nadia mengisi buku log dan didampingi guru pembina saat meminjam pukul 16.00, berarti ia memenuhi aturan."
+      "Dito tidak mencatat semua hasil diskusi secara detail dan Budi tidak mencari bahan referensi.",
+      "Budi akan membagi beban kerja dan Dito akan mencatat semua hasil diskusi secara detail.",
+      "Jika Budi mencari bahan referensi, Dito akan mencatat semua hasil diskusi secara detail.",
+      "Adi tidak memimpin diskusi dan tidak mengungkapkan idenya di dalam kelompok.",
+      "Budi mencari bahan referensi, sedangkan Dito akan mencatat semua hasil diskusi secara detail."
     ],
-    "jawaban_benar": [
-      "Raka meminjam studio pukul 15.30 tanpa didampingi guru pembina, berarti ia melanggar aturan.",
-      "Jika peminjam tidak mengisi buku log alat, maka ia tidak boleh meminjam studio setelah pukul 15.00.",
-      "Nadia mengisi buku log dan didampingi guru pembina saat meminjam pukul 16.00, berarti ia memenuhi aturan."
-    ],
-    "pembahasan": "Bentuk implikasi: P -> (Q dan R), dengan P = pinjam setelah 15.00, Q = didampingi guru, R = isi buku log. Kontraposisinya: (tidak Q atau tidak R) -> tidak P. Maka tidak mengisi buku log berarti tidak boleh pinjam setelah 15.00. Kasus pukul 13.00 tidak diatur oleh syarat setelah 15.00, dan didampingi guru saja tidak otomatis berarti waktunya setelah 15.00 (sesat pikir konversi).",
-    "tingkat": "sulit",
-    "contoh": true
+    "jawaban_benar": "Budi akan membagi beban kerja dan Dito akan mencatat semua hasil diskusi secara detail.",
+    "pembahasan": "Jawaban: B. Budi membagi beban kerja dan Dito mencatat hasil diskusi.\nSolusi. Misalkan 𝑎: Adi memimpin diskusi, 𝑖: Adi mengungkapkan ide, 𝑑: Dito\nmencatat. Premisnya (𝑎 ∨ 𝑖) → 𝑑. Karena 𝑎 ∨ 𝑖 benar, dengan modus ponens 𝑑\nbenar. Kegiatan Budi merupakan pernyataan yang menyertai, sehingga Budi juga\nmembagi beban kerja.\nJadi, jawabannya adalah B .\nKomentar. Opsi (e) juga sah secara logika karena mencari referensi pun kegiatan\nBudi. Sebaiknya salah satu opsi diubah.",
+    "tingkat": "sedang"
   },
   {
-    "id": "pu-004",
+    "id": "kk-pena-main-004",
     "subtest": "penalaran_umum",
-    "topik": "Pola Bilangan",
+    "topik": "Penalaran Deduktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Dika merupakan seorang penulis muda yang berniat mengikuti kompetisi\npembuatan naskah cerita tingkat nasional. Panitia penyelenggara telah\nmenetapkan bahwa batas tenggat waktu pengiriman naskah adalah malam\nini. Dalam proses pengerjaannya, Dika mengalami beberapa kendala. Karena\nketerbatasan waktu yang kian mendesak, terdapat banyak bagian naskah cerita\nDika yang belum sempat direvisi secara optimal. Selain itu, berdasarkan kondisi\nteknis pengiriman, Dika tidak bisa mengirim naskah tepat waktu jika jaringan\ninternet terganggu. Meskipun menghadapi berbagai hambatan tersebut, Dika\nterus berupaya mengunggah berkas naskahnya sampai detik-detik terakhir.\nBerdasarkan teks di atas, jika Dika berhasil mengirim naskah tepat waktu,\nkesimpulan yang PALING TEPAT adalah …",
+    "opsi": [
+      "Jaringan internet Dika terganggu, tetapi seluruh bagian naskahnya sudah selesai direvisi.",
+      "Jaringan internet Dika tidak terganggu, meskipun banyak bagian naskah yang belum direvisi.",
+      "Dika memiliki waktu yang cukup untuk merevisi seluruh bagian naskah ceritanya.",
+      "Jaringan internet Dika terganggu sehingga ia gagal mengirimkan naskah cerita tersebut.",
+      "Dika memutuskan untuk mundur dan tidak mengunggah naskah ceritanya ke portal panitia."
+    ],
+    "jawaban_benar": "Jaringan internet Dika tidak terganggu, meskipun banyak bagian naskah yang belum direvisi.",
+    "pembahasan": "Jawaban: B. Jaringan tidak terganggu, meskipun banyak bagian belum direvisi.\nSolusi. Premis: terganggu → ¬ tepat waktu. Diketahui Dika tepat waktu, maka\ndengan modus tollens jaringan tidak terganggu. Fakta bahwa banyak bagian\nbelum direvisi tetap berlaku.\nJadi, jawabannya adalah B .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-005",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Deduktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Bel pulang sekolah sudah berbunyi sejak tadi. Jemputan Iwan hari ini terlambat.\nIwan tidak bisa pulang tepat waktu hari ini dan harus menunggu meskipun\nada kemungkinan jemputannya tidak datang terlambat. Selain itu, Iwan juga\nbelum menelepon orang tua jemputannya untuk memberi kabar mengenai\nketerlambatan ini. Dalam situasi tersebut, apa simpulan yang PALING TEPAT\nmengenai kondisi Iwan?",
+    "opsi": [
+      "Iwan sudah menelepon orang tua jemputannya dan ia bisa pulang tepat waktu hari ini.",
+      "Iwan belum menelepon orang tua jemputannya dan ia tidak bisa pulang tepat waktu hari ini.",
+      "Jemputan Iwan tidak datang terlambat dan ia belum menelepon orang tua.",
+      "Iwan sudah menelepon orang tua jemputannya dan ia tidak bisa pulang tepat waktu hari ini.",
+      "Jemputan Iwan tidak jadi datang terlambat dan ia bisa pulang tepat waktu hari ini."
+    ],
+    "jawaban_benar": "Iwan belum menelepon orang tua jemputannya dan ia tidak bisa pulang tepat waktu hari ini.",
+    "pembahasan": "Jawaban: B. Iwan belum menelepon dan tidak bisa pulang tepat waktu.\nSolusi. Dua fakta dinyatakan langsung dalam teks: Iwan tidak bisa pulang tepat\nwaktu, dan ia belum menelepon. Gabungkan dengan konjungsi 𝑝 ∧ 𝑞.\nJadi, jawabannya adalah B .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-006",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Deduktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Keluarga Iwan akan menggunakan dua jenis transportasi untuk liburan tahun ini.\nDua jenis tersebut adalah kereta api untuk perjalanan antarkota dan mobil untuk\nperjalanan dalam kota. Penggunaan transportasi tersebut juga bergantung pada\nkondisi nenek Iwan. Jika nenek Iwan ikut berlibur, mereka akan menggunakan\npesawat. Jika keluarga Iwan tidak jadi naik kereta dan mobil saat liburan,\npernyataan di bawah ini yang PALING TEPAT adalah …",
+    "opsi": [
+      "Keluarga Iwan tidak jadi naik kereta api dan menggunakan mobil.",
+      "Jika nenek ikut berlibur, mereka akan menggunakan pesawat.",
+      "Keluarga Iwan tidak naik kereta api dan menggunakan mobil.",
+      "Nenek tidak ikut berlibur dan keluarga Iwan menggunakan mobil.",
+      "Jika keluarga Iwan naik kereta api, nenek tidak ikut berlibur."
+    ],
+    "jawaban_benar": "Jika nenek ikut berlibur, mereka akan menggunakan pesawat.",
+    "pembahasan": "Jawaban: B. Jika nenek ikut berlibur, mereka akan menggunakan pesawat.\nSolusi. Premis 𝑛 → 𝑠 (𝑛: nenek ikut, 𝑠: naik pesawat) tetap berlaku. Dari “tidak\nnaik kereta dan mobil” kita tidak boleh menyimpulkan bahwa nenek ikut, karena\nitu merupakan kesalahan logika (menegaskan konsekuen). Pernyataan yang pasti\nbenar adalah premis itu sendiri.\nJadi, jawabannya adalah B .\nKomentar. Opsi (e) bisa dianggap benar jika diasumsikan pesawat\nmenggantikan kereta. Asumsi itu tidak tertulis di soal.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-007",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Deduktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Ami dan Dea biasanya membantu orang tuanya dengan berbagi tugas. Pada\npagi hari, Ami mengepel lantai agar seluruh rumah bersih, sedangkan Dea akan\nmembantu kegiatan di dapur agar sarapan pagi segera siap. Mereka sepakat bahwa\nsetidaknya salah satu dari mereka akan melaksanakan pekerjaan rumah tersebut.\nSelain itu, mereka juga memiliki saudara laki-laki yang siap membantu mereka.\nJika Ami tidak mengepel lantai, Ali akan membantu menyapu semua ruangan.\nBegitu pula, jika Dea tidak membantu kegiatan di dapur, Didi akan mencuci\nperalatan dapur. Jika diketahui bahwa salah satu dari mereka tidak melaksanakan\ntugasnya, apa akibat logis yang PALING TEPAT?",
+    "opsi": [
+      "Jika Dea membantu kegiatan di dapur, Didi akan mencuci peralatan dapur.",
+      "Ali menyapu lantai semua ruangan atau Didi mencuci peralatan dapur.",
+      "Ami tidak mengepel lantai dan Dea tidak membantu kegiatan di dapur.",
+      "Ali tidak menyapu lantai semua ruangan dan Didi tidak mencuci peralatan dapur.",
+      "Jika Ami mengepel lantai, Dea tidak membantu kegiatan di dapur."
+    ],
+    "jawaban_benar": "Ali menyapu lantai semua ruangan atau Didi mencuci peralatan dapur.",
+    "pembahasan": "Jawaban: B. Ali menyapu semua ruangan atau Didi mencuci peralatan dapur.\nSolusi. Premis: ¬𝑎 → Ali dan ¬𝑑 → Didi. Diketahui salah satu tidak bertugas,\nyaitu ¬𝑎 ∨ ¬𝑑. Dengan dilema konstruktif diperoleh Ali ∨ Didi.\nJadi, jawabannya adalah B .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-008",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Deduktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Iwan menanam pohon mangga di halaman rumahnya. Di dalam buku panduan\npenanaman pohon mangga, disebutkan jika ia memberi pupuk kompos secara\nteratur dan menyiram pohon mangga setiap hari, pohon tersebut akan tumbuh\ndengan subur. Kesuburan pohon mangga adalah kunci keberhasilan pembuahan.\nBuku panduan itu juga menuliskan bahwa jika tumbuh dengan subur, pohon\nmangga akan menghasilkan banyak buah. Berdasarkan pernyataan di atas,\nkesimpulan yang PALING TEPAT adalah …",
+    "opsi": [
+      "Jika Iwan memberi pupuk secara teratur dan menyiram pohon mangga setiap hari, pohon tersebut akan menghasilkan banyak buah.",
+      "Jika pohon mangga menghasilkan banyak buah, pohon tersebut tumbuh dengan subur di halaman rumahnya.",
+      "Iwan memberi pupuk kompos secara teratur dan rajin menyiram pohon manggannya setiap hari.",
+      "Jika pohon mangga tumbuh dengan subur di halaman rumahnya, Iwan memberi pupuk secara teratur dan menyiramnya.",
+      "Iwan tidak memberi pupuk secara teratur dan tidak menyiram pohon mangga setiap hari sehingga pohon tersebut tidak tumbuh dengan subur."
+    ],
+    "jawaban_benar": "Jika Iwan memberi pupuk secara teratur dan menyiram pohon mangga setiap hari, pohon tersebut akan menghasilkan banyak buah.",
+    "pembahasan": "Jawaban: A. Jika dipupuk dan disiram, pohon menghasilkan banyak buah.\nSolusi. (𝑘 ∧ 𝑠) → 𝑡 (tumbuh subur) dan 𝑡 → 𝑏 (banyak buah). Dengan silogisme:\n(𝑘 ∧ 𝑠) → 𝑏.\nJadi, jawabannya adalah A .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-009",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Deduktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Pemerintah Daerah X meluncurkan program Sekolah Inovatif yang bertujuan\nuntuk meningkatkan kualitas pembelajaran berbasis teknologi di seluruh\ndaerah. Pemerintah berjanji, jika sekolah-sekolah di daerah berhasil menyusun\nkurikulum inovatif sesuai standar nasional, sekolah-sekolah tersebut akan\nmendapatkan pelatihan guru atau bantuan perangkat digital. Pernyataan\ntersebut menunjukkan bahwa penyusunan kurikulum inovatif merupakan\nindikator utama komitmen sekolah terhadap pembaruan pendidikan. Selain itu,\npemerintah juga menyatakan jika sekolah sudah mendapatkan pelatihan guru\natau bantuan perangkat digital, sekolah tersebut akan dikategorikan sebagai\nsekolah maju sehingga sekolah tersebut berpeluang menjadi sekolah percontohan\ndalam penerapan teknologi dan inovasi pendidikan di daerahnya. Berdasarkan\npernyataan Pemerintah Daerah X, apa kesimpulan yang PALING TEPAT?",
+    "opsi": [
+      "Sekolah bisa menjadi percontohan meskipun tidak pernah mendapat pelatihan guru atau bantuan perangkat digital.",
+      "Sekolah yang gurunya tidak mendapatkan pelatihan tidak bisa dikategorikan ke dalam sekolah maju.",
+      "Jika sekolah menggunakan perangkat digital, sekolah tersebut berhasil menyusun kurikulum inovatif.",
+      "Jika berhasil menyusun kurikulum inovatif sesuai standar nasional, sekolah tersebut dikelompokkan sebagai sekolah maju.",
+      "Sekolah yang bukan sekolah maju tidak menjalankan program pembelajaran berbasis teknologi."
+    ],
+    "jawaban_benar": "Jika berhasil menyusun kurikulum inovatif sesuai standar nasional, sekolah tersebut dikelompokkan sebagai sekolah maju.",
+    "pembahasan": "Jawaban: D. Jika kurikulum inovatif berhasil disusun, sekolah menjadi sekolah\nmaju.\nSolusi. 𝑘 → (𝑔 ∨ 𝑑) dan (𝑔 ∨ 𝑑) → 𝑚, dengan 𝑘: kurikulum, 𝑔: pelatihan guru, 𝑑:\nbantuan digital, 𝑚: sekolah maju. Dengan silogisme: 𝑘 → 𝑚.\nJadi, jawabannya adalah D .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-010",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Deduktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Tim barista dari Kafe X mengikuti lomba tahunan untuk menentukan kopi\ndengan rasa dan aroma terbaik. Mereka bisa menang berdasarkan dua hal.\nPertama, jika mereka menggunakan biji kopi premium, rasa akan enak. Kedua,\njika mesin kopi bekerja dengan baik, aroma kopi akan kuat. Berdasarkan\npengalaman dari lomba-lomba sebelumnya, jika rasa kopi enak atau aromanya\nkuat, juri akan memberikan tanda tangan dengan memberikan tepuk tangan.\nPada saat itu, setelah lomba berakhir, juri tidak memberikan tepuk tangan.\nBerdasarkan informasi di atas, kesimpulan yang PALING TEPAT adalah …",
+    "opsi": [
+      "Biji kopi premium digunakan dan mesin kopi bekerja dengan baik.",
+      "Biji kopi bukan premium atau mesin kopi tidak bekerja dengan baik.",
+      "Rasa kopi premiumnya enak, tetapi aromanya tidak terlalu kuat.",
+      "Biji kopinya premium, tetapi rasanya tidak enak dan aromanya tidak kuat.",
+      "Biji kopi bukan premium, tetapi mesin kopi bekerja dengan baik."
+    ],
+    "jawaban_benar": "Biji kopi bukan premium atau mesin kopi tidak bekerja dengan baik.",
+    "pembahasan": "Jawaban: B. Biji kopi bukan premium atau mesin tidak bekerja baik.\nSolusi. Premis: 𝑝 → 𝑒, 𝑚 → 𝑎, dan (𝑒 ∨ 𝑎) → 𝑡. Diketahui ¬𝑡. Modus tollens\nmemberi ¬(𝑒 ∨ 𝑎) ≡ ¬𝑒 ∧ ¬𝑎. Modus tollens sekali lagi memberi ¬𝑝 ∧ ¬𝑚. Jika ¬𝑝 ∧\n¬𝑚 benar, maka ¬𝑝 ∨ ¬𝑚 juga benar.\nJadi, jawabannya adalah B .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-011",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Deduktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Dalam kegiatan praktikum biologi, Kelompok A ditugaskan untuk meneliti\nstruktur daun, sedangkan Kelompok B meneliti jenis mikroorganisme di\nair. Guru menyampaikan aturan, yaitu jika Kelompok A berhasil menyusun\nlaporan penelitian tentang struktur daun, mereka harus melakukan uji\nlanjutan di laboratorium. Sementara itu, jika Kelompok B berhasil mengamati\nmikroorganisme dengan tepat, mereka diperbolehkan melakukan presentasi\nhasil minggu depan. Guru menambahkan bahwa jika salah satu dari kedua\nkelompok berhasil menyelesaikan tugas awalnya, siswa kelas Biologi tersebut\nakan diundang untuk mengikuti kompetisi penelitian sekolah. Setelah menjadi\npeserta kompetisi, paling tidak, salah satu kegiatan lanjutan akan terjadi, yaitu\nKelompok A melakukan uji lanjutan atau Kelompok B mempresentasikan hasil\nminggu depan. Ternyata salah satu dari kedua kelompok berhasil menyelesaikan\ntugas awalnya. Berdasarkan keadaan tersebut, manakah kesimpulan yang\nPALING TEPAT?",
+    "opsi": [
+      "Kelompok A melakukan uji lanjutan atau Kelompok B boleh mempresentasikan hasilnya.",
+      "Kelompok A atau Kelompok B tidak berhasil mengikuti kompetisi penelitian.",
+      "Kelompok A wajib melakukan uji lanjutan karena mereka telah menyusun laporan.",
+      "Kelompok B mempresentasikan hasilnya karena mereka berhasil melakukan pengamatan.",
+      "Kegiatan praktikum biologi diadakan untuk kelas Biologi yang dipersiapkan untuk mengikuti kompetisi."
+    ],
+    "jawaban_benar": "Kelompok A melakukan uji lanjutan atau Kelompok B boleh mempresentasikan hasilnya.",
+    "pembahasan": "Jawaban: A. Kelompok A uji lanjutan atau Kelompok B boleh presentasi.\nSolusi. (𝑎 ∨ 𝑏) → 𝑢 (diundang) dan 𝑢 → (𝑙 ∨ 𝑟) (uji lanjutan atau presentasi).\nKarena 𝑎 ∨ 𝑏 benar, maka dengan silogisme dan modus ponens 𝑙 ∨ 𝑟 benar.\nKita tidak tahu kelompok mana yang berhasil, sehingga kesimpulannya tetap\nberbentuk “atau”.\nJadi, jawabannya adalah A .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-012",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Deduktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Apabila permainan tradisional tidak dilestarikan, sebagian anak tidak mengenal\npermainan budaya leluhur. Kondisi tersebut terjadi apabila perkembangan game\nonline tidak dikendalikan. Manakah simpulan berikut yang BENAR?",
+    "opsi": [
+      "Sebagian anak tidak mengenal permainan budaya leluhur apabila perkembangan game online dikendalikan.",
+      "Perkembangan game online dikendalikan apabila anak mengenal permainan budaya leluhur.",
+      "Perkembangan game online tidak dikendalikan apabila anak mengenal permainan budaya leluhur.",
+      "Sebagian anak tidak mengenal permainan budaya leluhur apabila perkembangan game online tidak dikendalikan.",
+      "Sebagian anak mengenal permainan budaya leluhur apabila perkembangan game online tidak dikendalikan."
+    ],
+    "jawaban_benar": "Sebagian anak tidak mengenal permainan budaya leluhur apabila perkembangan game online tidak dikendalikan.",
+    "pembahasan": "Jawaban: D. Sebagian anak tidak mengenal permainan leluhur jika game online\ntidak dikendalikan.\nSolusi. “Kondisi tersebut” merujuk pada sebagian anak tidak mengenal\npermainan leluhur. Jadi, ¬ dikendalikan → sebagian anak tidak mengenal.\nJadi, jawabannya adalah D .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-013",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Deduktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Ketika hujan deras, arus sungai menjadi deras yang menyebabkan endapan\nlumpur di dasar sungai ikut tergerus. Endapan lumpur yang tergerus\nmenyebabkan air sungai menjadi sangat keruh. Meskipun petugas pengaturan\nair menambah bahan kimia untuk menjaga kualitas produksi air, warga tidak\nmau menggunakan air tersebut untuk kebutuhan rumah tangga karena air\nsungai sangat keruh. Berdasarkan informasi di atas, manakah pernyataan di\nbawah ini yang BENAR?",
+    "opsi": [
+      "Endapan lumpur di dasar sungai tergerus disebabkan oleh penambahan bahan kimia ke dalam air.",
+      "Arus sungai yang deras menyebabkan air sungai menjadi sangat keruh.",
+      "Penambahan bahan kimia ke dalam air menyebabkan air sungai menjadi sangat keruh.",
+      "Warga tidak mau menggunakan air sungai untuk kebutuhan rumah tangga walaupun arus sungai deras.",
+      "Arus sungai sangat deras ketika tidak ditambahkan bahan kimia ke dalam air."
+    ],
+    "jawaban_benar": "Arus sungai yang deras menyebabkan air sungai menjadi sangat keruh.",
+    "pembahasan": "Jawaban: B. Arus sungai yang deras menyebabkan air menjadi sangat keruh.\nSolusi. Rantai sebab-akibat (silogisme): hujan deras → arus deras → lumpur\ntergerus → air sangat keruh. Jadi, arus deras → air sangat keruh.\nJadi, jawabannya adalah B .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-014",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Deduktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "X menjual bibit tanaman hias apabila tidak mendapatkan hasil panen padi yang\nmemuaskan. Apabila mencabut hama pada tanaman palawija, X tidak memberi\npupuk pada tanaman padi. Apabila X tidak menjual bibit tanaman hias atau\nmemberi pupuk pada tanaman padi, manakah simpulan berikut yang BENAR?",
+    "opsi": [
+      "X tidak mendapatkan hasil panen padi yang memuaskan, tetapi X mencabut hama pada tanaman palawija.",
+      "X mendapatkan hasil panen padi yang memuaskan dan X tidak mencabut hama pada tanaman palawija.",
+      "X mendapatkan hasil panen padi yang memuaskan atau X tidak mencabut hama pada tanaman palawija.",
+      "X tidak mendapatkan hasil panen padi yang memuaskan dan X mencabut hama pada tanaman palawija.",
+      "X tidak mendapatkan hasil panen padi yang memuaskan atau X mencabut hama pada tanaman palawija."
+    ],
+    "jawaban_benar": "X mendapatkan hasil panen padi yang memuaskan atau X tidak mencabut hama pada tanaman palawija.",
+    "pembahasan": "Jawaban: C. X mendapat panen memuaskan atau tidak mencabut hama.\nSolusi. Premis: ¬𝑚 → 𝑗 dan ℎ → ¬𝑢 (𝑚: panen memuaskan, 𝑗: jual bibit, ℎ: cabut\nhama, 𝑢: beri pupuk). Diketahui ¬𝑗 ∨ 𝑢. Dengan kontraposisi: ¬𝑗 → 𝑚 dan 𝑢 → ¬ℎ.\nJadi, 𝑚 ∨ ¬ℎ.\nJadi, jawabannya adalah C .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-015",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Deduktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Rumah joglo memiliki nilai sejarah yang tinggi. Sebagian rumah di perdesaan\ndi daerah terpencil tidak bernilai sejarah. Sementara itu, di perdesaan di daerah\nterpencil terdapat berbagai jenis rumah minimalis. Berdasarkan pernyataan di\natas, manakah simpulan yang PALING TEPAT?",
+    "opsi": [
+      "Semua rumah di perdesaan di daerah terpencil adalah rumah joglo.",
+      "Sebagian rumah di perdesaan di daerah terpencil bukan rumah joglo.",
+      "Semua rumah di perdesaan di daerah terpencil memiliki nilai budaya yang kental.",
+      "Sebagian rumah di perdesaan di daerah terpencil tidak memiliki nilai sejarah yang tinggi.",
+      "Semua rumah di perdesaan di daerah terpencil tidak memiliki nilai sejarah yang tinggi."
+    ],
+    "jawaban_benar": "Sebagian rumah di perdesaan di daerah terpencil tidak memiliki nilai sejarah yang tinggi.",
+    "pembahasan": "Jadi, jawabannya adalah D .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-016",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Deduktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Semua komputer yang menggunakan teknologi canggih di Toko X memiliki\nkemampuan menyimpan data yang besar. Beberapa komputer yang memiliki\nkemampuan menyimpan data besar dilengkapi dengan sistem proteksi data yang\nlebih baik daripada komputer lain. Berdasarkan informasi di atas, manakah\nsimpulan berikut yang PALING BENAR?",
+    "opsi": [
+      "Sebagian komputer yang tidak mudah rusak bukan komputer yang menggunakan teknologi canggih di Toko X.",
+      "Sebagian komputer yang memiliki kemampuan menyimpan data besar tidak mudah rusak.",
+      "Sebagian komputer yang memiliki kemampuan menyimpan data besar tidak dilengkapi dengan sistem proteksi data yang lebih baik dari komputer lain.",
+      "Sebagian komputer yang menggunakan teknologi canggih di Toko X memiliki kemampuan menyimpan data yang besar.",
+      "Sebagian komputer yang menggunakan teknologi canggih di Toko X dilengkapi dengan sistem proteksi data yang lebih baik daripada komputer lain."
+    ],
+    "jawaban_benar": "Sebagian komputer yang menggunakan teknologi canggih di Toko X memiliki kemampuan menyimpan data yang besar.",
+    "pembahasan": "Jawaban: D. Sebagian komputer canggih di Toko X menyimpan data besar.\nSolusi. Jika semua komputer canggih di Toko X menyimpan data besar, maka\nsebagian di antaranya juga pasti demikian. Opsi (e) tidak sah karena komputer\nberproteksi belum tentu berasal dari kelompok komputer canggih.\nJadi, jawabannya adalah D .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-017",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Deduktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Beberapa siswa yang jarang hadir rapat menyelesaikan tugas tepat waktu.\nSebagian siswa yang sering hadir rapat menyelesaikan tugas tidak tepat waktu.\nBerdasarkan pengamatan tersebut, manakah kesimpulan yang PALING TEPAT?",
+    "opsi": [
+      "Siswa yang sering hadir rapat tidak menyelesaikan tugas tepat waktu.",
+      "Siswa yang jarang hadir rapat wajib menyelesaikan tugas dengan konsisten.",
+      "Siswa yang jarang hadir rapat tidak memahami pentingnya masalah ketepatan waktu.",
+      "Tidak ada hubungan antara kehadiran rapat dengan konsistensi dalam menyelesaikan tugas.",
+      "Siswa yang sering hadir rapat juga konsisten menyelesaikan tugas."
+    ],
+    "jawaban_benar": "Tidak ada hubungan antara kehadiran rapat dengan konsistensi dalam menyelesaikan tugas.",
+    "pembahasan": "Jawaban: D. Tidak ada hubungan antara kehadiran rapat dan konsistensi tugas.\nSolusi. Ada siswa jarang hadir yang tepat waktu, dan ada siswa sering hadir yang\ntidak tepat waktu. Data ini tidak menunjukkan pola hubungan, sedangkan opsi\nlain menggeneralisasi dari “sebagian” menjadi “semua”.\nJadi, jawabannya adalah D .\nKomentar. Secara ketat, data “sebagian” juga belum membuktikan tidak ada\nhubungan. Opsi (d) dipilih sebagai yang paling tepat.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-018",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Deduktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Rendahnya kadar natrium dalam tubuh dapat meningkatkan gangguan\nkejang pada otot. Upaya peningkatan kadar natrium dapat dilakukan dengan\nmengonsumsi keju. Risiko meningkatnya gangguan kejang pada otot akan\nberkurang jika penurunan kadar natrium dalam tubuh dapat dicegah.\nBerdasarkan informasi tersebut, manakah pernyataan berikut yang PASTI\nBENAR?",
+    "opsi": [
+      "Turunnya risiko gangguan kejang pada otot dapat dilakukan dengan mengonsumsi keju.",
+      "Mengonsumsi keju pasti menurunkan risiko gangguan kejang otot.",
+      "Orang mengalami penurunan kadar natrium karena mengonsumsi keju.",
+      "Orang yang mengalami gangguan kejang otot sembuh dengan mengonsumsi keju.",
+      "Orang yang rutin mengonsumsi keju tidak memiliki risiko mengalami gangguan kejang otot."
+    ],
+    "jawaban_benar": "Turunnya risiko gangguan kejang pada otot dapat dilakukan dengan mengonsumsi keju.",
+    "pembahasan": "Jawaban: A. Turunnya risiko kejang dapat dilakukan dengan mengonsumsi keju.\nSolusi. Keju → natrium naik (penurunan dicegah) → risiko kejang berkurang.\nPerhatikan kata “dapat”. Opsi lain memakai klaim mutlak seperti “pasti”,\n“sembuh”, atau “tidak memiliki risiko”.\nJadi, jawabannya adalah A .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-019",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Deduktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Konsumsi air mineral berkontribusi pada kesehatan tubuh karena kandungan\nelektrolit di dalamnya dapat menjaga keseimbangan cairan tubuh. Selain itu,\nkebiasaan mengonsumsi air mineral juga dapat menurunkan risiko terkena\ngangguan jantung dan mencegah risiko penyakit gagal ginjal. Meskipun\ndemikian, terdapat merek air mineral yang memiliki kadar natrium rendah\nyang dapat menyebabkan gangguan hiponatremia dan gangguan pencernaan\nsehingga mengganggu kesehatan tubuh. Berdasarkan informasi tersebut,\nmanakah pernyataan berikut yang PASTI BENAR?",
+    "opsi": [
+      "Seseorang yang mengonsumsi air mineral sering mengalami gangguan pencernaan.",
+      "Beberapa masalah kesehatan muncul karena mengonsumsi air mineral dengan kadar natrium yang rendah.",
+      "Penyakit gagal ginjal terjadi karena kurangnya elektrolit dalam tubuh seseorang.",
+      "Seseorang yang mengalami gangguan jantung dapat sembuh dengan minum air mineral berkadar natrium rendah.",
+      "Semua kasus hiponatremia yang terjadi disebabkan oleh pengonsumsian air mineral."
+    ],
+    "jawaban_benar": "Beberapa masalah kesehatan muncul karena mengonsumsi air mineral dengan kadar natrium yang rendah.",
+    "pembahasan": "Jawaban: B. Beberapa masalah kesehatan muncul akibat air mineral rendah\nnatrium.\nSolusi. Teks menyebut ada merek air mineral rendah natrium yang dapat\nmenyebabkan hiponatremia dan gangguan pencernaan. Opsi lain terlalu umum\n(“sering”, “semua”) atau tidak disebut dalam teks.\nJadi, jawabannya adalah B .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-020",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Deduktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Tarian tradisional banyak disukai wisatawan karena gerakannya yang khas\ndan kostumnya yang unik. Salah satu tarian tradisional yang banyak disukai\nadalah tarian X yang gerakannya dinamis dan membawa keceriaan. Berdasarkan\ninformasi tersebut, manakah pernyataan berikut yang PASTI BENAR?",
+    "opsi": [
+      "Tarian tradisional yang memiliki gerakan yang khas pasti membawa keceriaan.",
+      "Wisatawan menyukai tarian X karena gerakannya yang khas.",
+      "Semua tarian tradisional memiliki gerakan dinamis.",
+      "Tarian tradisional selain tarian X belum tentu memakai kostum yang unik.",
+      "Hanya tarian X yang dapat membawa keceriaan."
+    ],
+    "jawaban_benar": "Wisatawan menyukai tarian X karena gerakannya yang khas.",
+    "pembahasan": "Jawaban: B. Wisatawan menyukai tarian X karena gerakannya yang khas.\nSolusi. Tarian tradisional banyak disukai karena gerakannya khas. Tarian X\ntermasuk tarian tradisional yang disukai, sehingga sifat umum itu berlaku pada\ntarian X.\nJadi, jawabannya adalah B .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-021",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Deduktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Penggunaan kendaraan pribadi untuk transportasi memberikan kemudahan\nmobilisasi. Akan tetapi, penggunaan kendaraan pribadi secara berlebihan\nmenimbulkan dampak negatif bagi lingkungan. Kendaraan pribadi yang terlalu\nbanyak di jalan menyebabkan kemacetan dan sumber polusi udara. Berdasarkan\ninformasi tersebut, manakah pernyataan berikut yang PASTI SALAH?",
+    "opsi": [
+      "Penggunaan kendaraan pribadi tidak menyebabkan polusi udara.",
+      "Penggunaan kendaraan pribadi memudahkan orang untuk melakukan perjalanan.",
+      "Kendaraan pribadi membantu dalam mencapai lokasi yang dituju dengan lebih mudah.",
+      "Penggunaan kendaraan pribadi lebih disukai oleh orang yang perlu bergerak ke banyak lokasi.",
+      "Penggunaan kendaraan pribadi secara masif menyebabkan jalan menjadi macet."
+    ],
+    "jawaban_benar": "Penggunaan kendaraan pribadi tidak menyebabkan polusi udara.",
+    "pembahasan": "Jawaban: A. Penggunaan kendaraan pribadi tidak menyebabkan polusi udara.\nSolusi. Teks menyatakan kendaraan pribadi yang terlalu banyak menjadi\nsumber polusi. Opsi (a) adalah negasi dari informasi tersebut, sehingga pasti\nsalah.\nJadi, jawabannya adalah A .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-022",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Deduktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Untuk mengikuti lomba menyanyi di Kompetisi Pencarian Bakat AX, seorang\npenyanyi harus menyanyikan lagu ciptaannya sendiri dan lagu ciptaan tersebut\nbelum pernah diputar di stasiun radio mana pun. Salah satu lagu hasil ciptaan Y\npernah ditolak oleh salah satu stasiun radio.\nSimpulan: Y tidak dapat mengikuti lomba menyanyi pada Kompetisi Pencarian\nBakat AX.\nManakah pernyataan berikut yang menggambarkan kualitas simpulan tersebut?",
+    "opsi": [
+      "Simpulan tersebut pasti benar.",
+      "Simpulan tersebut mungkin benar.",
+      "Simpulan tersebut pasti salah.",
+      "Simpulan tidak relevan dengan informasi yang diberikan.",
+      "Simpulan tidak dapat dinilai karena informasi tidak cukup. B. Penalaran Induktif No. 23–40"
+    ],
+    "jawaban_benar": "Simpulan tersebut mungkin benar.",
+    "pembahasan": "Jawaban: B. Simpulan tersebut mungkin benar.\nSolusi. Syaratnya lagu ciptaan sendiri dan belum pernah diputar di radio. Lagu\nyang ditolak satu stasiun belum tentu tidak pernah diputar di stasiun lain, dan Y\nmungkin punya lagu lain. Informasi ini tidak cukup untuk memastikan Y gugur\natau lolos.\nJadi, jawabannya adalah B .\nBagian B. Penalaran Induktif No. 23–40\nKunci Penalaran Induktif\n○ Generalisasi: jangan melampaui cakupan data (“sebagian” tidak menjadi\n“semua”).\n○ Sebab-akibat: cari faktor yang berubah antara dua kondisi.\n○ Memperkuat: mendukung hubungan sebab-akibat atau menutup sebab lain.\n○ Memperlemah: menunjukkan bukti berlawanan atau sebab lain.\n○ Asumsi: hal tidak tertulis yang harus benar agar argumen berlaku.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-023",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Induktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Pada akhir latihan fisik intensif, sebagian peserta Pelatihan X mengalami\npenurunan ketahanan fisik. Hal ini terjadi ketika panitia tidak memberikan\nkesempatan istirahat yang cukup. Penurunan ketahanan fisik juga terjadi ketika\npanitia menjadwalkan kegiatan olahraga secara rutin. Berdasarkan pernyataan\ndi atas, manakah simpulan berikut yang PALING TEPAT?",
+    "opsi": [
+      "Penjadwalan kegiatan olahraga rutin pada awal kegiatan akan menurunkan ketahanan fisik.",
+      "Pada akhir sesi latihan fisik intensif peserta terbiasa mengalami penurunan ketahanan fisik.",
+      "Pemberian kesempatan istirahat dan penjadwalan olahraga rutin memiliki dampak yang sama.",
+      "Pada awal sesi latihan fisik intensif peserta banyak yang tidak mengalami penurunan ketahanan fisik.",
+      "Penurunan ketahanan fisik menyebabkan panitia menjadwalkan olahraga secara rutin."
+    ],
+    "jawaban_benar": "Pemberian kesempatan istirahat dan penjadwalan olahraga rutin memiliki dampak yang sama.",
+    "pembahasan": "Jawaban: C. Kurang istirahat dan olahraga rutin berdampak sama.\nSolusi. Dua kondisi (istirahat tidak cukup dan jadwal olahraga rutin) sama-sama\ndiikuti penurunan ketahanan fisik.\nJadi, jawabannya adalah C .\nKomentar. Redaksi opsi (c) seharusnya “tidak diberikannya kesempatan\nistirahat”. Opsi lain menambah informasi yang tidak ada atau menggeneralisasi.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-024",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Induktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Kehangatan interpersonal seseorang meningkatkan kepuasannya dalam\nmelakukan hubungan pertemanan. Kepuasan tersebut tecermin melalui sikap\nsaling menghargai. Di sisi lain, tingkat kepercayaan antarteman memengaruhi\nkuatnya pengaruh kehangatan interpersonal terhadap kepuasan hubungan\nantarteman. Manakah dari pernyataan berikut yang PALING TEPAT?",
+    "opsi": [
+      "Seseorang dengan kehangatan interpersonal tinggi tetap merasa puas dalam pertemanan meskipun tingkat kepercayaannya kepada teman rendah.",
+      "Kepuasan dalam pertemanan dapat meningkatkan kehangatan interpersonal ketika tingkat kepercayaan antarteman tinggi.",
+      "Kekuatan hubungan kehangatan interpersonal terhadap kepuasan pertemanan bergantung pada tingkat kepercayaan antarteman.",
+      "Kepercayaan antarteman hanya memengaruhi sikap saling menghargai, tetapi tidak memengaruhi kehangatan interpersonal.",
+      "Seseorang yang menunjukkan sikap saling menghargai merasa puas dalam pertemanan meskipun kurang mendapat kepercayaan dari teman."
+    ],
+    "jawaban_benar": "Kekuatan hubungan kehangatan interpersonal terhadap kepuasan pertemanan bergantung pada tingkat kepercayaan antarteman.",
+    "pembahasan": "Jawaban: C. Kekuatan pengaruh kehangatan bergantung pada tingkat\nkepercayaan.\nSolusi. Kepercayaan berperan sebagai variabel moderator, yaitu memengaruhi\nkuat-lemahnya hubungan antara kehangatan interpersonal dan kepuasan.\nJadi, jawabannya adalah C .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-025",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Induktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Minat terhadap keanggotaan karang taruna dipengaruhi oleh daya tarik program\ndan pengaruh teman sebaya. Daya tarik program dapat dilihat dari jenis\nprogram yang bervariasi dan jumlah peserta yang mengikuti program. Pengaruh\nteman sebaya juga akan meningkatkan kesadaran remaja untuk berorganisasi\nyang ditunjukkan dengan antusiasme untuk berkumpul dalam kegiatan dan\nkomitmen dalam menjalankan kesepakatan kelompok.\nJika komitmen remaja dalam menjalani kesepakatan meningkat, manakah di\nbawah ini simpulan yang PALING MUNGKIN BENAR?",
+    "opsi": [
+      "Tingginya minat terhadap karang taruna.",
+      "Adanya pengaruh teman sebaya pada remaja.",
+      "Meningkatnya jumlah peserta yang mengikuti kegiatan.",
+      "Adanya jenis program karang taruna yang bervariasi.",
+      "Adanya daya tarik dari program yang ditawarkan."
+    ],
+    "jawaban_benar": "Adanya pengaruh teman sebaya pada remaja.",
+    "pembahasan": "Jawaban: B. Adanya pengaruh teman sebaya pada remaja.\nSolusi. Teks: pengaruh teman sebaya ditunjukkan oleh antusiasme dan\nkomitmen. Jika indikatornya meningkat, kemungkinan besar pengaruh teman\nsebaya ada.\nJadi, jawabannya adalah B .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-026",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Induktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Universitas Z terkenal dengan program penelitian dan publikasi ilmiahnya.\nKeberhasilan ini terlihat dari jumlah penelitian yang diterbitkan di jurnal\ninternasional pada setiap tahun. Setiap kali universitas mencapai target\npublikasi tahunan, Rektor Universitas Z memberikan dana tambahan untuk\npenelitian kepada semua fakultas. Berdasarkan data sejak tahun 2015, universitas\ntersebut selalu mencapai jumlah publikasi 10% lebih tinggi daripada jumlah\nyang ditargetkan.\nBerdasarkan paragraf di atas, manakah di bawah ini peristiwa yang PALING\nMUNGKIN BENAR mengenai Universitas Z?",
+    "opsi": [
+      "Fakultas akan mendapatkan tambahan dana penelitian jika penelitiannya diterbitkan di jurnal internasional.",
+      "Sebelum tahun 2015, jumlah publikasi melebihi target, tetapi kelebihannya kurang dari 10%.",
+      "Sebelum tahun 2015, Universitas Z tidak pernah mencapai target publikasi.",
+      "Setelah tahun 2015, Universitas Z akan melahirkan peneliti-peneliti terkenal.",
+      "Setiap fakultas di Universitas Z akan mendapatkan dana tambahan penelitian pada setiap tahunnya."
+    ],
+    "jawaban_benar": "Setiap fakultas di Universitas Z akan mendapatkan dana tambahan penelitian pada setiap tahunnya.",
+    "pembahasan": "Jawaban: E. Setiap fakultas mendapat dana tambahan setiap tahun.\nSolusi. Target tercapai → semua fakultas mendapat dana. Sejak 2015 publikasi\nselalu 10% di atas target, sehingga target selalu tercapai. Dengan modus ponens,\ndana diberikan setiap tahun (sejak 2015).\nJadi, jawabannya adalah E .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-027",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Induktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Dalam beberapa waktu terakhir, banyak program pelatihan kewirausahaan\nyang diadakan pemerintah untuk meningkatkan keterampilan wirausaha\nmasyarakat. Seperti benih yang ditanam di tanah subur, pelatihan\nkewirausahaan dapat memberikan dasar yang kuat bagi masyarakat untuk\nmengembangkan usaha. Jika kewirausahaan tidak didorong, peluang untuk\npertumbuhan ekonomi akan menurun sehingga memberikan dampak negatif\nterhadap kesejahteraan.\nBerdasarkan paragraf tersebut, jika pelatihan kewirausahaan disamakan dengan\nbenih yang ditanam, manakah di bawah ini simpulan yang PALING MUNGKIN\nBENAR?",
+    "opsi": [
+      "Kewirausahaan menjadi faktor yang paling penting sebagai penopang pertumbuhan ekonomi.",
+      "Menurunnya pertumbuhan ekonomi disebabkan oleh tidak adanya pelatihan kewirausahaan.",
+      "Jika pelatihan kewirausahaan diadakan, peluang pertumbuhan ekonomi akan meningkat.",
+      "Pelatihan kewirausahaan seperti benih yang ditanam di tanah subur, yang dapat mengembangkan wirausaha masyarakat.",
+      "Jika kewirausahaan tidak didorong, pertumbuhan ekonomi akan menurun."
+    ],
+    "jawaban_benar": "Pelatihan kewirausahaan seperti benih yang ditanam di tanah subur, yang dapat mengembangkan wirausaha masyarakat.",
+    "pembahasan": "Jawaban: D. Pelatihan seperti benih di tanah subur yang mengembangkan\nwirausaha.\nSolusi. Analogi benih berarti pelatihan menjadi dasar bagi tumbuhnya usaha.\nOpsi (d) sesuai persis dengan analogi tersebut tanpa menambah klaim baru.\nJadi, jawabannya adalah D .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-028",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Induktif",
     "tipe": "isian_singkat",
-    "teks_stimulus": "Perhatikan barisan bilangan berikut: 4, 7, 13, 25, 49, ...",
-    "soal": "Tuliskan nilai suku berikutnya setelah 49.",
+    "teks_stimulus": "",
+    "soal": "Menumbuhkan minat baca siswa menjadi tantangan bagi guru. Hasil penelitian\nmenyebutkan bahwa siswa tidak memiliki minat baca karena metode\npembelajaran yang tidak kreatif.\nManakah DUA simpulan yang PALING DIDUKUNG oleh bacaan tersebut? (Pilih\nmaksimal 2 pilihan.)\nGuru tidak memberikan contoh yang baik untuk menumbuhkan minat baca\nsiswa.\nKemampuan guru untuk memotivasi siswa membaca tidak sama.\nSiswa tidak termotivasi membaca karena bosan dengan pembelajaran di\nkelas.\nMetode pembelajaran di kelas cenderung tidak membuat siswa tertarik\nmembaca.\nMetode pembelajaran yang lama lebih efektif dalam menumbuhkan minat\nbaca.",
     "opsi": [],
-    "jawaban_benar": "97",
-    "pembahasan": "Selisih antarsuku berturut-turut: 7 - 4 = 3, 13 - 7 = 6, 25 - 13 = 12, 49 - 25 = 24. Selisihnya selalu dikali 2. Maka selisih berikutnya adalah 24 x 2 = 48. Suku berikutnya = 49 + 48 = 97. (Atau pola n_baru = 2*n_lama - 1, sehingga 2*49 - 1 = 97).",
-    "tingkat": "mudah",
-    "contoh": true
-  },
-  {
-    "id": "pu-005",
-    "subtest": "penalaran_umum",
-    "topik": "Penalaran Kuantitatif Dasar",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "Lima siswa (Ayu, Bima, Citra, Dito, dan Eka) mencatat jumlah halaman buku yang dibaca dalam seminggu. Bima membaca lebih banyak daripada Ayu, tetapi lebih sedikit daripada Dito. Citra membaca lebih banyak daripada Eka, namun lebih sedikit daripada Ayu.",
-    "soal": "Siapa yang membaca halaman buku paling sedikit?",
-    "opsi": [
-      "Eka",
-      "Citra",
-      "Ayu",
-      "Bima",
-      "Dito"
-    ],
-    "jawaban_benar": "Eka",
-    "pembahasan": "Susun pertidaksamaan dari yang paling banyak ke paling sedikit: dari kalimat pertama diperoleh Dito > Bima > Ayu. Dari kalimat kedua diperoleh Ayu > Citra > Eka. Menggabungkan keduanya: Dito > Bima > Ayu > Citra > Eka. Jadi pembaca paling sedikit adalah Eka.",
-    "tingkat": "mudah",
-    "contoh": true
-  },
-  {
-    "id": "pu-drive-pt-01",
-    "subtest": "penalaran_umum",
-    "topik": "Modus Ponens, Tollens, & Silogisme",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "Jika seseorang menjadi pionir, selalu melakukan inovasi, mengatasi secara kreatif, dan hasil pekerjaannya dapat menjadi terobosan baru. Jika orang itu malas melakukan inovasi, mengatasi masalah dengan cara tidak kreatif, dan tidak menyukai keunikan.",
-    "soal": "Manakah kesimpulan yang BENAR?",
-    "opsi": [
-      "Orang itu malas melakukan terobosan.",
-      "Orang itu bukan seorang reformis.",
-      "Orang itu bukan seorang pionir.",
-      "Orang itu tidak pernah melakukan inovasi.",
-      "Orang itu tidak melakukan pembaharuan."
-    ],
-    "jawaban_benar": "Orang itu bukan seorang pionir.",
-    "pembahasan": "Bentuk implikasi: P -> Q, dengan P = menjadi pionir, Q = selalu berinovasi, kreatif, dan menghasilkan terobosan baru. Kondisi kedua menunjukkan ~Q (malas berinovasi dan tidak kreatif). Berdasarkan Modus Tollens (P -> Q, ~Q => ~P), kesimpulannya adalah orang itu bukan seorang pionir.",
-    "tingkat": "mudah"
-  },
-  {
-    "id": "pu-drive-pt-02",
-    "subtest": "penalaran_umum",
-    "topik": "Modus Ponens, Tollens, & Silogisme",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "Jika Om Duta makan maka ia kenyang. Om Duta tidak makan.",
-    "soal": "Kesimpulannya adalah ....",
-    "opsi": [
-      "Om Duta kenyang",
-      "Om Duta tidak kenyang",
-      "Om Duta sudah kenyang",
-      "Om Duta diet.",
-      "Tidak dapat disimpulkan."
-    ],
-    "jawaban_benar": "Tidak dapat disimpulkan.",
-    "pembahasan": "Premis berbentuk P -> Q (jika makan maka kenyang) dan ~P (tidak makan). Dalam logika deduktif, mengingkari anteseden (~P) tidak menghasilkan kesimpulan pasti tentang Q (bisa saja sudah kenyang sebelumnya, bisa juga belum). Jadi kesimpulannya tidak dapat disimpulkan.",
-    "tingkat": "mudah"
-  },
-  {
-    "id": "pu-drive-pt-03",
-    "subtest": "penalaran_umum",
-    "topik": "Modus Ponens, Tollens, & Silogisme",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "Jika Figo rajin belajar maka dia akan memperoleh Nilai yang baik. Figo tidak rajin belajar.",
-    "soal": "Kesimpulannya adalah ....",
-    "opsi": [
-      "Figo memperoleh Nilai yang baik",
-      "Figo memperoleh Nilai yang baik walaupun tidak rajin belajar",
-      "Figo adalah anak yang pintar",
-      "Figo tidak mendapat Nilai yang baik",
-      "Tidak dapat disimpulkan."
-    ],
-    "jawaban_benar": "Tidak dapat disimpulkan.",
-    "pembahasan": "Premis berbentuk P -> Q dan ~P. Mengingkari syarat awal (~P) merupakan kesesatan logika jika langsung menyimpulkan ~Q. Nilai baik bisa saja diperoleh lewat faktor lain atau tidak, sehingga tidak dapat disimpulkan.",
-    "tingkat": "mudah"
-  },
-  {
-    "id": "pu-drive-pt-04",
-    "subtest": "penalaran_umum",
-    "topik": "Modus Ponens, Tollens, & Silogisme",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "Premis 1 : Jika Hayyan kehujanan, maka Hayyan sakit. Premis 2 : Jika Hayyan sakit, maka ia demam.",
-    "soal": "Kesimpulan dari kedua premis tersebut adalah ....",
-    "opsi": [
-      "Jika Hayyan sakit maka ia kehujanan.",
-      "Hayyan kehujanan dan ia demam.",
-      "Jika Hayyan kehujanan maka ia demam.",
-      "Hayyan demam karena kehujanan.",
-      "Hayyan kehujanan dan ia sakit."
-    ],
-    "jawaban_benar": "Jika Hayyan kehujanan maka ia demam.",
-    "pembahasan": "Gunakan aturan Silogisme: dari P -> Q (kehujanan -> sakit) dan Q -> R (sakit -> demam), maka simpulan yang sah adalah P -> R, yaitu jika Hayyan kehujanan maka ia demam.",
-    "tingkat": "mudah"
-  },
-  {
-    "id": "pu-drive-pt-05",
-    "subtest": "penalaran_umum",
-    "topik": "Modus Ponens, Tollens, & Silogisme",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "Premis 1 : Jika harga BBM naik, maka harga bahan pokok naik. Premis 2 : Jika harga bahan pokok naik maka semua orang tidak senang.",
-    "soal": "Kesimpulan yang sah adalah ...",
-    "opsi": [
-      "Jika harga BBM tidak naik, maka semua orang tidak senang.",
-      "Semua orang tidak senang, apabila harga BBM naik",
-      "Semua orang senang, apabila harga BBM naik",
-      "Jika harga BBM tidak naik, maka semua orang senang",
-      "Semua orang senang, apabila harga BBM tidak naik"
-    ],
-    "jawaban_benar": "Semua orang tidak senang, apabila harga BBM naik",
-    "pembahasan": "Dengan Silogisme (P -> Q dan Q -> R), diperoleh P -> R: jika harga BBM naik, maka semua orang tidak senang. Urutan klausa sebab dan akibat boleh dibalik memakai kata hubung 'apabila', menjadi 'Semua orang tidak senang, apabila harga BBM naik'.",
+    "jawaban_benar": "3 dan 4. Pernyataan ketiga dan keempat",
+    "pembahasan": "Jawaban: 3 dan 4. Pernyataan ketiga dan keempat.\nSolusi. Penelitian menyebut penyebabnya adalah metode pembelajaran yang\ntidak kreatif. Ini mendukung (3) siswa bosan dengan pembelajaran di kelas,\ndan (4) metode di kelas tidak membuat siswa tertarik. Guru sebagai teladan,\nkemampuan guru, dan metode lama tidak dibahas.\nJadi, jawabannya adalah 3 dan 4 .",
     "tingkat": "sedang"
   },
   {
-    "id": "pu-drive-pt-06",
+    "id": "kk-pena-main-029",
     "subtest": "penalaran_umum",
-    "topik": "Modus Ponens, Tollens, & Silogisme",
+    "topik": "Penalaran Induktif",
     "tipe": "pilihan_ganda",
-    "teks_stimulus": "Premis 1 : Jika siswa rajin belajar maka siswa akan mendapat nilai yang baik. Premis 2 : Jika siswa mendapat nilai yang baik maka siswa tidak mengikuti remidial. Premis 3 : Siswa rajin belajar.",
-    "soal": "Kesimpulan dari ketiga premis tersebut adalah ....",
+    "teks_stimulus": "",
+    "soal": "Perkebunan A adalah perkebunan yang paling banyak menghasilkan sayuran\nyang berkualitas di Kota R. Makin banyak sayuran berkualitas yang dihasilkan\noleh suatu perkebunan, makin tinggi tingkat penjualan sayuran di perkebunan\ntersebut. Berdasarkan informasi di atas, manakah pernyataan sebab-akibat\nberikut yang PALING MUNGKIN BENAR?",
     "opsi": [
-      "Siswa tidak mengikuti remidial.",
-      "Siswa mengikuti remidial.",
-      "Siswa mendapat nilai yang baik",
-      "Siswa tidak mendapat nilai yang baik",
-      "Siswa rajin belajar dan tidak mengikuti remidial."
+      "Tingkat penjualan perkebunan lain di Kota R rendah karena hasil sayurannya tidak berkualitas.",
+      "Kemampuan menghasilkan sayuran yang berkualitas bergantung pada banyaknya hama di perkebunan tersebut.",
+      "Perkebunan A mendapat gangguan hama paling sedikit di antara perkebunan lain.",
+      "Banyaknya sayuran berkualitas yang dihasilkan di Perkebunan A berkontribusi pada tingginya tingkat penjualan di perkebunan tersebut.",
+      "Tingginya tingkat penjualan di suatu perkebunan pasti disebabkan oleh sayuran berkualitas yang dihasilkan."
     ],
-    "jawaban_benar": "Siswa tidak mengikuti remidial.",
-    "pembahasan": "Langkah 1 (Silogisme premis 1 & 2): P -> Q dan Q -> R menghasilkan P -> R (jika rajin belajar maka tidak mengikuti remidial). Langkah 2 (Modus Ponens dengan premis 3 = P): karena siswa rajin belajar, kesimpulannya siswa tidak mengikuti remidial.",
-    "tingkat": "mudah"
-  },
-  {
-    "id": "pu-drive-pt-07",
-    "subtest": "penalaran_umum",
-    "topik": "Modus Ponens, Tollens, & Silogisme",
-    "tipe": "pilihan_ganda",
-    "teks_stimulus": "Premis 1 : Jika semua pejabat negara kuat imannya, maka korupsi tidak merajalela. Premis 2 : Jika Korupsi tidak merajalela maka rakyat bahagia. Premis 3 : Rakyat tidak bahagia.",
-    "soal": "Kesimpulan yang sah dari premis-premis tersebut adalah ...",
-    "opsi": [
-      "Semua pejabat negara kuat imannya",
-      "Semua pejabat negara tidak kuat imannya",
-      "Beberapa pejabat negara tidak kuat imannya",
-      "Semua pejabat negara korupsi",
-      "Korupsi tidak merajalela"
-    ],
-    "jawaban_benar": "Semua pejabat negara tidak kuat imannya",
-    "pembahasan": "Silogisme premis 1 & 2 menghasilkan P -> R. Dengan premis 3 (~R, rakyat tidak bahagia), Modus Tollens menghasilkan ~P. Catatan logika: pada kunci PDF sumber ditandai 'Semua pejabat negara tidak kuat imannya', meskipun secara logika kuantor ketat negasi 'semua' adalah 'beberapa/ada'.",
+    "jawaban_benar": "Banyaknya sayuran berkualitas yang dihasilkan di Perkebunan A berkontribusi pada tingginya tingkat penjualan di perkebunan tersebut.",
+    "pembahasan": "Jawaban: D. Banyaknya sayuran berkualitas mendorong tingginya penjualan.\nSolusi. Makin banyak sayuran berkualitas, makin tinggi penjualan (hubungan\nberbanding lurus). Perkebunan A paling banyak menghasilkannya. Kata\n“berkontribusi” tepat karena tidak mengklaim satu-satunya sebab.\nJadi, jawabannya adalah D .",
     "tingkat": "sedang"
   },
   {
-    "id": "pu-drive-pt-08",
+    "id": "kk-pena-main-030",
     "subtest": "penalaran_umum",
-    "topik": "Modus Ponens, Tollens, & Silogisme",
+    "topik": "Penalaran Induktif",
     "tipe": "pilihan_ganda",
-    "teks_stimulus": "Jika merasa bingung, maka harus berdiri. Jika berdiri, maka perlu mengangkat tangan.",
-    "soal": "Manakah kesimpulan yang tepat berdasarkan pernyataan di atas?",
+    "teks_stimulus": "",
+    "soal": "Saat mencuci pakaian dengan menggunakan sabun merek X, tangan Ibu A terasa\nkering dan kulitnya mengelupas. Saat mencuci pakaian dengan menggunakan\nsabun merek Y, tangan Ibu A terasa lembut dan halus.\nManakah pernyataan berikut yang PALING MUNGKIN menjelaskan perbedaan\nkedua kondisi tersebut?",
     "opsi": [
-      "Sebagian yang berdiri merasa bingung.",
-      "Semua yang mengangkat tangan tidak berdiri.",
-      "Semua yang merasa bingung mengangkat tangan.",
-      "Semua yang mengangkat tangan tentu berbingung.",
-      "Sebagian yang merasa bingung mengangkat tangan"
+      "Ibu A mengucek terlalu keras ketika mencuci pakaian dengan sabun merek X.",
+      "Ibu A merawat kulitnya dengan pelembap setelah mencuci pakaian dengan sabun merek Y.",
+      "Sabun merek X yang digunakan Ibu A sudah kedaluwarsa.",
+      "Sabun merek Y mengandung zat yang dapat melembapkan kulit.",
+      "Kulit Ibu A sensitif terhadap kandungan yang terdapat pada sabun merek X."
     ],
-    "jawaban_benar": "Semua yang merasa bingung mengangkat tangan.",
-    "pembahasan": "Dari P -> Q (bingung -> berdiri) dan Q -> R (berdiri -> mengangkat tangan), Silogisme menyimpulkan P -> R: siapa pun (semua) yang merasa bingung perlu mengangkat tangan.",
-    "tingkat": "mudah"
+    "jawaban_benar": "Kulit Ibu A sensitif terhadap kandungan yang terdapat pada sabun merek X.",
+    "pembahasan": "Jawaban: E. Kulit Ibu A sensitif terhadap kandungan sabun X.\nSolusi. Faktor yang berbeda adalah merek sabun, sedangkan gejala kering dan\nmengelupas hanya muncul pada sabun X. Penjelasan paling langsung adalah\nsensitivitas terhadap kandungan sabun X.\nJadi, jawabannya adalah E .\nKomentar. Opsi (d) hanya menjelaskan kulit halus saat memakai Y, tidak\nmenjelaskan mengapa kulit mengelupas.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-031",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Induktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Penelitian menunjukkan bahwa peningkatan motivasi pekerja dipengaruhi\noleh kualitas atasan dalam mengarahkan bawahan. Oleh karena itu, sebuah\nperusahaan mengadakan program pendampingan bagi para manajer. Dalam\nperiode yang sama, jumlah ide perbaikan yang diajukan karyawan perusahaan\ntersebut meningkat tajam. Berdasarkan informasi di atas, manakah yang paling\nmungkin terjadi terkait meningkatnya jumlah ide perbaikan pada karyawan? Apa\ntindakan yang paling tepat terkait masalah tersebut?",
+    "opsi": [
+      "Atasan turut menyusun peraturan yang membebaskan pekerja dalam berekspresi.",
+      "Perusahaan mendukung pendanaan maksimal untuk pelatihan bagi semua pegawainya.",
+      "Perusahaan memusatkan diri pada pengembangan kompetensi kepemimpinan para atasan.",
+      "Pengelolaan perusahaan melakukan proses perekrutan yang transparan.",
+      "Perusahaan memberikan peringatan kepada pekerja agar bekerja lebih giat."
+    ],
+    "jawaban_benar": "Perusahaan memusatkan diri pada pengembangan kompetensi kepemimpinan para atasan.",
+    "pembahasan": "Jawaban: C. Fokus pada pengembangan kepemimpinan para atasan.\nSolusi. Motivasi dipengaruhi kualitas arahan atasan. Setelah manajer\ndidampingi, ide karyawan meningkat. Tindakan yang tepat adalah melanjutkan\npengembangan kepemimpinan.\nJadi, jawabannya adalah C .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-032",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Induktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Sebuah organisasi meluncurkan program beasiswa pendidikan untuk anak-\nanak dari keluarga tidak mampu guna mengurangi kesenjangan pada akses\npendidikan yang lebih baik. Pada awal peluncuran, program tersebut disambut\nhangat oleh masyarakat dengan jumlah pendaftar yang tinggi. Namun, beberapa\nbulan kemudian jumlah pendaftar mulai menurun drastis meskipun organisasi\nterus melakukan promosi aktif. Manakah pernyataan yang PALING TEPAT yang\nmenjelaskan fenomena penurunan pendaftar ini?",
+    "opsi": [
+      "Program ini menyebabkan peningkatan biaya hidup keluarga penerima beasiswa karena berfokus pada pendidikan formal.",
+      "Pemerintah memberikan subsidi bantuan pendidikan ke sekolah-sekolah lain di daerah tersebut.",
+      "Pendaftar yang sebelumnya terdaftar memiliki keterbatasan akademik sehingga tidak dapat mengikuti program.",
+      "Organisasi nirlaba tersebut memberikan kualifikasi dan prasyarat berupa nilai rapor pada mata pelajaran inti.",
+      "Pada awalnya, masyarakat mengira bahwa program ini akan memberikan beasiswa penuh tanpa syarat tambahan."
+    ],
+    "jawaban_benar": "Pada awalnya, masyarakat mengira bahwa program ini akan memberikan beasiswa penuh tanpa syarat tambahan.",
+    "pembahasan": "Jawaban: E. Masyarakat awalnya mengira beasiswa penuh tanpa syarat.\nSolusi. Penjelasan harus mencakup dua hal: pendaftar awalnya tinggi lalu\nturun. Salah persepsi di awal, yang kemudian terkoreksi, menjelaskan keduanya.\nJadi, jawabannya adalah E .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-033",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Induktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Seorang peneliti mengadakan program “Pintar Bersama” yang bertujuan\nagar frekuensi berbagi pengetahuan kepada temannya meningkat. Setelah\nprogram selesai, kelompok yang mengikuti program tersebut lebih sering\nberbagi pengetahuan dibandingkan kelompok murid yang tidak mengikuti.\nPeneliti menyimpulkan bahwa program tersebut menyebabkan peningkatan\npengetahuan murid. Informasi yang perlu ditambahkan agar kesimpulan\ntersebut TEPAT adalah …",
+    "opsi": [
+      "Data demografi yang lengkap mengenai kelompok murid yang mengikuti program dan yang tidak mengikuti program.",
+      "Rincian mengenai ruang lingkup materi program apakah hanya sesuai untuk murid pada kelompok tertentu atau tidak.",
+      "Motivasi siswa ketika mengikuti program apakah dari kemauannya sendiri atau karena kewajiban dari sekolah.",
+      "Jumlah murid yang antusias selama mengikuti sesi-sesi yang ada dalam program yang diselenggarakan tersebut.",
+      "Kesamaan frekuensi perilaku berbagi pengetahuan pada kedua kelompok murid sebelum program."
+    ],
+    "jawaban_benar": "Kesamaan frekuensi perilaku berbagi pengetahuan pada kedua kelompok murid sebelum program.",
+    "pembahasan": "Jawaban: E. Kesamaan frekuensi berbagi sebelum program.\nSolusi. Untuk menyatakan program sebagai penyebab, kedua kelompok harus\nsetara pada kondisi awal (kontrol). Jika sebelumnya sama, perbedaan sesudahnya\ndapat dikaitkan dengan program.\nJadi, jawabannya adalah E .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-034",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Induktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Banyak pantai sering kali dipenuhi dengan sampah plastik yang mencemari\nekosistem di laut dan lingkungan di sekitar pantai. Beberapa orang yang\ntidak suka dengan lingkungan kotor menghindari berkunjung ke pantai\nkarena khawatir terhadap polusi plastik. Untungnya, ada Pantai X yang masih\nterpelihara kebersihan dan ekosistemnya dari sampah plastik.\nBerdasarkan paragraf tersebut, manakah yang PALING MUNGKIN menjadi\nasumsi yang mendasari argumen di atas?",
+    "opsi": [
+      "Selain sampah plastik, tidak ada faktor lain yang menyebabkan orang tidak mau mengunjungi pantai.",
+      "Semua pantai memiliki masalah polusi sampah plastik.",
+      "Sampah plastik adalah jenis polusi yang selalu ditemukan di pantai.",
+      "Orang yang tidak suka dengan lingkungan kotor dapat mengunjungi Pantai X yang bersih dari sampah.",
+      "Orang yang tidak suka dengan lingkungan kotor tidak mengunjungi pantai sama sekali."
+    ],
+    "jawaban_benar": "Orang yang tidak suka dengan lingkungan kotor dapat mengunjungi Pantai X yang bersih dari sampah.",
+    "pembahasan": "Jawaban: D. Orang yang tidak suka kotor dapat mengunjungi Pantai X.\nSolusi. Kata “untungnya” mengandaikan bahwa Pantai X merupakan alternatif\nyang bisa dikunjungi orang-orang tersebut.\nJadi, jawabannya adalah D .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-035",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Induktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Dosen X menyatakan bahwa jumlah kehadiran mahasiswa menurun dalam\nsatu minggu belakangan karena banyak mahasiswa yang mengikuti program\nmagang di luar kampus. Manakah pernyataan berikut yang jika benar akan\nMEMPERKUAT pernyataan Dosen X?",
+    "opsi": [
+      "Aktivitas mahasiswa tidak hanya sekadar mengikuti perkuliahan.",
+      "Mahasiswa banyak mengikuti kegiatan di luar perkuliahan.",
+      "Jumlah mahasiswa di kelas Dosen X lebih sedikit daripada kelas lainnya.",
+      "Program magang di luar kampus belum dimulai dua minggu yang lalu.",
+      "Alasan mahasiswa tidak mengikuti perkuliahan tidak hanya karena mengikuti magang."
+    ],
+    "jawaban_benar": "Program magang di luar kampus belum dimulai dua minggu yang lalu.",
+    "pembahasan": "Jawaban: D. Program magang belum dimulai dua minggu lalu.\nSolusi. Kehadiran turun dalam satu minggu terakhir, dan magang juga baru\nmulai pada rentang itu. Kesesuaian waktu memperkuat hubungan sebab-akibat.\nJadi, jawabannya adalah D .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-036",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Induktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Pakar teknologi A menyatakan, “Masyarakat masih belum memiliki kepercayaan\nterhadap keamanan data dalam program transformasi digital di pemerintahan.”\nPakar teknologi B menyatakan, “Pemerintah berfokus pada peningkatan\npartisipasi masyarakat dalam program transformasi digital.” Data menyebutkan\nbahwa masyarakat mengeluhkan terjadinya peristiwa pencurian data digital\nyang masih marak terjadi. Manakah pernyataan berikut yang PALING TEPAT\nmengenai data tersebut?",
+    "opsi": [
+      "Memperkuat pernyataan pakar teknologi A.",
+      "Memperlemah pernyataan pakar teknologi A.",
+      "Memperkuat pernyataan pakar teknologi B.",
+      "Memperlemah pernyataan pakar teknologi B.",
+      "Tidak relevan dengan pernyataan pakar teknologi A dan B."
+    ],
+    "jawaban_benar": "Memperkuat pernyataan pakar teknologi A.",
+    "pembahasan": "Jawaban: A. Memperkuat pernyataan pakar teknologi A.\nSolusi. Maraknya pencurian data menjadi alasan kuat masyarakat belum\npercaya pada keamanan data. Data ini tidak membahas fokus pemerintah pada\npartisipasi (pakar B).\nJadi, jawabannya adalah A .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-037",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Induktif",
+    "tipe": "isian_singkat",
+    "teks_stimulus": "",
+    "soal": "Pencurian data pribadi di dunia maya makin sering terjadi. Pakar teknologi\nmenyebutkan bahwa masyarakat memiliki kesadaran yang rendah dalam\nmenjaga data pribadinya.\nManakah pernyataan-pernyataan berikut yang MEMPERLEMAH dan TIDAK\nMEMPERLEMAH pendapat pakar teknologi tersebut? (Beri tanda pada kolom\nyang sesuai untuk setiap pernyataan.)\nPernyataan Memperlemah Tidak Memperlemah\nMasyarakat sering menampilkan\ninformasi pribadinya di media sosial.\nPenyebaran data pribadi tanpa sadar\ndilakukan oleh teman sendiri.\nMasyarakat membatasi pemberian\ninformasi pribadinya di media sosial.\nMasyarakat menggunakan autentikasi\nkeamanan ganda pada akun media\nsosialnya.\nPenggunaan data pribadi di media sosial\ntidak dianggap hal yang serius oleh\nsebagian besar masyarakat.",
+    "opsi": [],
+    "jawaban_benar": "TIDAK MEMPERLEMAH – TIDAK MEMPERLEMAH – MEMPERLEMAH",
+    "pembahasan": "Jawaban: TIDAK MEMPERLEMAH – TIDAK MEMPERLEMAH – MEMPERLEMAH\n– MEMPERLEMAH – TIDAK MEMPERLEMAH\nSolusi. Pendapat pakar: kesadaran masyarakat dalam menjaga data\npribadi rendah. Pernyataan yang menunjukkan masyarakat berhati-hati akan\nmemperlemah pendapat tersebut.\nPernyataan Memperlemah Tidak Memperlemah\nMasyarakat sering menampilkan\ninformasi pribadinya di media sosial. ✓\nPenyebaran data pribadi tanpa sadar\ndilakukan oleh teman sendiri. ✓\nMasyarakat membatasi pemberian\ninformasi pribadinya di media sosial. ✓\nMasyarakat\nmenggunakan autentikasi keamanan\nganda pada akun media sosialnya.\n✓\nPenggunaan data pribadi di media\nsosial tidak dianggap hal yang serius\noleh sebagian besar masyarakat.\n✓",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-038",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Induktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Menurut X, kemandirian adalah kemampuan untuk membuat keputusan penting\ndalam hidupnya dan menanggung konsekuensinya tanpa melibatkan pihak\nlain. Menurut Y, kemandirian adalah kondisi di mana seseorang telah mampu\nmemenuhi kebutuhan dasarnya melalui usahanya sendiri tanpa bergantung\npada bantuan orang lain. Apa kesamaan mendasar antara pendapat X dan Y\nmengenai konsep kemandirian?",
+    "opsi": [
+      "Kemandirian dapat dicapai setelah seseorang berani mengambil sebuah keputusan.",
+      "Kemandirian terutama terkait dengan kemampuan finansial dan ekonomi seseorang.",
+      "Kemandirian adalah optimalisasi kapasitas pribadi dengan meminimalisir dukungan eksternal.",
+      "Kemandirian adalah sebuah proses untuk membebaskan diri dari pertolongan pihak lain.",
+      "Kemandirian mendorong seseorang dapat merealisasikan apa yang dicita- citakannya."
+    ],
+    "jawaban_benar": "Kemandirian adalah optimalisasi kapasitas pribadi dengan meminimalisir dukungan eksternal.",
+    "pembahasan": "Jawaban: C. Mengoptimalkan kapasitas pribadi, meminimalkan bantuan luar.\nSolusi. Irisan pendapat X (memutuskan tanpa melibatkan pihak lain) dan Y\n(memenuhi kebutuhan tanpa bergantung) adalah mengandalkan diri sendiri.\nJadi, jawabannya adalah C .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-039",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Induktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Kerja sama adalah kesediaan individu untuk berkontribusi dan berkoordinasi\ndengan orang lain guna mencapai tujuan bersama secara efektif. Manakah dari\npernyataan berikut yang PALING TEPAT dengan definisi kerja sama?",
+    "opsi": [
+      "Dalam penyelesaian proyek, Adi menyesuaikan cara kerjanya agar selaras dengan rekan lain untuk mendapatkan hasil sesuai target.",
+      "Dalam rapat, Rina menyampaikan pendapatnya secara rinci dan berfokus pada hasil pribadi yang ingin dicapai.",
+      "Dalam diskusi kelompok, Sinta mendengarkan pendapat anggota dan memberikan apresiasi serta mengikuti keputusan kelompok.",
+      "Dalam proyek kelompok, Deni harus menunjukkan kemampuan terbaiknya tanpa banyak menyesuaikan diri dengan kerja tim.",
+      "Ketika rekannya kesulitan, Lia memberikan semangat agar tetap percaya diri untuk menyelesaikan tugas hingga akhir."
+    ],
+    "jawaban_benar": "Dalam penyelesaian proyek, Adi menyesuaikan cara kerjanya agar selaras dengan rekan lain untuk mendapatkan hasil sesuai target.",
+    "pembahasan": "Jawaban: A. Adi menyesuaikan cara kerja agar selaras dengan rekan.\nSolusi. Cek unsur definisi: berkontribusi, berkoordinasi, dan mencapai tujuan\nbersama. Hanya opsi (a) yang memuat ketiganya.\nJadi, jawabannya adalah A .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-040",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Induktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Bima telah satu tahun menggantikan saudaranya mengelola penginapan\nkeluarga di daerah wisata. Sejak awal, tingkat keluar-masuk staf pelayanan tamu\ncukup tinggi sehingga pada akhir pekan dan masa liburan, jumlah staf sering\ntidak mencukupi. Akibatnya, respons terhadap permintaan tamu menjadi lambat\ndan banyak tamu yang enggan untuk kembali. Bima mempertimbangkan untuk\nmembagi lebih banyak tugas kepada staf yang tersisa, tetapi ia khawatir mereka\nmenolak. Strategi yang PALING EFEKTIF yang dapat dilakukan Bima untuk\nmengatasi situasi tersebut adalah …",
+    "opsi": [
+      "Memperbarui sistem kontrak kerja pegawai yang memuat aturan jam kerja minimal.",
+      "Meminta staf yang tidak sedang bertugas untuk bekerja pada masa liburan dan akhir pekan.",
+      "Menyesuaikan prioritas layanan berdasarkan jenis permintaan tamu untuk menjaga kelancaran operasional.",
+      "Mengalihkan sebagian tugas layanan kepada staf administrasi untuk mempercepat penanganan permintaan tamu.",
+      "Menyederhanakan prosedur layanan agar setiap permintaan tamu dapat ditangani dalam waktu singkat. C. Penalaran Kuantitatif No. 41–83"
+    ],
+    "jawaban_benar": "Menyesuaikan prioritas layanan berdasarkan jenis permintaan tamu untuk menjaga kelancaran operasional.",
+    "pembahasan": "Jawaban: C. Menyesuaikan prioritas layanan.\nSolusi. Kendalanya adalah staf kurang dan kekhawatiran penolakan tugas\ntambahan. Memprioritaskan layanan memperbaiki respons tanpa menambah\nbeban staf. Opsi (b) dan (d) menambah beban orang lain.\nJadi, jawabannya adalah C .\nBagian C. Penalaran Kuantitatif No. 41–83\nRumus Kuantitatif yang Dipakai\n○ 𝑝% dari 𝑁 =\n𝑝\n100\n× 𝑁 dan persentase untung =\njual − beli\nbeli\n× 100%.\n○ Substitusi aljabar: 𝑥2𝑦 = 𝑥(𝑥𝑦).\n○ Umur/harga 𝑛 tahun lalu: setiap objek dikurangi 𝑛 × kenaikan per tahun.\n○ Dua himpunan: gunakan tabel 2 × 2 dengan total dimisalkan 100.\n○ Waktu bersama pertama: KPK. Kerja bersama: 𝑡 =\n𝑎𝑏\n𝑎+𝑏\n.\n○ Kecukupan data: uji (i) sendiri, lalu (ii) sendiri, baru gabungan.",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-041",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Induktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Berdasarkan hasil sensus penduduk RT 01 Desa X, sejumlah 0,50 dari 3 5 total\npenduduk adalah 30 orang. Berapakah 75% dari total penduduk RT 01 Desa X?",
+    "opsi": [
+      "85",
+      "75",
+      "65",
+      "60",
+      "50"
+    ],
+    "jawaban_benar": "75",
+    "pembahasan": "Jawaban: B. 75\nSolusi.\n1\n2\n×\n3\n5\n× 𝑁 = 30 ⇒ 𝑁 = 100. Maka 75% × 100 = 75.\nJadi, jawabannya adalah B .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-042",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Induktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Pada suatu perlombaan, sejumlah 0,6 dari 1 5 total peserta adalah 36 orang. Jumlah\npeserta 40% dari total peserta lomba adalah …",
+    "opsi": [
+      "100",
+      "110",
+      "120",
+      "130",
+      "140"
+    ],
+    "jawaban_benar": "120",
+    "pembahasan": "Jawaban: C. 120\nSolusi. 0,6 ×\n1\n5\n× 𝑁 = 36 ⇒ 𝑁 = 300. Maka 40% × 300 = 120.\nJadi, jawabannya adalah C .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-043",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Induktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Berdasarkan data kependudukan RW 05, diketahui bahwa 1 1 4 dari 20% total\npenduduk adalah laki-laki dewasa yang berjumlah 45 orang. Jika jumlah\npenduduk perempuan adalah 3 5 dari total penduduk, maka berapakah jumlah\npenduduk perempuan di RW 05?",
+    "opsi": [
+      "108 orang",
+      "135 orang",
+      "180 orang",
+      "225 orang",
+      "270 orang"
+    ],
+    "jawaban_benar": "108 orang",
+    "pembahasan": "Jawaban: A. 108 orang\nSolusi. 1\n1\n4\n× 20% × 𝑁 = 45 ⇒\n1\n4\n𝑁 = 45 ⇒ 𝑁 = 180. Perempuan =\n3\n5\n× 180 = 108.\nJadi, jawabannya adalah A .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-044",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Induktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Jika 4 7 dari 45 adalah suatu bilangan, maka 70% dari bilangan tersebut adalah …",
+    "opsi": [
+      "16",
+      "18",
+      "20",
+      "22",
+      "24"
+    ],
+    "jawaban_benar": "18",
+    "pembahasan": "Jawaban: B. 18\nSolusi. 70% ×\n4\n7\n× 45 =\n7\n10\n×\n4\n7\n× 45 =\n2\n5\n× 45 = 18.\nJadi, jawabannya adalah B .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-045",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Induktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Hasil dari 12𝑝3𝑞2\n4𝑝2𝑞2 = ⋯",
+    "opsi": [
+      "𝑝",
+      "𝑞",
+      "3𝑝",
+      "3𝑞",
+      "3𝑝𝑞"
+    ],
+    "jawaban_benar": "𝑞",
+    "pembahasan": "Digital kelas Inggris = 70 − 45 = 25.\nJadi, jawabannya adalah B .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-046",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Induktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Nilai dari 12\n1\n2\n27− 1 2 = ⋯",
+    "opsi": [
+      "9",
+      "12",
+      "18",
+      "24",
+      "32"
+    ],
+    "jawaban_benar": "18",
+    "pembahasan": "Jawaban: C. 18\nSolusi.\n12\n1\n2\n27−1 2 = √12 × √27 = √324 = 18.\nJadi, jawabannya adalah C .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-047",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Induktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Jika 6𝑥2𝑦 = 12 dan 𝑥𝑦 = 3, maka 𝑦 = ⋯",
+    "opsi": [
+      "3 1 4",
+      "3 3 4",
+      "4 1 2",
+      "4 2 3",
+      "5 1 3"
+    ],
+    "jawaban_benar": "4 1 2",
+    "pembahasan": "Jawaban: C. 4\n1\n2\nSolusi. 𝑥2𝑦 = 2, sehingga 𝑥(𝑥𝑦) = 3𝑥 = 2 ⇒ 𝑥 = 2\n3\n. Lalu 𝑦 = 3 :\n2\n3\n=\n9\n2\n.\nJadi, jawabannya adalah C .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-048",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Induktif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Jika 𝑥2𝑦 + 1 = 6 dan 𝑥𝑦 = 4, maka 2𝑥 adalah …",
+    "opsi": [
+      "1 2 6",
+      "1 3 6",
+      "2 2 6",
+      "2 3 6",
+      "3 3 6"
+    ],
+    "jawaban_benar": "2 3 6",
+    "pembahasan": "Jawaban: D. 2\n3\n6\nSolusi. 𝑥2𝑦 = 5, sehingga 4𝑥 = 5 ⇒ 𝑥 = 5\n4\n. Maka 2𝑥 =\n5\n2\n= 2\n3\n6\n.\nJadi, jawabannya adalah D .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-049",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Jika 3𝑥𝑦2 − 4 = 5 dan 𝑥 = 2 𝑦 , maka nilai 𝑦 adalah …",
+    "opsi": [
+      "1 2 6",
+      "1 3 6",
+      "1 5 6",
+      "2 1 6",
+      "2 3 6"
+    ],
+    "jawaban_benar": "1 3 6",
+    "pembahasan": "Jawaban: B. 1\n3\n6\nSolusi. 3𝑥𝑦2 = 9 ⇒ 𝑥𝑦2 = 3. Substitusi 𝑥 = 2\n𝑦\n: 2𝑦 = 3 ⇒ 𝑦 =\n3\n2\n= 1\n3\n6\n.\nJadi, jawabannya adalah B .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-050",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Diketahui 3𝑥2𝑦 = 20 dan 𝑥𝑦 = 5. Nilai 𝑦 adalah …",
+    "opsi": [
+      "2 1 4",
+      "2 3 4",
+      "3 1 4",
+      "3 3 4",
+      "4 1 4"
+    ],
+    "jawaban_benar": "3 3 4",
+    "pembahasan": "Jawaban: D. 3\n3\n4\nSolusi. 3𝑥(𝑥𝑦) = 20 ⇒ 15𝑥 = 20 ⇒ 𝑥 =\n4\n3\n. Maka 𝑦 = 5 :\n4\n3\n=\n15\n4\n.\nJadi, jawabannya adalah D .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-051",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Jika 8𝑥3𝑦2 = 144 dan 2𝑥𝑦 = 6, maka nilai 𝑥 𝑦 adalah …",
+    "opsi": [
+      "1",
+      "2 3",
+      "4 3",
+      "2",
+      "1 2"
+    ],
+    "jawaban_benar": "4 3",
+    "pembahasan": "Jawaban: C.\n4\n3\nSolusi. 𝑥𝑦 = 3. 8𝑥(𝑥𝑦)2 = 144 ⇒ 72𝑥 = 144 ⇒ 𝑥 = 2 dan 𝑦 = 3\n2\n. Jadi\n𝑥\n𝑦\n=\n4\n3\n.\nJadi, jawabannya adalah C .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-052",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "isian_singkat",
+    "teks_stimulus": "",
+    "soal": "Jika 3𝑥2 = 6 𝑦 dan 𝑥𝑦 = 2, maka nilai dari 3𝑥 adalah .",
+    "opsi": [],
+    "jawaban_benar": "3. (isian)",
+    "pembahasan": "Jawaban: 3. (isian)\nSolusi. 𝑥2𝑦 = 2 ⇒ 𝑥(𝑥𝑦) = 2𝑥 = 2 ⇒ 𝑥 = 1. Jadi 3𝑥 = 3.\nJadi, jawabannya adalah 3 .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-053",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "isian_singkat",
+    "teks_stimulus": "",
+    "soal": "Jika 𝑥3 = 54 𝑦2 dan 𝑥𝑦 = 3, maka nilai dari 2𝑥 adalah .",
+    "opsi": [],
+    "jawaban_benar": "12. (isian)",
+    "pembahasan": "Jawaban: 12. (isian)\nSolusi. 𝑥3𝑦2 = 54 ⇒ 𝑥(𝑥𝑦)2 = 9𝑥 = 54 ⇒ 𝑥 = 6. Jadi 2𝑥 = 12.\nJadi, jawabannya adalah 12 .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-054",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "isian_singkat",
+    "teks_stimulus": "",
+    "soal": "Jika 𝑥2𝑦 − 3𝑥𝑦 = 10 dan 𝑥𝑦 = 2, maka nilai dari 𝑥 adalah .",
+    "opsi": [],
+    "jawaban_benar": "8. (isian)",
+    "pembahasan": "Jawaban: 8. (isian)\nSolusi. 𝑥(𝑥𝑦) − 3𝑥𝑦 = 10 ⇒ 2𝑥 − 6 = 10 ⇒ 𝑥 = 8.\nJadi, jawabannya adalah 8 .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-055",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Harga total dua bidang tanah di Daerah A dan Daerah B saat ini adalah Rp400 juta.\nEmpat tahun yang lalu harga tanah di Daerah B adalah 3 kali lipat harga tanah di\nDaerah A. Jika setiap tanah mengalami kenaikan harga yang sama setiap tahun,\nyaitu Rp5 juta, berapakah harga tanah di Daerah B saat ini?",
+    "opsi": [
+      "Rp90 juta",
+      "Rp95 juta",
+      "Rp250 juta",
+      "Rp270 juta",
+      "Rp290 juta"
+    ],
+    "jawaban_benar": "Rp290 juta",
+    "pembahasan": "Jawaban: E. Rp290 juta\nSolusi. 𝐴 + 𝐵 = 400 dan 𝐵 − 20 = 3(𝐴 − 20) ⇒ 𝐵 = 3𝐴 − 40. Maka 4𝐴 = 440 ⇒ 𝐴 = 110\ndan 𝐵 = 290.\nJadi, jawabannya adalah E .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-056",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Total harga dua unit apartemen (Tipe Studio dan Tipe Loft) saat ini adalah Rp900\njuta. Lima tahun yang lalu, harga unit Tipe Loft adalah 4 kali lipat dari harga unit\nTipe Studio. Jika setiap tahunnya harga masing-masing unit apartemen tersebut\nnaik secara tetap sebesar Rp10 juta, berapakah harga unit Tipe Studio saat ini?",
+    "opsi": [
+      "Rp180 juta",
+      "Rp210 juta",
+      "Rp220 juta",
+      "Rp250 juta",
+      "Rp680 juta"
+    ],
+    "jawaban_benar": "Rp210 juta",
+    "pembahasan": "Jawaban: B. Rp210 juta\nSolusi. 𝑆 + 𝐿 = 900 dan 𝐿 − 50 = 4(𝑆 − 50) ⇒ 𝐿 = 4𝑆 − 150. Maka 5𝑆 = 1050 ⇒ 𝑆 = 210.\nJadi, jawabannya adalah B .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-057",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Harga tanah di Kota P setiap tahun naik sebesar 5%. Tahun lalu, harga tanah B\ndua kali lipat dari harga tanah A. Jika jumlah harga tanah A dan tanah B tahun ini\nadalah Rp630.000.000,00, maka harga tanah B tahun ini adalah …",
+    "opsi": [
+      "Rp120.000.000,00",
+      "Rp220.000.000,00",
+      "Rp320.000.000,00",
+      "Rp420.000.000,00",
+      "Rp520.000.000,00"
+    ],
+    "jawaban_benar": "Rp420.000.000,00",
+    "pembahasan": "Jawaban: D. Rp420.000.000,00\nSolusi. Keduanya naik dengan faktor yang sama (1,05), sehingga perbandingan\ntetap 𝐴 : 𝐵 = 1 : 2. Maka 𝐵 =\n2\n3\n× 630 = 420 juta.\nJadi, jawabannya adalah D .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-058",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Jumlah usia kakak dan adik saat ini adalah 20 tahun. Empat tahun yang lalu, usia\nkakak adalah dua kali usia adik. Berapakah usia adik satu tahun yang lalu?",
+    "opsi": [
+      "4 tahun",
+      "5 tahun",
+      "6 tahun",
+      "7 tahun",
+      "8 tahun"
+    ],
+    "jawaban_benar": "7 tahun",
+    "pembahasan": "Jawaban: D. 7 tahun\nSolusi. 𝑘 + 𝑎 = 20 dan 𝑘 − 4 = 2(𝑎 − 4) ⇒ 𝑘 = 2𝑎 − 4. Maka 3𝑎 = 24 ⇒ 𝑎 = 8. Setahun\nlalu usia adik 7.\nJadi, jawabannya adalah D .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-059",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Kelas A terdiri dari 60% siswa perempuan dan sisanya laki-laki. Setiap siswa\nmenggunakan 1 meja. Sebanyak 40% meja berwarna biru, sisanya merah. Jika\nseparuh siswa perempuan menggunakan meja merah, berapa persen meja biru\ndari total meja di kelas yang bisa digunakan siswa laki-laki?",
+    "opsi": [
+      "5",
+      "10",
+      "20",
+      "30",
+      "50"
+    ],
+    "jawaban_benar": "10",
+    "pembahasan": "Jawaban: B. 10%\nSolusi. Misal 100 siswa: 60 perempuan, 40 meja biru. Perempuan di meja merah\n30, jadi perempuan di meja biru 30. Sisa meja biru untuk laki-laki = 40 − 30 = 10.\nJadi, jawabannya adalah B .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-060",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Seorang perajin membuat kreasi untuk dijual, yaitu 40% terbuat dari kertas dan\nsisanya terbuat dari kain. Dari seluruh kreasi yang ia buat, separuhnya langsung\nterjual, sedangkan sisanya belum. Jika separuh dari kreasi yang terjual dari kain,\nberapa persentase kreasi terbuat dari kertas yang belum terjual?",
+    "opsi": [
+      "5%",
+      "10%",
+      "15%",
+      "20%",
+      "25%"
+    ],
+    "jawaban_benar": "15%",
+    "pembahasan": "Jawaban: C. 15%\nSolusi. Misal 100 kreasi: kertas 40, terjual 50. Dari yang terjual, separuh kain,\nsehingga kertas terjual 25. Kertas belum terjual = 40 − 25 = 15.\nJadi, jawabannya adalah C .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-061",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Siswa kelas 12A terdiri dari 40% siswa laki-laki dan sisanya siswa perempuan.\nTerdapat kursi warna merah sebanyak 60%, selebihnya sisa kursi berwarna biru.\nSetengah dari siswa laki-laki duduk di kursi berwarna merah. Jumlah siswa dan\nkursi di kelas 12A sama banyak. Persentase kursi berwarna merah yang dipakai\nsiswa perempuan terhadap keseluruhan kursi adalah …",
+    "opsi": [
+      "20%",
+      "30%",
+      "40%",
+      "50%",
+      "60%"
+    ],
+    "jawaban_benar": "40%",
+    "pembahasan": "Jawaban: C. 40%\nSolusi. Misal 100 siswa: 40 laki-laki, 60 kursi merah. Laki-laki di kursi merah 20,\nsehingga perempuan di kursi merah 60 − 20 = 40.\nJadi, jawabannya adalah C .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-062",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Sebuah lembaga kursus memiliki sejumlah siswa, di mana 40% mengambil kelas\nBahasa Inggris dan sisanya mengambil kelas Bahasa Mandarin. Setiap siswa\nmenerima satu buku modul.\n• Sebanyak 70% dari total buku yang tersedia adalah edisi Digital dan sisanya\nadalah Edisi Cetak.\n• Sebanyak 25% dari siswa kelas Bahasa Mandarin menggunakan buku Edisi\nCetak.\nBerapa persen buku Edisi Digital yang digunakan oleh siswa kelas Bahasa Inggris\njika dibandingkan dengan total seluruh buku di lembaga tersebut?",
+    "opsi": [
+      "15%",
+      "25%",
+      "35%",
+      "45%",
+      "55%"
+    ],
+    "jawaban_benar": "25%",
+    "pembahasan": "Jawaban: B. 25%\nSolusi. Misal 100 buku: digital 70. Mandarin 60 siswa, cetak 25% × 60 = 15, digital",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-063",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Pada minggu ini, Pak Doni memetik buah mangga di kebunnya. Selama lima\nhari berturut-turut jumlah buah yang berhasil dipetik mengikuti pola yang sama\nseperti 9, 27, 23, 69, 65. Jika pada hari ke-3 mangga yang dipetik sebanyak 11 buah,\nberapa buah mangga yang dipetik pada hari ke-7?",
+    "opsi": [
+      "83",
+      "95",
+      "134",
+      "138",
+      "191"
+    ],
+    "jawaban_benar": "83",
+    "pembahasan": "Jawaban: A. 83\nSolusi. Pola: × 3, −4. Karena hari ke-3 adalah 11, maka hari ke-2 adalah 15 dan\nhari ke-1 adalah 5. Barisannya: 5, 15, 11, 33, 29, 87, 83.\nJadi, jawabannya adalah A .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-064",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Dalam sebuah pertandingan, juri menghitung jumlah pukulan petinju dari ronde\nke-1 sampai ke-5 sebanyak 3, 6, 5, 10, 9, … Jika jumlah pukulan petinju memiliki\npola yang sama, berapa jumlah pukulan petinju pada ronde ke-6?",
+    "opsi": [
+      "18",
+      "20",
+      "24",
+      "22",
+      "30"
+    ],
+    "jawaban_benar": "18",
+    "pembahasan": "Jawaban: A. 18\nSolusi. Pola: × 2, −1. Barisan 3, 6, 5, 10, 9, 18.\nJadi, jawabannya adalah A .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-065",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Seorang penjaga toko menambah persediaan topi di rak setiap jam mengikuti\npola yang sama seperti pola 5, 15, 12, 36, 33, … Jika pada jam ke-3 terdapat 5 topi\nyang ditambahkan, berapa banyak topi yang ditambahkan pada jam ke-7?",
+    "opsi": [
+      "99",
+      "96",
+      "36",
+      "33",
+      "12"
+    ],
+    "jawaban_benar": "33",
+    "pembahasan": "Jawaban: D. 33\nSolusi. Pola: × 3, −3. Dari jam ke-3 = 5: jam ke-4 = 15, ke-5 = 12, ke-6 = 36, ke-7 = 33.\nJadi, jawabannya adalah D .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-066",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Seorang pemetik jeruk mencatat hasil panennya selama lima hari, yaitu sebagai\nberikut: 13, 18, 9, 25, 27. Pencatatan hasil panen ada kesalahan. Hasil panen hari\nketiga seharusnya 22 buah. Jika hasil panen mengikuti pola tertentu, hasil panen\njeruk pada hari ketujuh adalah ….. buah.",
+    "opsi": [
+      "18",
+      "21",
+      "24",
+      "28",
+      "30"
+    ],
+    "jawaban_benar": "28",
+    "pembahasan": "Jawaban: D. 28\nSolusi. Setelah diperbaiki: 13, 18, 22, 25, 27. Selisihnya +5, +4, +3, +2, lalu +1, +0.\nHari ke-6 = 28 dan hari ke-7 = 28.\nJadi, jawabannya adalah D .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-067",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Seorang petani mencatat hasil panen gabah dalam satuan kuintal selama\nbeberapa periode. Hasil panen tersebut mengikuti pola tertentu: 12, 15, 45, 40,\n120, 115, … Berapakah hasil panen yang terkumpul pada periode ke-8?",
+    "opsi": [
+      "110",
+      "341",
+      "340",
+      "351",
+      "460"
+    ],
+    "jawaban_benar": "340",
+    "pembahasan": "Jawaban: C. 340\nSolusi. Pola: +3, lalu bergantian × 3 dan −5. Barisan: 12, 15, 45, 40, 120, 115, 345,",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-068",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Antrean pembuatan Surat Izin Mengemudi (SIM) keliling dibuka untuk umum\nselama seminggu. Jumlah antrean penduduk yang akan membuat SIM dari hari\nketiga sampai dengan hari ketujuh berturut-turut adalah 59, 54, 62, 57, dan 65.\nJika jumlah antrean pembuatan SIM tersebut bersifat konstan sejak hari pertama,\njumlah penduduk yang antre di hari pertama adalah …",
+    "opsi": [
+      "49",
+      "51",
+      "54",
+      "56",
+      "67"
+    ],
+    "jawaban_benar": "56",
+    "pembahasan": "Jawaban: D. 56\nSolusi. Pola: −5, +8 bergantian. Mundur dari hari ke-3 = 59: hari ke-2 = 59 − 8 =\n51, hari ke-1 = 51 + 5 = 56.\nJadi, jawabannya adalah D .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-069",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Pompa P menyelesaikan pengurasan kolam tiap 18 menit sekali dan pompa O\ntiap 24 menit sekali. Kedua pompa mulai bekerja pukul 10.00. Pada pukul berapa\nkeduanya menyelesaikan pengurasan kolam pada waktu yang sama untuk\npertama kalinya sejak mulai bekerja?",
+    "opsi": [
+      "10.48",
+      "10.54",
+      "11.00",
+      "11.12",
+      "11.18"
+    ],
+    "jawaban_benar": "11.12",
+    "pembahasan": "Jawaban: D. 11.12\nSolusi. KPK(18, 24) = 72 menit. 10.00 + 72 menit = 11.12.\nJadi, jawabannya adalah D .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-070",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Tiga buah lampu hias di taman memiliki jadwal menyala yang berbeda. Lampu\nmerah menyala setiap 15 menit sekali, lampu kuning menyala setiap 20 menit\nsekali, dan lampu hijau menyala setiap 30 menit sekali.\nJika ketiga lampu tersebut menyala bersamaan untuk pertama kalinya pada\npukul 19.15, pada pukul berapakah ketiga lampu tersebut akan menyala bersama\nuntuk ketiga kalinya?",
+    "opsi": [
+      "19.45",
+      "20.15",
+      "20.30",
+      "21.00",
+      "21.15"
+    ],
+    "jawaban_benar": "21.15",
+    "pembahasan": "Jawaban: E. 21.15\nSolusi. KPK(15, 20, 30) = 60 menit. Pertemuan ke-3 = 19.15 + 2 × 60 menit = 21.15.\nJadi, jawabannya adalah E .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-071",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Seorang pekerja A dapat memotong rumput di suatu lahan dengan luas 𝑥 m2\ndalam waktu ±6 jam. Sementara itu, pekerja B dapat menyelesaikan pekerjaan\nyang sama dalam waktu ±4 jam. Jika kedua pekerja tersebut bekerja bersama-\nsama memotong rumput di lahan dengan luas 𝑥 m2, maka waktu yang diperlukan\nuntuk memotong rumput di lahan tersebut adalah …",
+    "opsi": [
+      "2 jam",
+      "2,4 jam",
+      "3 jam",
+      "3,6 jam",
+      "4 jam"
+    ],
+    "jawaban_benar": "2,4 jam",
+    "pembahasan": "Jawaban: B. 2,4 jam\nSolusi. 𝑡 =\n6×4\n6+4\n= 2,4 jam.\nJadi, jawabannya adalah B .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-072",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Tabel berikut menunjukkan persentase nilai ujian olahraga lima siswa dalam dua\njenis cabang olahraga: lari jarak menengah dan lompat jauh. Angka dalam tanda\nkurung menunjukkan nilai maksimum yang dapat dicapai pada masing-masing\ncabang.\nATLET Lari (120) Lompat Jauh (80)\nK 85% 70%\nL 95% 60%\nM 80% 80%\nN 90% 80%\nO 88% 75%\nSiapa yang memperoleh skor total tertinggi?",
+    "opsi": [
+      "K",
+      "L",
+      "M",
+      "N",
+      "O"
+    ],
+    "jawaban_benar": "N",
+    "pembahasan": "Jawaban: D. N\nSolusi. K = 102 + 56 = 158; L = 114 + 48 = 162; M = 96 + 64 = 160; N = 108 + 64 = 172; O\n= 105,6 + 60 = 165,6.\nJadi, jawabannya adalah D .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-073",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Nilai proyek sains terdiri dari desain dan demo. Setiap komponen memiliki bobot\nmaksimum berbeda dan nilai total ditentukan dari akumulasi langsung kedua\nkomponen. Berdasarkan skala maksimumnya, diperoleh data berikut.\nSiswa Desain (200) Demo (80)\nF 85% 40%\nG 80% 72%\nH 90% 55%\nI 70% 60%\nJ 75% 75%\nSiswa manakah yang memperoleh nilai proyek sains TERENDAH?",
+    "opsi": [
+      "F",
+      "G",
+      "H",
+      "I",
+      "J"
+    ],
+    "jawaban_benar": "I",
+    "pembahasan": "Jawaban: D. I\nSolusi. F = 170 + 32 = 202; G = 160 + 57,6 = 217,6; H = 180 + 44 = 224; I = 140 + 48 = 188;\nJ = 150 + 60 = 210.\nJadi, jawabannya adalah D .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-074",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Tabel di bawah ini menunjukkan hasil seleksi beasiswa dari lima kandidat\nberdasarkan tiga kriteria penilaian: Tes Akademik, Kemampuan Bahasa, dan\nWawancara. Angka dalam kurung menunjukkan bobot nilai maksimal (poin\npenuh) untuk masing-masing kriteria.\nKANDIDAT Akademik (250) Bahasa (150) Wawancara (100)\nP 84% 90% 84%\nQ 92% 70% 90%\nR 78% 95% 95%\nS 88% 80% 80%\nT 80% 100% 75%\nBerdasarkan data tersebut, kandidat yang memperoleh total poin (skor\nakumulatif) tertinggi untuk mendapatkan beasiswa adalah …",
+    "opsi": [
+      "P",
+      "Q",
+      "R",
+      "S",
+      "T"
+    ],
+    "jawaban_benar": "R",
+    "pembahasan": "Jawaban: C. R\nSolusi. P = 429; Q = 425; R = 195 + 142,5 + 95 = 432,5; S = 420; T = 425.\nJadi, jawabannya adalah C .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-075",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Berikut adalah data harga beli dan harga jual dari lima barang yang dijual di toko\nA.\nBarang Harga Beli (dalam puluhan ribu) Harga Jual (dalam puluhan ribu)\nP 30 36\nQ 45 54\nR 50 58\nS 20 25\nT 40 49\nKesimpulan yang tepat berdasarkan tabel tersebut adalah …",
+    "opsi": [
+      "Persentase keuntungan terbesar diperoleh dari penjualan barang P.",
+      "Persentase keuntungan penjualan barang R sama dengan barang S.",
+      "Persentase keuntungan terkecil diperoleh dari penjualan barang R.",
+      "Persentase keuntungan penjualan barang P lebih dari barang Q.",
+      "Persentase keuntungan terkecil diperoleh dari penjualan barang S."
+    ],
+    "jawaban_benar": "Persentase keuntungan terkecil diperoleh dari penjualan barang R.",
+    "pembahasan": "Jawaban: C. Persentase keuntungan terkecil pada barang R.\nSolusi. Persentase untung: P = 20%, Q = 20%, R = 16%, S = 25%, T = 22,5%.\nJadi, jawabannya adalah C .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-076",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Berikut adalah data penjualan roti A dan roti B dari lima toko.\nToko Roti A Roti B\nK 80 60\nL 70 70\nM 80 70\nN 60 80\nO 90 60\nJika perbandingan keuntungan hasil penjualan roti A dan roti B adalah 3 : 7, maka\nkeuntungan terbesar diperoleh toko …",
+    "opsi": [
+      "K",
+      "L",
+      "M",
+      "N",
+      "O"
+    ],
+    "jawaban_benar": "N",
+    "pembahasan": "Jawaban: D. N\nSolusi. Keuntungan sebanding dengan 3𝐴 + 7𝐵: K = 660, L = 700, M = 730, N = 740,\nO = 690.\nJadi, jawabannya adalah D .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-077",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Jumlah siswa kelas 12 di SMA Harapan disajikan dalam bentuk diagram dan tabel\nberikut.\n12A\n24%\n12B\n18%\n12C\n22%\n12D\n20%\n12E\n16%\nKelas 12 Banyak siswa laki-laki\nA 24\nB 16\nC 22\nD 25\nE 28\nJika total siswa kelas 12B adalah 36 orang, maka banyak siswa perempuan kelas\n12D adalah ….. orang.",
+    "opsi": [
+      "30",
+      "25",
+      "20",
+      "15",
+      "10"
+    ],
+    "jawaban_benar": "15",
+    "pembahasan": "Jawaban: D. 15\nSolusi. 18% × 𝑇 = 36 ⇒ 𝑇 = 200. Kelas D = 20% × 200 = 40, perempuan = 40 − 25 =",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-078",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Tabel pertama di bawah ini menunjukkan persentase distribusi total karyawan\ndi Perusahaan Z pada lima divisi yang berbeda (A, B, C, D, dan E). Tabel kedua\nmenunjukkan persentase karyawan perempuan dari total jumlah karyawan pada\nmasing-masing divisi tersebut.\nDivisi A B C D E\n% Distribusi 30% 20% 10% 25% 15%\nDivisi % Karyawan Perempuan\nA 40%\nB 50%\nC 60%\nD 20%\nE 80%\nJika diketahui jumlah karyawan pada Divisi C adalah 40 orang, berapakah jumlah\nkaryawan laki-laki pada Divisi E?",
+    "opsi": [
+      "12 orang",
+      "16 orang",
+      "24 orang",
+      "48 orang",
+      "60 orang"
+    ],
+    "jawaban_benar": "12 orang",
+    "pembahasan": "Jawaban: A. 12 orang\nSolusi. 10% × 𝑇 = 40 ⇒ 𝑇 = 400. Divisi E = 60 orang, laki-laki = 20% × 60 = 12.\nJadi, jawabannya adalah A .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-079",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Tabel berikut menunjukkan data laporan keuangan tahunan sebuah UMKM\nkerajinan tangan “Sukses Bersama” selama periode lima tahun terakhir (dalam\njutaan rupiah).\nTahun Pengeluaran (Juta Rp) Pemasukan (Juta Rp)\n2021 40 60\n2022 30 55\n2023 45 75\n2024 25 65\n2025 50 95\nBerdasarkan data pada tabel tersebut, pernyataan manakah yang paling tepat\nmengenai kondisi keuangan UMKM tersebut?",
+    "opsi": [
+      "Keuntungan tertinggi diperoleh pada tahun 2023.",
+      "Persentase kenaikan pemasukan terbesar terjadi pada tahun 2022.",
+      "Keuntungan pada tahun 2024 lebih besar dibandingkan tahun 2025.",
+      "Pengeluaran selalu mengalami kenaikan setiap tahunnya.",
+      "Laba bersih pada tahun 2025 merupakan yang tertinggi dibandingkan tahun- tahun lainnya."
+    ],
+    "jawaban_benar": "Laba bersih pada tahun 2025 merupakan yang tertinggi dibandingkan tahun- tahun lainnya.",
+    "pembahasan": "Jawaban: E. Laba bersih 2025 tertinggi.\nSolusi. Laba = pemasukan − pengeluaran: 20, 25, 30, 40, 45.\nJadi, jawabannya adalah E .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-080",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Berikut tabel data lomba maraton dari tahun 2017–2021.\nTahun Jumlah Peserta Finish\n2017 64 12\n2018 79 26\n2019 59 4\n2020 75 19\n2021 68 11\nBerdasarkan data di atas, manakah pernyataan berikut yang paling tepat untuk\nmenggambarkan situasi lomba maraton tahun 2022?",
+    "opsi": [
+      "Jumlah peserta mencapai garis finis meningkat.",
+      "Jumlah peserta meningkat dibandingkan tahun sebelumnya.",
+      "Jumlah peserta gagal mencapai finis menurun.",
+      "Jumlah peserta gagal mencapai finis meningkat.",
+      "Tidak dapat ditentukan."
+    ],
+    "jawaban_benar": "Tidak dapat ditentukan.",
+    "pembahasan": "Jawaban: E. Tidak dapat ditentukan.\nSolusi. Data peserta dan finis naik-turun tanpa pola yang tetap, sehingga tahun\n2022 tidak bisa diprediksi.\nJadi, jawabannya adalah E .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-081",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Bacalah dua informasi tentang produktivitas petani dalam perbandingan hasil\njagung jenis A dan jagung jenis B:\n(i) Hasil panen jagung jenis A adalah 20% lebih banyak dari hasil panen jagung\njenis B.\n(ii) Hasil panen jagung jenis B adalah 0,83 kali hasil panen jagung jenis A.\nApakah hasil panen jagung A lebih produktif dibandingkan hasil jagung B?",
+    "opsi": [
+      "Pernyataan (i) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (ii) SAJA tidak cukup.",
+      "Pernyataan (ii) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (i) SAJA tidak cukup.",
+      "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+      "SALAH SATU pernyataan SAJA cukup untuk menjawab pertanyaan.",
+      "Pernyataan (i) dan pernyataan (ii) TIDAK CUKUP untuk menjawab pertanyaan."
+    ],
+    "jawaban_benar": "SALAH SATU pernyataan SAJA cukup untuk menjawab pertanyaan.",
+    "pembahasan": "Jawaban: D. Salah satu pernyataan saja cukup.\nSolusi. (i) 𝐴 = 1,2𝐵, jadi 𝐴 > 𝐵 (cukup). (ii) 𝐵 = 0,83𝐴, jadi 𝐵 < 𝐴 (cukup).\nJadi, jawabannya adalah D .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-082",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Pompa A dan Pompa B digunakan untuk mengisi tandon berukuran sama.\nPernyataan:\n(i) Pompa B dan Pompa A jika digunakan bersama dapat mengisi tandon dalam\n40 menit.\n(ii) Laju aliran Pompa A adalah 1,2 kali laju aliran Pompa B.\nBerdasarkan informasi yang diberikan, apakah Pompa A lebih cepat mengisi\ntandon daripada Pompa B?",
+    "opsi": [
+      "Pernyataan (i) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (ii) SAJA tidak cukup.",
+      "Pernyataan (ii) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (i) SAJA tidak cukup.",
+      "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+      "SALAH SATU pernyataan SAJA cukup untuk menjawab pertanyaan.",
+      "Pernyataan (i) dan pernyataan (ii) TIDAK CUKUP untuk menjawab pertanyaan."
+    ],
+    "jawaban_benar": "Pernyataan (ii) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (i) SAJA tidak cukup.",
+    "pembahasan": "Jawaban: B. (ii) saja cukup.\nSolusi. (i) hanya memberi waktu gabungan, tidak bisa membandingkan (tidak\ncukup). (ii) laju A = 1,2 × laju B, jadi A lebih cepat (cukup).\nJadi, jawabannya adalah B .",
+    "tingkat": "sedang"
+  },
+  {
+    "id": "kk-pena-main-083",
+    "subtest": "penalaran_umum",
+    "topik": "Penalaran Kuantitatif",
+    "tipe": "pilihan_ganda",
+    "teks_stimulus": "",
+    "soal": "Toko Maju Jaya mengirimkan paket menggunakan kurir X dan kurir Y. Jika\nkeduanya berangkat dari toko ke alamat yang sama, apakah kurir X akan sampai\nlebih cepat daripada kurir Y?\nPernyataan:\n(i) Kecepatan rata-rata kurir X adalah 15 km/jam lebih besar daripada kecepatan\nrata-rata kurir Y.\n(ii) Kurir Y memerlukan waktu 2 jam untuk sampai ke alamat tersebut jika\nberangkat sendirian.",
+    "opsi": [
+      "Pernyataan (i) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (ii) SAJA tidak cukup.",
+      "Pernyataan (ii) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (i) SAJA tidak cukup.",
+      "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+      "SALAH SATU pernyataan SAJA cukup untuk menjawab pertanyaan.",
+      "Pernyataan (i) dan pernyataan (ii) TIDAK CUKUP untuk menjawab pertanyaan."
+    ],
+    "jawaban_benar": "Pernyataan (i) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (ii) SAJA tidak cukup.",
+    "pembahasan": "Jawaban: A. (i) saja cukup.\nSolusi. Jarak sama dan 𝑡 =\n𝑠\n𝑣\n. (i) 𝑣𝑋 > 𝑣𝑌 sehingga 𝑡𝑋 < 𝑡𝑌 (cukup). (ii) tidak\nmemberi informasi tentang X (tidak cukup).\nJadi, jawabannya adalah A .\nKomentar. Diasumsikan keduanya berangkat bersamaan dan melalui rute yang\nsama.",
+    "tingkat": "sedang"
   }
 ]
