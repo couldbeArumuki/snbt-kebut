@@ -67,10 +67,17 @@ function convertMathNodesToText(xml) {
       const expEl = readNextMathElement(baseEl.rest);
       const baseTxt = baseEl.tag ? convertMathNodesToText(`<${baseEl.tag}>${baseEl.inner}</${baseEl.tag}>`) : baseEl.node;
       const expTxt = expEl.tag ? convertMathNodesToText(`<${expEl.tag}>${expEl.inner}</${expEl.tag}>`) : expEl.node;
-      out += `${baseTxt}^${expTxt}`;
+      const formattedExp = expTxt.length > 1 && !/^\(.*\)$/.test(expTxt) ? `(${expTxt})` : expTxt;
+      out += `${baseTxt}^${formattedExp}`;
     } else if (next.tag === 'msqrt') {
       const bodyTxt = convertMathNodesToText(next.inner);
       out += `√(${bodyTxt})`;
+    } else if (next.tag === 'mroot') {
+      const baseEl = readNextMathElement(next.inner);
+      const idxEl = readNextMathElement(baseEl.rest);
+      const baseTxt = baseEl.tag ? convertMathNodesToText(`<${baseEl.tag}>${baseEl.inner}</${baseEl.tag}>`) : baseEl.node;
+      const idxTxt = idxEl.tag ? convertMathNodesToText(`<${idxEl.tag}>${idxEl.inner}</${idxEl.tag}>`) : idxEl.node;
+      out += `${idxTxt}√(${baseTxt})`;
     } else {
       out += convertMathNodesToText(next.inner);
     }
@@ -89,16 +96,30 @@ export function mathmlToPlainText(raw) {
 export function normalizeTextAnswer(raw) {
   if (raw == null) return '';
   let str = mathmlToPlainText(raw).trim().toLowerCase().replace(/\s+/g, ' ');
-  // Samakan koma dan titik pada angka murni (misal 30,5 == 30.5)
-  if (/^-?\d+[,.]\d+$/.test(str)) {
+  const supMap = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-', '⁺': '+', 'ⁿ': 'n' };
+  str = str.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ]+/g, (run) => {
+    const mapped = [...run].map((ch) => supMap[ch] || ch).join('');
+    return mapped.length > 1 ? `^(${mapped})` : `^${mapped}`;
+  });
+  // Samakan koma dan titik pada angka desimal murni (misal 30,5 == 30.5), kecuali pemisah ribuan (misal 2.060)
+  if (/^-?\d+,\d+$/.test(str)) {
     str = str.replace(',', '.');
   }
   return str;
 }
 
+function stripIndonesianThousandDots(s) {
+  const trimmed = String(s || '').trim().replace(/−/g, '-');
+  if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(trimmed)) {
+    return trimmed.replace(/\./g, '').replace(',', '.');
+  }
+  return trimmed;
+}
+
 export function parseNumericOrFraction(raw) {
-  const s = normalizeTextAnswer(raw).replace(/−/g, '-');
+  let s = normalizeTextAnswer(raw).replace(/−/g, '-');
   if (!s) return NaN;
+  s = stripIndonesianThousandDots(s);
   const normalizedNum = s.replace(',', '.');
   if (/^-?\d+(\.\d+)?$/.test(normalizedNum)) {
     return Number(normalizedNum);
@@ -120,6 +141,55 @@ export function parseNumericOrFraction(raw) {
   return NaN;
 }
 
+const KNOWN_UNIT_SUFFIX_RE = /\s+(?:paket|orang|buah|ekor|unit|hari|bulan|tahun|minggu|menit|detik|jam|kali|cara|meter|cm\^2|cm\^3|cm2|cm3|m\^2|m\^3|m2|m3|dm\^2|dm2|cm|dm|mm|km|m|liter|kkal|ton|kg|gram|g|rupiah|juta rupiah|juta)$/i;
+
+function compareSingleIsianAnswer(expectedRaw, actualRaw) {
+  const expected = normalizeTextAnswer(expectedRaw);
+  const actual = normalizeTextAnswer(actualRaw);
+  if (!expected || !actual) return false;
+  if (expected === actual) return true;
+
+  // Support alternative answers separated by " atau " (misal "10 atau 40", "−1 atau 1")
+  if (/\s+atau\s+/i.test(expected)) {
+    const parts = expected.split(/\s+atau\s+/i).map((p) => p.trim()).filter(Boolean);
+    if (parts.some((p) => compareSingleIsianAnswer(p, actualRaw))) {
+      return true;
+    }
+  }
+
+  const expNum = parseNumericOrFraction(expectedRaw);
+  const actNum = parseNumericOrFraction(actualRaw);
+  if (!Number.isNaN(expNum) && !Number.isNaN(actNum)) {
+    return Math.abs(expNum - actNum) < 1e-6;
+  }
+
+  // Tolerate answers with or without explicit unit suffixes (e.g. "23" == "23 paket", "80" == "80 m")
+  const expNoUnit = normalizeTextAnswer(String(mathmlToPlainText(expectedRaw)).replace(KNOWN_UNIT_SUFFIX_RE, '').trim());
+  const actNoUnit = normalizeTextAnswer(String(mathmlToPlainText(actualRaw)).replace(KNOWN_UNIT_SUFFIX_RE, '').trim());
+  if (expNoUnit && actNoUnit && expNoUnit !== expected) {
+    if (expNoUnit === actNoUnit) return true;
+    const expU = parseNumericOrFraction(expNoUnit);
+    const actU = parseNumericOrFraction(actNoUnit);
+    if (!Number.isNaN(expU) && !Number.isNaN(actU)) {
+      return Math.abs(expU - actU) < 1e-6;
+    }
+  }
+
+  // Tolerate Indonesian currency format "rp10.666.666,67" == "10666666.67"
+  if (/^rp\s*/i.test(expected) || /^rp\s*/i.test(actual)) {
+    const expRp = expected.replace(/^rp\s*/i, '').replace(/,00$/, '').trim();
+    const actRp = actual.replace(/^rp\s*/i, '').replace(/,00$/, '').trim();
+    if (expRp === actRp) return true;
+    const expRpNum = parseNumericOrFraction(expRp);
+    const actRpNum = parseNumericOrFraction(actRp);
+    if (!Number.isNaN(expRpNum) && !Number.isNaN(actRpNum)) {
+      return Math.abs(expRpNum - actRpNum) < 0.011;
+    }
+  }
+
+  return false;
+}
+
 export function isQuestionAnswered(item, answer) {
   if (!item) return false;
   if (item.tipe === 'benar_salah') {
@@ -131,6 +201,11 @@ export function isQuestionAnswered(item, answer) {
   }
   if (item.tipe === 'pilihan_majemuk_kompleks') {
     return Array.isArray(answer) && answer.length > 0;
+  }
+  if (item.tipe === 'isian_singkat' && Array.isArray(item.isian_kolom) && item.isian_kolom.length > 0) {
+    return Array.isArray(answer)
+      && answer.length === item.isian_kolom.length
+      && answer.every((v) => typeof v === 'string' && v.trim().length > 0);
   }
   return typeof answer === 'string' && answer.trim().length > 0;
 }
@@ -183,16 +258,15 @@ export function checkAnswerCorrect(question, userAnswer) {
   }
 
   if (question.tipe === 'isian_singkat') {
-    const expected = normalizeTextAnswer(question.jawaban_benar);
-    const actual = normalizeTextAnswer(userAnswer);
-    if (!actual) return false;
-    if (expected === actual) return true;
-    const expNum = parseNumericOrFraction(question.jawaban_benar);
-    const actNum = parseNumericOrFraction(userAnswer);
-    if (!Number.isNaN(expNum) && !Number.isNaN(actNum)) {
-      return Math.abs(expNum - actNum) < 1e-6;
+    if (Array.isArray(question.isian_kolom) && question.isian_kolom.length > 0) {
+      const expectedArr = Array.isArray(question.jawaban_benar) ? question.jawaban_benar : [];
+      const actualArr = Array.isArray(userAnswer) ? userAnswer : [];
+      if (expectedArr.length !== question.isian_kolom.length || actualArr.length !== question.isian_kolom.length) {
+        return false;
+      }
+      return expectedArr.every((expVal, idx) => compareSingleIsianAnswer(expVal, actualArr[idx]));
     }
-    return false;
+    return compareSingleIsianAnswer(question.jawaban_benar, userAnswer);
   }
 
   // pilihan_ganda: bandingkan teks penuh (tanpa label huruf); pertahankan huruf kapital bila opsi hanya berbeda kapitalisasi
@@ -215,14 +289,156 @@ export function prepareQuizItem(question) {
     tipe: question.tipe,
     teks_stimulus: question.teks_stimulus || '',
     gambar: question.gambar || '',
+    gambar_tambahan: Array.isArray(question.gambar_tambahan) ? [...question.gambar_tambahan] : [],
+    isian_kolom: Array.isArray(question.isian_kolom) ? question.isian_kolom.map((col) => ({ ...col })) : [],
     soal: question.soal,
     shuffledOptions: hasOptions ? shuffleArray(question.opsi) : [],
     pernyataan: Array.isArray(question.pernyataan) ? [...question.pernyataan] : [],
-    jawaban_benar: question.jawaban_benar,
+    jawaban_benar: Array.isArray(question.jawaban_benar) ? [...question.jawaban_benar] : question.jawaban_benar,
     pembahasan: question.pembahasan || '',
     tingkat: question.tingkat || 'sedang',
-    contoh: Boolean(question.contoh)
+    contoh: Boolean(question.contoh),
+    ...(question.hanya_tryout === true ? { hanya_tryout: true } : {}),
+    ...(question.hanya_belajar === true ? { hanya_belajar: true } : {}),
+    ...(typeof question.pool === 'string' && question.pool ? { pool: question.pool } : {})
   };
+}
+
+export function isQuestionTryoutOnly(question) {
+  if (!question) return false;
+  return question.hanya_tryout === true || question.pool === 'tryout';
+}
+
+export function isQuestionBelajarOnly(question) {
+  if (!question) return false;
+  return question.hanya_belajar === true || question.pool === 'belajar';
+}
+
+export function isQuestionEligibleForBelajar(question) {
+  if (!question) return false;
+  return !isQuestionTryoutOnly(question);
+}
+
+export function isQuestionEligibleForTryout(question, subtest = null) {
+  if (!question) return false;
+  if (subtest && subtest.masuk_tryout === false) return false;
+  return !isQuestionBelajarOnly(question);
+}
+
+export function formatMinutesLabel(minutes) {
+  const totalSec = Math.max(0, Math.round(Number(minutes || 0) * 60));
+  const mins = Math.floor(totalSec / 60);
+  const secs = totalSec % 60;
+  if (secs === 0) return `${mins} menit`;
+  return `${mins} mnt ${secs} dtk`;
+}
+
+function normalizeStimulusKey(raw) {
+  return String(raw || '').replace(/\s+/g, ' ').trim();
+}
+
+function naturalQuestionCompare(a, b) {
+  return String(a?.id || '').localeCompare(String(b?.id || ''), 'en', { numeric: true });
+}
+
+export function groupQuestionsByContext(pool) {
+  const byStimulus = new Map();
+  const standalone = [];
+
+  for (const q of pool) {
+    const stim = normalizeStimulusKey(q?.teks_stimulus);
+    if (!stim) {
+      standalone.push([q]);
+      continue;
+    }
+    const key = `${q.subtest || ''}||${q.topik || ''}||${stim}`;
+    if (!byStimulus.has(key)) byStimulus.set(key, []);
+    byStimulus.get(key).push(q);
+  }
+
+  const grouped = [];
+  for (const list of byStimulus.values()) {
+    list.sort(naturalQuestionCompare);
+    grouped.push(list);
+  }
+  return [...grouped, ...standalone];
+}
+
+function pickExactSubset(groups, target) {
+  if (target <= 0) return [];
+  if (groups.length === 0) return null;
+
+  // dp[sum] stores array of group indices achieving sum
+  const dp = new Array(target + 1).fill(null);
+  dp[0] = [];
+
+  for (let i = 0; i < groups.length; i++) {
+    const len = groups[i].length;
+    if (len <= 0 || len > target) continue;
+    for (let s = target; s >= len; s--) {
+      if (dp[s] === null && dp[s - len] !== null) {
+        dp[s] = [...dp[s - len], i];
+      }
+    }
+    if (dp[target] !== null) return dp[target];
+  }
+  return null;
+}
+
+export function selectGroupedQuestions(pool, targetCount) {
+  if (!Array.isArray(pool) || pool.length === 0 || targetCount <= 0) return [];
+  const cap = Math.min(targetCount, pool.length);
+  const allGroups = groupQuestionsByContext(pool);
+
+  // Prioritaskan grup yang berisi soal khusus tryout (hanya_tryout / pool: 'tryout')
+  const tryoutOnlyGroups = shuffleArray(allGroups.filter((g) => g.some(isQuestionTryoutOnly)));
+  const regularGroups = shuffleArray(allGroups.filter((g) => !g.some(isQuestionTryoutOnly)));
+  const orderedGroups = [...tryoutOnlyGroups, ...regularGroups];
+
+  // 1) Coba penuhi target dengan grup utuh milik tryout-only terlebih dulu
+  const selected = [];
+  const usedIdx = new Set();
+  let selectedCount = 0;
+  for (let i = 0; i < tryoutOnlyGroups.length; i++) {
+    const g = tryoutOnlyGroups[i];
+    if (selectedCount + g.length <= cap) {
+      selected.push(g);
+      selectedCount += g.length;
+      usedIdx.add(i);
+    }
+  }
+
+  let remaining = cap - selectedCount;
+  if (remaining > 0) {
+    const poolLeft = orderedGroups.filter((_, i) => !usedIdx.has(i));
+    const exactIndices = pickExactSubset(poolLeft, remaining);
+    if (exactIndices) {
+      for (const idx of exactIndices) {
+        selected.push(poolLeft[idx]);
+      }
+    } else {
+      // Fallback: pilih grup utuh terbesar yang masih muat, lalu ambil sisanya secara berurutan dari grup terkecil
+      const available = [...poolLeft];
+      for (let i = 0; i < available.length && remaining > 0; i++) {
+        if (available[i].length <= remaining) {
+          selected.push(available[i]);
+          remaining -= available[i].length;
+          available[i] = null;
+        }
+      }
+      if (remaining > 0) {
+        const leftovers = available.filter(Boolean).sort((a, b) => a.length - b.length);
+        for (const g of leftovers) {
+          if (remaining <= 0) break;
+          const take = g.slice(0, remaining);
+          selected.push(take);
+          remaining -= take.length;
+        }
+      }
+    }
+  }
+
+  return selected.flat();
 }
 
 export function buildQuizSessionPayload({
@@ -245,6 +461,8 @@ export function buildQuizSessionPayload({
       answers[item.questionId] = Array(item.pernyataan.length).fill('');
     } else if (item.tipe === 'pilihan_majemuk_kompleks') {
       answers[item.questionId] = [];
+    } else if (item.tipe === 'isian_singkat' && Array.isArray(item.isian_kolom) && item.isian_kolom.length > 0) {
+      answers[item.questionId] = Array(item.isian_kolom.length).fill('');
     } else {
       answers[item.questionId] = '';
     }
@@ -280,10 +498,39 @@ export function buildTryoutSessionPayload({ subtests, allQuestions }) {
   const subtestStages = [];
 
   for (const subtest of subtests) {
-    const pool = allQuestions.filter((q) => q.subtest === subtest.id);
+    if (subtest.masuk_tryout === false) continue;
+    const pool = allQuestions.filter(
+      (q) => q.subtest === subtest.id && isQuestionEligibleForTryout(q, subtest)
+    );
     if (pool.length === 0) continue;
-    const targetCount = Math.min(subtest.jumlah_soal_default || pool.length, pool.length);
-    const chosen = shuffleArray(pool).slice(0, targetCount);
+
+    let chosen = [];
+    const kuota = subtest.kuota_topik && typeof subtest.kuota_topik === 'object'
+      ? Object.entries(subtest.kuota_topik)
+      : null;
+
+    if (kuota && kuota.length > 0) {
+      const pickedIds = new Set();
+      for (const [topikName, count] of kuota) {
+        const topikPool = pool.filter((q) => q.topik === topikName && !pickedIds.has(q.id));
+        const topikChosen = selectGroupedQuestions(topikPool, Number(count) || 0);
+        for (const q of topikChosen) {
+          pickedIds.add(q.id);
+          chosen.push(q);
+        }
+      }
+      // Jika ada kekurangan kuota karena bank soal kustom lebih kecil, isi dari sisa subtest dengan tetap menjaga grup
+      const targetTotal = Math.min(subtest.jumlah_soal_default || pool.length, pool.length);
+      if (chosen.length < targetTotal) {
+        const restPool = pool.filter((q) => !pickedIds.has(q.id));
+        chosen.push(...selectGroupedQuestions(restPool, targetTotal - chosen.length));
+      }
+    } else {
+      const targetCount = Math.min(subtest.jumlah_soal_default || pool.length, pool.length);
+      chosen = selectGroupedQuestions(pool, targetCount);
+    }
+
+    if (chosen.length === 0) continue;
     const stageItems = chosen.map((q) => prepareQuizItem(q));
     const startIndex = items.length;
     items.push(...stageItems);
@@ -291,7 +538,8 @@ export function buildTryoutSessionPayload({ subtests, allQuestions }) {
     subtestStages.push({
       subtestId: subtest.id,
       nama: subtest.nama,
-      durationSeconds: Math.max(60, (subtest.durasi_menit_default || 15) * 60),
+      komponen: subtest.komponen || '',
+      durationSeconds: Math.max(60, Math.round((Number(subtest.durasi_menit_default) || 15) * 60)),
       startIndex,
       endIndex,
       completed: false
@@ -308,6 +556,8 @@ export function buildTryoutSessionPayload({ subtests, allQuestions }) {
       answers[item.questionId] = Array(item.pernyataan.length).fill('');
     } else if (item.tipe === 'pilihan_majemuk_kompleks') {
       answers[item.questionId] = [];
+    } else if (item.tipe === 'isian_singkat' && Array.isArray(item.isian_kolom) && item.isian_kolom.length > 0) {
+      answers[item.questionId] = Array(item.isian_kolom.length).fill('');
     } else {
       answers[item.questionId] = '';
     }
@@ -317,6 +567,7 @@ export function buildTryoutSessionPayload({ subtests, allQuestions }) {
   }
 
   const firstStageDuration = subtestStages[0]?.durationSeconds || 0;
+  const totalTryoutDurationSeconds = subtestStages.reduce((sum, s) => sum + (s.durationSeconds || 0), 0);
 
   return {
     sessionId: `ses_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
@@ -332,15 +583,24 @@ export function buildTryoutSessionPayload({ subtests, allQuestions }) {
     answerChangedCount,
     totalDurationSeconds: firstStageDuration,
     remainingSeconds: firstStageDuration,
+    totalTryoutDurationSeconds,
     subtestStages,
     currentStageIndex: 0,
     lastTickAt: Date.now()
   };
 }
 
-export function formatAnswerForDisplay(answer) {
+export function formatAnswerForDisplay(answer, cols = null) {
   if (Array.isArray(answer)) {
-    return answer.length > 0 ? answer.join(' | ') : '(Belum dijawab)';
+    if (answer.length === 0) return '(Belum dijawab)';
+    const hasAny = answer.some((v) => String(v ?? '').trim().length > 0);
+    if (!hasAny) return '(Belum dijawab)';
+    if (Array.isArray(cols) && cols.length === answer.length) {
+      return cols
+        .map((c, idx) => `${c.label || `Kolom ${idx + 1}`} ${String(answer[idx] ?? '').trim() || '-'}`)
+        .join('  |  ');
+    }
+    return answer.join(' | ');
   }
   const str = answer != null ? String(answer).trim() : '';
   return str.length > 0 ? str : '(Belum dijawab)';

@@ -8,7 +8,7 @@ export function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
-const SAFE_MATHML_TAG_RE = /^<\/?(?:math|mfrac|mn|mi|mo|mrow|msup|msub|msqrt|mspace)>$/;
+const SAFE_MATHML_TAG_RE = /^<\/?(?:math|mfrac|mn|mi|mo|mrow|msup|msub|msqrt|mroot|mspace)>$/;
 
 export function renderMathTextHtml(str) {
   if (str == null) return '';
@@ -31,6 +31,150 @@ export function renderMathTextHtml(str) {
   }
   out += escapeHtml(text.slice(lastIndex));
   return out;
+}
+
+function parsePipeRow(line) {
+  return line
+    .trim()
+    .replace(/^\|/, '')
+    .replace(/\|$/, '')
+    .split('|')
+    .map((cell) => cell.trim());
+}
+
+function isPipeSeparatorRow(line, colCount) {
+  const cells = parsePipeRow(line);
+  if (cells.length !== colCount || colCount < 2) return false;
+  return cells.every((c) => /^:?-{2,}:?$/.test(c));
+}
+
+export function renderQuestionTextHtml(str) {
+  if (str == null) return '';
+  const text = String(str);
+  const lines = text.split('\n');
+  let out = '';
+  let textBuf = [];
+
+  const flushText = () => {
+    if (textBuf.length === 0) return;
+    const joined = textBuf.join('\n').replace(/^\n+|\n+$/g, '');
+    if (joined) {
+      out += `<span class="q-text-seg">${renderMathTextHtml(joined)}</span>`;
+    }
+    textBuf = [];
+  };
+
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+
+    // 1. General Markdown pipe table:
+    // | Col 1 | Col 2 | ... |
+    // | --- | --- | ... |
+    // | Val 1 | Val 2 | ... |
+    if (line.includes('|') && i + 2 < lines.length && lines[i + 1].includes('|')) {
+      const headers = parsePipeRow(line);
+      if (headers.length >= 2 && isPipeSeparatorRow(lines[i + 1], headers.length)) {
+        const bodyRows = [];
+        let j = i + 2;
+        while (j < lines.length && lines[j].trim().includes('|') && lines[j].trim() !== '') {
+          const row = parsePipeRow(lines[j]);
+          if (row.length === headers.length) {
+            bodyRows.push(row);
+            j += 1;
+          } else {
+            break;
+          }
+        }
+        if (bodyRows.length > 0) {
+          flushText();
+          const headHtml = headers.map((h) => `<th scope="col">${renderMathTextHtml(h)}</th>`).join('');
+          const rowsHtml = bodyRows
+            .map((row) => `<tr>${row.map((c) => `<td>${renderMathTextHtml(c)}</td>`).join('')}</tr>`)
+            .join('');
+          out += `
+            <div class="pq-table-wrap data-table-wrap">
+              <table class="data-table">
+                <thead><tr>${headHtml}</tr></thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+          `;
+          i = j;
+          continue;
+        }
+      }
+    }
+
+    // 2. Quantitative comparison P | Q block:
+    // P | Q
+    // <left> | <right>
+    if (line.trim() === 'P | Q' && i + 1 < lines.length) {
+      const next = lines[i + 1];
+      const pqMatch = /^([^\n]+?) \| ([^\n]+)$/.exec(next);
+      if (pqMatch) {
+        flushText();
+        const leftHtml = renderMathTextHtml(pqMatch[1].trim());
+        const rightHtml = renderMathTextHtml(pqMatch[2].trim());
+        out += `
+          <div class="pq-table-wrap">
+            <table class="pq-table" aria-label="Perbandingan kuantitas P dan Q">
+              <thead>
+                <tr>
+                  <th scope="col">P</th>
+                  <th scope="col">Q</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>${leftHtml}</td>
+                  <td>${rightHtml}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+        i += 2;
+        continue;
+      }
+    }
+
+    textBuf.push(line);
+    i += 1;
+  }
+
+  flushText();
+  return out;
+}
+
+export function getQuestionImages(item) {
+  if (!item) return [];
+  const rawList = [item.gambar, ...(Array.isArray(item.gambar_tambahan) ? item.gambar_tambahan : [])];
+  const seen = new Set();
+  const out = [];
+  for (const raw of rawList) {
+    const safe = sanitizeMediaUrl(raw);
+    if (safe && !seen.has(safe)) {
+      seen.add(safe);
+      out.push(safe);
+    }
+  }
+  return out;
+}
+
+export function renderQuestionImagesHtml(item) {
+  const images = getQuestionImages(item);
+  if (images.length === 0) return '';
+  const multiClass = images.length > 1 ? ' is-multi' : '';
+  return `
+    <div class="question-image-grid${multiClass}">
+      ${images.map((src, idx) => `
+        <button type="button" class="question-image-wrap question-image-btn" data-zoom-src="${escapeHtml(src)}" aria-label="Perbesar ilustrasi soal ${images.length > 1 ? idx + 1 : ''}">
+          <img src="${escapeHtml(src)}" alt="Ilustrasi soal ${images.length > 1 ? idx + 1 : ''}" class="question-image" loading="lazy">
+        </button>
+      `).join('')}
+    </div>
+  `;
 }
 
 export function formatDuration(seconds) {
@@ -193,6 +337,20 @@ if (typeof document !== 'undefined' && !globalThis.__snbtAvatarErrBound) {
       target.remove();
     }
   }, true);
+}
+
+if (typeof document !== 'undefined' && !globalThis.__snbtImageZoomBound) {
+  globalThis.__snbtImageZoomBound = true;
+  document.addEventListener('click', (ev) => {
+    const btn = ev?.target?.closest?.('.question-image-btn');
+    if (!btn) return;
+    const safeSrc = sanitizeMediaUrl(btn.getAttribute('data-zoom-src') || '');
+    if (!safeSrc) return;
+    openModal({
+      title: 'Pratinjau Gambar Soal',
+      bodyHtml: `<div class="lightbox-wrap"><img src="${escapeHtml(safeSrc)}" alt="Pratinjau gambar soal" class="lightbox-img"></div>`
+    });
+  });
 }
 
 export function renderAvatarHtml({ name = '', photoUrl = '', className = 'avatar-pill', id = '' } = {}) {

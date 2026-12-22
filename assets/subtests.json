@@ -2,49 +2,74 @@
   {
     "id": "penalaran_umum",
     "nama": "Penalaran Umum",
+    "komponen": "tps",
+    "masuk_tryout": true,
     "jumlah_soal_default": 30,
-    "durasi_menit_default": 30
+    "durasi_menit_default": 30,
+    "kuota_topik": {
+      "Penalaran Induktif": 10,
+      "Penalaran Deduktif": 10,
+      "Penalaran Kuantitatif": 10
+    }
   },
   {
     "id": "pengetahuan_pemahaman_umum",
     "nama": "Pengetahuan dan Pemahaman Umum",
+    "komponen": "tps",
+    "masuk_tryout": true,
     "jumlah_soal_default": 20,
     "durasi_menit_default": 15
   },
   {
     "id": "pemahaman_bacaan_menulis",
     "nama": "Pemahaman Bacaan dan Menulis",
+    "komponen": "tps",
+    "masuk_tryout": true,
     "jumlah_soal_default": 20,
     "durasi_menit_default": 25
   },
   {
     "id": "pengetahuan_kuantitatif",
     "nama": "Pengetahuan Kuantitatif",
+    "komponen": "tps",
+    "masuk_tryout": true,
     "jumlah_soal_default": 20,
     "durasi_menit_default": 20
   },
   {
     "id": "literasi_ilmu_pengetahuan",
     "nama": "Literasi Ilmu Pengetahuan",
+    "komponen": "literasi",
+    "masuk_tryout": true,
     "jumlah_soal_default": 30,
-    "durasi_menit_default": 42
-  },
-  {
-    "id": "literasi_bahasa_indonesia",
-    "nama": "Literasi Bahasa Indonesia",
-    "jumlah_soal_default": 30,
-    "durasi_menit_default": 42
+    "durasi_menit_default": 42.5,
+    "kuota_topik": {
+      "LIP Soshum": 15,
+      "LIP Saintek": 15
+    }
   },
   {
     "id": "literasi_bahasa_inggris",
     "nama": "Literasi Bahasa Inggris",
+    "komponen": "literasi",
+    "masuk_tryout": true,
     "jumlah_soal_default": 20,
     "durasi_menit_default": 20
   },
   {
     "id": "penalaran_matematika",
     "nama": "Penalaran Matematika",
+    "komponen": "literasi",
+    "masuk_tryout": true,
     "jumlah_soal_default": 20,
-    "durasi_menit_default": 42
+    "durasi_menit_default": 42.5
+  },
+  {
+    "id": "literasi_bahasa_indonesia",
+    "nama": "Literasi Bahasa Indonesia",
+    "komponen": "non_tryout",
+    "masuk_tryout": false,
+    "jumlah_soal_default": 30,
+    "durasi_menit_default": 42.5
   }
 ]

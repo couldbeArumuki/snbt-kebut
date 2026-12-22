@@ -455,7 +455,7 @@
     "topik": "Pengetahuan & Pemahaman Umum",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "Teks 9\n(1) Menurut buku Ilmu Hara, dikatakan bahwa manfaat nitrogen bagi tumbuhan adalah memperbaiki pertumbuhan vegetatif yang berpengaruh dalam pembentukan protein.\n(2) Dalam bidang industri, nitrogen bermanfaat sebagai gas pendingin dalam pembuatan baja dan mencegah terjadinya deformasi.\n(3) Gas nitrogen juga digunakan dalam memproduksi pupuk, pengolahan minyak dan gas, dan dalam produksi industri petrokimia.\n(4) Nitrogen juga digunakan dalam teknologi pemrosesan semikonduktor untuk memproduksi chip komputer dan perangkat elektronik lainnya.\n(5) Nitrogen juga unsur penting dalam udara yang kita hirup, dengan perbandingan 78% nitrogen:21% oksigen.\n(6) Pernapasan memerlukan oksigen pada manusia.\n(7) Pada bidang medis, cairan pendingin nitrogen sering digunakan dalam mesin MRI dan penyimpanan sel-sel manusia untuk kebutuhan transplantasi. Diadaptasi dari https://kumparan.com/",
-    "soal": "Ungkapan hambatan udaranya sangat besar pada awan pada kalimat (1) dapat disempurnakan menjadi …",
+    "soal": "Ungkapan pada kalimat (6) “Pernapasan memerlukan oksigen pada manusia.” dapat disempurnakan menjadi …\n(Catatan sumber: pada modul asli KatKiel p.41 tertulis keliru “hambatan udaranya sangat besar pada awan pada kalimat (1)”, sedangkan seluruh opsi jawaban merujuk ke kalimat (6).)",
     "opsi": [
       "Pada manusia, memerlukan oksigen untuk pernapasan.",
       "Oksigen diperlukan dalam proses pernapasan pada manusia.",
@@ -760,7 +760,7 @@
     "subtest": "pengetahuan_pemahaman_umum",
     "topik": "Pengetahuan & Pemahaman Umum",
     "tipe": "pilihan_ganda",
-    "teks_stimulus": "Teks 13\n(1) Kondisi dehidrasi dapat menyebabkan efek jangka panjang pada manusia.\n(2) Tubuh manusia memerlukan air yang cukup.\n(3) Orang dewasa mengonsumsi delapan gelas berukuran 230 mililiter per hari.\n(4) Bukan hanya dari air minum, manusia juga memerlukan asupan cairan melalui makanan.\n(5) Salah satu efek dehidrasi yang tidak dirasakan adalah timbulnya stres.\n(6) Stres yang dipicu dehidrasi dapat membuat seseorang kesulitan dalam berkonsentrasi, cemas, dan bahkan mengalami depresi.\n(7) Tubuh manusia seperti wadah penampung air yang besar dan kompleks.\n(8) Setiap hari, melakukan aktivitas yang membutuhkan banyak energi dan mengeluarkan air sehingga menguras air yang ada di dalamnya.\n(9) Jika asupan air tidak mencukupi, tubuh akan bereaksi seperti […] energi sehingga aktivitas yang dilakukan […] melambat. Diadaptasi dari https://national.geographic.grid.id/",
+    "teks_stimulus": "Perhatikan pola bahasa berikut:\n\n- Kami belajar soal PBM: “Wo pashi berde ka te”\n- Mereka berdiskusi soal PPU: “Le haride saar ka re”\n- Apakah kami berdiskusi soal PBM?: “Wo ka pashi saar re?”",
     "soal": "Bagaimana mengatakan “Apakah mereka belajar soal PPU?” dengan bahasa tersebut?",
     "opsi": [
       "Le ka haride berde te?",
@@ -778,7 +778,7 @@
     "subtest": "pengetahuan_pemahaman_umum",
     "topik": "Pengetahuan & Pemahaman Umum",
     "tipe": "pilihan_ganda",
-    "teks_stimulus": "Teks 13\n(1) Kondisi dehidrasi dapat menyebabkan efek jangka panjang pada manusia.\n(2) Tubuh manusia memerlukan air yang cukup.\n(3) Orang dewasa mengonsumsi delapan gelas berukuran 230 mililiter per hari.\n(4) Bukan hanya dari air minum, manusia juga memerlukan asupan cairan melalui makanan.\n(5) Salah satu efek dehidrasi yang tidak dirasakan adalah timbulnya stres.\n(6) Stres yang dipicu dehidrasi dapat membuat seseorang kesulitan dalam berkonsentrasi, cemas, dan bahkan mengalami depresi.\n(7) Tubuh manusia seperti wadah penampung air yang besar dan kompleks.\n(8) Setiap hari, melakukan aktivitas yang membutuhkan banyak energi dan mengeluarkan air sehingga menguras air yang ada di dalamnya.\n(9) Jika asupan air tidak mencukupi, tubuh akan bereaksi seperti […] energi sehingga aktivitas yang dilakukan […] melambat. Diadaptasi dari https://national.geographic.grid.id/",
+    "teks_stimulus": "Perhatikan pola bahasa berikut:\n\n- Dia mendengar musik: “Mbele kupapa haua-haua”\n- Mereka memutar lagu: “Njema tundu tupa-tupa”\n- Apa dia memutar lagu?: “Haua njema haua tundu ne?”",
     "soal": "Bagaimana mengatakan “Apa mereka mendengar musik?” dengan bahasa tersebut.",
     "opsi": [
       "Haua njema haua kupapa ne?",

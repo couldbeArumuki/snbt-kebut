@@ -58,7 +58,7 @@
     "subtest": "pemahaman_bacaan_menulis",
     "topik": "Pemahaman Bacaan & Menulis",
     "tipe": "pilihan_ganda",
-    "teks_stimulus": "Teks 2\nBacalah teks berikut untuk menjawab soal nomor 4!\n(1) Kota Batu memiliki luas wilayah 202,30 km².\n(2) Wilayah kota ini berada di ketinggian 680–1.200 meter dari permukaan laut dan diapit oleh Gunung Panderman, Arjuna, dan Welirang.\n(3) Kota Batu bersuhu udara rata-rata 15–19 derajat celsius.\n(4) Dengan berdasar UU Nomor 11 Tahun 2001 tentang Pembentukan Kota Batu, wilayah administratif Kota Batu terdiri atas tiga Kecamatan.\n(5) Kecamatan tersebut terdiri atas 20 desa dan 4 kelurahan yang awalnya merupakan bagian Kabupaten Malang.",
+    "teks_stimulus": "Teks 2\nBacalah teks berikut untuk menjawab soal nomor 4!\n(1) Kota Batu memiliki luas wilayah 202,30 <math><msup><mi>km</mi><mn>2</mn></msup></math>.\n(2) Wilayah kota ini berada di ketinggian 680–1.200 meter dari permukaan laut dan diapit oleh Gunung Panderman, Arjuna, dan Welirang.\n(3) Kota Batu bersuhu udara rata-rata 15–19 derajat celsius.\n(4) Dengan berdasar UU Nomor 11 Tahun 2001 tentang Pembentukan Kota Batu, wilayah administratif Kota Batu terdiri atas tiga Kecamatan.\n(5) Kecamatan tersebut terdiri atas 20 desa dan 4 kelurahan yang awalnya merupakan bagian Kabupaten Malang.",
     "soal": "Penulisan huruf kapital yang salah terdapat pada kalimat nomor …",
     "opsi": [
       "(1)",
@@ -526,7 +526,7 @@
     "subtest": "pemahaman_bacaan_menulis",
     "topik": "Pemahaman Bacaan & Menulis",
     "tipe": "pilihan_ganda",
-    "teks_stimulus": "Teks 8\nBacalah teks berikut untuk menjawab soal nomor 31!\n(1) Bengawan Solo adalah sungai terpanjang di Pulau Jawa yang mengalirkan air dari daerah aliran sungai (DAS) seluas ±16.100 km².\n(2) Terlepas dari pentingnya sebagai jalur air bagi penduduk dan lahan pertanian di bagian Timur dan Utara Pulau Jawa, alur sungai ini juga terkenal.\n(3) Banyak penemuan sisa-sisa hominid awal (berasal dari 100 hingga 1,5 juta tahun yang lalu) yang telah dilakukan di situs Sangiran.\n(4) Anak sungai yang mendasari Bengawan Solo adalah Sungai Dengkeng yang berhulu di Gunung Merapi.\n(5) Setelah melewati Surakarta, sungai mengalir mengitari Gunung Lawu.",
+    "teks_stimulus": "Teks 8\nBacalah teks berikut untuk menjawab soal nomor 31!\n(1) Bengawan Solo adalah sungai terpanjang di Pulau Jawa yang mengalirkan air dari daerah aliran sungai (DAS) seluas ±16.100 <math><msup><mi>km</mi><mn>2</mn></msup></math>.\n(2) Terlepas dari pentingnya sebagai jalur air bagi penduduk dan lahan pertanian di bagian Timur dan Utara Pulau Jawa, alur sungai ini juga terkenal.\n(3) Banyak penemuan sisa-sisa hominid awal (berasal dari 100 hingga 1,5 juta tahun yang lalu) yang telah dilakukan di situs Sangiran.\n(4) Anak sungai yang mendasari Bengawan Solo adalah Sungai Dengkeng yang berhulu di Gunung Merapi.\n(5) Setelah melewati Surakarta, sungai mengalir mengitari Gunung Lawu.",
     "soal": "Penulisan huruf kapital yang salah terdapat pada kalimat nomor …",
     "opsi": [
       "(1)",

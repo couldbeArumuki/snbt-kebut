@@ -12,9 +12,9 @@ import { isAttemptAnswered } from '../domain/quizEngine.js';
 
 const DB_NAME = 'snbt-kebut-db';
 const DB_VERSION = 1;
-const SEED_BANK_VERSION = '2026-12-21-katkiel-v10-mathml-fractions';
+const SEED_BANK_VERSION = '2026-12-22-katkiel-v15-snbt2027-tryout';
 const SEED_BANK_KEY = 'snbt_kebut_seed_bank_ver';
-const SEED_MATERI_VERSION = '2026-12-21-materi-v3-complete-64';
+const SEED_MATERI_VERSION = '2026-12-22-materi-v5-mathml-exponents';
 const SEED_MATERI_KEY = 'snbt_kebut_seed_materi_ver';
 
 export const STORES = {

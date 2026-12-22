@@ -3412,6 +3412,53 @@ html[data-theme="dark"] .settings-dev-card {
   flex-shrink: 0;
 }
 
+.settings-honor-card {
+  margin-top: 8px;
+  border-color: rgba(124, 92, 232, 0.24);
+  background: linear-gradient(135deg, rgba(124, 92, 232, 0.06) 0%, var(--glass-surface) 100%);
+}
+
+html[data-theme="dark"] .settings-honor-card {
+  border-color: rgba(167, 139, 250, 0.26);
+  background: linear-gradient(135deg, rgba(124, 92, 232, 0.14) 0%, rgba(16, 15, 14, 0.94) 100%);
+}
+
+.settings-honor-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(124, 92, 232, 0.28);
+}
+
+.settings-honor-logo .avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.settings-honor-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: rgba(124, 92, 232, 0.12);
+  color: #6D28D9;
+  border: 1px solid rgba(124, 92, 232, 0.32);
+  flex-shrink: 0;
+}
+
+html[data-theme="dark"] .settings-honor-badge {
+  background: rgba(139, 92, 246, 0.18);
+  color: #C4B5FD;
+  border-color: rgba(167, 139, 250, 0.38);
+}
+
 .lb-info {
   flex: 1;
   min-width: 0;
@@ -4884,27 +4931,219 @@ html[data-style="ringan"] .ringan-tip-card {
   }
 }
 
-/* Native HTML MathML fractions & algebraic expressions */
+/* Native HTML MathML fractions, superscripts, subscripts & algebraic expressions */
 math {
   font-family: 'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Times New Roman', serif;
-  font-size: 1.06em;
+  font-size: 1.05em;
   line-height: 1.35;
   white-space: normal;
-  vertical-align: middle;
-  margin: 0 2px;
+  vertical-align: baseline;
+  margin: 0 1px;
 }
 
 math mfrac {
   padding: 0 1px;
+  vertical-align: middle;
+}
+
+math msup > :nth-child(2),
+math msub > :nth-child(2) {
+  font-size: 0.72em;
 }
 
 .option-btn math {
-  font-size: 1.08em;
+  font-size: 1.06em;
 }
 
 .pembahasan-box math,
 .stimulus-box math,
 .instant-feedback-box math {
-  font-size: 1.05em;
+  font-size: 1.04em;
 }
+
+/* Normalized question text segments & quantitative P | Q tables */
+.q-text-seg {
+  display: block;
+}
+
+.pq-table-wrap {
+  width: 100%;
+  margin: 10px 0 12px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--glass-surface-subtle);
+}
+
+.pq-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+
+.pq-table th {
+  text-align: center;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  background: var(--glass-surface-hover);
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border-subtle);
+}
+
+.pq-table th:last-child,
+.pq-table td:last-child {
+  border-right: none;
+}
+
+.pq-table td {
+  text-align: center;
+  padding: 12px 14px;
+  color: var(--text);
+  border-right: 1px solid var(--border-subtle);
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.data-table-wrap {
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.45;
+  min-width: 280px;
+}
+
+.data-table th {
+  text-align: left;
+  padding: 9px 11px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text);
+  background: var(--glass-surface-hover);
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+
+.data-table td {
+  text-align: left;
+  padding: 8px 11px;
+  color: var(--text);
+  border-bottom: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table th:last-child,
+.data-table td:last-child {
+  border-right: none;
+}
+
+.data-table tbody tr:nth-child(even) td {
+  background: rgba(148, 163, 184, 0.05);
+}
+
+/* Multi-image responsive grid & click-to-zoom trigger */
+.question-image-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.question-image-grid.is-multi {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.question-image-grid .question-image-wrap {
+  margin-bottom: 0;
+  width: 100%;
+}
+
+.question-image-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  cursor: zoom-in;
+  align-items: center;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.question-image-btn:hover {
+  border-color: var(--primary);
+  box-shadow: 0 6px 18px rgba(0, 102, 204, 0.14);
+}
+
+.question-image-btn:active {
+  transform: scale(0.99);
+}
+
+.question-image-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Lightbox modal for zoomed question diagrams/tables */
+.lightbox-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  max-height: 74vh;
+  overflow: auto;
+}
+
+.lightbox-img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
+}
+
+/* Multi-column isian singkat grid */
+.isian-multi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.isian-col-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.isian-col-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+html[data-style="ringan"] .pq-table-wrap {
+  background: var(--bg-surface-muted, #f8fafc);
+}
+
+html[data-theme="dark"][data-style="ringan"] .pq-table-wrap {
+  background: rgba(255, 255, 255, 0.04);
+}
+
 

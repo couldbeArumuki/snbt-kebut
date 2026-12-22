@@ -432,8 +432,9 @@ export async function renderPengaturanView(container, _navigate, focusSection = 
       </section>
     </div>
 
-    <!-- Developer Credit at very bottom -->
+    <!-- Developer & Honorable Mention Credits at very bottom -->
     <div class="settings-group settings-dev-group">
+      <span class="settings-group-label">Kepemilikan &amp; Kredit</span>
       <section class="settings-list settings-dev-card">
         <div class="settings-row">
           <div class="row-wrap" style="gap:11px;flex-wrap:nowrap;min-width:0;flex:1;">
@@ -446,6 +447,21 @@ export async function renderPengaturanView(container, _navigate, focusSection = 
             </div>
           </div>
           <span class="settings-dev-badge">DEV</span>
+        </div>
+      </section>
+
+      <section class="settings-list settings-honor-card" aria-label="Honorable Mention">
+        <div class="settings-row">
+          <div class="row-wrap" style="gap:11px;flex-wrap:nowrap;min-width:0;flex:1;">
+            <div class="avatar-pill avatar-wrap brand-logo-wrap settings-honor-logo" aria-hidden="true">
+              <img src="./assets/icons/katkiel-pfp.png" alt="Kat & Kiel" class="avatar-img">
+            </div>
+            <div class="settings-row-copy">
+              <span class="settings-row-title">@katalisriz &amp; @accsounting</span>
+              <span class="settings-row-desc">Honorable Mention · Penyusun &amp; penata letak Modul KatKiel Project 2026 (X/Twitter) · CC BY-NC 4.0</span>
+            </div>
+          </div>
+          <span class="settings-honor-badge">HONOR</span>
         </div>
       </section>
     </div>

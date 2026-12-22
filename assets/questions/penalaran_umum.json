@@ -726,7 +726,7 @@
       "Menyederhanakan prosedur layanan agar setiap permintaan tamu dapat ditangani dalam waktu singkat. C. Penalaran Kuantitatif No. 41–83"
     ],
     "jawaban_benar": "Menyesuaikan prioritas layanan berdasarkan jenis permintaan tamu untuk menjaga kelancaran operasional.",
-    "pembahasan": "Jawaban: C. Menyesuaikan prioritas layanan.\nSolusi. Kendalanya adalah staf kurang dan kekhawatiran penolakan tugas tambahan. Memprioritaskan layanan memperbaiki respons tanpa menambah beban staf. Opsi (b) dan (d) menambah beban orang lain. Jadi, jawabannya adalah C. Bagian C. Penalaran Kuantitatif No. 41–83 Rumus Kuantitatif yang Dipakai\n○ 𝑝% dari 𝑁 = <math><mfrac><mi>p</mi><mn>100</mn></mfrac></math> × 𝑁 dan persentase untung = <math><mfrac><mrow><mi>jual</mi><mo>−</mo><mi>beli</mi></mrow><mi>beli</mi></mfrac></math> × 100%.\n○ Substitusi aljabar: 𝑥2𝑦 = 𝑥(𝑥𝑦).\n○ Umur/harga 𝑛 tahun lalu: setiap objek dikurangi 𝑛 × kenaikan per tahun.\n○ Dua himpunan: gunakan tabel 2 × 2 dengan total dimisalkan 100.\n○ Waktu bersama pertama: KPK. Kerja bersama: 𝑡 = <math><mfrac><mrow><mi>a</mi><mi>b</mi></mrow><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></mfrac></math>.\n○ Kecukupan data: uji (i) sendiri, lalu (ii) sendiri, baru gabungan.",
+    "pembahasan": "Jawaban: C. Menyesuaikan prioritas layanan.\nSolusi. Kendalanya adalah staf kurang dan kekhawatiran penolakan tugas tambahan. Memprioritaskan layanan memperbaiki respons tanpa menambah beban staf. Opsi (b) dan (d) menambah beban orang lain. Jadi, jawabannya adalah C. Bagian C. Penalaran Kuantitatif No. 41–83 Rumus Kuantitatif yang Dipakai\n○ 𝑝% dari 𝑁 = <math><mfrac><mi>p</mi><mn>100</mn></mfrac></math> × 𝑁 dan persentase untung = <math><mfrac><mrow><mi>jual</mi><mo>−</mo><mi>beli</mi></mrow><mi>beli</mi></mfrac></math> × 100%.\n○ Substitusi aljabar: <math><msup><mi>x</mi><mn>2</mn></msup></math>𝑦 = 𝑥(𝑥𝑦).\n○ Umur/harga 𝑛 tahun lalu: setiap objek dikurangi 𝑛 × kenaikan per tahun.\n○ Dua himpunan: gunakan tabel 2 × 2 dengan total dimisalkan 100.\n○ Waktu bersama pertama: KPK. Kerja bersama: 𝑡 = <math><mfrac><mrow><mi>a</mi><mi>b</mi></mrow><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></mfrac></math>.\n○ Kecukupan data: uji (i) sendiri, lalu (ii) sendiri, baru gabungan.",
     "tingkat": "sedang"
   },
   {
@@ -816,7 +816,7 @@
       "3𝑝𝑞"
     ],
     "jawaban_benar": "3𝑝",
-    "pembahasan": "Jawaban: C. 3𝑝\nSolusi. <math><mfrac><mrow><mn>12</mn><msup><mi>p</mi><mn>3</mn></msup><msup><mi>q</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><msup><mi>p</mi><mn>2</mn></msup><msup><mi>q</mi><mn>2</mn></msup></mrow></mfrac></math> = 3𝑝^(3−2)𝑞^(2−2) = 3𝑝.\nJadi, jawabannya adalah C.",
+    "pembahasan": "Jawaban: C. 3𝑝\nSolusi. <math><mfrac><mrow><mn>12</mn><msup><mi>p</mi><mn>3</mn></msup><msup><mi>q</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><msup><mi>p</mi><mn>2</mn></msup><msup><mi>q</mi><mn>2</mn></msup></mrow></mfrac></math> = <math><msup><mrow><mn>3</mn><mi>p</mi></mrow><mrow><mn>3</mn><mo>−</mo><mn>2</mn></mrow></msup></math><math><msup><mi>q</mi><mrow><mn>2</mn><mo>−</mo><mn>2</mn></mrow></msup></math> = 3𝑝.\nJadi, jawabannya adalah C.",
     "tingkat": "sedang"
   },
   {
@@ -843,7 +843,7 @@
     "topik": "Penalaran Induktif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Jika 6𝑥2𝑦 = 12 dan 𝑥𝑦 = 3, maka 𝑦 = ⋯",
+    "soal": "Jika 6<math><msup><mi>x</mi><mn>2</mn></msup></math>𝑦 = 12 dan 𝑥𝑦 = 3, maka 𝑦 = ⋯",
     "opsi": [
       "<math><mn>3</mn><mfrac><mn>1</mn><mn>4</mn></mfrac></math>",
       "<math><mn>3</mn><mfrac><mn>3</mn><mn>4</mn></mfrac></math>",
@@ -852,7 +852,7 @@
       "<math><mn>5</mn><mfrac><mn>1</mn><mn>3</mn></mfrac></math>"
     ],
     "jawaban_benar": "<math><mn>4</mn><mfrac><mn>1</mn><mn>2</mn></mfrac></math>",
-    "pembahasan": "Jawaban: C. <math><mn>4</mn><mfrac><mn>1</mn><mn>2</mn></mfrac></math>\nSolusi. 𝑥2𝑦 = 2, sehingga 𝑥(𝑥𝑦) = 3𝑥 = 2 ⇒ 𝑥 = <math><mfrac><mn>2</mn><mn>3</mn></mfrac></math>. Lalu 𝑦 = 3 :\n<math><mfrac><mn>2</mn><mn>3</mn></mfrac></math> = <math><mfrac><mn>9</mn><mn>2</mn></mfrac></math>.\nJadi, jawabannya adalah C.",
+    "pembahasan": "Jawaban: C. <math><mn>4</mn><mfrac><mn>1</mn><mn>2</mn></mfrac></math>\nSolusi. <math><msup><mi>x</mi><mn>2</mn></msup></math>𝑦 = 2, sehingga 𝑥(𝑥𝑦) = 3𝑥 = 2 ⇒ 𝑥 = <math><mfrac><mn>2</mn><mn>3</mn></mfrac></math>. Lalu 𝑦 = 3 :\n<math><mfrac><mn>2</mn><mn>3</mn></mfrac></math> = <math><mfrac><mn>9</mn><mn>2</mn></mfrac></math>.\nJadi, jawabannya adalah C.",
     "tingkat": "sedang"
   },
   {
@@ -861,7 +861,7 @@
     "topik": "Penalaran Induktif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Jika 𝑥2𝑦 + 1 = 6 dan 𝑥𝑦 = 4, maka 2𝑥 adalah …",
+    "soal": "Jika <math><msup><mi>x</mi><mn>2</mn></msup></math>𝑦 + 1 = 6 dan 𝑥𝑦 = 4, maka 2𝑥 adalah …",
     "opsi": [
       "<math><mn>1</mn><mfrac><mn>2</mn><mn>6</mn></mfrac></math>",
       "<math><mn>1</mn><mfrac><mn>3</mn><mn>6</mn></mfrac></math>",
@@ -870,7 +870,7 @@
       "<math><mn>3</mn><mfrac><mn>3</mn><mn>6</mn></mfrac></math>"
     ],
     "jawaban_benar": "<math><mn>2</mn><mfrac><mn>3</mn><mn>6</mn></mfrac></math>",
-    "pembahasan": "Jawaban: D. <math><mn>2</mn><mfrac><mn>3</mn><mn>6</mn></mfrac></math>\nSolusi. 𝑥2𝑦 = 5, sehingga 4𝑥 = 5 ⇒ 𝑥 = <math><mfrac><mn>5</mn><mn>4</mn></mfrac></math>. Maka 2𝑥 = <math><mfrac><mn>5</mn><mn>2</mn></mfrac></math> = <math><mn>2</mn><mfrac><mn>3</mn><mn>6</mn></mfrac></math>.\nJadi, jawabannya adalah D.",
+    "pembahasan": "Jawaban: D. <math><mn>2</mn><mfrac><mn>3</mn><mn>6</mn></mfrac></math>\nSolusi. <math><msup><mi>x</mi><mn>2</mn></msup></math>𝑦 = 5, sehingga 4𝑥 = 5 ⇒ 𝑥 = <math><mfrac><mn>5</mn><mn>4</mn></mfrac></math>. Maka 2𝑥 = <math><mfrac><mn>5</mn><mn>2</mn></mfrac></math> = <math><mn>2</mn><mfrac><mn>3</mn><mn>6</mn></mfrac></math>.\nJadi, jawabannya adalah D.",
     "tingkat": "sedang"
   },
   {
@@ -879,7 +879,7 @@
     "topik": "Penalaran Kuantitatif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Jika 3𝑥𝑦2 − 4 = 5 dan 𝑥 = <math><mfrac><mn>2</mn><mi>y</mi></mfrac></math>, maka nilai 𝑦 adalah …",
+    "soal": "Jika 3𝑥<math><msup><mi>y</mi><mn>2</mn></msup></math> − 4 = 5 dan 𝑥 = <math><mfrac><mn>2</mn><mi>y</mi></mfrac></math>, maka nilai 𝑦 adalah …",
     "opsi": [
       "<math><mn>1</mn><mfrac><mn>2</mn><mn>6</mn></mfrac></math>",
       "<math><mn>1</mn><mfrac><mn>3</mn><mn>6</mn></mfrac></math>",
@@ -888,7 +888,7 @@
       "<math><mn>2</mn><mfrac><mn>3</mn><mn>6</mn></mfrac></math>"
     ],
     "jawaban_benar": "<math><mn>1</mn><mfrac><mn>3</mn><mn>6</mn></mfrac></math>",
-    "pembahasan": "Jawaban: B. <math><mn>1</mn><mfrac><mn>3</mn><mn>6</mn></mfrac></math>\nSolusi. 3𝑥𝑦2 = 9 ⇒ 𝑥𝑦2 = 3. Substitusi 𝑥 = <math><mfrac><mn>2</mn><mi>y</mi></mfrac></math> : 2𝑦 = 3 ⇒ 𝑦 = <math><mfrac><mn>3</mn><mn>2</mn></mfrac></math> = <math><mn>1</mn><mfrac><mn>3</mn><mn>6</mn></mfrac></math>.\nJadi, jawabannya adalah B.",
+    "pembahasan": "Jawaban: B. <math><mn>1</mn><mfrac><mn>3</mn><mn>6</mn></mfrac></math>\nSolusi. 3𝑥<math><msup><mi>y</mi><mn>2</mn></msup></math> = 9 ⇒ 𝑥<math><msup><mi>y</mi><mn>2</mn></msup></math> = 3. Substitusi 𝑥 = <math><mfrac><mn>2</mn><mi>y</mi></mfrac></math> : 2𝑦 = 3 ⇒ 𝑦 = <math><mfrac><mn>3</mn><mn>2</mn></mfrac></math> = <math><mn>1</mn><mfrac><mn>3</mn><mn>6</mn></mfrac></math>.\nJadi, jawabannya adalah B.",
     "tingkat": "sedang"
   },
   {
@@ -897,7 +897,7 @@
     "topik": "Penalaran Kuantitatif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Diketahui 3𝑥2𝑦 = 20 dan 𝑥𝑦 = 5. Nilai 𝑦 adalah …",
+    "soal": "Diketahui 3<math><msup><mi>x</mi><mn>2</mn></msup></math>𝑦 = 20 dan 𝑥𝑦 = 5. Nilai 𝑦 adalah …",
     "opsi": [
       "<math><mn>2</mn><mfrac><mn>1</mn><mn>4</mn></mfrac></math>",
       "<math><mn>2</mn><mfrac><mn>3</mn><mn>4</mn></mfrac></math>",
@@ -915,7 +915,7 @@
     "topik": "Penalaran Kuantitatif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Jika 8𝑥3𝑦2 = 144 dan 2𝑥𝑦 = 6, maka nilai <math><mfrac><mi>x</mi><mi>y</mi></mfrac></math> adalah …",
+    "soal": "Jika 8<math><msup><mi>x</mi><mn>3</mn></msup></math><math><msup><mi>y</mi><mn>2</mn></msup></math> = 144 dan 2𝑥𝑦 = 6, maka nilai <math><mfrac><mi>x</mi><mi>y</mi></mfrac></math> adalah …",
     "opsi": [
       "1",
       "<math><mfrac><mn>2</mn><mn>3</mn></mfrac></math>",
@@ -924,7 +924,7 @@
       "<math><mfrac><mn>1</mn><mn>2</mn></mfrac></math>"
     ],
     "jawaban_benar": "<math><mfrac><mn>4</mn><mn>3</mn></mfrac></math>",
-    "pembahasan": "Jawaban: C.\n<math><mfrac><mn>4</mn><mn>3</mn></mfrac></math>\nSolusi. 𝑥𝑦 = 3. 8𝑥(𝑥𝑦)2 = 144 ⇒ 72𝑥 = 144 ⇒ 𝑥 = 2 dan 𝑦 = <math><mfrac><mn>3</mn><mn>2</mn></mfrac></math>. Jadi <math><mfrac><mi>x</mi><mi>y</mi></mfrac></math> = <math><mfrac><mn>4</mn><mn>3</mn></mfrac></math>.\nJadi, jawabannya adalah C.",
+    "pembahasan": "Jawaban: C.\n<math><mfrac><mn>4</mn><mn>3</mn></mfrac></math>\nSolusi. 𝑥𝑦 = 3. 8𝑥<math><msup><mrow><mo>(</mo><mrow><mi>x</mi><mi>y</mi></mrow><mo>)</mo></mrow><mn>2</mn></msup></math> = 144 ⇒ 72𝑥 = 144 ⇒ 𝑥 = 2 dan 𝑦 = <math><mfrac><mn>3</mn><mn>2</mn></mfrac></math>. Jadi <math><mfrac><mi>x</mi><mi>y</mi></mfrac></math> = <math><mfrac><mn>4</mn><mn>3</mn></mfrac></math>.\nJadi, jawabannya adalah C.",
     "tingkat": "sedang"
   },
   {
@@ -933,10 +933,10 @@
     "topik": "Penalaran Kuantitatif",
     "tipe": "isian_singkat",
     "teks_stimulus": "",
-    "soal": "Jika 3𝑥2 = <math><mfrac><mn>6</mn><mi>y</mi></mfrac></math> dan 𝑥𝑦 = 2, maka nilai dari 3𝑥 adalah.",
+    "soal": "Jika 3<math><msup><mi>x</mi><mn>2</mn></msup></math> = <math><mfrac><mn>6</mn><mi>y</mi></mfrac></math> dan 𝑥𝑦 = 2, maka nilai dari 3𝑥 adalah.",
     "opsi": [],
     "jawaban_benar": "3",
-    "pembahasan": "Jawaban: 3. (isian)\nSolusi. 𝑥2𝑦 = 2 ⇒ 𝑥(𝑥𝑦) = 2𝑥 = 2 ⇒ 𝑥 = 1. Jadi 3𝑥 = 3.\nJadi, jawabannya adalah 3.",
+    "pembahasan": "Jawaban: 3. (isian)\nSolusi. <math><msup><mi>x</mi><mn>2</mn></msup></math>𝑦 = 2 ⇒ 𝑥(𝑥𝑦) = 2𝑥 = 2 ⇒ 𝑥 = 1. Jadi 3𝑥 = 3.\nJadi, jawabannya adalah 3.",
     "tingkat": "sedang"
   },
   {
@@ -945,10 +945,10 @@
     "topik": "Penalaran Kuantitatif",
     "tipe": "isian_singkat",
     "teks_stimulus": "",
-    "soal": "Jika 𝑥3 = <math><mfrac><mn>54</mn><msup><mi>y</mi><mn>2</mn></msup></mfrac></math> dan 𝑥𝑦 = 3, maka nilai dari 2𝑥 adalah.",
+    "soal": "Jika <math><msup><mi>x</mi><mn>3</mn></msup></math> = <math><mfrac><mn>54</mn><msup><mi>y</mi><mn>2</mn></msup></mfrac></math> dan 𝑥𝑦 = 3, maka nilai dari 2𝑥 adalah.",
     "opsi": [],
     "jawaban_benar": "12",
-    "pembahasan": "Jawaban: 12. (isian)\nSolusi. 𝑥3𝑦2 = 54 ⇒ 𝑥(𝑥𝑦)2 = 9𝑥 = 54 ⇒ 𝑥 = 6. Jadi 2𝑥 = 12.\nJadi, jawabannya adalah 12.",
+    "pembahasan": "Jawaban: 12. (isian)\nSolusi. <math><msup><mi>x</mi><mn>3</mn></msup></math><math><msup><mi>y</mi><mn>2</mn></msup></math> = 54 ⇒ 𝑥<math><msup><mrow><mo>(</mo><mrow><mi>x</mi><mi>y</mi></mrow><mo>)</mo></mrow><mn>2</mn></msup></math> = 9𝑥 = 54 ⇒ 𝑥 = 6. Jadi 2𝑥 = 12.\nJadi, jawabannya adalah 12.",
     "tingkat": "sedang"
   },
   {
@@ -957,7 +957,7 @@
     "topik": "Penalaran Kuantitatif",
     "tipe": "isian_singkat",
     "teks_stimulus": "",
-    "soal": "Jika 𝑥2𝑦 − 3𝑥𝑦 = 10 dan 𝑥𝑦 = 2, maka nilai dari 𝑥 adalah.",
+    "soal": "Jika <math><msup><mi>x</mi><mn>2</mn></msup></math>𝑦 − 3𝑥𝑦 = 10 dan 𝑥𝑦 = 2, maka nilai dari 𝑥 adalah.",
     "opsi": [],
     "jawaban_benar": "8",
     "pembahasan": "Jawaban: 8. (isian)\nSolusi. 𝑥(𝑥𝑦) − 3𝑥𝑦 = 10 ⇒ 2𝑥 − 6 = 10 ⇒ 𝑥 = 8.\nJadi, jawabannya adalah 8.",
@@ -1257,7 +1257,7 @@
     "topik": "Penalaran Kuantitatif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Seorang pekerja A dapat memotong rumput di suatu lahan dengan luas 𝑥 m2 dalam waktu ±6 jam. Sementara itu, pekerja B dapat menyelesaikan pekerjaan yang sama dalam waktu ±4 jam. Jika kedua pekerja tersebut bekerja bersama-sama memotong rumput di lahan dengan luas 𝑥 m2, maka waktu yang diperlukan untuk memotong rumput di lahan tersebut adalah …",
+    "soal": "Seorang pekerja A dapat memotong rumput di suatu lahan dengan luas 𝑥 <math><msup><mi>m</mi><mn>2</mn></msup></math> dalam waktu ±6 jam. Sementara itu, pekerja B dapat menyelesaikan pekerjaan yang sama dalam waktu ±4 jam. Jika kedua pekerja tersebut bekerja bersama-sama memotong rumput di lahan dengan luas 𝑥 <math><msup><mi>m</mi><mn>2</mn></msup></math>, maka waktu yang diperlukan untuk memotong rumput di lahan tersebut adalah …",
     "opsi": [
       "2 jam",
       "2,4 jam",
@@ -1275,7 +1275,7 @@
     "topik": "Penalaran Kuantitatif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Tabel berikut menunjukkan persentase nilai ujian olahraga lima siswa dalam dua jenis cabang olahraga: lari jarak menengah dan lompat jauh. Angka dalam tanda kurung menunjukkan nilai maksimum yang dapat dicapai pada masing-masing cabang. ATLET Lari (120) Lompat Jauh (80)\nK 85% 70%\nL 95% 60%\nM 80% 80%\nN 90% 80%\nO 88% 75%\nSiapa yang memperoleh skor total tertinggi?",
+    "soal": "Tabel berikut menunjukkan persentase nilai ujian olahraga lima siswa dalam dua jenis cabang olahraga: lari jarak menengah dan lompat jauh. Angka dalam tanda kurung menunjukkan nilai maksimum yang dapat dicapai pada masing-masing cabang.\n\n| Atlet | Lari (120) | Lompat Jauh (80) |\n| --- | --- | --- |\n| K | 85% | 70% |\n| L | 95% | 60% |\n| M | 80% | 80% |\n| N | 90% | 80% |\n| O | 88% | 75% |\n\nSiapa yang memperoleh skor total tertinggi?",
     "opsi": [
       "K",
       "L",
@@ -1293,7 +1293,7 @@
     "topik": "Penalaran Kuantitatif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Nilai proyek sains terdiri dari desain dan demo. Setiap komponen memiliki bobot maksimum berbeda dan nilai total ditentukan dari akumulasi langsung kedua komponen. Berdasarkan skala maksimumnya, diperoleh data berikut. Siswa Desain (200) Demo (80)\nF 85% 40%\nG 80% 72%\nH 90% 55%\nI 70% 60%\nJ 75% 75%\nSiswa manakah yang memperoleh nilai proyek sains TERENDAH?",
+    "soal": "Nilai proyek sains terdiri dari desain dan demo. Setiap komponen memiliki bobot maksimum berbeda dan nilai total ditentukan dari akumulasi langsung kedua komponen. Berdasarkan skala maksimumnya, diperoleh data berikut.\n\n| Siswa | Desain (200) | Demo (80) |\n| --- | --- | --- |\n| F | 85% | 40% |\n| G | 80% | 72% |\n| H | 90% | 55% |\n| I | 70% | 60% |\n| J | 75% | 75% |\n\nSiswa manakah yang memperoleh nilai proyek sains TERENDAH?",
     "opsi": [
       "F",
       "G",
@@ -1311,7 +1311,7 @@
     "topik": "Penalaran Kuantitatif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Tabel di bawah ini menunjukkan hasil seleksi beasiswa dari lima kandidat berdasarkan tiga kriteria penilaian: Tes Akademik, Kemampuan Bahasa, dan Wawancara. Angka dalam kurung menunjukkan bobot nilai maksimal (poin penuh) untuk masing-masing kriteria. KANDIDAT Akademik (250) Bahasa (150) Wawancara (100)\nP 84% 90% 84%\nQ 92% 70% 90%\nR 78% 95% 95%\nS 88% 80% 80%\nT 80% 100% 75%\nBerdasarkan data tersebut, kandidat yang memperoleh total poin (skor akumulatif) tertinggi untuk mendapatkan beasiswa adalah …",
+    "soal": "Tabel di bawah ini menunjukkan hasil seleksi beasiswa dari lima kandidat berdasarkan tiga kriteria penilaian: Tes Akademik, Kemampuan Bahasa, dan Wawancara. Angka dalam kurung menunjukkan bobot nilai maksimal (poin penuh) untuk masing-masing kriteria.\n\n| Kandidat | Akademik (250) | Bahasa (150) | Wawancara (100) |\n| --- | --- | --- | --- |\n| P | 84% | 90% | 84% |\n| Q | 92% | 70% | 90% |\n| R | 78% | 95% | 95% |\n| S | 88% | 80% | 80% |\n| T | 80% | 100% | 75% |\n\nBerdasarkan data tersebut, kandidat yang memperoleh total poin (skor akumulatif) tertinggi untuk mendapatkan beasiswa adalah …",
     "opsi": [
       "P",
       "Q",
@@ -1329,7 +1329,7 @@
     "topik": "Penalaran Kuantitatif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Berikut adalah data harga beli dan harga jual dari lima barang yang dijual di toko\nA.\nBarang Harga Beli (dalam puluhan ribu) Harga Jual (dalam puluhan ribu)\nP 30 36\nQ 45 54\nR 50 58\nS 20 25\nT 40 49\nKesimpulan yang tepat berdasarkan tabel tersebut adalah …",
+    "soal": "Berikut adalah data harga beli dan harga jual dari lima barang yang dijual di toko A.\n\n| Barang | Harga Beli (puluhan ribu) | Harga Jual (puluhan ribu) |\n| --- | --- | --- |\n| P | 30 | 36 |\n| Q | 45 | 54 |\n| R | 50 | 58 |\n| S | 20 | 25 |\n| T | 40 | 49 |\n\nKesimpulan yang tepat berdasarkan tabel tersebut adalah …",
     "opsi": [
       "Persentase keuntungan terbesar diperoleh dari penjualan barang P.",
       "Persentase keuntungan penjualan barang R sama dengan barang S.",
@@ -1347,7 +1347,7 @@
     "topik": "Penalaran Kuantitatif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Berikut adalah data penjualan roti A dan roti B dari lima toko.\nToko Roti A Roti B\nK 80 60\nL 70 70\nM 80 70\nN 60 80\nO 90 60\nJika perbandingan keuntungan hasil penjualan roti A dan roti B adalah 3 : 7, maka keuntungan terbesar diperoleh toko …",
+    "soal": "Berikut adalah data penjualan roti A dan roti B dari lima toko.\n\n| Toko | Roti A | Roti B |\n| --- | --- | --- |\n| K | 80 | 60 |\n| L | 70 | 70 |\n| M | 80 | 70 |\n| N | 60 | 80 |\n| O | 90 | 60 |\n\nJika perbandingan keuntungan hasil penjualan roti A dan roti B adalah 3 : 7, maka keuntungan terbesar diperoleh toko …",
     "opsi": [
       "K",
       "L",
@@ -1365,7 +1365,7 @@
     "topik": "Penalaran Kuantitatif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Jumlah siswa kelas 12 di SMA Harapan disajikan dalam bentuk diagram dan tabel berikut.\n12A\n24%\n12B\n18%\n12C\n22%\n12D\n20%\n12E\n16%\nKelas 12 Banyak siswa laki-laki\nA 24\nB 16\nC 22\nD 25\nE 28\nJika total siswa kelas 12B adalah 36 orang, maka banyak siswa perempuan kelas 12D adalah …. orang.",
+    "soal": "Jumlah siswa kelas 12 di SMA Harapan disajikan dalam bentuk diagram dan tabel pada gambar di atas.\n\nJika total siswa kelas 12B adalah 36 orang, maka banyak siswa perempuan kelas 12D adalah … orang.",
     "opsi": [
       "30",
       "25",
@@ -1375,7 +1375,8 @@
     ],
     "jawaban_benar": "15",
     "pembahasan": "Jawaban: D. 15\nSolusi. 18% × 𝑇 = 36 ⇒ 𝑇 = 200. Kelas D = 20% × 200 = 40, perempuan = 40 − 25 =",
-    "tingkat": "sedang"
+    "tingkat": "sedang",
+    "gambar": "./assets/question-images/pu_p031_q77.jpg"
   },
   {
     "id": "kk-pena-main-078",
@@ -1383,7 +1384,7 @@
     "topik": "Penalaran Kuantitatif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Tabel pertama di bawah ini menunjukkan persentase distribusi total karyawan di Perusahaan Z pada lima divisi yang berbeda (A, B, C, D, dan E). Tabel kedua menunjukkan persentase karyawan perempuan dari total jumlah karyawan pada masing-masing divisi tersebut. Divisi A B C D E % Distribusi 30% 20% 10% 25% 15% Divisi % Karyawan Perempuan\nA 40%\nB 50%\nC 60%\nD 20%\nE 80%\nJika diketahui jumlah karyawan pada Divisi C adalah 40 orang, berapakah jumlah karyawan laki-laki pada Divisi E?",
+    "soal": "Tabel pertama menunjukkan persentase distribusi total karyawan di Perusahaan Z pada lima divisi (A, B, C, D, dan E). Tabel kedua menunjukkan persentase karyawan perempuan dari total jumlah karyawan pada masing-masing divisi.\n\n| Divisi | A | B | C | D | E |\n| --- | --- | --- | --- | --- | --- |\n| % Distribusi | 30% | 20% | 10% | 25% | 15% |\n\n| Divisi | % Karyawan Perempuan |\n| --- | --- |\n| A | 40% |\n| B | 50% |\n| C | 60% |\n| D | 20% |\n| E | 80% |\n\nJika diketahui jumlah karyawan pada Divisi C adalah 40 orang, berapakah jumlah karyawan laki-laki pada Divisi E?",
     "opsi": [
       "12 orang",
       "16 orang",
@@ -1401,7 +1402,7 @@
     "topik": "Penalaran Kuantitatif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Tabel berikut menunjukkan data laporan keuangan tahunan sebuah UMKM\nkerajinan tangan “Sukses Bersama” selama periode lima tahun terakhir (dalam jutaan rupiah). Tahun Pengeluaran (Juta Rp) Pemasukan (Juta Rp)\n2021 40 60\n2022 30 55\n2023 45 75\n2024 25 65\n2025 50 95\nBerdasarkan data pada tabel tersebut, pernyataan manakah yang paling tepat mengenai kondisi keuangan UMKM tersebut?",
+    "soal": "Tabel berikut menunjukkan data laporan keuangan tahunan sebuah UMKM kerajinan tangan “Sukses Bersama” selama periode lima tahun terakhir (dalam jutaan rupiah).\n\n| Tahun | Pengeluaran (Juta Rp) | Pemasukan (Juta Rp) |\n| --- | --- | --- |\n| 2021 | 40 | 60 |\n| 2022 | 30 | 55 |\n| 2023 | 45 | 75 |\n| 2024 | 25 | 65 |\n| 2025 | 50 | 95 |\n\nBerdasarkan data pada tabel tersebut, pernyataan manakah yang paling tepat mengenai kondisi keuangan UMKM tersebut?",
     "opsi": [
       "Keuntungan tertinggi diperoleh pada tahun 2023.",
       "Persentase kenaikan pemasukan terbesar terjadi pada tahun 2022.",
@@ -1419,7 +1420,7 @@
     "topik": "Penalaran Kuantitatif",
     "tipe": "pilihan_ganda",
     "teks_stimulus": "",
-    "soal": "Berikut tabel data lomba maraton dari tahun 2017–2021. Tahun Jumlah Peserta Finish\n2017 64 12\n2018 79 26\n2019 59 4\n2020 75 19\n2021 68 11\nBerdasarkan data di atas, manakah pernyataan berikut yang paling tepat untuk menggambarkan situasi lomba maraton tahun 2022?",
+    "soal": "Berikut tabel data lomba maraton dari tahun 2017–2021.\n\n| Tahun | Jumlah Peserta | Finish |\n| --- | --- | --- |\n| 2017 | 64 | 12 |\n| 2018 | 79 | 26 |\n| 2019 | 59 | 4 |\n| 2020 | 75 | 19 |\n| 2021 | 68 | 11 |\n\nBerdasarkan data di atas, manakah pernyataan berikut yang paling tepat untuk menggambarkan situasi lomba maraton tahun 2022?",
     "opsi": [
       "Jumlah peserta mencapai garis finis meningkat.",
       "Jumlah peserta meningkat dibandingkan tahun sebelumnya.",

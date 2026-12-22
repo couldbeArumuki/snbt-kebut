@@ -75,6 +75,30 @@ test('validateQuestionsPayload rejects unsafe gambar schemes and validateMateriP
   assert.equal(qRes.valid, false);
   assert.ok(qRes.errors.some((e) => e.includes('gambar')));
 
+  const multiColGood = [{
+    id: 'q-multi-1',
+    subtest: 'pm',
+    topik: 'Fungsi Kuadrat',
+    tipe: 'isian_singkat',
+    soal: 'Tentukan nilai k dan p',
+    isian_kolom: [{ label: 'k =' }, { label: 'p =' }],
+    jawaban_benar: ['-1/2', '10,5'],
+    pembahasan: 'Solusi',
+    tingkat: 'sedang',
+    gambar: './assets/question-images/pm_p386_teks_1.jpg',
+    gambar_tambahan: ['./assets/question-images/pm_p396_q31_1.jpg']
+  }];
+  const multiGoodRes = validateQuestionsPayload(multiColGood);
+  assert.equal(multiGoodRes.valid, true);
+  assert.deepEqual(multiGoodRes.items[0].gambar_tambahan, ['./assets/question-images/pm_p396_q31_1.jpg']);
+
+  const badExtraImg = [{
+    ...multiColGood[0],
+    id: 'q-xss-2',
+    gambar_tambahan: ['./assets/../secret.json']
+  }];
+  assert.equal(validateQuestionsPayload(badExtraImg).valid, false);
+
   const mixedMateri = [{
     id: 'mat-xss-1',
     subtest: 'pu',
@@ -94,6 +118,23 @@ test('validateQuestionsPayload rejects unsafe gambar schemes and validateMateriP
 
   const tooBig = await importQuestionsJson('[' + ' '.repeat(15 * 1024 * 1024) + ']');
   assert.equal(tooBig.ok, false);
+
+  const tryoutOnlyRes = validateQuestionsPayload([{
+    id: 'to-import-1',
+    subtest: 'pengetahuan_kuantitatif',
+    topik: 'Aljabar',
+    tipe: 'pilihan_ganda',
+    soal: 'Berapa 2 + 2?',
+    opsi: ['3', '4'],
+    jawaban_benar: '4',
+    pembahasan: '2 + 2 = 4',
+    tingkat: 'mudah',
+    hanya_tryout: true,
+    pool: 'tryout'
+  }]);
+  assert.equal(tryoutOnlyRes.valid, true);
+  assert.equal(tryoutOnlyRes.items[0].hanya_tryout, true);
+  assert.equal(tryoutOnlyRes.items[0].pool, 'tryout');
 });
 
 test('sanitizeSettings neutralizes invalid themes, photo URLs, dates, and out-of-bounds numbers', () => {

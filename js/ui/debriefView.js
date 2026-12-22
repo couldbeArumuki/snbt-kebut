@@ -2,7 +2,7 @@ import { getAllQuestions, getAttemptsBySession, getSessionById, saveActiveQuiz, 
 import { analyzeSessionLayerA, buildQuizSessionPayload, formatAnswerForDisplay, shuffleArray } from '../domain/quizEngine.js';
 import { requestAiDebrief } from '../services/geminiCoach.js';
 import { loadSettings } from '../state/settings.js';
-import { escapeHtml, renderMathTextHtml, sanitizeMediaUrl, formatDuration, renderEmptyState, renderErrorState, renderLoadingSkeleton, showToast } from './components.js';
+import { escapeHtml, renderMathTextHtml, renderQuestionTextHtml, renderQuestionImagesHtml, formatDuration, renderEmptyState, renderErrorState, renderLoadingSkeleton, showToast } from './components.js';
 import { getIconSvg } from './icons.js';
 
 function formatAiTextToHtml(text) {
@@ -321,12 +321,9 @@ function renderAttemptCard(att, indexNum) {
         </div>
         <span class="form-hint tabular-nums">${sec} dtk</span>
       </div>
-      ${att.teks_stimulus ? `<div class="stimulus-box" style="margin-bottom:4px;">${renderMathTextHtml(att.teks_stimulus)}</div>` : ''}
-      ${(() => {
-        const safeImg = sanitizeMediaUrl(att.gambar);
-        return safeImg ? `<div class="question-image-wrap"><img src="${escapeHtml(safeImg)}" alt="Ilustrasi soal" class="question-image" loading="lazy"></div>` : '';
-      })()}
-      <p style="margin:0;font-weight:600;">${indexNum}. ${renderMathTextHtml(att.soal)}</p>
+      ${att.teks_stimulus ? `<div class="stimulus-box" style="margin-bottom:4px;">${renderQuestionTextHtml(att.teks_stimulus)}</div>` : ''}
+      ${renderQuestionImagesHtml(att)}
+      <div style="margin:0;font-weight:600;white-space:pre-line;">${indexNum}. ${renderQuestionTextHtml(att.soal)}</div>
       ${att.tipe === 'benar_salah' && Array.isArray(att.pernyataan) && att.pernyataan.length > 0 ? `
         <div class="bs-table-wrap">
           <table class="bs-table">
@@ -355,8 +352,8 @@ function renderAttemptCard(att, indexNum) {
         </div>
       ` : `
         <div class="card-muted stack-sm" style="font-size:14px;">
-          <div><strong>Jawabanmu:</strong> <span style="color:${att.isCorrect ? 'var(--correct)' : 'var(--wrong)'};">${renderMathTextHtml(formatAnswerForDisplay(att.userAnswer))}</span></div>
-          <div><strong>Kunci jawaban:</strong> <span style="color:var(--correct);">${renderMathTextHtml(formatAnswerForDisplay(att.correctAnswer))}</span></div>
+          <div><strong>Jawabanmu:</strong> <span style="color:${att.isCorrect ? 'var(--correct)' : 'var(--wrong)'};">${renderMathTextHtml(formatAnswerForDisplay(att.userAnswer, att.isian_kolom))}</span></div>
+          <div><strong>Kunci jawaban:</strong> <span style="color:var(--correct);">${renderMathTextHtml(formatAnswerForDisplay(att.correctAnswer, att.isian_kolom))}</span></div>
         </div>
       `}
       <div class="pembahasan-box">

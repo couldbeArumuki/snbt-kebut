@@ -9,13 +9,23 @@ import {
   saveActiveQuiz,
   clearActiveQuiz
 } from '../db/database.js';
-import { buildQuizSessionPayload, buildTryoutSessionPayload, formatAnswerForDisplay, isAttemptAnswered, shuffleArray } from '../domain/quizEngine.js';
+import {
+  buildQuizSessionPayload,
+  buildTryoutSessionPayload,
+  formatAnswerForDisplay,
+  formatMinutesLabel,
+  isAttemptAnswered,
+  isQuestionEligibleForBelajar,
+  isQuestionEligibleForTryout,
+  isQuestionTryoutOnly,
+  shuffleArray
+} from '../domain/quizEngine.js';
 import { requestAiExplainQuestion } from '../services/geminiCoach.js';
 import { loadSettings } from '../state/settings.js';
 import {
   escapeHtml,
-  renderMathTextHtml,
-  sanitizeMediaUrl,
+  renderQuestionTextHtml,
+  renderQuestionImagesHtml,
   formatDuration,
   openModal,
   renderEmptyState,
@@ -50,6 +60,9 @@ export async function renderBelajarView(container, navigate) {
       return;
     }
 
+    const belajarQuestions = allQuestions.filter(isQuestionEligibleForBelajar);
+    const tryoutSubtests = subtests.filter((s) => s.masuk_tryout !== false);
+    const tryoutTotalMins = tryoutSubtests.reduce((sum, s) => sum + (Number(s.durasi_menit_default) || 15), 0);
     const subtestNameMap = new Map(subtests.map((s) => [s.id, s.nama]));
     const answeredAttempts = allAttempts.filter(isAttemptAnswered);
     const uniqueAnsweredCount = new Set(answeredAttempts.map((a) => a.questionId)).size;
@@ -61,9 +74,9 @@ export async function renderBelajarView(container, navigate) {
     let activeTab = ['latihan', 'review', 'tryout', 'materi'].includes(pendingReturnTab) ? pendingReturnTab : '';
 
     const sectionMeta = {
-      latihan: { title: 'Latihan Soal', subtitle: `${allQuestions.length} soal tersedia` },
+      latihan: { title: 'Latihan Soal', subtitle: `${belajarQuestions.length} soal tersedia` },
       review: { title: 'Review Soal', subtitle: `${uniqueAnsweredCount} soal pernah dikerjakan` },
-      tryout: { title: 'Tryout', subtitle: `${subtests.length} subtest berurutan` },
+      tryout: { title: 'Tryout', subtitle: `${tryoutSubtests.length} subtest · ${formatMinutesLabel(tryoutTotalMins)}` },
       materi: { title: 'Materi', subtitle: `${allMateri.length} topik` }
     };
 
@@ -75,7 +88,6 @@ export async function renderBelajarView(container, navigate) {
     };
 
     const renderScreen = () => {
-      const totalMins = subtests.reduce((sum, s) => sum + (s.durasi_menit_default || 15), 0);
       const isHub = !activeTab;
 
       container.innerHTML = `
@@ -85,7 +97,7 @@ export async function renderBelajarView(container, navigate) {
             <h1 class="page-title">${isHub ? 'Belajar' : escapeHtml(sectionMeta[activeTab].title)}</h1>
             ${!isHub ? `<p class="page-subtitle tabular-nums">${escapeHtml(sectionMeta[activeTab].subtitle)}</p>` : ''}
           </div>
-          ${isHub ? `<span class="header-meta tabular-nums">${allQuestions.length} soal</span>` : ''}
+          ${isHub ? `<span class="header-meta tabular-nums">${belajarQuestions.length} soal</span>` : ''}
         </header>
 
         ${validActiveQuiz ? `
@@ -133,7 +145,7 @@ export async function renderBelajarView(container, navigate) {
                 <div class="hub-card-body">
                   <strong class="hub-card-title">Latihan Soal</strong>
                   <div class="meta-line tabular-nums" style="margin-top:2px;">
-                    <span style="color:var(--primary);font-weight:600;">${allQuestions.length} soal</span>
+                    <span style="color:var(--primary);font-weight:600;">${belajarQuestions.length} soal</span>
                     <span class="meta-dot" aria-hidden="true">·</span>
                     <span>Belajar santai & berwaktu</span>
                   </div>
@@ -165,11 +177,11 @@ export async function renderBelajarView(container, navigate) {
                 <div class="hub-card-body">
                   <strong class="hub-card-title">Tryout Simulasi</strong>
                   <div class="meta-line tabular-nums" style="margin-top:2px;">
-                    <span>${subtests.length} subtest</span>
+                    <span>${tryoutSubtests.length} subtest</span>
                     <span class="meta-dot" aria-hidden="true">·</span>
-                    <span>${totalMins} menit</span>
+                    <span>${formatMinutesLabel(tryoutTotalMins)}</span>
                   </div>
-                  <p class="hub-card-desc">Ujian penuh berurutan dengan timer terpisah dan rincian skor di akhir.</p>
+                  <p class="hub-card-desc">Format UTBK-SNBT 2027 dengan grup soal cerita utuh dan timer per subtest.</p>
                 </div>
               </div>
               <span class="hub-card-arrow">${getIconSvg('chevronRight', 20)}</span>
@@ -201,7 +213,7 @@ export async function renderBelajarView(container, navigate) {
           });
         });
       } else if (activeTab === 'latihan') {
-        renderLatihanTab(tabRoot, subtests, allQuestions, reviewIds, subtestNameMap, navigate);
+        renderLatihanTab(tabRoot, subtests, belajarQuestions, reviewIds, subtestNameMap, navigate);
       } else if (activeTab === 'review') {
         renderReviewBedahTab(tabRoot, subtests, allQuestions, answeredAttempts, allSessions, reviewIds, subtestNameMap, navigate);
       } else if (activeTab === 'tryout') {
@@ -259,8 +271,9 @@ function renderLatihanTab(tabRoot, subtests, allQuestions, reviewIds, subtestNam
         <label class="form-label" for="latihan-subtest">Subtest</label>
         <select id="latihan-subtest" class="select">
           <option value="all">Semua Subtest (Campuran)</option>
-          ${subtests.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.nama)}</option>`).join('')}
+          ${subtests.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.nama)}${s.masuk_tryout === false ? ' (Khusus Belajar)' : ''}</option>`).join('')}
         </select>
+        <span class="form-hint" id="latihan-subtest-hint" style="display:none;"></span>
       </div>
 
       <div class="form-group">
@@ -406,6 +419,16 @@ function renderLatihanTab(tabRoot, subtests, allQuestions, reviewIds, subtestNam
     const activeAdv = [topikSelect.value, tingkatSelect.value, tipeSelect.value].filter((v) => v !== 'all').length;
     advCountEl.textContent = activeAdv > 0 ? `(${activeAdv} aktif)` : '';
     advCountEl.style.color = activeAdv > 0 ? 'var(--primary)' : '';
+    const subHint = tabRoot.querySelector('#latihan-subtest-hint');
+    if (subHint) {
+      if (subtestSelect.value === 'literasi_bahasa_indonesia' && allQuestions.filter((q) => q.subtest === 'literasi_bahasa_indonesia').length === 0) {
+        subHint.style.display = 'block';
+        subHint.textContent = 'Belum ada soal Literasi Bahasa Indonesia di bank lokal. Kamu bisa menambahkannya lewat impor JSON di Pengaturan.';
+      } else {
+        subHint.style.display = 'none';
+        subHint.textContent = '';
+      }
+    }
     countChip.textContent = `${filtered.length} soal cocok`;
     startBtn.disabled = filtered.length === 0;
     if (filtered.length === 0) {
@@ -539,50 +562,90 @@ function renderLatihanTab(tabRoot, subtests, allQuestions, reviewIds, subtestNam
 }
 
 function renderTryoutTab(tabRoot, subtests, allQuestions, navigate) {
-  const stageInfos = subtests.map((s) => {
-    const available = allQuestions.filter((q) => q.subtest === s.id).length;
+  const tryoutSubtests = subtests.filter((s) => s.masuk_tryout !== false);
+  const excludedSubtests = subtests.filter((s) => s.masuk_tryout === false);
+
+  const stageInfos = tryoutSubtests.map((s) => {
+    const pool = allQuestions.filter((q) => q.subtest === s.id && isQuestionEligibleForTryout(q, s));
+    const available = pool.length;
+    const tryoutOnlyCount = pool.filter(isQuestionTryoutOnly).length;
     const used = Math.min(s.jumlah_soal_default || available, available);
-    return { ...s, available, used };
+    const kuotaEntries = s.kuota_topik && typeof s.kuota_topik === 'object'
+      ? Object.entries(s.kuota_topik)
+      : [];
+    const kuotaSummary = kuotaEntries.length > 0
+      ? kuotaEntries.map(([name, cnt]) => `${name.replace(/^Penalaran\s+|^LIP\s+/, '')} ${cnt}`).join(' · ')
+      : '';
+    return { ...s, available, tryoutOnlyCount, used, kuotaSummary };
   }).filter((s) => s.used > 0);
 
+  const tpsStages = stageInfos.filter((s) => s.komponen === 'tps');
+  const literasiStages = stageInfos.filter((s) => s.komponen !== 'tps');
+  const tpsMins = tpsStages.reduce((sum, s) => sum + (Number(s.durasi_menit_default) || 0), 0);
+  const literasiMins = literasiStages.reduce((sum, s) => sum + (Number(s.durasi_menit_default) || 0), 0);
   const totalUsed = stageInfos.reduce((sum, s) => sum + s.used, 0);
-  const totalMins = stageInfos.reduce((sum, s) => sum + (s.durasi_menit_default || 15), 0);
+  const totalMins = stageInfos.reduce((sum, s) => sum + (Number(s.durasi_menit_default) || 15), 0);
+  const totalTryoutOnly = stageInfos.reduce((sum, s) => sum + s.tryoutOnlyCount, 0);
+
+  const renderStageRow = (s, idx) => `
+    <div class="card-muted row-between" style="gap:10px;align-items:flex-start;">
+      <div style="min-width:0;">
+        <strong>${idx + 1}. ${escapeHtml(s.nama)}</strong>
+        <div class="form-hint tabular-nums">${s.used} soal${s.kuotaSummary ? ` (${escapeHtml(s.kuotaSummary)})` : ''}</div>
+        ${s.tryoutOnlyCount > 0 ? `<div class="form-hint tabular-nums" style="color:var(--primary);">${s.tryoutOnlyCount} soal khusus tryout siap diprioritaskan</div>` : ''}
+      </div>
+      <span class="chip tabular-nums" style="flex-shrink:0;">${escapeHtml(formatMinutesLabel(s.durasi_menit_default))}</span>
+    </div>
+  `;
 
   tabRoot.innerHTML = `
     <section class="card stack-md">
       <div>
-        <span class="chip chip-primary">Simulasi Ujian Penuh</span>
+        <span class="chip chip-primary">Format UTBK-SNBT 2027</span>
         <h2 style="margin:8px 0 4px;font-size:19px;">Tryout UTBK-SNBT</h2>
         <p class="page-subtitle" style="margin:0;">
-          Subtest dikerjakan berurutan dengan timer terpisah per subtest. Pembahasan baru terbuka setelah seluruh subtest selesai.
+          Subtest dikerjakan berurutan dengan timer terpisah per subtest. Soal cerita dan bacaan yang berhubungan dikelompokkan berbarengan secara utuh, dan pembahasan terbuka setelah seluruh Tryout selesai.
         </p>
       </div>
 
       <div class="grid-2">
         <div class="card-muted">
-          <div class="stat-label">Total Subtest</div>
-          <div class="stat-value tabular-nums">${stageInfos.length}</div>
-          <div class="form-hint tabular-nums">${totalUsed} soal tersedia</div>
+          <div class="stat-label">Total Soal</div>
+          <div class="stat-value tabular-nums">${totalUsed}</div>
+          <div class="form-hint tabular-nums">${stageInfos.length} subtest aktif${totalTryoutOnly > 0 ? ` · ${totalTryoutOnly} khusus tryout` : ''}</div>
         </div>
         <div class="card-muted">
           <div class="stat-label">Total Durasi</div>
-          <div class="stat-value tabular-nums">${totalMins} mnt</div>
-          <div class="form-hint">Sesuai subtests.json</div>
+          <div class="stat-value tabular-nums">${escapeHtml(formatMinutesLabel(totalMins))}</div>
+          <div class="form-hint tabular-nums">TPS ${escapeHtml(formatMinutesLabel(tpsMins))} · Literasi ${escapeHtml(formatMinutesLabel(literasiMins))}</div>
         </div>
       </div>
 
-      <div class="stack-sm">
-        <strong style="font-size:14px;">Urutan Subtest:</strong>
-        ${stageInfos.map((s, idx) => `
-          <div class="card-muted row-between">
-            <div>
-              <strong>${idx + 1}. ${escapeHtml(s.nama)}</strong>
-              <div class="form-hint tabular-nums">${s.used} soal (target default ${s.jumlah_soal_default})</div>
-            </div>
-            <span class="chip tabular-nums">${s.durasi_menit_default} menit</span>
+      ${tpsStages.length > 0 ? `
+        <div class="stack-sm">
+          <div class="row-between">
+            <strong style="font-size:14px;">Tes Potensi Skolastik (TPS)</strong>
+            <span class="form-hint tabular-nums">${tpsStages.reduce((a, b) => a + b.used, 0)} soal · ${escapeHtml(formatMinutesLabel(tpsMins))}</span>
           </div>
-        `).join('')}
-      </div>
+          ${tpsStages.map((s, idx) => renderStageRow(s, idx)).join('')}
+        </div>
+      ` : ''}
+
+      ${literasiStages.length > 0 ? `
+        <div class="stack-sm">
+          <div class="row-between">
+            <strong style="font-size:14px;">Tes Literasi</strong>
+            <span class="form-hint tabular-nums">${literasiStages.reduce((a, b) => a + b.used, 0)} soal · ${escapeHtml(formatMinutesLabel(literasiMins))}</span>
+          </div>
+          ${literasiStages.map((s, idx) => renderStageRow(s, tpsStages.length + idx)).join('')}
+        </div>
+      ` : ''}
+
+      ${excludedSubtests.length > 0 ? `
+        <p class="form-hint" style="margin:0;">
+          Catatan: ${escapeHtml(excludedSubtests.map((s) => s.nama).join(', '))} tetap tersedia di menu Belajar & Materi, tetapi tidak masuk ke sesi Tryout.
+        </p>
+      ` : ''}
 
       <button type="button" class="btn btn-primary btn-full" id="start-tryout-btn" ${totalUsed === 0 ? 'disabled' : ''}>
         Mulai Tryout Sekarang
@@ -1003,12 +1066,9 @@ function renderReviewBedahTab(tabRoot, subtests, allQuestions, allAttempts, allS
             <span class="form-hint tabular-nums">${sec} dtk</span>
           </div>
 
-          ${att.teks_stimulus ? `<div class="stimulus-box" style="margin-bottom:2px;">${renderMathTextHtml(att.teks_stimulus)}</div>` : ''}
-          ${(() => {
-            const safeImg = sanitizeMediaUrl(att.gambar);
-            return safeImg ? `<div class="question-image-wrap"><img src="${escapeHtml(safeImg)}" alt="Ilustrasi soal" class="question-image" loading="lazy"></div>` : '';
-          })()}
-          <p style="margin:0;font-weight:600;white-space:pre-line;overflow-wrap:anywhere;">${idx + 1}. ${renderMathTextHtml(att.soal || '')}</p>
+          ${att.teks_stimulus ? `<div class="stimulus-box" style="margin-bottom:2px;">${renderQuestionTextHtml(att.teks_stimulus)}</div>` : ''}
+          ${renderQuestionImagesHtml(att)}
+          <p style="margin:0;font-weight:600;white-space:pre-line;overflow-wrap:anywhere;">${idx + 1}. ${renderQuestionTextHtml(att.soal || '')}</p>
 
           ${att.tipe === 'benar_salah' && Array.isArray(att.pernyataan) && att.pernyataan.length > 0 ? `
             <div class="bs-table-wrap">

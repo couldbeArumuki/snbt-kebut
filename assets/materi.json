@@ -9,7 +9,10 @@
     "youtube_search_query": "UTBK SNBT Penalaran Umum silogisme kategorik semua sebagian",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["pu-001", "pu-003"],
+    "linked_question_ids": [
+      "pu-001",
+      "pu-003"
+    ],
     "ringkasan": "Silogisme kategorik menarik simpulan pasti dari dua premis berkuantifikator (semua, sebagian, tidak ada). Ketelitian membaca cakupan himpunan menjadi kunci utama.",
     "poin_kunci": [
       "Semua A = B dan semua B = C → Semua A = C.",
@@ -22,8 +25,14 @@
       "pembahasan": "Sebagian siswa kelas XII membawa kartu."
     },
     "sumber": [
-      { "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" },
-      { "nama": "KBBI Daring — Silogisme", "url": "https://kbbi.kemdikbud.go.id" }
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      },
+      {
+        "nama": "KBBI Daring — Silogisme",
+        "url": "https://kbbi.kemdikbud.go.id"
+      }
     ]
   },
   {
@@ -36,7 +45,11 @@
     "youtube_search_query": "UTBK SNBT Penalaran Umum pola bilangan deret angka",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["pu-002", "pu-004", "pu-005"],
+    "linked_question_ids": [
+      "pu-002",
+      "pu-004",
+      "pu-005"
+    ],
     "ringkasan": "Mengenali aturan keteraturan dari deretan bilangan melalui selisih bertingkat, rasio perkalian, deret loncat, atau pola kuadrat dan Fibonacci.",
     "poin_kunci": [
       "Cek selisih antar-suku terlebih dahulu (+, -, ×, ÷).",
@@ -48,7 +61,12 @@
       "soal": "Tentukan suku berikutnya: 3, 6, 11, 18, 27, ...",
       "pembahasan": "Selisihnya +3, +5, +7, +9 → berikutnya +11, sehingga 27 + 11 = 38."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-pu-03",
@@ -72,7 +90,12 @@
       "soal": "Negasi dari 'Jika hujan turun, maka jalanan macet' adalah...",
       "pembahasan": "Gunakan ~(P → Q) ≡ P ∧ ~Q: 'Hujan turun dan jalanan tidak macet'."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-pu-04",
@@ -96,7 +119,12 @@
       "soal": "Pola huruf: B, D, G, K, P, ...",
       "pembahasan": "Posisi 2, 4, 7, 11, 16 (selisih +2, +3, +4, +5) → +6 = 22 (V)."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-pu-05",
@@ -120,7 +148,12 @@
       "soal": "Klaim: Konsumsi kopi malam menyebabkan nilai turun. Mana yang memperlemah?",
       "pembahasan": "'Peserta bernilai rendah memang jarang belajar sejak awal' karena menghadirkan penyebab alternatif."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-pu-06",
@@ -144,7 +177,12 @@
       "soal": "Teks menyebut hanya anggota terdaftar yang boleh meminjam buku. Dita meminjam buku.",
       "pembahasan": "Pernyataan 'Dita bukan anggota' berstatus pasti salah; 'Dita adalah anggota terdaftar' pasti benar."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-pu-07",
@@ -168,7 +206,12 @@
       "soal": "Penumpang kereta naik 15% per tahun selama 3 tahun terakhir. Simpulan paling mungkin?",
       "pembahasan": "Jika kondisi serupa berlanjut, jumlah penumpang tahun berikutnya kemungkinan tetap meningkat."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-pu-08",
@@ -192,7 +235,12 @@
       "soal": "Toko A menjual 3 buku Rp45.000; Toko B menjual 5 buku Rp70.000. Mana lebih murah?",
       "pembahasan": "Toko A = Rp15.000/buku; Toko B = Rp14.000/buku → Toko B lebih murah."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-ppu-01",
@@ -204,7 +252,11 @@
     "youtube_search_query": "UTBK SNBT PPU makna kata sinonim kontekstual",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["ppu-001", "ppu-002", "ppu-004"],
+    "linked_question_ids": [
+      "ppu-001",
+      "ppu-002",
+      "ppu-004"
+    ],
     "ringkasan": "Memilih padanan makna kata paling tepat berdasarkan konteks kalimat dan kamus baku KBBI.",
     "poin_kunci": [
       "Selalu substitusi opsi jawaban langsung ke kalimat asli.",
@@ -217,8 +269,14 @@
       "pembahasan": "Dalam konteks perdebatan, 'sengit' bermakna 'panas/tajam/hebat'."
     },
     "sumber": [
-      { "nama": "KBBI Daring Resmi (Kemdikbud)", "url": "https://kbbi.kemdikbud.go.id" },
-      { "nama": "Badan Bahasa", "url": "https://badanbahasa.kemdikbud.go.id" }
+      {
+        "nama": "KBBI Daring Resmi (Kemdikbud)",
+        "url": "https://kbbi.kemdikbud.go.id"
+      },
+      {
+        "nama": "Badan Bahasa",
+        "url": "https://badanbahasa.kemdikbud.go.id"
+      }
     ]
   },
   {
@@ -243,7 +301,12 @@
       "soal": "Makna 'ke-an' pada kata 'kehujanan' sama dengan...",
       "pembahasan": "Bermakna 'terkena/menderita' seperti pada 'kepanasan' atau 'kedinginan'."
     },
-    "sumber": [{ "nama": "KBBI Daring Resmi (Kemdikbud)", "url": "https://kbbi.kemdikbud.go.id" }]
+    "sumber": [
+      {
+        "nama": "KBBI Daring Resmi (Kemdikbud)",
+        "url": "https://kbbi.kemdikbud.go.id"
+      }
+    ]
   },
   {
     "id": "mat-ppu-03",
@@ -255,7 +318,10 @@
     "youtube_search_query": "UTBK SNBT PPU fungsi kalimat hubungan antarkalimat",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["ppu-003", "ppu-005"],
+    "linked_question_ids": [
+      "ppu-003",
+      "ppu-005"
+    ],
     "ringkasan": "Menganalisis peran suatu kalimat terhadap kalimat sebelumnya: menjelaskan, memperluas, memberi bukti, mempertentangkan, atau menyimpulkan.",
     "poin_kunci": [
       "Cek penanda hubungan: 'akibatnya', 'namun', 'misalnya', 'dengan kata lain'.",
@@ -267,7 +333,12 @@
       "soal": "Kalimat 1: Olahraga rutin menyehatkan jantung. Kalimat 2: Berjalan 30 menit sehari sudah membantu sirkulasi darah.",
       "pembahasan": "Kalimat 2 memperjelas/memberi contoh konkret untuk gagasan di Kalimat 1."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-ppu-04",
@@ -291,7 +362,12 @@
       "soal": "Frasa yang sepola dengan 'rumah sakit besar' adalah...",
       "pembahasan": "Pola Nomina + Adjektiva dengan inti frasa majemuk → contoh: 'mata air jernih'."
     },
-    "sumber": [{ "nama": "Badan Bahasa", "url": "https://badanbahasa.kemdikbud.go.id" }]
+    "sumber": [
+      {
+        "nama": "Badan Bahasa",
+        "url": "https://badanbahasa.kemdikbud.go.id"
+      }
+    ]
   },
   {
     "id": "mat-ppu-05",
@@ -315,7 +391,12 @@
       "soal": "'Pidatonya terasa hambar bagi audiens.' Jenis perubahan makna?",
       "pembahasan": "Sinestesia (indra pengecap 'hambar' dipakai untuk indra pendengaran)."
     },
-    "sumber": [{ "nama": "KBBI Daring Resmi (Kemdikbud)", "url": "https://kbbi.kemdikbud.go.id" }]
+    "sumber": [
+      {
+        "nama": "KBBI Daring Resmi (Kemdikbud)",
+        "url": "https://kbbi.kemdikbud.go.id"
+      }
+    ]
   },
   {
     "id": "mat-ppu-06",
@@ -339,7 +420,12 @@
       "soal": "Pasangan 'masa' (waktu) dan 'massa' (kumpulan orang) disebut...",
       "pembahasan": "Homofon karena bunyi ucapannya sama tetapi tulisan dan maknanya berbeda."
     },
-    "sumber": [{ "nama": "KBBI Daring Resmi (Kemdikbud)", "url": "https://kbbi.kemdikbud.go.id" }]
+    "sumber": [
+      {
+        "nama": "KBBI Daring Resmi (Kemdikbud)",
+        "url": "https://kbbi.kemdikbud.go.id"
+      }
+    ]
   },
   {
     "id": "mat-ppu-07",
@@ -363,7 +449,12 @@
       "soal": "Apa ciri paragraf yang koheren?",
       "pembahasan": "Semua kalimat terhubung secara logis dan mendukung satu gagasan utama yang utuh."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-ppu-08",
@@ -387,7 +478,12 @@
       "soal": "Jika 'luma ka' = buku merah dan 'luma ti' = meja merah, apa arti 'luma'?",
       "pembahasan": "Unsur yang berulang adalah 'luma' = merah (pola M-D)."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-pbm-01",
@@ -399,7 +495,11 @@
     "youtube_search_query": "UTBK SNBT PBM EYD V huruf kapital huruf miring",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["pbm-001", "pbm-003", "pbm-005"],
+    "linked_question_ids": [
+      "pbm-001",
+      "pbm-003",
+      "pbm-005"
+    ],
     "ringkasan": "Aturan resmi pemakaian huruf kapital (nama diri, jabatan, geografi, agama/bangsa) serta huruf miring (judul karya, penegasan, istilah asing).",
     "poin_kunci": [
       "Nama jenis ('jeruk bali', 'gula jawa', 'kunci inggris') ditulis kecil semua.",
@@ -411,7 +511,12 @@
       "soal": "Mana penulisan tepat: 'Gubernur Jawa Barat' atau 'gubernur Jawa Barat'?",
       "pembahasan": "'Gubernur Jawa Barat' (kapital karena diikuti nama wilayah spesifik)."
     },
-    "sumber": [{ "nama": "EYD Edisi V Resmi (Kemendikdasmen)", "url": "https://ejaan.kemendikdasmen.go.id" }]
+    "sumber": [
+      {
+        "nama": "EYD Edisi V Resmi (Kemendikdasmen)",
+        "url": "https://ejaan.kemendikdasmen.go.id"
+      }
+    ]
   },
   {
     "id": "mat-pbm-02",
@@ -436,8 +541,14 @@
       "pembahasan": "Bentuk baku adalah 'analisis jadwal apotek'."
     },
     "sumber": [
-      { "nama": "KBBI Daring Resmi (Kemdikbud)", "url": "https://kbbi.kemdikbud.go.id" },
-      { "nama": "EYD Edisi V Resmi", "url": "https://ejaan.kemendikdasmen.go.id" }
+      {
+        "nama": "KBBI Daring Resmi (Kemdikbud)",
+        "url": "https://kbbi.kemdikbud.go.id"
+      },
+      {
+        "nama": "EYD Edisi V Resmi",
+        "url": "https://ejaan.kemendikdasmen.go.id"
+      }
     ]
   },
   {
@@ -450,7 +561,10 @@
     "youtube_search_query": "UTBK SNBT PBM tanda baca koma titik koma tanda hubung",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["pbm-002", "pbm-004"],
+    "linked_question_ids": [
+      "pbm-002",
+      "pbm-004"
+    ],
     "ringkasan": "Aturan tanda baca EYD V yang paling sering diuji dalam soal perbaikan kalimat PBM.",
     "poin_kunci": [
       "Koma wajib setelah konjungsi antarkalimat ('Namun,', 'Oleh karena itu,', 'Selain itu,').",
@@ -462,7 +576,12 @@
       "soal": "Perbaiki: 'Dia rajin belajar, karena ingin lulus PTN.'",
       "pembahasan": "Hapus koma sebelum 'karena': 'Dia rajin belajar karena ingin lulus PTN.'"
     },
-    "sumber": [{ "nama": "EYD Edisi V Resmi (Kemendikdasmen)", "url": "https://ejaan.kemendikdasmen.go.id" }]
+    "sumber": [
+      {
+        "nama": "EYD Edisi V Resmi (Kemendikdasmen)",
+        "url": "https://ejaan.kemendikdasmen.go.id"
+      }
+    ]
   },
   {
     "id": "mat-pbm-04",
@@ -486,7 +605,12 @@
       "soal": "Manakah yang benar: 'disana' atau 'di sana'? 'pasca panen' atau 'pascapanen'?",
       "pembahasan": "Yang benar: 'di sana' (dipisah) dan 'pascapanen' (serangkai)."
     },
-    "sumber": [{ "nama": "EYD Edisi V Resmi (Kemendikdasmen)", "url": "https://ejaan.kemendikdasmen.go.id" }]
+    "sumber": [
+      {
+        "nama": "EYD Edisi V Resmi (Kemendikdasmen)",
+        "url": "https://ejaan.kemendikdasmen.go.id"
+      }
+    ]
   },
   {
     "id": "mat-pbm-05",
@@ -510,7 +634,12 @@
       "soal": "Perbaiki: 'Bagi peserta yang terlambat tidak diperkenankan masuk.'",
       "pembahasan": "Hapus 'Bagi': 'Peserta yang terlambat tidak diperkenankan masuk.'"
     },
-    "sumber": [{ "nama": "Badan Bahasa", "url": "https://badanbahasa.kemdikbud.go.id" }]
+    "sumber": [
+      {
+        "nama": "Badan Bahasa",
+        "url": "https://badanbahasa.kemdikbud.go.id"
+      }
+    ]
   },
   {
     "id": "mat-pbm-06",
@@ -534,7 +663,12 @@
       "soal": "Perbaiki: 'Tugas panitia meliputi pencatatan, pendataan, dan mengecek ruangan.'",
       "pembahasan": "Ubah 'mengecek' menjadi 'pengecekan' agar sejajar."
     },
-    "sumber": [{ "nama": "Badan Bahasa", "url": "https://badanbahasa.kemdikbud.go.id" }]
+    "sumber": [
+      {
+        "nama": "Badan Bahasa",
+        "url": "https://badanbahasa.kemdikbud.go.id"
+      }
+    ]
   },
   {
     "id": "mat-pbm-07",
@@ -558,7 +692,12 @@
       "soal": "Pilih korelatif tepat: 'Ia tidak hanya pintar, ... juga rendah hati.'",
       "pembahasan": "Pasangan 'tidak hanya' adalah 'tetapi juga'."
     },
-    "sumber": [{ "nama": "EYD Edisi V Resmi (Kemendikdasmen)", "url": "https://ejaan.kemendikdasmen.go.id" }]
+    "sumber": [
+      {
+        "nama": "EYD Edisi V Resmi (Kemendikdasmen)",
+        "url": "https://ejaan.kemendikdasmen.go.id"
+      }
+    ]
   },
   {
     "id": "mat-pbm-08",
@@ -582,7 +721,12 @@
       "soal": "Paragraf membahas polusi udara kota, tiba-tiba 1 kalimat membahas resep makanan khas. Perannya?",
       "pembahasan": "Kalimat sumbang (tidak padu) sehingga harus dihilangkan."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-pk-01",
@@ -594,7 +738,9 @@
     "youtube_search_query": "UTBK SNBT Pengetahuan Kuantitatif sifat bilangan keterbagian prima",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["pk-001"],
+    "linked_question_ids": [
+      "pk-001"
+    ],
     "ringkasan": "Fondasi hitung cepat PK: bilangan prima, ganjil/genap, faktor/kelipatan, sisa pembagian, serta urutan operasi bilangan.",
     "poin_kunci": [
       "2 adalah satu-satunya bilangan prima genap. 1 bukan bilangan prima.",
@@ -606,7 +752,12 @@
       "soal": "Apakah 1.248 habis dibagi 3 dan 4?",
       "pembahasan": "1+2+4+8=15 (kelipatan 3) dan 48 kelipatan 4 → Ya, habis dibagi 3 dan 4 (juga habis dibagi 12)."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-pk-02",
@@ -621,16 +772,21 @@
     "linked_question_ids": [],
     "ringkasan": "Sifat pangkat, penyederhanaan akar, rasionalisasi penyebut, serta konsep dasar logaritma untuk menyederhanakan persamaan PK.",
     "poin_kunci": [
-      "aᵐ · aⁿ = aᵐ⁺ⁿ; aᵐ / aⁿ = aᵐ⁻ⁿ; (aᵐ)ⁿ = aᵐⁿ; a⁻ⁿ = 1/aⁿ.",
+      "<math><msup><mi>a</mi><mi>m</mi></msup></math> · <math><msup><mi>a</mi><mi>n</mi></msup></math> = <math><msup><mi>a</mi><mrow><mi>m</mi><mo>+</mo><mi>n</mi></mrow></msup></math>; <math><msup><mi>a</mi><mi>m</mi></msup></math> / <math><msup><mi>a</mi><mi>n</mi></msup></math> = <math><msup><mi>a</mi><mrow><mi>m</mi><mo>−</mo><mi>n</mi></mrow></msup></math>; <math><msup><mrow><mo>(</mo><msup><mi>a</mi><mi>m</mi></msup><mo>)</mo></mrow><mi>n</mi></msup></math> = <math><msup><mi>a</mi><mrow><mi>m</mi><mi>n</mi></mrow></msup></math>; <math><msup><mi>a</mi><mrow><mo>−</mo><mi>n</mi></mrow></msup></math> = 1/<math><msup><mi>a</mi><mi>n</mi></msup></math>.",
       "Rasionalisasi a/√b = (a√b)/b.",
-      "ᵃlog(bc) = ᵃlog b + ᵃlog c; ᵃlog(b/c) = ᵃlog b - ᵃlog c; ᵃlog(bⁿ) = n·ᵃlog b.",
+      "<math><msup><mi>​</mi><mi>a</mi></msup><mi>log</mi></math>(bc) = <math><msup><mi>​</mi><mi>a</mi></msup><mi>log</mi></math> b + <math><msup><mi>​</mi><mi>a</mi></msup><mi>log</mi></math> c; <math><msup><mi>​</mi><mi>a</mi></msup><mi>log</mi></math>(b/c) = <math><msup><mi>​</mi><mi>a</mi></msup><mi>log</mi></math> b - <math><msup><mi>​</mi><mi>a</mi></msup><mi>log</mi></math> c; <math><msup><mi>​</mi><mi>a</mi></msup><mi>log</mi></math>(<math><msup><mi>b</mi><mi>n</mi></msup></math>) = n·<math><msup><mi>​</mi><mi>a</mi></msup><mi>log</mi></math> b.",
       "Syarat logaritma: basis a > 0, a ≠ 1, numerus b > 0."
     ],
     "contoh_kasus": {
-      "soal": "Hitung nilai 2⁵ · 4⁻².",
-      "pembahasan": "4⁻² = (2²)⁻² = 2⁻⁴. Jadi 2⁵ · 2⁻⁴ = 2¹ = 2."
+      "soal": "Hitung nilai <math><msup><mn>2</mn><mn>5</mn></msup></math> · <math><msup><mn>4</mn><mrow><mo>−</mo><mn>2</mn></mrow></msup></math>.",
+      "pembahasan": "<math><msup><mn>4</mn><mrow><mo>−</mo><mn>2</mn></mrow></msup></math> = <math><msup><mrow><mo>(</mo><msup><mn>2</mn><mn>2</mn></msup><mo>)</mo></mrow><mrow><mo>−</mo><mn>2</mn></mrow></msup></math> = <math><msup><mn>2</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup></math>. Jadi <math><msup><mn>2</mn><mn>5</mn></msup></math> · <math><msup><mn>2</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup></math> = <math><msup><mn>2</mn><mn>1</mn></msup></math> = 2."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-pk-03",
@@ -642,19 +798,27 @@
     "youtube_search_query": "UTBK SNBT Pengetahuan Kuantitatif aljabar pemfaktoran SPLDV",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["pk-003", "pk-005"],
+    "linked_question_ids": [
+      "pk-003",
+      "pk-005"
+    ],
     "ringkasan": "Manipulasi identitas aljabar dan penyelesaian Sistem Persamaan Linear Dua Variabel (SPLDV) secara cepat.",
     "poin_kunci": [
-      "(a + b)² = a² + 2ab + b²; (a - b)² = a² - 2ab + b²; a² - b² = (a + b)(a - b).",
+      "<math><msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow><mn>2</mn></msup></math> = <math><msup><mi>a</mi><mn>2</mn></msup></math> + 2ab + <math><msup><mi>b</mi><mn>2</mn></msup></math>; <math><msup><mrow><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo></mrow><mn>2</mn></msup></math> = <math><msup><mi>a</mi><mn>2</mn></msup></math> - 2ab + <math><msup><mi>b</mi><mn>2</mn></msup></math>; <math><msup><mi>a</mi><mn>2</mn></msup></math> - <math><msup><mi>b</mi><mn>2</mn></msup></math> = (a + b)(a - b).",
       "Pada SPLDV, kadang tidak perlu cari x dan y terpisah—cukup jumlahkan atau kurangkan kedua persamaan.",
       "Syarat SPLDV punya 1 solusi unik: rasio koefisien a₁/a₂ ≠ b₁/b₂.",
       "Periksa apakah persamaan bisa dibagi konstanta agar angka lebih kecil."
     ],
     "contoh_kasus": {
-      "soal": "Jika x + y = 7 dan xy = 10, tentukan x² + y².",
-      "pembahasan": "x² + y² = (x + y)² - 2xy = 49 - 20 = 29."
+      "soal": "Jika x + y = 7 dan xy = 10, tentukan <math><msup><mi>x</mi><mn>2</mn></msup></math> + <math><msup><mi>y</mi><mn>2</mn></msup></math>.",
+      "pembahasan": "<math><msup><mi>x</mi><mn>2</mn></msup></math> + <math><msup><mi>y</mi><mn>2</mn></msup></math> = <math><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mn>2</mn></msup></math> - 2xy = 49 - 20 = 29."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-pk-04",
@@ -670,15 +834,20 @@
     "ringkasan": "Hubungan akar-akar (Vieta), diskriminan, serta garis bilangan tanda untuk pertidaksamaan kuadrat/pecahan.",
     "poin_kunci": [
       "x₁ + x₂ = -b/a dan x₁ · x₂ = c/a.",
-      "Diskriminan D = b² - 4ac: >0 (2 akar real), =0 (kembar), <0 (tanpa akar real).",
+      "Diskriminan D = <math><msup><mi>b</mi><mn>2</mn></msup></math> - 4ac: >0 (2 akar real), =0 (kembar), <0 (tanpa akar real).",
       "Pada pertidaksamaan, jangan kali silang penyebut yang masih mengandung variabel!",
       "Selalu balik tanda pertidaksamaan saat dikali/dibagi bilangan negatif."
     ],
     "contoh_kasus": {
-      "soal": "Tentukan jumlah dan hasil kali akar dari 2x² - 6x + 5 = 0.",
+      "soal": "Tentukan jumlah dan hasil kali akar dari 2<math><msup><mi>x</mi><mn>2</mn></msup></math> - 6x + 5 = 0.",
       "pembahasan": "x₁ + x₂ = -(-6)/2 = 3; x₁ · x₂ = 5/2."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-pk-05",
@@ -693,8 +862,8 @@
     "linked_question_ids": [],
     "ringkasan": "Menghitung domain, range, fungsi komposisi, invers, serta membaca tanda koefisien a, b, c dari sketsa parabola.",
     "poin_kunci": [
-      "(f ∘ g)(x) = f(g(x)); (f ∘ g)⁻¹ = g⁻¹ ∘ f⁻¹.",
-      "Untuk f(x) = (ax+b)/(cx+d), invers cepatnya f⁻¹(x) = (-dx+b)/(cx-a).",
+      "(f ∘ g)(x) = f(g(x)); <math><msup><mrow><mo>(</mo><mi>f</mi><mo>∘</mo><mi>g</mi><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup></math> = <math><msup><mi>g</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math> ∘ <math><msup><mi>f</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>.",
+      "Untuk f(x) = (ax+b)/(cx+d), invers cepatnya <math><msup><mi>f</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>(x) = (-dx+b)/(cx-a).",
       "Parabola membuka ke atas jika a > 0; memotong sumbu Y di (0, c).",
       "Sumbu simetri xₚ = -b/(2a)."
     ],
@@ -702,7 +871,12 @@
       "soal": "Jika f(x) = 2x + 3 dan g(x) = x - 1, hitung (f ∘ g)(4).",
       "pembahasan": "g(4) = 3 → f(3) = 2(3) + 3 = 9."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-pk-06",
@@ -714,7 +888,10 @@
     "youtube_search_query": "UTBK SNBT Pengetahuan Kuantitatif geometri datar kesebangunan lingkaran",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["pk-002", "pk-004"],
+    "linked_question_ids": [
+      "pk-002",
+      "pk-004"
+    ],
     "ringkasan": "Sifat sudut pada garis sejajar, kesebangunan segitiga, tripel Pythagoras, luas arsir, dan sudut pusat/keliling lingkaran.",
     "poin_kunci": [
       "Tripel Pythagoras: (3,4,5), (5,12,13), (7,24,25), (8,15,17).",
@@ -726,7 +903,12 @@
       "soal": "Segitiga siku-siku dengan sisi siku 6 cm dan 8 cm. Berapa jari-jari lingkaran luarnya?",
       "pembahasan": "Hipotenusa = 10 cm (diameter), sehingga R = 5 cm."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-pk-07",
@@ -743,14 +925,19 @@
     "poin_kunci": [
       "Gradien m = (y₂ - y₁)/(x₂ - x₁). Pada ax + by + c = 0, m = -a/b.",
       "Dua garis sejajar: m₁ = m₂. Tegak lurus: m₁ · m₂ = -1.",
-      "Jarak dua titik: √[(x₂-x₁)² + (y₂-y₁)²].",
+      "Jarak dua titik: √[<math><msup><mrow><mo>(</mo><mi>x</mi><mo>₂</mo><mo>−</mo><mi>x</mi><mo>₁</mo><mo>)</mo></mrow><mn>2</mn></msup></math> + <math><msup><mrow><mo>(</mo><mi>y</mi><mo>₂</mo><mo>−</mo><mi>y</mi><mo>₁</mo><mo>)</mo></mrow><mn>2</mn></msup></math>].",
       "Persamaan garis melalui (x₁,y₁): y - y₁ = m(x - x₁)."
     ],
     "contoh_kasus": {
       "soal": "Garis tegak lurus dengan y = 2x + 5 memiliki gradien...",
       "pembahasan": "m₁ = 2 → m₂ = -1/2."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-pk-08",
@@ -768,13 +955,18 @@
       "Permutasi (urutan penting) vs Kombinasi (urutan tidak penting).",
       "P vs Q: uji nilai negatif, 0, pecahan (0 < x < 1), dan > 1.",
       "Kecukupan data: uji (1) sendiri, lalu (2) sendiri, baru gabungkan jika belum cukup.",
-      "Waspadai x² = 25 yang menghasilkan 2 nilai (+5 dan -5)."
+      "Waspadai <math><msup><mi>x</mi><mn>2</mn></msup></math> = 25 yang menghasilkan 2 nilai (+5 dan -5)."
     ],
     "contoh_kasus": {
-      "soal": "Berapa nilai x? (1) x² = 16. (2) x > 0.",
+      "soal": "Berapa nilai x? (1) <math><msup><mi>x</mi><mn>2</mn></msup></math> = 16. (2) x > 0.",
       "pembahasan": "Masing-masing belum cukup, tetapi digabung menghasilkan x = 4 (bersama-sama cukup)."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-lip-01",
@@ -798,7 +990,12 @@
       "soal": "Uji pengaruh pupuk terhadap tinggi tanaman dengan air dijaga sama. Variabel kontrol?",
       "pembahasan": "Jumlah air (faktor yang dijaga konstan)."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-lip-02",
@@ -822,7 +1019,12 @@
       "soal": "Sebuah alat listrik menggunakan 200 J energi dalam 4 detik. Berapa dayanya?",
       "pembahasan": "P = W/t = 200/4 = 50 Watt."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-lip-03",
@@ -846,7 +1048,12 @@
       "soal": "Jika hambatan diperbesar dua kali pada tegangan tetap, bagaimana arusnya?",
       "pembahasan": "I = V/R → arus menjadi setengah kali semula."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-lip-04",
@@ -870,7 +1077,12 @@
       "soal": "Mengapa obat sakit maag bersifat basa?",
       "pembahasan": "Untuk menetralkan kelebihan asam lambung (pH rendah)."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-lip-05",
@@ -894,7 +1106,12 @@
       "soal": "Jika predator puncak berkurang drastis, bagaimana populasi herbivora jangka pendek?",
       "pembahasan": "Populasi herbivora cenderung naik karena pemangsaan berkurang."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-lip-06",
@@ -918,7 +1135,12 @@
       "soal": "Apa dampak gagal panen beras terhadap harga keseimbangan beras?",
       "pembahasan": "Penawaran berkurang sementara permintaan tetap sehingga harga cenderung naik."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-lip-07",
@@ -942,7 +1164,12 @@
       "soal": "Pengelompokan masyarakat berdasarkan suku dan agama termasuk...",
       "pembahasan": "Diferensiasi sosial karena bersifat horizontal/setara."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-lip-08",
@@ -966,7 +1193,12 @@
       "soal": "Survei kota hanya mewawancarai 10 warga di satu kafe. Kelemahan utamanya?",
       "pembahasan": "Sampel terlalu kecil dan tidak representatif (bias seleksi)."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-lbi-01",
@@ -978,7 +1210,11 @@
     "youtube_search_query": "UTBK SNBT Literasi Bahasa Indonesia ide pokok gagasan utama",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["lbi-001", "lbi-002", "lbi-005"],
+    "linked_question_ids": [
+      "lbi-001",
+      "lbi-002",
+      "lbi-005"
+    ],
     "ringkasan": "Menguasai cara cepat menemukan payung pembahasan paragraf (deduktif, induktif, campuran) tanpa membaca seluruh teks berulang kali.",
     "poin_kunci": [
       "Baca pertanyaan dulu sebelum memindai teks.",
@@ -991,8 +1227,14 @@
       "pembahasan": "Ancaman sampah plastik terhadap ekosistem laut."
     },
     "sumber": [
-      { "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" },
-      { "nama": "KBBI Daring Resmi", "url": "https://kbbi.kemdikbud.go.id" }
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      },
+      {
+        "nama": "KBBI Daring Resmi",
+        "url": "https://kbbi.kemdikbud.go.id"
+      }
     ]
   },
   {
@@ -1017,7 +1259,12 @@
       "soal": "Mengapa opsi dengan kata sama persis bisa tetap salah pada soal tersurat?",
       "pembahasan": "Karena sering dibalik subjek/predikatnya atau diubah kata 'sebagian' menjadi 'semua'."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-lbi-03",
@@ -1041,7 +1288,12 @@
       "soal": "'Setelah lampu jalan ditambah, aktivitas warga malam hari meningkat pesat.' Tersiratnya?",
       "pembahasan": "Penerangan meningkatkan rasa aman atau kenyamanan beraktivitas di malam hari."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-lbi-04",
@@ -1065,7 +1317,12 @@
       "soal": "Teks berisi data bahaya begadang diakhiri saran tidur 7 jam. Tujuan utama penulis?",
       "pembahasan": "Mengajak/mengimbau pembaca menjaga durasi tidur yang sehat."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-lbi-05",
@@ -1089,7 +1346,12 @@
       "soal": "'Penggunaan plastik sekali pakai meningkat. Hal ini mencemari sungai.' Apa rujukan 'Hal ini'?",
       "pembahasan": "Merujuk pada 'meningkatnya penggunaan plastik sekali pakai'."
     },
-    "sumber": [{ "nama": "EYD Edisi V Resmi", "url": "https://ejaan.kemendikdasmen.go.id" }]
+    "sumber": [
+      {
+        "nama": "EYD Edisi V Resmi",
+        "url": "https://ejaan.kemendikdasmen.go.id"
+      }
+    ]
   },
   {
     "id": "mat-lbi-06",
@@ -1113,7 +1375,12 @@
       "soal": "Tokoh diam-diam membantu temannya tanpa menceritakan ke siapa pun. Wataknya?",
       "pembahasan": "Peduli, tulus, dan rendah hati."
     },
-    "sumber": [{ "nama": "Badan Bahasa", "url": "https://badanbahasa.kemdikbud.go.id" }]
+    "sumber": [
+      {
+        "nama": "Badan Bahasa",
+        "url": "https://badanbahasa.kemdikbud.go.id"
+      }
+    ]
   },
   {
     "id": "mat-lbi-07",
@@ -1125,7 +1392,9 @@
     "youtube_search_query": "UTBK SNBT Literasi Bahasa Indonesia sikap penulis nada opini",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["lbi-003"],
+    "linked_question_ids": [
+      "lbi-003"
+    ],
     "ringkasan": "Menilai keberpihakan dan emosi penulis melalui pilihan kata (netral, mendukung, skeptis, prihatin, atau kritis).",
     "poin_kunci": [
       "Perhatikan kata bernilai rasa: 'ironisnya', 'sayangnya' (kritis/prihatin); 'patut diapresiasi' (mendukung).",
@@ -1137,7 +1406,12 @@
       "soal": "'Langkah itu positif, namun pengawasannya masih sangat lemah.' Sikap penulis?",
       "pembahasan": "Kritis konstruktif / berimbang."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-lbi-08",
@@ -1149,7 +1423,9 @@
     "youtube_search_query": "UTBK SNBT Literasi Bahasa Indonesia perbandingan dua teks evaluasi argumen",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["lbi-004"],
+    "linked_question_ids": [
+      "lbi-004"
+    ],
     "ringkasan": "Menemukan titik persamaan, perbedaan, dan kekuatan/kelemahan bukti ketika dua bacaan membahas topik yang sama dari sudut berbeda.",
     "poin_kunci": [
       "Catat klaim utama Teks 1 dan Teks 2 dalam 1 baris masing-masing.",
@@ -1161,7 +1437,12 @@
       "soal": "Teks 1 fokus pada keuntungan ekonomi tambang; Teks 2 fokus pada kerusakan sungai. Hubungannya?",
       "pembahasan": "Menyoroti dua sudut pandang berbeda (ekonomi vs lingkungan) atas isu yang sama."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-lbe-01",
@@ -1173,7 +1454,9 @@
     "youtube_search_query": "UTBK SNBT Literasi Bahasa Inggris main idea passage topic",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["lbe-001"],
+    "linked_question_ids": [
+      "lbe-001"
+    ],
     "ringkasan": "Menentukan gagasan utama keseluruhan bacaan atau paragraf tunggal dengan membaca kalimat pembuka dan penutup secara strategis.",
     "poin_kunci": [
       "Skim kalimat pertama dan terakhir tiap paragraf untuk menangkap benang merah.",
@@ -1185,7 +1468,12 @@
       "soal": "Pertanyaan umum: 'What is the passage mainly about?'",
       "pembahasan": "Pilih jawaban yang merangkum seluruh paragraf tanpa memotong atau menambah ide luar."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-lbe-02",
@@ -1197,7 +1485,9 @@
     "youtube_search_query": "UTBK SNBT Literasi Bahasa Inggris specific detail scanning",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["lbe-002"],
+    "linked_question_ids": [
+      "lbe-002"
+    ],
     "ringkasan": "Menemukan informasi tersurat secara cepat untuk pertanyaan 'According to the passage...', 'Which is NOT true...', atau detail angka/tanggal.",
     "poin_kunci": [
       "Scan nama diri, angka, tahun, atau istilah unik di teks.",
@@ -1209,7 +1499,12 @@
       "soal": "Teks menyebut 'almost half of respondents'. Opsi 'majority of respondents'?",
       "pembahasan": "Salah — 'almost half' (<50%) berbeda dengan 'majority' (>50%)."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-lbe-03",
@@ -1221,7 +1516,9 @@
     "youtube_search_query": "UTBK SNBT Literasi Bahasa Inggris pronoun reference it they",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["lbe-005"],
+    "linked_question_ids": [
+      "lbe-005"
+    ],
     "ringkasan": "Melacak kata benda yang dirujuk oleh it, they, them, this, those, which, maupun its di kalimat sebelumnya.",
     "poin_kunci": [
       "Cocokkan jumlah tunggal/jamak (it/this = singular, they/those = plural).",
@@ -1233,7 +1530,12 @@
       "soal": "'Solar panels store energy on sunny days. They lower electricity bills.' 'They' refers to...",
       "pembahasan": "'Solar panels' (jamak terdekat yang logis menurunkan tagihan listrik)."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-lbe-04",
@@ -1257,7 +1559,12 @@
       "soal": "'Although the desert looks barren, resilient plants survive.' Meaning of 'resilient'?",
       "pembahasan": "Able to endure / strong (karena tetap bertahan meski di gurun)."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-lbe-05",
@@ -1281,7 +1588,12 @@
       "soal": "'Unless treated early, the infection spreads rapidly.'",
       "pembahasan": "Setara dengan: 'Early treatment prevents the infection from spreading quickly.'"
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-lbe-06",
@@ -1293,7 +1605,9 @@
     "youtube_search_query": "UTBK SNBT Literasi Bahasa Inggris inference implied meaning",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["lbe-003"],
+    "linked_question_ids": [
+      "lbe-003"
+    ],
     "ringkasan": "Menarik kesimpulan tersirat dari petunjuk dalam teks ('It can be inferred...', 'The author implies...').",
     "poin_kunci": [
       "Jangan pilih kalimat yang disalin mentah jika ditanya tersirat.",
@@ -1305,7 +1619,12 @@
       "soal": "'Remote calls replaced most flights at the firm.' Inferred?",
       "pembahasan": "The firm likely reduced travel costs or carbon emissions from business trips."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-lbe-07",
@@ -1329,7 +1648,12 @@
       "soal": "Paragraf 1 menjelaskan masalah macet, Paragraf 2 membahas bus listrik. Polanya?",
       "pembahasan": "Problem and solution."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-lbe-08",
@@ -1341,7 +1665,9 @@
     "youtube_search_query": "UTBK SNBT Literasi Bahasa Inggris author tone attitude thread comparison",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["lbe-004"],
+    "linked_question_ids": [
+      "lbe-004"
+    ],
     "ringkasan": "Menganalisis sikap emosional penulis (objective, optimistic, skeptical, cautionary) dan membandingkan posisi dua teks atau utas opini.",
     "poin_kunci": [
       "Kenali kosakata tone: neutral, enthusiastic, skeptical, concerned, sarcastic, supportive.",
@@ -1353,7 +1679,12 @@
       "soal": "'While promising, rushing untested medicine risks patient safety.' Tone?",
       "pembahasan": "Cautious / concerned."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-pm-01",
@@ -1365,7 +1696,9 @@
     "youtube_search_query": "UTBK SNBT Penalaran Matematika perbandingan senilai berbalik nilai",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["pm-001"],
+    "linked_question_ids": [
+      "pm-001"
+    ],
     "ringkasan": "Membedakan dua variabel yang naik-turun searah (senilai) versus berlawanan arah (berbalik nilai) dalam konteks cerita nyata.",
     "poin_kunci": [
       "Senilai: a₁/b₁ = a₂/b₂ (jarak ↔ bensin, jumlah barang ↔ harga).",
@@ -1377,7 +1710,12 @@
       "soal": "6 pekerja selesai 10 hari. Berapa hari jika dikerjakan 12 pekerja?",
       "pembahasan": "Berbalik nilai: 6 × 10 = 12 × t → t = 5 hari."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-pm-02",
@@ -1389,7 +1727,10 @@
     "youtube_search_query": "UTBK SNBT Penalaran Matematika diskon bertingkat untung rugi bunga",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["pm-002", "pm-005"],
+    "linked_question_ids": [
+      "pm-002",
+      "pm-005"
+    ],
     "ringkasan": "Menghitung diskon ganda, pajak, untung/rugi, bunga tunggal, dan cicilan dalam masalah keuangan sehari-hari.",
     "poin_kunci": [
       "Diskon 20% + 10% ⇒ bayar 0,8 × 0,9 = 0,72 (diskon total 28%, bukan 30%).",
@@ -1401,7 +1742,12 @@
       "soal": "Harga Rp200.000 diskon 25% lalu 20%. Harga akhir?",
       "pembahasan": "200.000 × 0,75 × 0,8 = Rp120.000."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-pm-03",
@@ -1425,7 +1771,12 @@
       "soal": "Rata-rata 4 siswa 75. Tambah 1 siswa rata-rata jadi 78. Nilai siswa baru?",
       "pembahasan": "5×78 - 4×75 = 390 - 300 = 90."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-pm-04",
@@ -1449,7 +1800,12 @@
       "soal": "Sektor diagram lingkaran 90° dari total 240 siswa mewakili berapa siswa?",
       "pembahasan": "(90/360) × 240 = 60 siswa."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-pm-05",
@@ -1461,7 +1817,9 @@
     "youtube_search_query": "UTBK SNBT Penalaran Matematika KPK FPB penjadwalan",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["pm-003"],
+    "linked_question_ids": [
+      "pm-003"
+    ],
     "ringkasan": "Menentukan waktu pertemuan berulang (KPK), pembagian paket sama rata terbesar (FPB), serta hari/tanggal menggunakan konsep sisa bagi (modulo 7).",
     "poin_kunci": [
       "KPK: lampu berkedip bersama / bus berangkat bersamaan lagi.",
@@ -1473,7 +1831,12 @@
       "soal": "Lampu A menyala tiap 6 detik, B tiap 8 detik. Kapan menyala bersamaan lagi?",
       "pembahasan": "KPK(6, 8) = 24 detik."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-pm-06",
@@ -1485,19 +1848,26 @@
     "youtube_search_query": "UTBK SNBT Penalaran Matematika kecepatan berpapasan menyusul debit air",
     "catatan": "",
     "status": "belum",
-    "linked_question_ids": ["pm-004"],
+    "linked_question_ids": [
+      "pm-004"
+    ],
     "ringkasan": "Menyelesaikan soal perjalanan (berpapasan, menyusul, kecepatan rata-rata) dan debit pengisian tangki oleh beberapa keran.",
     "poin_kunci": [
       "Kecepatan rata-rata = Total jarak / Total waktu (bukan rata-rata angka kecepatan!).",
       "Berpapasan: t = s / (v₁ + v₂). Menyusul: t = Δs / (v_cepat - v_lambat).",
       "Kerja/keran gabungan: 1/t = 1/t₁ + 1/t₂.",
-      "1 liter = 1 dm³; 1 m³ = 1.000 liter."
+      "1 liter = 1 <math><msup><mi>dm</mi><mn>3</mn></msup></math>; 1 <math><msup><mi>m</mi><mn>3</mn></msup></math> = 1.000 liter."
     ],
     "contoh_kasus": {
       "soal": "Keran A mengisi penuh 6 jam, B mengisi 3 jam. Waktu jika dibuka bersama?",
       "pembahasan": "1/t = 1/6 + 1/3 = 1/2 → t = 2 jam."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-pm-07",
@@ -1513,15 +1883,20 @@
     "ringkasan": "Memodelkan pertumbuhan populasi, bunga majemuk, peluruhan, atau susunan kursi gedung memakai rumus aritmetika dan geometri.",
     "poin_kunci": [
       "Aritmetika (selisih tetap b): Uₙ = a + (n-1)b; Sₙ = (n/2)(a + Uₙ).",
-      "Geometri (rasio tetap r): Uₙ = a · rⁿ⁻¹.",
-      "Bunga majemuk: Mₙ = M₀ · (1 + r)ⁿ.",
+      "Geometri (rasio tetap r): Uₙ = a · <math><msup><mi>r</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></math>.",
+      "Bunga majemuk: Mₙ = M₀ · <math><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo>)</mo></mrow><mi>n</mi></msup></math>.",
       "Tulis 3–4 suku pertama agar tidak salah menentukan nilai n."
     ],
     "contoh_kasus": {
       "soal": "Bakteri membelah jadi 2 tiap 20 menit. Dari 5 bakteri, berapa setelah 1 jam?",
-      "pembahasan": "1 jam = 3 kali pembelahan → 5 × 2³ = 40 bakteri."
+      "pembahasan": "1 jam = 3 kali pembelahan → 5 × <math><msup><mn>2</mn><mn>3</mn></msup></math> = 40 bakteri."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   },
   {
     "id": "mat-pm-08",
@@ -1536,7 +1911,7 @@
     "linked_question_ids": [],
     "ringkasan": "Mengubah masalah kemasan, tangki, lintasan terpendek, keuntungan maksimum, dan peluang kejadian majemuk menjadi model matematika.",
     "poin_kunci": [
-      "Volume prisma/tabung = Luas alas × t; limas/kerucut = (1/3) × Luas alas × t; bola = (4/3)πr³.",
+      "Volume prisma/tabung = Luas alas × t; limas/kerucut = (1/3) × Luas alas × t; bola = (4/3)π<math><msup><mi>r</mi><mn>3</mn></msup></math>.",
       "Optimasi kuadrat: nilai maksimum/minimum dicapai saat x = -b/(2a).",
       "Gunakan peluang komplemen 1 - P(sebaliknya) jika kasus positif terlalu banyak.",
       "Buat sketsa sederhana agar tidak ada sisi yang terlewat saat menghitung luas permukaan."
@@ -1545,6 +1920,11 @@
       "soal": "Dua dadu dilempar. Peluang jumlah mata dadu bukan 12?",
       "pembahasan": "P(12) = 1/36 → P(bukan 12) = 1 - 1/36 = 35/36."
     },
-    "sumber": [{ "nama": "Portal Resmi SNPMB", "url": "https://snpmb.id" }]
+    "sumber": [
+      {
+        "nama": "Portal Resmi SNPMB",
+        "url": "https://snpmb.id"
+      }
+    ]
   }
 ]

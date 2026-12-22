@@ -16,7 +16,7 @@ import {
   reconcileMotivationState,
   xpProgressInLevel
 } from '../domain/motivation.js';
-import { buildQuizSessionPayload, isAttemptAnswered, shuffleArray } from '../domain/quizEngine.js';
+import { buildQuizSessionPayload, isAttemptAnswered, isQuestionEligibleForBelajar, shuffleArray } from '../domain/quizEngine.js';
 import { checkDailyReminder } from '../services/reminder.js';
 import { fetchLeaderboard } from '../services/firebaseClient.js';
 import { loadSettings } from '../state/settings.js';
@@ -28,7 +28,7 @@ export async function renderHomeView(container, navigate) {
 
   try {
     const motResult = await reconcileMotivationState();
-    const [dailyList, sessions, attempts, reviewIds, activeQuiz, subtests, allMateri, allQuestions] = await Promise.all([
+    const [dailyList, sessions, attempts, reviewIds, activeQuiz, subtests, allMateri, rawQuestions] = await Promise.all([
       getAllDailyActivity(),
       getAllSessions(),
       getAllAttempts(),
@@ -38,6 +38,7 @@ export async function renderHomeView(container, navigate) {
       getAllMateri(),
       getAllQuestions()
     ]);
+    const allQuestions = rawQuestions.filter(isQuestionEligibleForBelajar);
 
     const settings = loadSettings();
     const profile = motResult.profile;

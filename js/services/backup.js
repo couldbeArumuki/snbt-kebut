@@ -113,6 +113,34 @@ export function validateQuestionsPayload(data) {
       rowErrors.push("field 'gambar' harus URL https://, http://, atau path ./assets/ yang valid");
     }
 
+    let safeExtraImages = [];
+    if (item.gambar_tambahan != null) {
+      if (!Array.isArray(item.gambar_tambahan) || item.gambar_tambahan.length > 6) {
+        rowErrors.push("field 'gambar_tambahan' harus array maksimal 6 path gambar");
+      } else {
+        for (const extraRaw of item.gambar_tambahan) {
+          const safeExtra = typeof extraRaw === 'string' ? sanitizeMediaUrl(extraRaw.trim()) : '';
+          if (!safeExtra) {
+            rowErrors.push("item pada 'gambar_tambahan' harus URL https://, http://, atau path ./assets/ yang valid");
+            break;
+          }
+          safeExtraImages.push(safeExtra);
+        }
+      }
+    }
+
+    let safeIsianKolom = [];
+    if (item.isian_kolom != null) {
+      if (!Array.isArray(item.isian_kolom) || item.isian_kolom.length > 6 || item.isian_kolom.some((c) => !c || typeof c !== 'object' || typeof c.label !== 'string' || !c.label.trim())) {
+        rowErrors.push("field 'isian_kolom' harus array objek { label } maksimal 6 kolom");
+      } else {
+        safeIsianKolom = item.isian_kolom.map((c) => ({
+          label: cleanStr(c.label, 80),
+          ...(typeof c.placeholder === 'string' ? { placeholder: cleanStr(c.placeholder, 80) } : {})
+        }));
+      }
+    }
+
     if (item.tipe === 'pilihan_ganda' || item.tipe === 'pilihan_majemuk_kompleks') {
       if (!Array.isArray(item.opsi) || item.opsi.length < 2 || item.opsi.length > 10 || item.opsi.some((o) => typeof o !== 'string' || !o.trim())) {
         rowErrors.push("field 'opsi' wajib array 2-10 teks pilihan");
@@ -135,6 +163,10 @@ export function validateQuestionsPayload(data) {
       if (!Array.isArray(item.jawaban_benar) || item.jawaban_benar.length === 0) {
         rowErrors.push("field 'jawaban_benar' wajib array minimal 1 jawaban untuk pilihan_majemuk_kompleks");
       }
+    } else if (item.tipe === 'isian_singkat' && safeIsianKolom.length > 0) {
+      if (!Array.isArray(item.jawaban_benar) || item.jawaban_benar.length !== safeIsianKolom.length || item.jawaban_benar.some((a) => typeof a !== 'string' || !a.trim())) {
+        rowErrors.push("field 'jawaban_benar' wajib array jawaban sepanjang jumlah 'isian_kolom'");
+      }
     } else if (typeof item.jawaban_benar !== 'string' || !item.jawaban_benar.trim()) {
       rowErrors.push("field 'jawaban_benar' wajib string non-kosong");
     }
@@ -151,6 +183,8 @@ export function validateQuestionsPayload(data) {
         tipe: item.tipe,
         teks_stimulus: typeof item.teks_stimulus === 'string' ? cleanStr(item.teks_stimulus, 20000) : '',
         gambar: safeGambar,
+        ...(safeExtraImages.length > 0 ? { gambar_tambahan: safeExtraImages } : {}),
+        ...(safeIsianKolom.length > 0 ? { isian_kolom: safeIsianKolom } : {}),
         soal: cleanStr(item.soal, 10000),
         opsi: Array.isArray(item.opsi) ? item.opsi.map((o) => cleanStr(String(o), 2000)) : [],
         ...(item.tipe === 'benar_salah' ? { pernyataan: item.pernyataan.map((p) => cleanStr(String(p), 2000)) } : {}),
@@ -160,6 +194,9 @@ export function validateQuestionsPayload(data) {
         pembahasan: cleanStr(item.pembahasan, 20000),
         tingkat: item.tingkat,
         contoh: Boolean(item.contoh),
+        ...(item.hanya_tryout === true ? { hanya_tryout: true } : {}),
+        ...(item.hanya_belajar === true ? { hanya_belajar: true } : {}),
+        ...(item.pool === 'tryout' || item.pool === 'belajar' || item.pool === 'semua' ? { pool: item.pool } : {}),
         source: 'imported'
       });
     }
@@ -487,6 +524,17 @@ function sanitizeAttemptRecord(a, idx) {
     soal: cleanStr(String(a.soal || ''), 10000),
     teks_stimulus: cleanStr(String(a.teks_stimulus || ''), 20000),
     gambar: sanitizeMediaUrl(a.gambar || ''),
+    ...(Array.isArray(a.gambar_tambahan)
+      ? { gambar_tambahan: a.gambar_tambahan.slice(0, 6).map((u) => sanitizeMediaUrl(u || '')).filter(Boolean) }
+      : {}),
+    ...(Array.isArray(a.isian_kolom)
+      ? {
+          isian_kolom: a.isian_kolom
+            .filter((c) => c && typeof c === 'object' && typeof c.label === 'string' && c.label.trim())
+            .slice(0, 6)
+            .map((c) => ({ label: cleanStr(c.label, 80) }))
+        }
+      : {}),
     pernyataan: Array.isArray(a.pernyataan)
       ? a.pernyataan.slice(0, 20).map((p) => cleanStr(String(p || ''), 2000))
       : [],

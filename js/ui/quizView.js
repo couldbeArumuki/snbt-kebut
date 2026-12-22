@@ -15,7 +15,8 @@ import { playTap, playCorrect, playWrong, playComplete } from '../services/sound
 import {
   escapeHtml,
   renderMathTextHtml,
-  sanitizeMediaUrl,
+  renderQuestionTextHtml,
+  renderQuestionImagesHtml,
   formatDuration,
   openModal,
   renderEmptyState,
@@ -223,6 +224,8 @@ export async function renderQuizView(container, navigate) {
         soal: item.soal,
         teks_stimulus: item.teks_stimulus,
         gambar: item.gambar || '',
+        gambar_tambahan: Array.isArray(item.gambar_tambahan) ? item.gambar_tambahan : [],
+        isian_kolom: Array.isArray(item.isian_kolom) ? item.isian_kolom : [],
         pernyataan: Array.isArray(item.pernyataan) ? item.pernyataan : [],
         userAnswer,
         correctAnswer: item.jawaban_benar,
@@ -600,6 +603,32 @@ export async function renderQuizView(container, navigate) {
           }).join('')}
         </div>
       `;
+    } else if (Array.isArray(item.isian_kolom) && item.isian_kolom.length > 0) {
+      const valArr = Array.isArray(currentAnswer)
+        ? currentAnswer
+        : Array(item.isian_kolom.length).fill('');
+      answerInputHtml = `
+        <div class="form-group">
+          <span class="form-label">Jawaban Singkat (${item.isian_kolom.length} Bagian)</span>
+          <div class="isian-multi-grid">
+            ${item.isian_kolom.map((col, colIdx) => `
+              <label class="isian-col-field">
+                <span class="isian-col-label">${renderMathTextHtml(col.label || `Bagian ${colIdx + 1}`)}</span>
+                <input
+                  type="text"
+                  class="input isian-multi-input"
+                  data-isian-col="${colIdx}"
+                  autocomplete="off"
+                  placeholder="${escapeHtml(col.placeholder || 'Ketik jawaban...')}"
+                  value="${escapeHtml(valArr[colIdx] || '')}"
+                  ${isRevealed ? 'disabled' : ''}
+                >
+              </label>
+            `).join('')}
+          </div>
+          <span class="form-hint">Isi seluruh kolom sesuai format angka, desimal, atau pecahan (misal -1/2 atau 10,5).</span>
+        </div>
+      `;
     } else {
       answerInputHtml = `
         <div class="form-group">
@@ -610,7 +639,7 @@ export async function renderQuizView(container, navigate) {
             class="input"
             autocomplete="off"
             placeholder="Ketik jawabanmu di sini..."
-            value="${escapeHtml(currentAnswer || '')}"
+            value="${escapeHtml(typeof currentAnswer === 'string' ? currentAnswer : '')}"
             ${isRevealed ? 'disabled' : ''}
           >
           <span class="form-hint">Ketik angka atau kata sesuai perintah soal.</span>
@@ -622,11 +651,19 @@ export async function renderQuizView(container, navigate) {
     const bsPickedRows = Array.isArray(currentAnswer)
       ? currentAnswer.filter((v) => v === 'Benar' || v === 'Salah').length
       : 0;
+    const isianCols = Array.isArray(item.isian_kolom) ? item.isian_kolom : [];
+    const isianFilledCols = isianCols.length > 0 && Array.isArray(currentAnswer)
+      ? currentAnswer.filter((v) => typeof v === 'string' && v.trim().length > 0).length
+      : 0;
     const curAnswered = isQuestionAnswered(item, currentAnswer);
     const checkBtnLabel = !curAnswered
       ? (item.tipe === 'benar_salah'
           ? `Pilih semua pernyataan (${bsPickedRows}/${bsTotalRows})`
-          : (item.tipe === 'pilihan_majemuk_kompleks' ? 'Pilih minimal 1 jawaban' : 'Isi jawaban terlebih dahulu'))
+          : (item.tipe === 'pilihan_majemuk_kompleks'
+              ? 'Pilih minimal 1 jawaban'
+              : (isianCols.length > 0
+                  ? `Isi semua kolom (${isianFilledCols}/${isianCols.length})`
+                  : 'Isi jawaban terlebih dahulu')))
       : 'Cek Jawaban & Pembahasan';
     const instantCheckBtn = (isInstant && !isRevealed && item.tipe !== 'pilihan_ganda')
       ? `<button type="button" class="btn btn-primary btn-full" id="check-instant-btn" style="margin-top:12px;" ${!curAnswered ? 'disabled' : ''}>${checkBtnLabel}</button>`
@@ -638,7 +675,7 @@ export async function renderQuizView(container, navigate) {
           <strong style="display:inline-flex;align-items:center;gap:6px;">${getIconSvg(isCurCorrect ? 'checkCircle' : 'alertCircle', 16)} ${isCurCorrect ? 'Benar!' : 'Kurang tepat'}</strong>
           <span class="meta-line" style="font-weight:700;color:${isCurCorrect ? 'var(--correct)' : 'var(--wrong)'};">${isCurCorrect ? 'Tepat' : 'Cek pembahasan'}</span>
         </div>
-        <div style="margin-bottom:6px;"><strong>Kunci jawaban:</strong> ${renderMathTextHtml(formatAnswerForDisplay(item.jawaban_benar))}</div>
+        <div style="margin-bottom:6px;"><strong>Kunci jawaban:</strong> ${renderMathTextHtml(formatAnswerForDisplay(item.jawaban_benar, item.isian_kolom))}</div>
         <div style="white-space:pre-line;"><strong>Pembahasan:</strong>\n${renderMathTextHtml(item.pembahasan || 'Belum ada pembahasan.')}</div>
       </div>
     ` : '';
@@ -683,14 +720,11 @@ export async function renderQuizView(container, navigate) {
           ${item.contoh ? `<span class="meta-dot" aria-hidden="true">·</span><span style="color:var(--flame);font-weight:600;">Soal contoh</span>` : ''}
         </div>
 
-        ${item.teks_stimulus ? `<div class="stimulus-box">${renderMathTextHtml(item.teks_stimulus)}</div>` : ''}
+        ${item.teks_stimulus ? `<div class="stimulus-box">${renderQuestionTextHtml(item.teks_stimulus)}</div>` : ''}
 
-        ${(() => {
-          const safeImg = sanitizeMediaUrl(item.gambar);
-          return safeImg ? `<div class="question-image-wrap"><img src="${escapeHtml(safeImg)}" alt="Ilustrasi soal" class="question-image" loading="lazy"></div>` : '';
-        })()}
+        ${renderQuestionImagesHtml(item)}
 
-        <p class="question-text">${renderMathTextHtml(item.soal)}</p>
+        <div class="question-text">${renderQuestionTextHtml(item.soal)}</div>
 
         ${answerInputHtml}
         ${instantCheckBtn}
@@ -787,9 +821,47 @@ export async function renderQuizView(container, navigate) {
           renderQuestion();
         });
       });
+    } else if (Array.isArray(item.isian_kolom) && item.isian_kolom.length > 0) {
+      const inputs = container.querySelectorAll('.isian-multi-input');
+      const totalCols = item.isian_kolom.length;
+      if (!Array.isArray(state.answers[item.questionId]) || state.answers[item.questionId].length !== totalCols) {
+        state.answers[item.questionId] = Array(totalCols).fill('');
+      }
+      inputs.forEach((input) => {
+        const colIdx = Number(input.dataset.isianCol);
+        let hadNonEmpty = Boolean(String(state.answers[item.questionId][colIdx] || '').trim());
+        input.addEventListener('input', (e) => {
+          if (isInstant && state.revealed[item.questionId]) {
+            e.target.value = state.answers[item.questionId][colIdx] || '';
+            return;
+          }
+          const nextArr = [...state.answers[item.questionId]];
+          nextArr[colIdx] = e.target.value;
+          state.answers[item.questionId] = nextArr;
+          const checkBtn = container.querySelector('#check-instant-btn');
+          if (checkBtn) {
+            const filledCount = nextArr.filter((v) => typeof v === 'string' && v.trim().length > 0).length;
+            const answeredNow = isQuestionAnswered(item, nextArr);
+            checkBtn.disabled = !answeredNow;
+            checkBtn.textContent = answeredNow
+              ? 'Cek Jawaban & Pembahasan'
+              : `Isi semua kolom (${filledCount}/${totalCols})`;
+          }
+          persistState();
+        });
+        input.addEventListener('blur', async () => {
+          if (isInstant && state.revealed[item.questionId]) return;
+          const nowHasVal = Boolean(String(state.answers[item.questionId][colIdx] || '').trim());
+          if (hadNonEmpty && nowHasVal) {
+            state.answerChangedCount[item.questionId] = (state.answerChangedCount[item.questionId] || 0) + 1;
+          }
+          hadNonEmpty = nowHasVal;
+          await persistState();
+        });
+      });
     } else {
       const input = container.querySelector('#isian-singkat-input');
-      let hadNonEmpty = Boolean((state.answers[item.questionId] || '').trim());
+      let hadNonEmpty = Boolean((typeof state.answers[item.questionId] === 'string' ? state.answers[item.questionId] : '').trim());
       input.addEventListener('input', (e) => {
         if (isInstant && state.revealed[item.questionId]) {
           e.target.value = state.answers[item.questionId] || '';
